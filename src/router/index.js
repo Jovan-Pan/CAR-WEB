@@ -1,0 +1,119 @@
+import { createRouter, createWebHistory } from 'vue-router';
+
+import Home from '../views/Home.vue';
+import store from '../store';
+import NotFound from '../views/pages/error/notfound'
+import Unauthorized from '../views/pages/error/unauthorized'
+import About from '../views/pages/common/about';
+import Personalization from '../views/pages/common/personalization';
+
+const routes = [
+    //dashboard
+    {
+        path: '/', name: 'home',
+        component: Home,
+        meta: {
+            requiresAuth: true
+        }
+    },
+    //auth
+    {
+        path: '/auth/login',
+        name: 'login',
+        component: () => import('../views/auth/login.vue'),
+        meta: { layout: 'auth' },
+    },
+    //not found
+    {
+        name: 'notfound',
+        path: '/:notFound(.*)',
+        component: NotFound,
+        meta: { layout: 'auth' },
+    },
+    //unauthorized
+    {
+        name: 'unauthorized',
+        path: '/unauthorized',
+        component: Unauthorized,
+        meta: { layout: 'auth' }
+    },
+    //about
+    {
+        name: 'about',
+        path: '/about',
+        component: About,
+        meta: {
+            requiresAuth: true
+        },
+    },
+    //about
+    {
+        name: 'personalization',
+        path: '/personalization',
+        component: Personalization,
+        meta: {
+            requiresAuth: false
+        },
+    },
+];
+
+const router = new createRouter({
+    mode: 'history',
+    base: '/carform/',
+    history: createWebHistory('/carform/'),
+    linkExactActiveClass: 'active',
+    routes,
+    scrollBehavior(to, from, savedPosition) {
+        if (savedPosition) {
+            return savedPosition;
+        } else {
+            return { left: 0, top: 0 };
+        }
+    },
+});
+
+router.beforeEach((to, from, next) => {
+    if (to.meta && to.meta.layout && to.meta.layout == 'auth') {
+        store.commit('setLayout', 'auth');
+    } else {
+        store.commit('setLayout', 'app');
+    }
+
+    if (to.matched.some(record => record.meta.requiresAuth)) {
+        // this route requires auth, check if logged in
+        // if not, redirect to login page.
+        if (!store.getters['auth/isLoggedIn']) {
+            next({ name: 'login' })
+            return;
+        }
+
+        //loop through menu to check for authorization
+        var menuSetting = store.getters['common/getMenuSetting'];
+
+        if (menuSetting) {
+            for (var menu of menuSetting) {
+                if (menu.controllerName && menu.controllerName == to.name) {
+                    next(true);
+                    return;
+                };
+
+                //loop submenus if any
+                if (menu.subMenus) {
+                    for (var subMenu of menu.subMenus)
+                        if (subMenu.controllerName && subMenu.controllerName == to.name) {
+                            next(true);
+                            return;
+                        }
+                }
+            }
+
+            //go to unauthorized page if no matching menu is found
+            next({ name: 'unauthorized' })
+            return;
+        }
+    }
+
+    next(true);
+});
+
+export default router;

@@ -1,0 +1,78 @@
+import { globals } from '@/main';
+import { useToast } from 'vue-toastification';
+import store from '../../store';
+
+const toast = useToast();
+
+async function loginBase(context, payload, url, requestData) {
+    try {
+        globals.$store.commit('triggerLoading', true);
+
+        const response = await globals.$axios.post(url, requestData);
+        const responseData = response.data.content;
+
+        if (!response.data.success) {
+            toast.warning(response.data.message);
+
+            return;
+        }
+
+        handleResponse(context, payload, responseData);
+    } catch (e) {
+        toast.error(e.response.data.message);
+    } finally {
+        globals.$store.commit('triggerLoading', false);
+    }
+}
+
+function handleResponse(context, payload, responseData) {
+    if (!responseData.useID) {
+        return;
+    }
+    context.commit('setUserSession', {
+        userId: responseData.useID,
+        userName: responseData.useNam,
+        userDep: responseData.useDep,
+        plant: payload.plant,
+        userEmail: responseData.useEmail
+    });
+}
+
+export default {
+    async login(context, payload) {
+        console.log(payload);
+        const url = store.getters['config/getTransactionApiUrl'] + '/api/Account/Login';
+        const data = {
+            'UseID': payload.userId,
+            'UsePass': payload.password,
+            'Plant': payload.plant
+        };
+
+        await loginBase(context, payload, url, data);
+    },
+    async regenerateTokenForUser(context) {
+        try {
+            const url = store.getters['config/getTransactionApiUrl'] + '/api/Account/RegenerateTokenForUser';
+
+            const response = await globals.$axios.post(url);
+
+            if (!response.data.success)
+                await context.dispatch('logout');
+        } catch {
+            await context.dispatch('logout');
+        }
+    },
+    checkSession(context) {
+        context.commit('getUserSession');
+    },
+    async logout(context) {
+        try {
+            const url = store.getters['config/getTransactionApiUrl'] + '/api/Account/Logout';
+            await globals.$axios.post(url);
+
+            context.commit('clearUserSession');
+        } catch (e) {
+            toast.error(e.message);
+        }
+    }
+};

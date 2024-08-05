@@ -1,0 +1,90 @@
+$color_1: white;
+$border-top-color_1: #00A3D7;
+$border-top-color_2: #8DC268;
+
+@-webkit-keyframes spin {
+	from {
+		-webkit-transform: rotate(0deg);
+		transform: rotate(0deg);
+	}
+	to {
+		-webkit-transform: rotate(360deg);
+		transform: rotate(360deg);
+	}
+}
+@keyframes spin {
+	from {
+		-webkit-transform: rotate(0deg);
+		transform: rotate(0deg);
+	}
+	to {
+		-webkit-transform: rotate(360deg);
+		transform: rotate(360deg);
+	}
+}
+.loader-wrapper {
+	z-index: 9999999;
+	position: fixed;
+	height: 100%;
+	width: 100%;
+	display: block;
+	justify-content: center;
+	align-items: center;
+	background: rgba(0, 0, 0, 0.2);
+	>.progress {
+		height: 23px;
+		width: 50px;
+		background: #a6a8ad;
+	}
+
+    img.logo {
+        width: 65px;
+    }
+}
+.loading-percent-label {
+	position: fixed;
+	height: 23px;
+	width: 50px;
+	text-align: center;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	color: $color_1;
+}
+.triple-spinner {
+	display: block;
+	position: fixed;
+	width: 125px;
+	height: 125px;
+	border-radius: 50%;
+	border: 4px solid transparent;
+	border-top: 4px solid #00559A;
+	-webkit-animation: spin 2s linear infinite;
+	animation: spin 2s linear infinite;
+	&::before {
+		content: "";
+		position: absolute;
+		border-radius: 50%;
+		border: 4px solid transparent;
+		top: 5px;
+		left: 5px;
+		right: 5px;
+		bottom: 5px;
+		border-top-color: $border-top-color_1;
+		-webkit-animation: spin 3s linear infinite;
+		animation: spin 3.5s linear infinite;
+	}
+	&::after {
+		content: "";
+		position: absolute;
+		border-radius: 50%;
+		border: 4px solid transparent;
+		top: 15px;
+		left: 15px;
+		right: 15px;
+		bottom: 15px;
+		border-top-color: $border-top-color_2;
+		-webkit-animation: spin 1.5s linear infinite;
+		animation: spin 1.75s linear infinite;
+	}
+}

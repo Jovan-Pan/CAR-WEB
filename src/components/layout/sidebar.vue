@@ -1,0 +1,34 @@
+<template>
+    <!--  BEGIN SIDEBAR  -->
+    <div class="sidebar-wrapper sidebar-theme">
+        <nav ref="menu" id="sidebar">
+            <div class="shadow-bottom"></div>
+
+            <perfect-scrollbar class="list-unstyled menu-categories" tag="ul"
+                :options="{ wheelSpeed: 0.5, swipeEasing: !0, minScrollbarLength: 40, maxScrollbarLength: 300, suppressScrollX: true }">
+                <li class="menu" v-for="item in navItems" :key="item.menuId">
+                    <sidebarItem v-if="item.visible == true" :menuName="item.menuName" :controllerName="item.controllerName"
+                        :nature="item.nature" :icon="item.icon" :subMenus="item.subMenus" :menuId="item.menuId">
+                    </sidebarItem>
+                </li>
+            </perfect-scrollbar>
+        </nav>
+    </div>
+    <!--  END SIDEBAR  -->
+</template>
+
+<script>
+import sidebarItem from '../nav/sidebar/sidebarNavList.vue';
+
+export default {
+    props: ['_navItems'],
+    components: {
+        sidebarItem
+    },
+    computed: {
+        navItems() {
+            return this._navItems
+        }
+    }
+}
+</script>
