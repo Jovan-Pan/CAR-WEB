@@ -34,5 +34,17 @@ export default {
         finally {
             globals.$store.commit('triggerLoading', false)
         }
-    }
+    },
+    async getPlantListForCRCUSystemByUserId(context, payload){
+        const url = store.getters['config/getTransactionApiUrl'] + `/api/MasterData/GetPlantListForCRCUSystemByUserId?userId=${payload}`;
+
+        const response = await globals.$axios.get(url);
+        if (!response.data.success) {
+            toast.warning(response.data.message)
+
+            return;
+        }
+
+        return response.data.content;
+    },
 }

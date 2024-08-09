@@ -28,13 +28,17 @@ export default {
         var currentUser = globals.$store.getters['auth/getUserId'];
         //GET CURRENT SESSION BASED ON COOKIE
         var userData = window.$cookies.get('carformUserData' + currentUser)
-        if (userData === null) router.push({ name: 'login' });
-
-        state.userId = userData.userId
-        state.userName = userData.userName
-        state.userDep = userData.userDep
-        state.plant = userData.plant
-        state.userEmail = userData.userEmail
+        if (userData === null){
+            router.push({ name: 'login' });
+        } 
+        else{
+            state.userId = userData.userId
+            state.userName = userData.userName
+            state.userDep = userData.userDep
+            state.plant = userData.plant
+            state.userEmail = userData.userEmail
+        }
+        
     },
     clearUserSession(state) {
         //CLEAR COOKIE

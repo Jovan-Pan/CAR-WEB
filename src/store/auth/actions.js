@@ -40,7 +40,6 @@ function handleResponse(context, payload, responseData) {
 
 export default {
     async login(context, payload) {
-        console.log(payload);
         const url = store.getters['config/getTransactionApiUrl'] + '/api/Account/Login';
         const data = {
             'UseID': payload.userId,

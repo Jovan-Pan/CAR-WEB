@@ -14,9 +14,6 @@
                 </li>
             </ul>
         </teleport>
-
-        <current_period v-if="this.currentPeriod" :_currentPeriod="this.currentPeriod"></current_period>
-        <admin_home></admin_home>
     </div>
 </template>
 <style scoped>
@@ -29,13 +26,8 @@
 import { useMeta } from '@/utils/use-meta';
 import { useToast } from "vue-toastification";
 
-import admin_home from "../components/home/admin_home.vue"
-import current_period from "../components/common/current_period.vue"
-
 export default {
     components: {
-        admin_home,
-        current_period
     },
     data() {
         return {
@@ -48,15 +40,9 @@ export default {
         useMeta({ title: this.$t('home') });
         //WHEN LOADING HOME PAGE, GET THE DETAILS FROM COOKIE AND UPDATE THE STATE
         this.$store.dispatch('auth/checkSession');
-        await this.getCurrentPeriod();
     },
     methods: {
-        async getCurrentPeriod() {
-            if (!this.$store.getters['auth/isLoggedIn']) return;
-
-            const currentPeriodList = await this.$store.dispatch('common/getCurrentSMNHalfYearly')
-            if (currentPeriodList) this.currentPeriod = currentPeriodList;
-        }
+        
     }
 }
 </script>
