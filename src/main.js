@@ -129,6 +129,8 @@ import Dialog from 'primevue/dialog'
 import Tag from 'primevue/tag'
 import SpeedDial from 'primevue/speeddial';
 
+import './assets/sass/CarStyle.css';
+
 app.component('Button', Button);
 app.component('DataTable', DataTable);
 app.component('Column', Column);

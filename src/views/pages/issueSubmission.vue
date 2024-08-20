@@ -1,0 +1,1368 @@
+<template>
+    <div class="layout-px-spacing">
+        <teleport to="#breadcrumb">
+            <ul class="navbar-nav flex-row">
+                <li>
+                    <div class="page-header">
+                        <nav class="breadcrumb-one" aria-label="breadcrumb">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item active" aria-current="page"><span>Issue Submission</span></li>
+                            </ol>
+                        </nav>
+                    </div>
+                </li>
+            </ul>
+        </teleport>
+
+        <div class="row">
+            <div class="col-xl-12 col-lg-12 col-md-12 col-12 layout-spacing">
+                <div class="panel br-4">
+                    <div class="panel-body">
+                        <div class="row  row-space-section">
+                            <div class="row">
+                                <div class="col-md-12 text-center h2 fw-bold"><label> NCR /QFR Single Parts Feedback Report </label></div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 text-start"><label> Form No. : {{ FormNumber }}</label></div>
+                                <div class="col-md-6 text-end"><label> Status : <b> {{ IssueStatus }} </b></label></div>
+                            </div>
+                        </div>
+                        
+                        <div class="row  row-space-section">
+                            <div class="col-md-9">
+                                <fieldset class="custom-fieldset">
+                                    <legend ><label class="custom-legend">SECTION A</label> </legend>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="txtDetectionDate">Detection Date</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <input class="form-control form-control-sm text-black" v-model="DetectionDate" id="txtDetectionDate" autocomplete="off" 
+                                                    :disabled="!istxtDetectionDateEnabled" />
+                                                </div>
+                                            </div>
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="ddlProduc">Product / Model <span class="text-danger">*</span></label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <Multiselect id="ddlProduc"
+                                                    v-model="selectedProduct"
+                                                    :options="Productoptions"
+                                                    :multiple="false"
+                                                    :close-on-select="false"
+                                                    :preserve-selection="true"
+                                                    placeholder="Select options"
+                                                    label="text"
+                                                    track-by="id"
+                                                    :disabled="!isddlProducEnabled"
+                                                    />
+                                                </div>
+                                            </div>
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="txtMatCode">SAP Code<span class="text-danger">*</span></label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <Multiselect id="ddlMatCode"
+                                                    v-model="selectedMatCode"
+                                                    :options="MatCodeoptions"
+                                                    :multiple="false"
+                                                    :close-on-select="false"
+                                                    :preserve-selection="true"
+                                                    placeholder="Select options"
+                                                    label="text"
+                                                    track-by="id"
+                                                    :disabled="!isddlMatCodeEnabled"
+                                                    />
+                                                </div>
+                                            </div>
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="txtProducModel">Part Name</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <textarea class="form-control form-control-sm text-black" v-model="MatCodeDesc" id="txtMatCodeDesc" rows="3" readonly></textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="txtSamplingCheck">NC % (Sampling Check)</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <input class="form-control form-control-sm text-black" type="number" v-model="SamplingCheck" id="txtSamplingCheck" autocomplete="off"
+                                                    :disabled="!istxtSamplingCheckEnabled" />
+                                                </div>
+                                            </div>
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="txtSuppOrDept">Supplier / Dept</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <Multiselect id="ddlSuppOrDept"
+                                                    v-model="selectedSuppOrDept"
+                                                    :options="SuppOrDeptoptions"
+                                                    :multiple="false"
+                                                    :close-on-select="false"
+                                                    :preserve-selection="true"
+                                                    placeholder="Select options"
+                                                    label="text"
+                                                    track-by="id"
+                                                    :disabled="!isddlSuppOrDeptEnabled"
+                                                    />
+                                                </div>
+                                            </div>
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="ddlVendor">Vendor</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <Multiselect id="ddlVendor"
+                                                    v-model="selectedVendor"
+                                                    :options="Vendoroptions"
+                                                    :multiple="false"
+                                                    :close-on-select="false"
+                                                    :preserve-selection="true"
+                                                    placeholder="Select options"
+                                                    label="text"
+                                                    track-by="id"
+                                                    :disabled="!isVendorEnabled"
+                                                    />
+                                                </div>
+                                            </div>
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="txtTotQty">Total Qty</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <input class="form-control form-control-sm text-black" type="number" v-model="TotQty" id="txtSuppOrDept" autocomplete="off"
+                                                    :disabled="!istxtTotQtyEnb" />
+                                                </div>
+                                            </div>
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="txtAffectedCavity">Affected Cavity</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <input class="form-control form-control-sm text-black" type="number" v-model="AffectedCavity" id="txtAffectedCavity" autocomplete="off"
+                                                    :disabled="!istxtAffectedCavityEnabled"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="row">
+                                                <div class="col-md-5">
+                                                    <label>NCR/QFR Status</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <div class="row">
+                                                        <div class="col-md-4">
+                                                            <input type="radio" id="rbNew" value="New" v-model="selectedNCStatus" name="NCStatus"
+                                                            :disabled="!isNCR_QFRStatusREnb"/><label for="rbNew">New</label>
+                                                        </div>
+                                                        <div class="col-md-8">
+                                                            <input type="radio" id="rbRepeated" value="Repeated" v-model="selectedNCStatus" name="NCStatus"
+                                                            :disabled="!isNCR_QFRStatusREnb"/><label for="rbRepeated">Repeated</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="ddlNCCategory">NC Category <span class="text-danger">*</span></label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <Multiselect id="ddlNCCategory"
+                                                    v-model="selectedNCCategory"
+                                                    :options="NCCategoryoptions"
+                                                    :multiple="false"
+                                                    :close-on-select="false"
+                                                    :preserve-selection="true"
+                                                    placeholder="Select options"
+                                                    label="text"
+                                                    track-by="id"
+                                                    :disabled="!isddlNCCategoryEnb"
+                                                    />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="txtNCDescription">NC Desription</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <textarea class="form-control form-control-sm text-black" v-model="NCDescription" id="txtMatCodeDesc" rows="3" 
+                                                    :disabled="!istxtNCDescriptionEnb"></textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12 row-space">
+                                            <div class="col-md-12" style="border-bottom: 1px dotted gray;border-top: 1px solid gray;" >
+                                                <label>Attachment <span class="text-danger">*</span></label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="FlissuerFileInput">NC Picture</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <input type="file" class="file-wrapper" id="FlissuerFileInput" ref="issuerFileInput" 
+                                                    multiple @change="(event) => handleFilePctrChange('issuer', event)" accept="image/*" 
+                                                    :disabled="!isFlissuerFileInputEnb"/>
+                                                </div>
+                                            </div>
+                                            <div class="row row-space">
+                                                <div class="col-md-12">
+                                                    <div class="image-thumbnails">
+                                                        <div v-for="(image, index) in Issuerimages" :key="index" class="thumbnail">
+                                                            <img :src="image.previewUrl" alt="Image preview" @click="openModalpicture(index, 'issuer')" />
+                                                            <div class="imgfilename">{{ image.fileName }}</div>
+                                                            <span @click="removeImage('issuer', index)" style="background-color: white; padding: 0px 2px 0px 2px;">
+                                                                <b><i class="btn-outline-danger bi bi-x-square-fill" style="color: darkred;"></i></b>
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="FlIssuerNCFile">NC File</label>
+                                                </div>
+                                                <div class="col-md-7 file-wrapper">
+                                                    <input type="file" class="file-wrapper" id="FlIssuerNCFile" ref="IssuerNCFile" 
+                                                    multiple @change="(event) => handleFileNCChange('issuer', event)" accept="*/*" 
+                                                    :disabled="!isFlIssuerNCFileEnb" />
+                                                </div>
+                                            </div>
+                                            <div class="row row-space">
+                                                <div class="col-md-12">
+                                                    <div v-for="(myfile, index) in IssuerFileNC" :key="index">
+                                                        <i class="bi bi-file-earmark-fill">{{ myfile.fileName }}</i> &nbsp;
+                                                        <i @click="previewFile(myfile)" class="bi bi-eye" style="color: darkblue" ></i>
+                                                        <i class="bi bi-download" style="color: darkgreen"><a :href="myfile.downloadUrl" download :title="`Download ${myfile.fileName}`"></a></i>
+                                                        <i @click="removeFile('issuer', index)" class="bi bi-trash" style="color: darkred"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12 row-space">
+                                            <div class="col-md-12" style="border-bottom: 1px solid gray;" >
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="txtIssueBy">Issue By</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <input class="form-control form-control-sm text-black" v-model="IssueBy" id="txtIssueBy" autocomplete="off" readonly/>
+                                                </div>
+                                            </div>
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="txtIssueOn">Issue On</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <input class="form-control form-control-sm text-black" v-model="IssueOn" id="txtIssueOn" autocomplete="off" readonly/>
+                                                </div>
+                                            </div>
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="txtIssueerComment">Issuer Comment</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <textarea class="form-control form-control-sm text-black" v-model="IssueerComment" id="txtIssueerComment" rows="1" :disabled="!IssueerCommentEnabled"></textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="txtAcknowledgeBy">Acknowledge By</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <input class="form-control form-control-sm text-black" v-model="AcknowledgeBy" id="txtAcknowledgeBy" autocomplete="off" readonly/>
+                                                </div>
+                                            </div>
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="txtAcknowledgeOn">Acknowledge On</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <input class="form-control form-control-sm text-black" v-model="AcknowledgeOn" id="txtAcknowledgeOn" autocomplete="off" readonly/>
+                                                </div>
+                                            </div>
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="txtAcknowledgeComment">Acknowledge Comment</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <textarea class="form-control form-control-sm text-black" v-model="AcknowledgeComment" id="txtAcknowledgeComment" rows="1" :disabled="!AcknowledgeCommentEnabled"></textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                            <div class="col-md-3">
+                                <fieldset class="custom-fieldset">
+                                    <legend><label class="custom-legend"> SECTION B </label></legend>
+                                    <div class="row">
+                                        <div class="col-md-12 row-space">
+                                            <div class="col-md-12" style="border-bottom: 1px dotted gray;" >
+                                                <label >Decision For NC Deposition </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <label for="ddlImmediteActCatPDA">Immediate Action Category <span class="text-danger">*</span></label>
+                                            <Multiselect id="ddlImmediteActCatPDA"
+                                            v-model="selectedImmediteActCatPDA"
+                                            :options="ImmediteActCatPDAoptions"
+                                            :multiple="false"
+                                            :close-on-select="false"
+                                            :preserve-selection="true"
+                                            placeholder="Select options"
+                                            label="text"
+                                            track-by="id"
+                                            :disabled="!isImmediteActCatPDAEnabled"
+                                            />
+                                        </div>
+                                        <div class="col-md-12">
+                                            <label for="txtPDADecComment">Comment</label>
+                                            <textarea class="form-control form-control-sm text-black" v-model="PDADecComment" id="txtPDAComment" rows="1" :disabled="!isPDADecCommentEnabled"></textarea>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <label for="txtPDADecionBy">Decision By</label>
+                                            <input class="form-control form-control-sm text-black" v-model="PDADecionBy" id="txtPDADecionBy" autocomplete="off" readonly/>
+                                        </div>
+                                        <div class="col-md-12 row-space">
+                                            <label for="txtPDADecionOn">Decision On</label>
+                                            <input class="form-control form-control-sm text-black" v-model="PDADecionOn" id="txtPDADecionOn" autocomplete="off" readonly/>
+                                        </div>
+                                        <div class="col-md-12 row-space">
+                                            <div class="col-md-12" style="border-bottom: 1px dotted gray;" >
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <label for="txtPDADecionAckBy">Acknowledge By</label>
+                                            <input class="form-control form-control-sm text-black" v-model="PDADecionAckBy" id="txtPDADecionAckBy" autocomplete="off" readonly/>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <label for="txtPDADecionAckOn">Acknowledge On</label>
+                                            <input class="form-control form-control-sm text-black" v-model="PDADecionAckOn" id="txtPDADecionAckOn" autocomplete="off" readonly/>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+
+                        <div class="row row-space-section">
+                            <div class="col-md-12">
+                                <fieldset class="custom-fieldset">
+                                    <legend ><label class="custom-legend">SECTION C</label> </legend>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="ddlImmediteActReceiver">Immediete Action<span class="text-danger">*</span></label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <Multiselect id="ddlImmediteActReceiver"
+                                                    v-model="SelectedImmedieteActReceiver"
+                                                    :options="ImmedieteActReceiveroptions"
+                                                    :multiple="false"
+                                                    :close-on-select="false"
+                                                    :preserve-selection="true"
+                                                    placeholder="Select options"
+                                                    label="text"
+                                                    track-by="id"
+                                                    :disabled="!isImmedieteActReceiverEnabled"
+                                                    />
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-12 row-space">
+                                            <div class="col-md-12" style="border-bottom: 1px dotted gray;border-top: 1px solid gray;" >
+                                                <label>Attachment <span class="text-danger">*</span></label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="FlrecieverImgImmediteAct">Picture</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <input type="file" class="file-wrapper" id="FlrecieverImgImmediteAct" 
+                                                    multiple @change="(event) => handleFilePctrChange('receiverImmedieteAct', event)" accept="image/*"
+                                                    :disabled="!isFlrecieverImgImmediteActEnabled"
+                                                     />
+                                                </div>
+                                            </div>
+                                            <div class="row row-space">
+                                                <div class="col-md-12">
+                                                    <div class="image-thumbnails">
+                                                        <div v-for="(image, index) in ReceveiverImmediteActimages" :key="index" class="thumbnail">
+                                                            <img :src="image.previewUrl" alt="Image preview" @click="openModalpicture(index, 'receiverImmedieteAct')" />
+                                                            <div class="imgfilename">{{ image.fileName }}</div>
+                                                            <span @click="removeImage('receiverImmedieteAct', index)" style="background-color: white; padding: 0px 2px 0px 2px;">
+                                                                <b><i class="btn-outline-danger bi bi-x-square-fill" style="color: darkred;"></i></b>
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="FlrecieverFlImmediteAct">File</label>
+                                                </div>
+                                                <div class="col-md-7 file-wrapper">
+                                                    <input type="file" class="file-wrapper" id="FlrecieverFlImmediteAct" ref="recieverFl" 
+                                                    multiple @change="(event) => handleFileNCChange('receiverImmedieteAct', event)" accept="*/*" 
+                                                    :disabled="!isFlrecieverFlImmediteActEnabled"
+                                                     />
+                                                </div>
+                                            </div>
+                                            <div class="row row-space">
+                                                <div class="col-md-12">
+                                                    <div v-for="(myfile, index) in ReceiverFileImmedieteAct" :key="index">
+                                                        <i class="bi bi-file-earmark-fill">{{ myfile.fileName }}</i> &nbsp;
+                                                        <i @click="previewFile(myfile)" class="bi bi-eye" style="color: darkblue" ></i>
+                                                        <i class="bi bi-download" style="color: darkgreen"><a :href="myfile.downloadUrl" download :title="`Download ${myfile.fileName}`"></a></i>
+                                                        <i @click="removeFile('receiverImmedieteAct', index)" class="bi bi-trash" style="color: darkred"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-12 row-space">
+                                        <div class="col-md-12" style="border-bottom: 2px outset gray;border-top: 1px outset gray;" ></div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="ddlRootCauseReceiver">Root Cause<span class="text-danger">*</span></label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <Multiselect id="ddlRootCauseReceiver"
+                                                    v-model="SelectedRootCause"
+                                                    :options="RootCauseoptions"
+                                                    :multiple="false"
+                                                    :close-on-select="false"
+                                                    :preserve-selection="true"
+                                                    placeholder="Select options"
+                                                    label="text"
+                                                    track-by="id"
+                                                    :disabled="!isddlRootCauseReceiverEnabled"
+                                                    />
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-12 row-space">
+                                            <div class="col-md-12" style="border-bottom: 1px dotted gray;border-top: 1px solid gray;" >
+                                                <label>Attachment <span class="text-danger">*</span></label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="FlrecieverImgRootCause">Picture</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <input type="file" class="file-wrapper" id="FlrecieverImgRootCause" 
+                                                    multiple @change="(event) => handleFilePctrChange('receiverRootCause', event)" accept="image/*"
+                                                    :disabled="!isFlrecieverImgRootCauseEnabled" />
+                                                </div>
+                                            </div>
+                                            <div class="row row-space">
+                                                <div class="col-md-12">
+                                                    <div class="image-thumbnails">
+                                                        <div v-for="(image, index) in ReceveiverRootCauseimages" :key="index" class="thumbnail">
+                                                            <img :src="image.previewUrl" alt="Image preview" @click="openModalpicture(index, 'receiverRootCause')" />
+                                                            <div class="imgfilename">{{ image.fileName }}</div>
+                                                            <span @click="removeImage('receiverRootCause', index)" style="background-color: white; padding: 0px 2px 0px 2px;">
+                                                                <b><i class="btn-outline-danger bi bi-x-square-fill" style="color: darkred;"></i></b>
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="FlrecieverFlRootCause">File</label>
+                                                </div>
+                                                <div class="col-md-7 file-wrapper">
+                                                    <input type="file" class="file-wrapper" id="FlrecieverFlRootCause" ref="recieverFl" 
+                                                    multiple @change="(event) => handleFileNCChange('receiverRootCause', event)" accept="*/*"  
+                                                    :disabled="!isFlrecieverFlRootCauseEnabled"/>
+                                                </div>
+                                            </div>
+                                            <div class="row row-space">
+                                                <div class="col-md-12">
+                                                    <div v-for="(myfile, index) in ReceiverFileRootCause" :key="index">
+                                                        <i class="bi bi-file-earmark-fill">{{ myfile.fileName }}</i> &nbsp;
+                                                        <i @click="previewFile(myfile)" class="bi bi-eye" style="color: darkblue" ></i>
+                                                        <i class="bi bi-download" style="color: darkgreen"><a :href="myfile.downloadUrl" download :title="`Download ${myfile.fileName}`"></a></i>
+                                                        <i @click="removeFile('receiverRootCause', index)" class="bi bi-trash" style="color: darkred"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-12 row-space">
+                                        <div class="col-md-12" style="border-bottom: 2px outset gray;border-top: 1px outset gray;" ></div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="ddlCorrectiveActReceiver">Corrective Action<span class="text-danger">*</span></label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <Multiselect id="ddlCorrectiveActReceiver"
+                                                    v-model="SelectedCorrectiveAct"
+                                                    :options="CorrectiveActoptions"
+                                                    :multiple="false"
+                                                    :close-on-select="false"
+                                                    :preserve-selection="true"
+                                                    placeholder="Select options"
+                                                    label="text"
+                                                    track-by="id"
+                                                    :disabled="!isddlCorrectiveActReceiverEnabled"
+                                                    />
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-12 row-space">
+                                            <div class="col-md-12" style="border-bottom: 1px dotted gray;border-top: 1px solid gray;" >
+                                                <label>Attachment <span class="text-danger">*</span></label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="FlrecieverImgCorrectiveAct">Picture</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <input type="file" class="file-wrapper" id="FlrecieverImgCorrectiveAct" 
+                                                    multiple @change="(event) => handleFilePctrChange('receiverCorrectiveAct', event)" accept="image/*"
+                                                    :disabled="!isFlrecieverImgCorrectiveActEnabled" />
+                                                </div>
+                                            </div>
+                                            <div class="row row-space">
+                                                <div class="col-md-12">
+                                                    <div class="image-thumbnails">
+                                                        <div v-for="(image, index) in ReceveiverCorrectiveActimages" :key="index" class="thumbnail">
+                                                            <img :src="image.previewUrl" alt="Image preview" @click="openModalpicture(index, 'receiverCorrectiveAct')" />
+                                                            <div class="imgfilename">{{ image.fileName }}</div>
+                                                            <span @click="removeImage('receiverCorrectiveAct', index)" style="background-color: white; padding: 0px 2px 0px 2px;">
+                                                                <b><i class="btn-outline-danger bi bi-x-square-fill" style="color: darkred;"></i></b>
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="FlrecieverFlCorrectiveAct">File</label>
+                                                </div>
+                                                <div class="col-md-7 file-wrapper">
+                                                    <input type="file" class="file-wrapper" id="FlrecieverFlCorrectiveAct" ref="recieverFl" 
+                                                    multiple @change="(event) => handleFileNCChange('receiverCorrectiveAct', event)" accept="*/*"  
+                                                    :disabled="!isFlrecieverFlCorrectiveActEnabled"/>
+                                                </div>
+                                            </div>
+                                            <div class="row row-space">
+                                                <div class="col-md-12">
+                                                    <div v-for="(myfile, index) in  ReceiverFileCorrectiveAct" :key="index">
+                                                        <i class="bi bi-file-earmark-fill">{{ myfile.fileName }}</i> &nbsp;
+                                                        <i @click="previewFile(myfile)" class="bi bi-eye" style="color: darkblue" ></i>
+                                                        <i class="bi bi-download" style="color: darkgreen"><a :href="myfile.downloadUrl" download :title="`Download ${myfile.fileName}`"></a></i>
+                                                        <i @click="removeFile('receiverCorrectiveAct', index)" class="bi bi-trash" style="color: darkred"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12 row-space">
+                                            <div class="col-md-12" style="border-bottom: 4px double gray;" >
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="txtActionBy">Action By</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <input class="form-control form-control-sm text-black" v-model="ActionBy" id="txtActionBy" autocomplete="off" readonly/>
+                                                </div>
+                                            </div>
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="txtActionOn">Action On</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <input class="form-control form-control-sm text-black" v-model="ActionOn" id="txtActionOn" autocomplete="off" readonly/>
+                                                </div>
+                                            </div>
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="txtEffectiveDate">Effective Date</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <input class="form-control form-control-sm text-black" v-model="EffectiveDate" id="txtEffectiveDate" autocomplete="off" :disabled="!isActionCommentEnabled"/>
+                                                </div>
+                                            </div>
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="txtActionComment">Comment</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <textarea class="form-control form-control-sm text-black" v-model="ActionComment" id="txtIssueerComment" rows="1" :disabled="!isActionCommentEnabled"></textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="txtActionApprBy">Action Approved By</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <input class="form-control form-control-sm text-black" v-model="ActionApprBy" id="txtActionApprBy" autocomplete="off" readonly/>
+                                                </div>
+                                            </div>
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="txtActionApprOn">Action Appr On</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <input class="form-control form-control-sm text-black" v-model="ActionApprOn" id="txtActionApprOn" autocomplete="off" readonly/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+
+                        <div class="row row-space-section">
+                            <div class="col-md-12">
+                                <fieldset class="custom-fieldset">
+                                    <legend ><label class="custom-legend">SECTION D</label> </legend>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="txtReviewBy">Review By</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <input class="form-control form-control-sm text-black" v-model="ReviewBy" id="txtReviewBy" autocomplete="off" readonly/>
+                                                </div>
+                                            </div>
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="txtReviewOn">Review On</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <input class="form-control form-control-sm text-black" v-model="ReviewOn" id="txtReviewOn" autocomplete="off" readonly/>
+                                                </div>
+                                            </div>
+
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="ddlReviewMethod">Review Method<span class="text-danger">*</span></label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <Multiselect id="ddlReviewMethod"
+                                                    v-model="SelectedReviewMethod"
+                                                    :options="ReviewMethodoptions"
+                                                    :multiple="false"
+                                                    :close-on-select="false"
+                                                    :preserve-selection="true"
+                                                    placeholder="Select options"
+                                                    label="text"
+                                                    track-by="id"
+                                                    :disabled="!isReviewMethodEnabled"
+                                                    />
+                                                </div>
+                                            </div>
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="txtReviewComment">Comment</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <textarea class="form-control form-control-sm text-black" v-model="ReviewComment" id="txtReviewComment" rows="1" :disabled="!isReviewCommentEnabled"></textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <div class="col-md-12 row-space">
+                                                <div class="col-md-12" style="border-bottom: 1px dotted gray;" >
+                                                    <label>Attachment <span class="text-danger">*</span></label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12">
+                                                <div class="row row-space">
+                                                    <div class="col-md-5">
+                                                        <label for="FlImgReview">Picture</label>
+                                                    </div>
+                                                    <div class="col-md-7">
+                                                        <input type="file" class="file-wrapper" id="FlImgReview" 
+                                                        multiple @change="(event) => handleFilePctrChange('Reviewer', event)" accept="image/*"
+                                                        :disabled="!isFlImgReviewEnabled" />
+                                                    </div>
+                                                </div>
+                                                <div class="row row-space">
+                                                    <div class="col-md-12">
+                                                        <div class="image-thumbnails">
+                                                            <div v-for="(image, index) in Reviewerimages" :key="index" class="thumbnail">
+                                                                <img :src="image.previewUrl" alt="Image preview" @click="openModalpicture(index, 'Reviewer')" />
+                                                                <div class="imgfilename">{{ image.fileName }}</div>
+                                                                <span @click="removeImage('Reviewer', index)" style="background-color: white; padding: 0px 2px 0px 2px;">
+                                                                    <b><i class="btn-outline-danger bi bi-x-square-fill" style="color: darkred;"></i></b>
+                                                                </span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12">
+                                                <div class="row row-space">
+                                                    <div class="col-md-5">
+                                                        <label for="FlReviewFile">File</label>
+                                                    </div>
+                                                    <div class="col-md-7 file-wrapper">
+                                                        <input type="file" class="file-wrapper" id="FlReviewFile" ref="FlReviewFile" 
+                                                        multiple @change="(event) => handleFileNCChange('Reviewer', event)" accept="*/*"  
+                                                        :disabled="!isFlReviewFileEnabled"/>
+                                                    </div>
+                                                </div>
+                                                <div class="row row-space">
+                                                    <div class="col-md-12">
+                                                        <div v-for="(myfile, index) in ReviewerFiles" :key="index">
+                                                            <i class="bi bi-file-earmark-fill">{{ myfile.fileName }}</i> &nbsp;
+                                                            <i @click="previewFile(myfile)" class="bi bi-eye" style="color: darkblue" ></i>
+                                                            <i class="bi bi-download" style="color: darkgreen"><a :href="myfile.downloadUrl" download :title="`Download ${myfile.fileName}`"></a></i>
+                                                            <i @click="removeFile('Reviewer', index)" class="bi bi-trash" style="color: darkred"></i>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-12 row-space">
+                                            <div class="col-md-12" style="border-bottom: 2px outset gray;border-top: 1px outset gray;" ></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="txtReviewAproveBy">Review Aprove By</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <input class="form-control form-control-sm text-black" v-model="ReviewAproveBy" id="txtReviewAproveBy" autocomplete="off" readonly/>
+                                                </div>
+                                            </div>
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="txtReviewAproveOn">Review Aprove On</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <input class="form-control form-control-sm text-black" v-model="ReviewAproveOn" id="txtReviewAproveOn" autocomplete="off" readonly/>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <button type="button" class="btn btn-primary float-end" @click="onClickSubmit">{{ buttonText }}</button>
+                                <button type="button" class="btn float-end me-3" @click="onClickReset">Reset</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+</template>
+<style scoped>
+    .layout-px-spacing {
+        min-height: calc(100vh - 170px) !important;
+    }
+</style>
+
+<script setup>
+import { useMeta } from '@/utils/use-meta';
+
+import { useI18n } from 'vue-i18n';
+const { t } = useI18n();
+
+useMeta({ title: t('IssueSubmission') });
+
+import { ref, onMounted,onUnmounted , computed,watch  } from 'vue';
+import { useToast } from 'vue-toastification';
+import Multiselect from '@suadelabs/vue3-multiselect';
+import '@suadelabs/vue3-multiselect/dist/vue3-multiselect.css';
+
+import { useStore } from 'vuex'
+
+const store = useStore()
+const toast = useToast();
+
+const IssueStatus = ref('ANALYZE');
+const FormNumber  = ref('-');
+
+const buttonText = computed(() => {
+      let text = '';
+      switch (IssueStatus.value) {
+        case 'NEW':
+          text = 'Submit';
+          break;
+        case 'SUBMITTED':
+          text = 'ACKNOWLEDGE';
+          break;
+        default:
+          text = 'Unknown Status'; // Optional: handle unexpected statuses
+      }
+      return text;
+    });
+
+
+const DetectionDate = ref('');
+const istxtDetectionDateEnabled = computed(() => {
+  return IssueStatus.value === 'NEW';
+});
+
+const selectedProduct = ref('');
+const Productoptions = ref([]);
+const isddlProducEnabled = computed(() => {
+  return IssueStatus.value === 'NEW';
+});
+
+const selectedMatCode = ref('');
+const MatCodeoptions = ref([]);
+const isddlMatCodeEnabled = computed(() => {
+  return IssueStatus.value === 'NEW';
+});
+
+const MatCodeDesc = ref('');
+const SamplingCheck = ref(null);
+const istxtSamplingCheckEnabled = computed(() => {
+  return IssueStatus.value === 'NEW';
+});
+
+const selectedSuppOrDept = ref('');
+const SuppOrDeptoptions = ref([]);
+const isddlSuppOrDeptEnabled = computed(() => {
+  return IssueStatus.value === 'NEW';
+});
+
+
+const selectedVendor = ref('');
+const Vendoroptions = ref([]);
+const isVendorEnabled = computed(() => {
+  return selectedSuppOrDept.value === 'VEND' && IssueStatus.value === 'NEW';
+});
+
+const TotQty = ref(null);
+const istxtTotQtyEnb = computed(() => {
+  return IssueStatus.value === 'NEW';
+});
+
+const AffectedCavity = ref(null);
+const istxtAffectedCavityEnabled = computed(() => {
+  return IssueStatus.value === 'NEW';
+});
+
+const selectedNCStatus = ref(null);
+const isNCR_QFRStatusREnb = computed(() => {
+  return IssueStatus.value === 'NEW';
+});
+
+const selectedNCCategory = ref('');
+const NCCategoryoptions = ref([]);
+const isddlNCCategoryEnb = computed(() => {
+  return IssueStatus.value === 'NEW';
+});
+
+const NCDescription = ref('');
+const istxtNCDescriptionEnb = computed(() => {
+  return IssueStatus.value === 'NEW';
+});
+
+
+const isFlissuerFileInputEnb = computed(() => {
+  return IssueStatus.value === 'NEW';
+});
+const isFlIssuerNCFileEnb = computed(() => {
+  return IssueStatus.value === 'NEW';
+});
+
+const Issuerimages = ref([]);
+const IssuerFileNC = ref([]);
+
+const ReceveiverImmediteActimages = ref([]);
+const ReceiverFileImmedieteAct = ref([]);
+
+const ReceveiverRootCauseimages = ref([]);
+const ReceiverFileRootCause = ref([]);
+
+const ReceveiverCorrectiveActimages = ref([]);
+const ReceiverFileCorrectiveAct = ref([]);
+
+const Reviewerimages = ref([]);
+const ReviewerFiles = ref([]);
+
+const currentIndex = ref(0);
+const activeType = ref(''); // issuer or 'receiverImmedieteAct'
+const zoomLevel = ref(1);
+const minZoom = 0.5;
+const maxZoom = 3;
+const zoomFactor = 0.1;
+
+const IssueBy = ref('');
+const IssueOn  = ref('');
+const IssueerComment  = ref('');
+const IssueerCommentEnabled = computed(() => {
+  return IssueStatus.value === 'NEW';
+});
+
+const AcknowledgeBy = ref('');
+const AcknowledgeOn  = ref('');
+const AcknowledgeComment  = ref('');
+const AcknowledgeCommentEnabled = computed(() => {
+  return IssueStatus.value === 'SUBMITED';
+});
+
+
+const selectedImmediteActCatPDA = ref('');
+const ImmediteActCatPDAoptions  = ref([]);
+const isImmediteActCatPDAEnabled = computed(() => {
+  return IssueStatus.value === 'OPEN';
+});
+
+const PDADecComment = ref('');
+const PDADecionBy  = ref('');
+const PDADecionOn  = ref('');
+const isPDADecCommentEnabled = computed(() => {
+  return IssueStatus.value === 'OPEN';
+});
+
+const PDADecionAckBy  = ref('');
+const PDADecionAckOn  = ref('');
+
+const SelectedImmedieteActReceiver = ref('');
+const ImmedieteActReceiveroptions = ref([]);
+const isImmedieteActReceiverEnabled = computed(() => {
+  return IssueStatus.value === 'ISSUED';
+});
+const isFlrecieverImgImmediteActEnabled = computed(() => {
+  return IssueStatus.value === 'ISSUED';
+});
+const isFlrecieverFlImmediteActEnabled = computed(() => {
+  return IssueStatus.value === 'ISSUED';
+});
+
+const SelectedRootCause = ref('');
+const RootCauseoptions = ref([]);
+const isddlRootCauseReceiverEnabled = computed(() => {
+  return IssueStatus.value === 'ISSUED';
+});
+const isFlrecieverImgRootCauseEnabled = computed(() => {
+  return IssueStatus.value === 'ISSUED';
+});
+const isFlrecieverFlRootCauseEnabled = computed(() => {
+  return IssueStatus.value === 'ISSUED';
+});
+
+const SelectedCorrectiveAct = ref('');
+const CorrectiveActoptions = ref([]);
+const isddlCorrectiveActReceiverEnabled = computed(() => {
+  return IssueStatus.value === 'ISSUED';
+});
+const isFlrecieverImgCorrectiveActEnabled = computed(() => {
+  return IssueStatus.value === 'ISSUED';
+});
+const isFlrecieverFlCorrectiveActEnabled = computed(() => {
+  return IssueStatus.value === 'ISSUED';
+});
+
+const ActionBy = ref('');
+const ActionOn  = ref('');
+const ActionComment  = ref('');
+const EffectiveDate  = ref('');
+const isActionCommentEnabled = computed(() => {
+  return IssueStatus.value === 'ISSUED';
+});
+
+const ActionApprBy = ref('');
+const ActionApprOn  = ref('');
+
+const SelectedReviewMethod = ref('');
+const ReviewMethodoptions  = ref([]);
+const isReviewMethodEnabled = computed(() => {
+  return IssueStatus.value === 'ANALYZE';
+});
+
+const ReviewBy = ref('');
+const ReviewOn = ref('');
+const ReviewComment = ref('');
+const isReviewCommentEnabled = computed(() => {
+  return IssueStatus.value === 'ANALYZE';
+});
+const isFlImgReviewEnabled = computed(() => {
+  return IssueStatus.value === 'ANALYZE';
+});
+const isFlReviewFileEnabled = computed(() => {
+  return IssueStatus.value === 'ANALYZE';
+});
+
+const ReviewAproveBy = ref('');
+const ReviewAproveOn = ref('');
+
+const currentImage = computed(() => {
+  if (activeType.value === 'issuer') {
+    return Issuerimages.value[currentIndex.value];
+  } else if (activeType.value === 'receiverImmedieteAct') {
+    return ReceveiverImmediteActimages.value[currentIndex.value];
+  }
+  else if (activeType.value === 'receiverRootCause') {
+    return ReceveiverRootCauseimages.value[currentIndex.value];
+  }
+  else if (activeType.value === 'receiverCorrectiveAct') {
+    return ReceveiverCorrectiveActimages.value[currentIndex.value];
+  }
+  else if (activeType.value === 'Reviewer') {
+    return Reviewerimages.value[currentIndex.value];
+  }
+});
+
+const isFileDuplicate = (file, existingFiles) => {
+  return existingFiles.some(existingFile => 
+    existingFile.fileName === file.fileName
+  );
+};
+const handleFileNCChange = (type, event) => {
+  const files = event.target.files;
+  if (files) {
+    const newFiles = Array.from(files).map(file => ({
+      file,
+      fileName: file.name,
+    }));
+
+    // Determine the existing files based on the type
+    let existingFiles;
+    switch (type) {
+        case 'issuer': existingFiles = IssuerFileNC.value;
+        break;
+        case 'receiverImmedieteAct': existingFiles = ReceiverFileImmedieteAct.value;
+        break;
+        case 'receiverRootCause': existingFiles = ReceiverFileRootCause.value;
+        break;
+        case 'receiverCorrectiveAct': existingFiles = ReceiverFileCorrectiveAct.value;
+        break;
+        case 'Reviewer': existingFiles = ReviewerFiles.value;
+        break;
+        default: existingFiles = null; // or handle other types if needed
+        break;
+    }
+
+    // Separate duplicates and non-duplicates
+    const duplicates = [];
+    const nonDuplicates = [];
+
+    newFiles.forEach(newFile => {
+      if (isFileDuplicate(newFile, existingFiles)) {
+        duplicates.push(newFile.fileName);
+      } else {
+        nonDuplicates.push(newFile);
+      }
+    });
+
+    if (duplicates.length > 0) {
+      const duplicateMessage = `Duplicate files: ${duplicates.join(', ')}`;
+      toast.warning(duplicateMessage);
+    }
+
+    // Update the appropriate list with non-duplicate files
+    if (type === 'issuer') {
+      IssuerFileNC.value.push(...nonDuplicates);
+    } else if (type === 'receiverImmedieteAct') {
+        ReceiverFileImmedieteAct.value.push(...nonDuplicates);
+    }
+    else if (type === 'receiverRootCause') {
+        ReceiverFileRootCause.value.push(...nonDuplicates);
+    }
+    else if (type === 'receiverCorrectiveAct') {
+        ReceiverFileCorrectiveAct.value.push(...nonDuplicates);
+    }
+    else if (type === 'Reviewer') {
+        ReviewerFiles.value.push(...nonDuplicates);
+    }
+  }
+};
+const handleFilePctrChange = (type, event) => {
+  const files = event.target.files;
+  if (files) {
+    const newImages = Array.from(files).map(file => ({
+      file,
+      previewUrl: URL.createObjectURL(file),
+      fileName: file.name,
+    }));
+
+    // Determine the list to check for duplicates based on the type
+    let existingFiles;
+    switch (type) {
+        case 'issuer': existingFiles = Issuerimages.value;
+        break;
+        case 'receiverImmedieteAct': existingFiles = ReceveiverImmediteActimages.value;
+        break;
+        case 'receiverRootCause': existingFiles = ReceveiverRootCauseimages.value;
+        break;
+        case 'receiverCorrectiveAct': existingFiles = ReceveiverCorrectiveActimages.value;
+        break;
+        case 'Reviewer': existingFiles = Reviewerimages.value;
+        break;
+        default: existingFiles = null; // or handle other types if needed
+        break;
+    }
+    // Separate duplicates and non-duplicates
+    const duplicates = [];
+    const nonDuplicates = [];
+
+    newImages.forEach(newImage => {
+      if (isFileDuplicate(newImage, existingFiles)) {
+        duplicates.push(newImage.fileName);
+      } else {
+        nonDuplicates.push(newImage);
+      }
+    });
+
+    if (duplicates.length > 0) {
+      const duplicateMessage = `Duplicate files: ${duplicates.join(', ')}`;
+      toast.warning(duplicateMessage);
+    }
+
+    // Update the appropriate list with non-duplicate files
+    if (type === 'issuer') {
+      Issuerimages.value.push(...nonDuplicates);
+    } else if (type === 'receiverImmedieteAct') {
+        ReceveiverImmediteActimages.value.push(...nonDuplicates);
+    } else if (type === 'receiverRootCause') {
+        ReceveiverRootCauseimages.value.push(...nonDuplicates);
+    } else if (type === 'receiverCorrectiveAct') {
+        ReceveiverCorrectiveActimages.value.push(...nonDuplicates);
+    } else if (type === 'Reviewer') {
+        Reviewerimages.value.push(...nonDuplicates);
+    }
+  }
+};
+const removeImage = (type, index) => {
+    let imagesArray;
+    let fileInputId;
+
+    if (type === 'issuer') {
+        imagesArray = Issuerimages.value;
+        fileInputId = 'FlissuerFileInput';
+    } else if (type === 'receiverImmedieteAct') {
+        imagesArray = ReceveiverImmediteActimages.value;
+        fileInputId = 'FlrecieverImgImmediteAct';
+    } else if (type === 'receiverRootCause') {
+        imagesArray = ReceveiverRootCauseimages.value;
+        fileInputId = 'FlrecieverImgRootCause';
+    } else if (type === 'receiverCorrectiveAct') {
+        imagesArray = ReceveiverCorrectiveActimages.value;
+        fileInputId = 'FlrecieverImgCorrectiveAct';
+    } else if (type === 'Reviewer') {
+        imagesArray = Reviewerimages.value;
+        fileInputId = 'FlImgReview';
+    }
+
+    if (imagesArray && imagesArray[index]) {
+        URL.revokeObjectURL(imagesArray[index].previewUrl); // Free up memory
+        imagesArray.splice(index, 1);
+
+        // Update the file input
+        const fileInput = document.getElementById(fileInputId);
+        if (fileInput) {
+            let dataTransfer = new DataTransfer();
+            imagesArray.forEach(image => dataTransfer.items.add(image.file));
+            fileInput.files = dataTransfer.files;
+        }
+    }
+};
+const removeFile = (type, index) => {
+    let imagesArray;
+    let fileInputId;
+
+    if (type === 'issuer') {
+        imagesArray = IssuerFileNC.value;
+        fileInputId = 'FlIssuerNCFile';
+    } else if (type === 'receiverImmedieteAct') {
+        imagesArray = ReceiverFileImmedieteAct.value;
+        fileInputId = 'FlrecieverFlImmediteAct';
+    }else if (type === 'receiverRootCause') {
+        imagesArray = ReceiverFileRootCause.value;
+        fileInputId = 'FlrecieverFlRootCause';
+    } else if (type === 'receiverCorrectiveAct') {
+        imagesArray = ReceiverFileCorrectiveAct.value;
+        fileInputId = 'FlrecieverFlCorrectiveAct';
+    } else if (type === 'Reviewer') {
+        imagesArray = ReviewerFiles.value;
+        fileInputId = 'FlReviewFile';
+    }
+
+    if (imagesArray && imagesArray[index]) {
+        URL.revokeObjectURL(imagesArray[index].previewUrl); // Free up memory
+        imagesArray.splice(index, 1);
+
+        // Update the file input
+        const fileInput = document.getElementById(fileInputId);
+        if (fileInput) {
+            let dataTransfer = new DataTransfer();
+            imagesArray.forEach(image => dataTransfer.items.add(image.file));
+            fileInput.files = dataTransfer.files;
+        }
+    }
+};
+const openModalpicture = (index, type) => {
+    activeType.value = type; // Set the active type
+    currentIndex.value = index;
+    const modal = new bootstrap.Modal(document.getElementById('imageModal'));
+    modal.show();
+};
+const handleZoom = (event) => {
+  event.preventDefault();
+  if (event.deltaY < 0) {
+    zoomLevel.value = Math.min(maxZoom, zoomLevel.value + zoomFactor);
+  } else {
+    zoomLevel.value = Math.max(minZoom, zoomLevel.value - zoomFactor);
+  }
+};
+const prevImage = (type) => {
+    let imagesArray;
+
+    if (type === 'issuer') {
+        imagesArray = Issuerimages.value;
+    } else if (type === 'receiverImmedieteAct') {
+        imagesArray = ReceveiverImmediteActimages.value;
+    }
+    else if (type === 'receiverRootCause') {
+        imagesArray = ReceveiverRootCauseimages.value;
+    }
+    else if (type === 'receiverRootCause') {
+        imagesArray = ReceveiverRootCauseimages.value;
+    }
+    else if (type === 'receiverCorrectiveAct') {
+        imagesArray = ReceveiverCorrectiveActimages.value;
+    }
+    else if (type === 'Reviewer') {
+        imagesArray = Reviewerimages.value;
+    }
+
+    if (imagesArray && imagesArray.length > 0) {
+        currentIndex.value = (currentIndex.value - 1 + imagesArray.length) % imagesArray.length;
+    }
+};
+// const searchProjects = async () => {
+//     let projectList = await this.$store.dispatch('common/searchProjects');
+
+//     if (this.isDraftOnly) {
+//         projectList = projectList.filter(p => p.projectStatus === 'DRAFT'
+//             && p.createdBy === this.$store.getters['auth/getUserId']);
+//     } else {
+//         projectList = projectList.filter(p => p.projectStatus !== 'DRAFT');
+//     }
+
+//     this.projectList = projectList;
+// };
+
+watch(selectedSuppOrDept, (newValue) => {
+  if (newValue !== 'VEND') {
+    selectedVendor.value = ''; // Clear selectedVendor if selectedSuppOrDept is not 'VEND'
+  }
+});
+
+onMounted(async () => {
+    document.addEventListener('keydown', handleKeydown);
+    // await getDept();
+});
+
+onUnmounted(() => {
+  document.removeEventListener('keydown', handleKeydown);
+});
+
+// const getCurrentKKPlanID = async () => {
+//     currentKKPlanID.value = await store.dispatch('project/GetCurrentKKPlanID');
+// }
+
+
+</script>

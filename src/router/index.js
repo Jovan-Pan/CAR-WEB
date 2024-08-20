@@ -1,8 +1,10 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import Home from '../views/Home.vue';
+import issueSubmission from '../views/pages/issueSubmission.vue';
+import rootCauseCategory from '../views/pages/error/notfound';
 import store from '../store';
-import NotFound from '../views/pages/error/notfound'
-import Unauthorized from '../views/pages/error/unauthorized'
+import NotFound from '../views/pages/error/notfound';
+import Unauthorized from '../views/pages/error/unauthorized';
 import About from '../views/pages/common/about';
 import Personalization from '../views/pages/common/personalization';
 
@@ -11,6 +13,22 @@ const routes = [
     {
         path: '/', name: 'home',
         component: Home,
+        meta: {
+            requiresAuth: true
+        }
+    },
+    //CreateCARIssue
+    {
+        path: '/pages/issueSubmission', name: 'issueSubmission',
+        component: issueSubmission,
+        meta: {
+            requiresAuth: true
+        }
+    },
+    //rootCauseCategory
+    {
+        path: '/pages/rootCauseCategory', name: 'rootCauseCategory',
+        component: rootCauseCategory,
         meta: {
             requiresAuth: true
         }

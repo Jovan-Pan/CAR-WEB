@@ -1,0 +1,163 @@
+
+.custom-fieldset {
+    border: 2px solid gray;
+    border-radius: 5px;
+    padding: 10px;
+    box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.2);
+    position: relative;
+}
+
+.custom-legend {
+    font-size: 16px;
+    padding: 0px; /* Adjust padding to give some space around the text */
+    position: absolute;
+    top: -13px; /* Adjust to position the legend correctly */
+    left: 10px; /* Aligns the legend text to the left */
+    background-color: white; /* Match this to your background color to avoid overlap */
+    display: inline-block; /* Makes the width of the legend match the text */
+    width: auto; /* Ensures the legend only takes up as much space as the text */
+}
+
+.row-space {
+    padding-bottom: 5px;
+}
+
+.row-space-section {
+    padding-bottom: 20px;
+}
+
+.file-wrapper{
+    text-overflow: ellipsis;
+    max-width: 210px;
+}
+
+.image-container {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column; /* Allows the image and filename to stack vertically */
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.image-filename {
+    margin-top: 10px;
+    font-size: 14px;
+    color: black;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    word-wrap: break-word;
+    hyphens: auto;
+    max-width: 90%; /* Ensure filename doesn't overflow modal width */
+}
+
+.image-thumbnails {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 10px;
+}
+
+.thumbnail {
+    position: relative;
+    width: 100px;
+    height: auto; /* Increased height to accommodate the filename */
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.thumbnail img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.thumbnail img:hover {
+    transform: scale(1.1); /* Slight zoom effect on hover */
+}
+
+.thumbnail .imgfilename {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba(255, 255, 255, 0.7);
+    padding: 2px;
+    font-size: 12px;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    word-wrap: break-word;
+    hyphens: auto; /* Optional for adding hyphens */
+    max-height: 40px;
+    overflow: hidden;
+}
+
+.thumbnail span {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background-color: rgba(255, 255, 255, 0.7);
+    border-radius: 50%;
+    padding: 2px;
+    cursor: pointer;
+    z-index: 1;
+}
+
+.custom-modal-size {
+    position: relative; /* Ensure that positioning is relative to the modal dialog */
+    max-width: 90vw; /* Adjust the width as needed */
+    max-height: 90vh; /* Adjust the height as needed */
+}
+
+.custom-modal-size .modal-content {
+    width: 100%; /* Ensure modal content spans the full width of modal dialog */
+    height: 100%; /* Ensure modal content spans the full height of modal dialog */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative; /* Make sure the modal-content is positioned relatively */
+}
+
+.image-container {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.zoomable-image {
+    transition: transform 0.3s ease;
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.prev-btn, .next-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
+    color: white;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    /* Ensure the buttons are positioned relative to the modal dialog */
+}
+
+.prev-btn {
+    left: 10px; /* Distance from the left edge of the modal */
+}
+
+.next-btn {
+    right: 10px; /* Distance from the right edge of the modal */
+}
+
