@@ -1,7 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import Home from '../views/Home.vue';
 import issueSubmission from '../views/pages/issueSubmission.vue';
-import rootCauseCategory from '../views/pages/error/notfound';
+import rootCauseCategory from '../views/pages/rootCauseCategory';
 import store from '../store';
 import NotFound from '../views/pages/error/notfound';
 import Unauthorized from '../views/pages/error/unauthorized';

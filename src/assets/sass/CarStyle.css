@@ -1,4 +1,42 @@
+.custom-multiselect-wrapper {
+    position: relative;
+  }
+  
+  .custom-clear-button {
+    position: absolute;
+    top: 50%;
+    right: 30px; /* Adjust the distance from the right edge */
+    transform: translateY(-50%);
+    padding: 0px 0px;
+    border: solid;
+    background-color: transparent;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    z-index: 1;
+  }
+  
+  .custom-clear-button:hover {
+    background-color: #cdcdcf;
+  }
 
+/* Add this to your global CSS file or <style> block */
+.custom-multiselect .multiselect__single {
+    font-size: 14px; /* Change font size here */
+  }
+  
+  .custom-multiselect .multiselect__tags {
+    font-size: 14px; /* Change font size for selected tags */
+  }
+  
+  .custom-multiselect .multiselect__placeholder {
+    font-size: 14px; /* Change font size for placeholder text */
+  }
+  
+  .custom-multiselect .multiselect__option {
+    font-size: 14px; /* Change font size for options */
+  }
+  
 .custom-fieldset {
     border: 2px solid gray;
     border-radius: 5px;

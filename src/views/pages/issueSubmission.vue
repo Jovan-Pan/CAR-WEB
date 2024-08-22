@@ -6,7 +6,7 @@
                     <div class="page-header">
                         <nav class="breadcrumb-one" aria-label="breadcrumb">
                             <ol class="breadcrumb">
-                                <li class="breadcrumb-item active" aria-current="page"><span>Issue Submission</span></li>
+                                <li class="breadcrumb-item active" aria-current="page"><span>Issue Form</span></li>
                             </ol>
                         </nav>
                     </div>
@@ -39,26 +39,94 @@
                                                     <label for="txtDetectionDate">Detection Date</label>
                                                 </div>
                                                 <div class="col-md-7">
-                                                    <input class="form-control form-control-sm text-black" v-model="DetectionDate" id="txtDetectionDate" autocomplete="off" 
-                                                    :disabled="!istxtDetectionDateEnabled" />
+                                                    <VueDatePicker
+                                                        id="txtDetectionDate"
+                                                        auto-apply
+                                                        placeholder="Select Date"
+                                                        v-model="DetectionDate"
+                                                        :enable-time-picker="false"
+                                                        :auto-position="true"
+                                                        :range="false"
+                                                        :clearable="true"
+                                                        :format="dateFormat"
+                                                        :min-date="minPastMonthFormatted"
+                                                        :disabled="!istxtDetectionDateEnabled"
+                                                    >
+                                                    </VueDatePicker>
                                                 </div>
                                             </div>
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="ddlProduc">Product / Model <span class="text-danger">*</span></label>
+                                                    <label for="ddlProduc">Product <span class="text-danger">*</span></label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <Multiselect id="ddlProduc"
                                                     v-model="selectedProduct"
                                                     :options="Productoptions"
                                                     :multiple="false"
-                                                    :close-on-select="false"
+                                                    :close-on-select="true"
+                                                    :preserve-selection="true"
+                                                    placeholder="Select options"
+                                                    noOptionsText="No options available"
+                                                    label="text"
+                                                    track-by="id"
+                                                    :allow-clear="true"
+                                                    :disabled="!isddlProducEnabled"
+                                                    class="custom-multiselect"
+                                                    @open="onUserInteraction"
+                                                    >
+                                                    <template #noResult>
+                                                        Oops! No Matching Data Found.
+                                                    </template>
+                                                    </Multiselect>
+                                                </div>
+                                            </div>
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="ddlModel">Model <span class="text-danger">*</span></label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <Multiselect id="ddlModel"
+                                                    v-model="selectedModel"
+                                                    :options="Modeloptions"
+                                                    :multiple="false"
+                                                    :close-on-select="true"
                                                     :preserve-selection="true"
                                                     placeholder="Select options"
                                                     label="text"
                                                     track-by="id"
-                                                    :disabled="!isddlProducEnabled"
-                                                    />
+                                                    :disabled="!isddlModelEnabled"
+                                                    class="custom-multiselect"
+                                                    @open="onUserInteraction"
+                                                    >
+                                                    <template #noResult>
+                                                        Oops! No Matching Data Found.
+                                                    </template>
+                                                </Multiselect>
+                                                </div>
+                                            </div>
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="ddlMatType">Material type <span class="text-danger">*</span></label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <Multiselect id="ddlMatType"
+                                                    v-model="selectedMatType"
+                                                    :options="MatTypeoptions"
+                                                    :multiple="false"
+                                                    :close-on-select="true"
+                                                    :preserve-selection="true"
+                                                    placeholder="Select options"
+                                                    label="text"
+                                                    track-by="id"
+                                                    :disabled="!isddlMatTypeEnabled"
+                                                    class="custom-multiselect"
+                                                    @open="onUserInteraction"
+                                                    >
+                                                    <template #noResult>
+                                                        Oops! No Matching Data Found.
+                                                    </template>
+                                                </Multiselect>
                                                 </div>
                                             </div>
                                             <div class="row row-space">
@@ -66,17 +134,35 @@
                                                     <label for="txtMatCode">SAP Code<span class="text-danger">*</span></label>
                                                 </div>
                                                 <div class="col-md-7">
-                                                    <Multiselect id="ddlMatCode"
-                                                    v-model="selectedMatCode"
-                                                    :options="MatCodeoptions"
-                                                    :multiple="false"
-                                                    :close-on-select="false"
-                                                    :preserve-selection="true"
-                                                    placeholder="Select options"
-                                                    label="text"
-                                                    track-by="id"
-                                                    :disabled="!isddlMatCodeEnabled"
-                                                    />
+                                                    <div class="custom-multiselect-wrapper">
+                                                        <Multiselect id="ddlMatCode"
+                                                            v-model="selectedMatCode"
+                                                            :options="MatCodeoptions"
+                                                            :multiple="false"
+                                                            :close-on-select="true"
+                                                            :preserve-selection="true"
+                                                            placeholder="Select options"
+                                                            label="text"
+                                                            track-by="id"
+                                                            :disabled="!isddlMatCodeEnabled"
+                                                            class="custom-multiselect"
+                                                            @open="onUserInteraction"
+                                                            @search-change="onSearchMatChange">
+                                                            <template #noResult>
+                                                                {{ searchTermMatcode.length === 0 ? '' : (searchTermMatcode.length < 3 ? 'Please enter Min 3 char' : 'Oops! No Matching Data Found.') }}
+                                                            </template>
+                                                            <template #noOptions>
+                                                                Please enter Min 3 char
+                                                            </template>
+                                                            <template #singleLabel="{ option }">
+                                                                {{ option.id }}
+                                                            </template>
+                                                            <template #clear>
+                                                            <button v-if="selectedMatCode" type="button" @click="clearMatSelection" class="custom-clear-button"><span class="bi bi-x-lg" style="color:red"></span></button>
+                                                            </template>
+                                                        </Multiselect>
+                                                    </div>
+                                                    
                                                 </div>
                                             </div>
                                             <div class="row row-space">
@@ -108,13 +194,19 @@
                                                     v-model="selectedSuppOrDept"
                                                     :options="SuppOrDeptoptions"
                                                     :multiple="false"
-                                                    :close-on-select="false"
+                                                    :close-on-select="true"
                                                     :preserve-selection="true"
                                                     placeholder="Select options"
                                                     label="text"
                                                     track-by="id"
                                                     :disabled="!isddlSuppOrDeptEnabled"
-                                                    />
+                                                    class="custom-multiselect"
+                                                    @open="onUserInteraction"
+                                                    >
+                                                    <template #noResult>
+                                                        Oops! No Matching Data Found.
+                                                    </template>
+                                                </Multiselect>
                                                 </div>
                                             </div>
                                             <div class="row row-space">
@@ -126,13 +218,19 @@
                                                     v-model="selectedVendor"
                                                     :options="Vendoroptions"
                                                     :multiple="false"
-                                                    :close-on-select="false"
+                                                    :close-on-select="true"
                                                     :preserve-selection="true"
                                                     placeholder="Select options"
                                                     label="text"
                                                     track-by="id"
                                                     :disabled="!isVendorEnabled"
-                                                    />
+                                                    class="custom-multiselect"
+                                                    @open="onUserInteraction"
+                                                    >
+                                                    <template #noResult>
+                                                        Oops! No Matching Data Found.
+                                                    </template>
+                                                </Multiselect>
                                                 </div>
                                             </div>
                                             <div class="row row-space">
@@ -165,7 +263,7 @@
                                                 <div class="col-md-7">
                                                     <div class="row">
                                                         <div class="col-md-4">
-                                                            <input type="radio" id="rbNew" value="New" v-model="selectedNCStatus" name="NCStatus"
+                                                            <input type="radio" id="rbNew" value="New" v-model="selectedNCStatus" name="NCStatus" checked
                                                             :disabled="!isNCR_QFRStatusREnb"/><label for="rbNew">New</label>
                                                         </div>
                                                         <div class="col-md-8">
@@ -191,13 +289,19 @@
                                                     v-model="selectedNCCategory"
                                                     :options="NCCategoryoptions"
                                                     :multiple="false"
-                                                    :close-on-select="false"
+                                                    :close-on-select="true"
                                                     :preserve-selection="true"
                                                     placeholder="Select options"
                                                     label="text"
                                                     track-by="id"
                                                     :disabled="!isddlNCCategoryEnb"
-                                                    />
+                                                    class="custom-multiselect"
+                                                    @open="onUserInteraction"
+                                                    >
+                                                    <template #noResult>
+                                                        Oops! No Matching Data Found.
+                                                    </template>
+                                                </Multiselect>
                                                 </div>
                                             </div>
                                         </div>
@@ -338,13 +442,19 @@
                                             v-model="selectedImmediteActCatPDA"
                                             :options="ImmediteActCatPDAoptions"
                                             :multiple="false"
-                                            :close-on-select="false"
+                                            :close-on-select="true"
                                             :preserve-selection="true"
                                             placeholder="Select options"
                                             label="text"
                                             track-by="id"
                                             :disabled="!isImmediteActCatPDAEnabled"
-                                            />
+                                            class="custom-multiselect"
+                                            @open="onUserInteraction"
+                                            >
+                                                    <template #noResult>
+                                                        Oops! No Matching Data Found.
+                                                    </template>
+                                                </Multiselect>
                                         </div>
                                         <div class="col-md-12">
                                             <label for="txtPDADecComment">Comment</label>
@@ -390,13 +500,19 @@
                                                     v-model="SelectedImmedieteActReceiver"
                                                     :options="ImmedieteActReceiveroptions"
                                                     :multiple="false"
-                                                    :close-on-select="false"
+                                                    :close-on-select="true"
                                                     :preserve-selection="true"
                                                     placeholder="Select options"
                                                     label="text"
                                                     track-by="id"
                                                     :disabled="!isImmedieteActReceiverEnabled"
-                                                    />
+                                                    class="custom-multiselect"
+                                                    @open="onUserInteraction"
+                                                    >
+                                                    <template #noResult>
+                                                        Oops! No Matching Data Found.
+                                                    </template>
+                                                </Multiselect>
                                                 </div>
                                             </div>
                                         </div>
@@ -477,13 +593,19 @@
                                                     v-model="SelectedRootCause"
                                                     :options="RootCauseoptions"
                                                     :multiple="false"
-                                                    :close-on-select="false"
+                                                    :close-on-select="true"
                                                     :preserve-selection="true"
                                                     placeholder="Select options"
                                                     label="text"
                                                     track-by="id"
                                                     :disabled="!isddlRootCauseReceiverEnabled"
-                                                    />
+                                                    class="custom-multiselect"
+                                                    @open="onUserInteraction"
+                                                    >
+                                                    <template #noResult>
+                                                        Oops! No Matching Data Found.
+                                                    </template>
+                                                </Multiselect>
                                                 </div>
                                             </div>
                                         </div>
@@ -562,13 +684,19 @@
                                                     v-model="SelectedCorrectiveAct"
                                                     :options="CorrectiveActoptions"
                                                     :multiple="false"
-                                                    :close-on-select="false"
+                                                    :close-on-select="true"
                                                     :preserve-selection="true"
                                                     placeholder="Select options"
                                                     label="text"
                                                     track-by="id"
                                                     :disabled="!isddlCorrectiveActReceiverEnabled"
-                                                    />
+                                                    class="custom-multiselect"
+                                                    @open="onUserInteraction"
+                                                    >
+                                                    <template #noResult>
+                                                        Oops! No Matching Data Found.
+                                                    </template>
+                                                </Multiselect>
                                                 </div>
                                             </div>
                                         </div>
@@ -729,13 +857,19 @@
                                                     v-model="SelectedReviewMethod"
                                                     :options="ReviewMethodoptions"
                                                     :multiple="false"
-                                                    :close-on-select="false"
+                                                    :close-on-select="true"
                                                     :preserve-selection="true"
                                                     placeholder="Select options"
                                                     label="text"
                                                     track-by="id"
                                                     :disabled="!isReviewMethodEnabled"
-                                                    />
+                                                    class="custom-multiselect"
+                                                    @open="onUserInteraction"
+                                                    >
+                                                    <template #noResult>
+                                                        Oops! No Matching Data Found.
+                                                    </template>
+                                                </Multiselect>
                                                 </div>
                                             </div>
                                             <div class="row row-space">
@@ -849,7 +983,23 @@
         </div>
     </div>
 
-
+<!-- Modal preview picture -->
+<div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true">
+    <div class="modal-dialog custom-modal-size modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body">
+                <button class="btn btn-secondary prev-btn" @click="prevImage(activeType)">Previous</button>
+                <div class="image-container" @wheel="handleZoom">
+                    <div v-if="currentImage" class="image-filename">
+                        {{ currentImage.fileName }}
+                    </div>
+                    <img v-if="currentImage" :src="currentImage.previewUrl" class="zoomable-image" :style="{ transform: `scale(${zoomLevel})` }" />
+                </div>
+                <button class="btn btn-secondary next-btn" @click="nextImage(activeType)">Next</button>
+            </div>
+        </div>
+    </div>
+</div>
 
 
 </template>
@@ -867,45 +1017,106 @@ const { t } = useI18n();
 
 useMeta({ title: t('IssueSubmission') });
 
-import { ref, onMounted,onUnmounted , computed,watch  } from 'vue';
+import { ref,onBeforeMount, onMounted,onUnmounted , computed,watch  } from 'vue';
 import { useToast } from 'vue-toastification';
 import Multiselect from '@suadelabs/vue3-multiselect';
 import '@suadelabs/vue3-multiselect/dist/vue3-multiselect.css';
 
-import { useStore } from 'vuex'
+import { useStore } from 'vuex';
+import { useRoute } from 'vue-router'; 
+
+import { debounce } from 'lodash';
+import moment from 'moment';
+import VueDatePicker from '@vuepic/vue-datepicker';
+import '@vuepic/vue-datepicker/dist/main.css';
+
+
+const components = {
+    VueDatePicker
+};
 
 const store = useStore()
 const toast = useToast();
+const route = useRoute();
 
-const IssueStatus = ref('ANALYZE');
-const FormNumber  = ref('-');
+
+const dateFormat = ref('dd-MM-yyyy');
+
+const FormNumber  = ref(route.query.formNo);
+const IssueStatus = ref('NEW');
+
+let userInteraction = ref(false);
+const onUserInteraction = () => {
+    userInteraction.value = true;
+};
 
 const buttonText = computed(() => {
-      let text = '';
-      switch (IssueStatus.value) {
-        case 'NEW':
-          text = 'Submit';
-          break;
-        case 'SUBMITTED':
-          text = 'ACKNOWLEDGE';
-          break;
-        default:
-          text = 'Unknown Status'; // Optional: handle unexpected statuses
-      }
-      return text;
-    });
+    let text = '';
+    switch (IssueStatus.value) {
+    case 'NEW':
+        text = 'Submit';
+        break;
+    case 'SUBMITTED':
+        text = 'ACKNOWLEDGE';
+        break;
+    default:
+        text = 'Unknown Status'; // Optional: handle unexpected statuses
+    }
+    return text;
+});
 
 
+const formatDate = (val) => {
+    const format = "DD-MM-YYYY";
+    
+    var dateVal = new Date(val);
+    
+    return moment(dateVal).format(format);
+}
+
+const SettDetectionDt = ref(0);
 const DetectionDate = ref('');
+const minPastMonth = ref(new Date());
+const minPastMonthFormatted = computed(() => {
+  return moment(minPastMonth.value).format('YYYY-MM-DD');
+});
 const istxtDetectionDateEnabled = computed(() => {
   return IssueStatus.value === 'NEW';
 });
+
 
 const selectedProduct = ref('');
 const Productoptions = ref([]);
 const isddlProducEnabled = computed(() => {
   return IssueStatus.value === 'NEW';
 });
+const ddlProduc_onChange = async () => {
+    selectedModel.value = "";
+    await getModel();
+    selectedMatType.value = "";
+    selectedMatCode.value = "";
+    MatCodeDesc.value = "";
+};
+
+const selectedModel = ref('');
+const Modeloptions = ref([]);
+const isddlModelEnabled = computed(() => {
+  return IssueStatus.value === 'NEW';
+});
+const ddlModel_onChange = async () => {
+    selectedMatCode.value = "";
+    MatCodeDesc.value = "";
+};
+
+const selectedMatType = ref('');
+const MatTypeoptions = ref([]);
+const isddlMatTypeEnabled = computed(() => {
+  return IssueStatus.value === 'NEW';
+});
+const ddlMatType_onChange = async () => {
+    selectedMatCode.value = "";
+    MatCodeDesc.value = "";
+};
 
 const selectedMatCode = ref('');
 const MatCodeoptions = ref([]);
@@ -944,7 +1155,8 @@ const istxtAffectedCavityEnabled = computed(() => {
 
 const selectedNCStatus = ref(null);
 const isNCR_QFRStatusREnb = computed(() => {
-  return IssueStatus.value === 'NEW';
+//   return IssueStatus.value === 'NEW';
+  return false;
 });
 
 const selectedNCCategory = ref('');
@@ -1332,37 +1544,223 @@ const prevImage = (type) => {
         currentIndex.value = (currentIndex.value - 1 + imagesArray.length) % imagesArray.length;
     }
 };
-// const searchProjects = async () => {
-//     let projectList = await this.$store.dispatch('common/searchProjects');
+const nextImage = (type) => {
+    let imagesArray;
 
-//     if (this.isDraftOnly) {
-//         projectList = projectList.filter(p => p.projectStatus === 'DRAFT'
-//             && p.createdBy === this.$store.getters['auth/getUserId']);
-//     } else {
-//         projectList = projectList.filter(p => p.projectStatus !== 'DRAFT');
-//     }
+    if (type === 'issuer') {
+        imagesArray = Issuerimages.value;
+    } else if (type === 'receiverImmedieteAct') {
+        imagesArray = ReceveiverImmediteActimages.value;
+    } else if (type === 'receiverRootCause') {
+        imagesArray = ReceveiverRootCauseimages.value;
+    } else if (type === 'receiverCorrectiveAct') {
+        imagesArray = ReceveiverRootCauseimages.value;
+    } else if (type === 'Reviewer') {
+        imagesArray = Reviewerimages.value;
+    }
 
-//     this.projectList = projectList;
-// };
-
-watch(selectedSuppOrDept, (newValue) => {
-  if (newValue !== 'VEND') {
-    selectedVendor.value = ''; // Clear selectedVendor if selectedSuppOrDept is not 'VEND'
+    if (imagesArray && imagesArray.length > 0) {
+        currentIndex.value = (currentIndex.value + 1) % imagesArray.length;
+    }
+};
+const handleKeydown = (event) => {
+  if (event.key === 'ArrowLeft') {
+    prevImage(activeType.value); // Pass activeType as a parameter
+  } else if (event.key === 'ArrowRight') {
+    nextImage(activeType.value); // Pass activeType as a parameter
   }
+};
+
+const getGlobalsetting = async (settingid) => {
+    const data = {
+        plant: store.getters['auth/getUserPlant'],
+        settingID: settingid,
+        system: "CAR",
+    }
+
+    const result = await store.dispatch('common/GetGlobalsetting', data);
+    if(result != null){
+        return result[0].settingValue;
+    }
+    else{
+        return 0;   
+    }
+}
+
+const getProduct = async () => {
+    const data = {
+        plant: store.getters['auth/getUserPlant'],
+        Userid: store.getters['auth/getUserId']
+    }
+
+    const result = await store.dispatch('ism/GetProduct', data);
+    if(result != null){
+        Productoptions.value = result.map((item, index) => ({
+            id: item.product, 
+            text: item.product
+        }));
+    }
+}
+
+const getModel = async () => {
+    const productauthrz = Productoptions.value.map(item => item.id);
+    const data = {
+        plant: store.getters['auth/getUserPlant'],
+        product: selectedProduct.value?.id,
+        productAuthList : productauthrz
+    }
+
+    const result = await store.dispatch('ism/GetMatGrp', data);
+    if(result != null){
+        Modeloptions.value = result.map((item, index) => ({
+            id: item.matgrp, 
+            text: item.matgrp
+        }));
+    }
+}
+
+const getMatType = async () => {
+    const data = {
+        plant: store.getters['auth/getUserPlant']
+    }
+
+    const result = await store.dispatch('ism/GetMatType', data);
+    if(result != null){
+        MatTypeoptions.value = result.map((item, index) => ({
+            id: item.materialType, 
+            text: (item.materialType + ' - ' + item.mesDesc),
+        }));
+    }
+}
+
+const searchTermMatcode = ref('');
+const clearMatSelection = () => {
+  selectedMatCode.value = ''; 
+};
+const onSearchMatChange = debounce(async (searchText) => {
+    searchTermMatcode.value = searchText;
+    if (searchTermMatcode.value.length < 3) {
+        MatCodeoptions.value = []; // Clear options if less than 3 chars
+    } else {
+        await GetMaterial();
+    }
+}, 500);
+const GetMaterial = async () => {
+    const productauthrz = Productoptions.value.map(item => item.id);
+    const data = {
+        plant: store.getters['auth/getUserPlant'],
+        product: selectedProduct.value?.id,
+        productAuthList : productauthrz,
+        matgroup: selectedModel.value?.id,
+        mattype: selectedMatType.value?.id,
+        searchTerm: searchTermMatcode.value
+    }
+
+    const result = await store.dispatch('ism/getMaterial', data);
+    if(result != null){
+        MatCodeoptions.value = result.map((item, index) => ({
+            id: item.material, 
+            text: item.material + ' - ' + item.materialDesc,
+            desc: item.materialDesc, 
+            product: item.product, 
+            matgrp: item.matgrp, 
+            materialType: item.materialType
+        }));
+    }
+}
+
+onBeforeMount(async () => {
+    try {
+        //prevent calling api for menu before login
+        if (!store.getters['auth/isLoggedIn']) return;
+    }
+    catch (e) {
+        toast.error(e.response.data.message)
+    }
 });
 
 onMounted(async () => {
     document.addEventListener('keydown', handleKeydown);
-    // await getDept();
+    
+    await fetchData();
 });
+
+
+watch(
+  [selectedProduct,selectedModel, selectedMatType, selectedMatCode, selectedSuppOrDept],
+  async ([newProduct,newModel,newMatType,newMatCode, newSuppOrDept], [oldProduct,oldModel,oldMatType,oldMatCode, oldSuppOrDept]) => {
+    if(IssueStatus.value == "NEW"){
+        
+        if (userInteraction.value) {
+            userInteraction.value = false;
+
+            if (newProduct !== oldProduct) {
+                await ddlProduc_onChange();
+            }
+
+            if(newMatCode){
+                if (newMatCode !== oldMatCode) {
+                    MatCodeDesc.value = newMatCode?.desc;
+                    if (newMatCode?.product !== (selectedProduct.value?.id)) {
+                        selectedProduct.value = Productoptions.value.find(p => p.id === newMatCode?.product) || '';
+                        await getModel();
+                        selectedModel.value = Modeloptions.value.find(p => p.id === newMatCode?.matgrp) || '';
+                        selectedMatType.value = MatTypeoptions.value.find(p => p.id === newMatCode?.materialType) || '';
+                    }
+                }
+            }
+            else{
+                MatCodeDesc.value = "";
+            }
+
+            if (newModel !== oldModel) {
+                await ddlModel_onChange();
+            }
+
+            if (newMatType !== oldMatType) {
+                await ddlMatType_onChange();
+            }
+        }
+
+        if (newSuppOrDept !== oldSuppOrDept) {
+            if (newSuppOrDept !== 'VEND') {
+                selectedVendor.value = ''; // Clear selectedVendor if selectedSuppOrDept is not 'VEND'
+            }
+        }
+    }
+  }
+);
+
 
 onUnmounted(() => {
   document.removeEventListener('keydown', handleKeydown);
 });
 
-// const getCurrentKKPlanID = async () => {
-//     currentKKPlanID.value = await store.dispatch('project/GetCurrentKKPlanID');
-// }
+const fetchData = async () => {
+    const paramId = FormNumber.value;
+    if (paramId) {
+        // Use paramId to fetch data or perform actions
+        console.log(`Route parameter ID: ${paramId}`);
 
+        IssueStatus.value = 'GET STATUS FROM API';
+        console.log(FormNumber.value);
+
+    }
+    else{
+        IssueStatus.value = "NEW";
+        SettDetectionDt.value = await getGlobalsetting('DetectionDateLimit');
+        DetectionDate.value = formatDate(new Date());
+
+        const currentDate = new Date();
+        const pastDate = new Date(currentDate);
+        pastDate.setMonth(currentDate.getMonth() - SettDetectionDt.value);
+        minPastMonth.value = pastDate;
+
+        await getProduct();
+        await getModel();
+        await getMatType();
+        // await GetMaterial();
+    }
+};
 
 </script>

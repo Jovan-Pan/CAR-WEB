@@ -47,4 +47,32 @@ export default {
 
         return response.data.content;
     },
+    async GetGlobalsetting(_, payload) {
+        try {
+            globals.$store.commit('triggerLoading', true);
+            let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/MasterData/GetDataGlobalSetting?plant=${payload.plant}&settingID=${payload.settingID}`;
+
+            const response = await globals.$axios.get(url);
+
+            if (!response.data.success) {
+                toast.error(response.data.message)
+                return;
+            }
+
+            return response.data.content;
+        }
+        catch (e) {
+            if (e.response) {
+                if (e.response.status === 404) {
+                    toast.error(`Global Setting ${payload.settingID} not Found in MDM`);
+                    return false;
+                }
+            }
+
+            toast.error(e.message)
+        }
+        finally {
+            globals.$store.commit('triggerLoading', false)
+        }
+    },
 }

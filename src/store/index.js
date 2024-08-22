@@ -5,6 +5,8 @@ import authModule from './auth/index'
 import commonModule from './common/index'
 import configModule from './config/index'
 
+import IssueSubmissionModule from './issuesubmission/index'
+
 import createPersistedState from "vuex-persistedstate";
 import packageInfo from "../../package.json";
 
@@ -13,6 +15,7 @@ export default new createStore({
         auth: authModule,
         common: commonModule,
         config: configModule,
+        ism:IssueSubmissionModule,
     },
     state: {
         packageVersion: packageInfo.version,
