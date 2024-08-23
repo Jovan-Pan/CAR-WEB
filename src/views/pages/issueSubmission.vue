@@ -238,8 +238,31 @@
                                                     <label for="txtTotQty">Total Qty</label>
                                                 </div>
                                                 <div class="col-md-7">
-                                                    <input class="form-control form-control-sm text-black" type="number" v-model="TotQty" id="txtSuppOrDept" autocomplete="off"
-                                                    :disabled="!istxtTotQtyEnb" />
+                                                    <div class="row">
+                                                        <div class="col-md-7">
+                                                            <input class="form-control form-control-sm text-black" type="number" v-model="TotQty" id="txtSuppOrDept" autocomplete="off"
+                                                            :disabled="!istxtTotQtyEnb" />
+                                                        </div>
+                                                        <div class="col-md-5">
+                                                            <Multiselect id="ddlTtlQtyUOM"
+                                                                v-model="selectedTtlQtyUOM"
+                                                                :options="TtlQtyUOMoptions"
+                                                                :multiple="false"
+                                                                :close-on-select="true"
+                                                                :preserve-selection="true"
+                                                                placeholder="Select options"
+                                                                label="text"
+                                                                track-by="id"
+                                                                :disabled="!istxtTotQtyEnb"
+                                                                class="custom-multiselect"
+                                                                @open="onUserInteraction"
+                                                                >
+                                                                <template #noResult>
+                                                                    Oops! No Matching Data Found.
+                                                                </template>
+                                                            </Multiselect>
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </div>
                                             <div class="row row-space">
@@ -1050,20 +1073,6 @@ const onUserInteraction = () => {
     userInteraction.value = true;
 };
 
-const buttonText = computed(() => {
-    let text = '';
-    switch (IssueStatus.value) {
-    case 'NEW':
-        text = 'Submit';
-        break;
-    case 'SUBMITTED':
-        text = 'ACKNOWLEDGE';
-        break;
-    default:
-        text = 'Unknown Status'; // Optional: handle unexpected statuses
-    }
-    return text;
-});
 
 
 const formatDate = (val) => {
@@ -1083,7 +1092,14 @@ const minPastMonthFormatted = computed(() => {
 const istxtDetectionDateEnabled = computed(() => {
   return IssueStatus.value === 'NEW';
 });
-
+const DetectionDateTime = computed(() => {
+  if (!DetectionDate.value) {
+    return null; // Return null or any default value if DetectionDate is empty
+  }
+  
+  const [day, month, year] = DetectionDate.value.split('-');
+  return new Date(`${year}-${month}-${day}`);
+});
 
 const selectedProduct = ref('');
 const Productoptions = ref([]);
@@ -1140,10 +1156,12 @@ const isddlSuppOrDeptEnabled = computed(() => {
 const selectedVendor = ref('');
 const Vendoroptions = ref([]);
 const isVendorEnabled = computed(() => {
-  return selectedSuppOrDept.value === 'VEND' && IssueStatus.value === 'NEW';
+  return selectedSuppOrDept.value?.id === 'VEND' && IssueStatus.value === 'NEW';
 });
 
 const TotQty = ref(null);
+const selectedTtlQtyUOM = ref('');
+const TtlQtyUOMoptions = ref([]);
 const istxtTotQtyEnb = computed(() => {
   return IssueStatus.value === 'NEW';
 });
@@ -1578,13 +1596,8 @@ const getGlobalsetting = async (settingid) => {
         system: "CAR",
     }
 
-    const result = await store.dispatch('common/GetGlobalsetting', data);
-    if(result != null){
-        return result[0].settingValue;
-    }
-    else{
-        return 0;   
-    }
+    return await store.dispatch('common/GetGlobalsetting', data);
+    
 }
 
 const getProduct = async () => {
@@ -1669,6 +1682,112 @@ const GetMaterial = async () => {
     }
 }
 
+const getNCCategory = async () => {
+    const data = {
+        plant: store.getters['auth/getUserPlant']
+    }
+
+    const result = await store.dispatch('ism/GetNCCategory', data);
+    if(result != null){
+        NCCategoryoptions.value = result.map((item, index) => ({
+            id: item.id, 
+            text: (item.ncCategory + ' - ' + item.ncReason),
+            ncCode: item.ncCode,
+            ncCategory: item.ncCategory, 
+            ncReason: item.ncReason, 
+        }));
+    }
+}
+
+const GetSystemDeptVsUser = async () => {
+    const data = {
+        plant: store.getters['auth/getUserPlant'],
+        Userid: store.getters['auth/getUserId']
+    }
+
+    const result = await store.dispatch('ism/GetSystemDeptVsUser', data);
+    if(result != null){
+        SuppOrDeptoptions.value = result.map((item, index) => ({
+            id: item.dept, 
+            text: (item.dept + ' - ' + item.deptName),
+        }));
+    }
+}
+
+const GetVendor = async () => {
+    const data = {
+        plant: store.getters['auth/getUserPlant']
+    }
+
+    const result = await store.dispatch('ism/GetVendor', data);
+    if(result != null){
+        Vendoroptions.value = result.map((item, index) => ({
+            id: item.vendorCode, 
+            text: (item.vendorCode + ' - ' + item.vendDesc),
+        }));
+    }
+}
+
+const buttonText = computed(() => {
+    let text = '';
+    switch (IssueStatus.value) {
+    case 'NEW':
+        text = 'Submit';
+        break;
+    case 'SUBMITTED':
+        text = 'ACKNOWLEDGE';
+        break;
+    default:
+        text = 'Unknown Status'; // Optional: handle unexpected statuses
+    }
+    return text;
+});
+
+const onClickSubmit = async () => {
+  await ProcessSubmit();
+};
+
+const ProcessSubmit = async () => {
+    var data = new FormData();
+    if(IssueStatus.value == "NEW"){
+        // Issuerimages.value.forEach(image => {
+        //     data.append('NCCategoryImgFiles', image.file, `file${index}`);
+        // });
+
+        // IssuerFileNC.value.forEach(files => {
+        //     data.append('NCCategoryFiles', files.file, `file${index}`);
+        // });
+
+        
+        data.append('DetectionDate', DetectionDateTime.value);
+        data.append('Product', selectedProduct.value?.id);
+        data.append('Model', selectedModel.value?.id);
+        data.append('MaterialType', selectedMatType.value?.id);
+        data.append('MaterialCode', selectedMatCode.value?.id);
+        data.append('SamplingCheck', SamplingCheck.value);
+        data.append('Dept', selectedSuppOrDept.value?.id);
+        data.append('VendorCode', selectedVendor.value?.id);
+        data.append('VendorDesc', selectedVendor.value?.vendorCode);
+        data.append('TttlQty', TotQty.value);
+        data.append('TttlQtyUOM', selectedTtlQtyUOM.value?.id);
+        data.append('AffectedCavity', AffectedCavity.value);
+        data.append('IssueType', selectedNCStatus.value);
+        data.append('NCCode', selectedNCCategory.value?.ncCode);
+        data.append('NCCategory', selectedNCCategory.value?.ncCategory);
+        data.append('NCReason', selectedNCCategory.value?.ncReason);
+        data.append('NCDescription', NCDescription.value);
+        data.append('Comment', IssueerComment.value);
+    }
+    
+    data.append('UserId', store.getters['auth/getUserId']);
+    data.append('UserPlant', store.getters['auth/getUserPlant']);
+
+    console.log(store.getters['auth/getUserId'])
+    console.log(store.getters['auth/getUserPlant'])
+    var result = await store.dispatch('ism/ProcessSubmit', data);
+    toast.success(result.message);
+}
+
 onBeforeMount(async () => {
     try {
         //prevent calling api for menu before login
@@ -1748,7 +1867,18 @@ const fetchData = async () => {
     }
     else{
         IssueStatus.value = "NEW";
-        SettDetectionDt.value = await getGlobalsetting('DetectionDateLimit');
+        const detdate = await getGlobalsetting('DetectionDateLimit'); 
+        if(detdate != null){
+            SettDetectionDt.value = detdate[0].settingValue;
+        }
+        const uomlist = await getGlobalsetting('CarUOMOption');
+        if(uomlist != null){
+            TtlQtyUOMoptions.value = uomlist.map((item, index) => ({
+                id: item.settingValue, 
+                text: item.settingValue
+            }));
+        }
+
         DetectionDate.value = formatDate(new Date());
 
         const currentDate = new Date();
@@ -1759,7 +1889,9 @@ const fetchData = async () => {
         await getProduct();
         await getModel();
         await getMatType();
-        // await GetMaterial();
+        await getNCCategory();
+        await GetSystemDeptVsUser();
+        await GetVendor();
     }
 };
 

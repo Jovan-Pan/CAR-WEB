@@ -137,5 +137,93 @@ export default {
                 globals.$store.commit('triggerLoading', false)
             }
         },
+        async GetNCCategory(_, payload) {
+            try {
+                globals.$store.commit('triggerLoading', true);
+                let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/MasterData/GetNCCategory`;
+    
+                const response = await globals.$axios.get(url);
+                if (!response.data.success) {
+                    toast.error(response.data.message)
+                    return;
+                }
+                return response.data.content;
+            }
+            catch (e) {
+                if (e.response) {
+                    if (e.response.status === 404) {
+                        toast.warning(`Data Not Found in MDM`);
+                        return false;
+                    }
+                }
+    
+                toast.error(e.message)
+            }
+            finally {
+                globals.$store.commit('triggerLoading', false)
+            }
+        }, 
+        async GetSystemDeptVsUser(_, payload) {
+            try {
+                globals.$store.commit('triggerLoading', true);
+                let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/MasterData/GetSystemDeptVsUser?plant=${payload.plant}&Userid=${payload.Userid}`;
+    
+                const response = await globals.$axios.get(url);
+                if (!response.data.success) {
+                    toast.error(response.data.message)
+                    return;
+                }
+                return response.data.content;
+            }
+            catch (e) {
+                if (e.response) {
+                    if (e.response.status === 404) {
+                        toast.warning(`Data Not Found`);
+                        return false;
+                    }
+                }
+    
+                toast.error(e.message)
+            }
+            finally {
+                globals.$store.commit('triggerLoading', false)
+            }
+        },
+        async GetVendor(_, payload) {
+            try {
+                globals.$store.commit('triggerLoading', true);
+                let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/MasterData/GetVendor?plant=${payload.plant}`;
+    
+                const response = await globals.$axios.get(url);
+                if (!response.data.success) {
+                    toast.error(response.data.message)
+                    return;
+                }
+                return response.data.content;
+            }
+            catch (e) {
+                if (e.response) {
+                    if (e.response.status === 404) {
+                        toast.warning(`Data Not Found`);
+                        return false;
+                    }
+                }
+    
+                toast.error(e.message)
+            }
+            finally {
+                globals.$store.commit('triggerLoading', false)
+            }
+        },
+        async ProcessSubmit(_, payload) {
+            var url = globals.$store.getters['config/getTransactionApiUrl'] + '/api/IssueSubmission/ProcessSubmit'
+            const response = await globals.$axios.post(url, payload, {
+              headers: {
+                'Content-Type': 'multipart/form-data'
+              }
+            });
+      
+            return response.data;
+          },
     }
 }
