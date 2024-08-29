@@ -25,6 +25,7 @@
 <script>
 import { useMeta } from '@/utils/use-meta';
 import { useToast } from "vue-toastification";
+import { useRouter  } from 'vue-router'; 
 
 export default {
     components: {
@@ -32,14 +33,26 @@ export default {
     data() {
         return {
             toast: useToast(), //for noticiation
+            router : useRouter(),
             projectList: [],
-            currentPeriod: null
+            currentPeriod: null,
         }
     },
     async mounted() {
         useMeta({ title: this.$t('home') });
         //WHEN LOADING HOME PAGE, GET THE DETAILS FROM COOKIE AND UPDATE THE STATE
         this.$store.dispatch('auth/checkSession');
+
+        // this.$store.dispatch('updateIssueData', { FormNumber: '2024082800002', userAction: 'EDIT' });
+        // this.$store.dispatch('updateIssueData', { FormNumber: '2024082800002', userAction: 'ACKNOWLEDGE' });
+        // this.$store.dispatch('updateIssueData', { FormNumber: '2024082800002', userAction: 'PDA-DECISION' });
+        // this.$store.dispatch('updateIssueData', { FormNumber: '2024082800002', userAction: 'PDA-DECISION-EDIT' });
+        // this.$store.dispatch('updateIssueData', { FormNumber: '2024082800002', userAction: 'PDA-APPROVER' });
+        this.$store.dispatch('updateIssueData', { FormNumber: '2024082800002', userAction: 'RECEIVER-ACT' });
+        this.router.push({ name: 'issueSubmission' });
+        
+        // this.router.push({ name: 'issueSubmission', query: { FormNumber: 'F202408240001', isEdit: true } });
+
     },
     methods: {
         

@@ -31,7 +31,11 @@ export default new createStore({
         countryList: [
             { code: 'zh', name: 'Chinese' },
             { code: 'en', name: 'English' }
-        ]
+        ],
+        issueData: {
+            FormNumber: null,
+            userAction: null,
+          }
     },
     mutations: {
         setLayout(state, payload) {
@@ -92,7 +96,10 @@ export default new createStore({
         triggerLoading(state, value){
             state.loadingMessage = '';
             state.isLoading = value;
-        }
+        },
+        setIssueData(state, data) {
+            state.issueData = data;
+          }
     },
     getters: {
         appVersion: (state) => {
@@ -106,11 +113,15 @@ export default new createStore({
         },
         isDarkMode(state){
             return state.is_dark_mode
-        }
+        },
+        issueData: (state) => state.issueData
     },
     actions: {
         logout({dispatch}){
             dispatch('auth/logout')     
+        },
+        updateIssueData({ commit }, data) {
+            commit('setIssueData', data);
         }
     },
     plugins: [

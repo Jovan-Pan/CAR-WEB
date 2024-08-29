@@ -19,6 +19,25 @@ export default {
         
     },
     actions: {
+        async getUserStatusAuthorize(_, payload) {
+            try {
+                globals.$store.commit('triggerLoading', true);
+                let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/MasterData/getUserStatusAuthorize?plant=${payload.plant}&Userid=${payload.Userid}`;
+    
+                const response = await globals.$axios.get(url);
+                if (!response.data.success) {
+                    toast.error(response.data.message)
+                    return;
+                }
+                return response.data.content;
+            }
+            catch (e) {
+                toast.error(e.message)
+            }
+            finally {
+                globals.$store.commit('triggerLoading', false)
+            }
+        },
         async GetProduct(_, payload) {
             try {
                 globals.$store.commit('triggerLoading', true);
@@ -215,15 +234,188 @@ export default {
                 globals.$store.commit('triggerLoading', false)
             }
         },
+        async GetCurrency(_, payload) {
+            try {
+                globals.$store.commit('triggerLoading', true);
+                let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/MasterData/GetCurrency?plant=${payload.plant}`;
+    
+                const response = await globals.$axios.get(url);
+                if (!response.data.success) {
+                    toast.error(response.data.message)
+                    return;
+                }
+                return response.data.content;
+            }
+            catch (e) {
+                if (e.response) {
+                    if (e.response.status === 404) {
+                        toast.warning(`Data Not Found`);
+                        return false;
+                    }
+                }
+    
+                toast.error(e.message)
+            }
+            finally {
+                globals.$store.commit('triggerLoading', false)
+            }
+        },
+        async getProcessGrp(_, payload) {
+            try {
+                globals.$store.commit('triggerLoading', true);
+                let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/MasterData/getProcessGrp?plant=${payload.plant}`;
+    
+                const response = await globals.$axios.get(url);
+                if (!response.data.success) {
+                    toast.error(response.data.message)
+                    return;
+                }
+                return response.data.content;
+            }
+            catch (e) {
+                if (e.response) {
+                    if (e.response.status === 404) {
+                        toast.warning(`Fail To Get Data Process Group `);
+                        return false;
+                    }
+                }
+    
+                toast.error(e.message)
+            }
+            finally {
+                globals.$store.commit('triggerLoading', false)
+            }
+        },
+        async getImmidateActionList(_, payload) {
+            try {
+                globals.$store.commit('triggerLoading', true);
+                let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/ImmidateAction/getImmidateActionList?plant=${payload.plant}`;
+    
+                const response = await globals.$axios.get(url);
+                if (!response.data.success) {
+                    toast.error(response.data.message)
+                    return;
+                }
+                return response.data.content;
+            }
+            catch (e) {
+                if (e.response) {
+                    if (e.response.status === 404) {
+                        toast.warning(`Data Not Found`);
+                        return false;
+                    }
+                }
+    
+                toast.error(e.message)
+            }
+            finally {
+                globals.$store.commit('triggerLoading', false)
+            }
+        },
+        async getRootCauseList(_, payload) {
+            try {
+                globals.$store.commit('triggerLoading', true);
+                let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/RootCause/getRootCauseList?plant=${payload.plant}`;
+    
+                const response = await globals.$axios.get(url);
+                if (!response.data.success) {
+                    toast.error(response.data.message)
+                    return;
+                }
+                return response.data.content;
+            }
+            catch (e) {
+                if (e.response) {
+                    if (e.response.status === 404) {
+                        toast.warning(`Fail To Get Data Root Cause`);
+                        return false;
+                    }
+                }
+    
+                toast.error(e.message)
+            }
+            finally {
+                globals.$store.commit('triggerLoading', false)
+            }
+        },
         async ProcessSubmit(_, payload) {
+            globals.$store.commit('triggerLoading', true);
             var url = globals.$store.getters['config/getTransactionApiUrl'] + '/api/IssueSubmission/ProcessSubmit'
             const response = await globals.$axios.post(url, payload, {
               headers: {
                 'Content-Type': 'multipart/form-data'
               }
             });
-      
+            globals.$store.commit('triggerLoading', false)
             return response.data;
-          },
+            
+        },
+        async issuerUpdate(_, payload) {
+        globals.$store.commit('triggerLoading', true);
+        var url = globals.$store.getters['config/getTransactionApiUrl'] + '/api/IssueSubmission/issuerUpdate'
+        const response = await globals.$axios.post(url, payload, {
+            headers: {
+            'Content-Type': 'multipart/form-data'
+            }
+        });
+        globals.$store.commit('triggerLoading', false)
+        return response.data;
+        
+        },
+        async issuerMngUpdate(_, payload) {
+        globals.$store.commit('triggerLoading', true);
+        var url = globals.$store.getters['config/getTransactionApiUrl'] + '/api/IssueSubmission/issuerMngUpdate'
+        const response = await globals.$axios.post(url, payload, {
+            headers: {
+            'Content-Type': 'multipart/form-data'
+            }
+        });
+        globals.$store.commit('triggerLoading', false)
+        return response.data;
+        
+        },
+        async pdaDecision(_, payload) {
+        globals.$store.commit('triggerLoading', true);
+        var url = globals.$store.getters['config/getTransactionApiUrl'] + '/api/IssueSubmission/pdaDecision'
+        const response = await globals.$axios.post(url, payload, {
+            headers: {
+            'Content-Type': 'multipart/form-data'
+            }
+        });
+        globals.$store.commit('triggerLoading', false)
+        return response.data;
+        
+        },
+        async pdaDecisionUpdate(_, payload) {
+            globals.$store.commit('triggerLoading', true);
+            var url = globals.$store.getters['config/getTransactionApiUrl'] + '/api/IssueSubmission/pdaDecisionUpdate'
+            const response = await globals.$axios.post(url, payload, {
+                headers: {
+                'Content-Type': 'multipart/form-data'
+                }
+            });
+            globals.$store.commit('triggerLoading', false)
+            return response.data;
+        },
+        async pdaApproval(_, payload) {
+            globals.$store.commit('triggerLoading', true);
+            var url = globals.$store.getters['config/getTransactionApiUrl'] + '/api/IssueSubmission/pdaApproval'
+            const response = await globals.$axios.post(url, payload, {
+                headers: {
+                'Content-Type': 'multipart/form-data'
+                }
+            });
+            globals.$store.commit('triggerLoading', false)
+            return response.data;
+        },
+        async GetDataReport(_, payload) {
+        var url = globals.$store.getters['config/getTransactionApiUrl'] + '/api/IssueFeedbackReport/GetDataReport'
+        const response = await globals.$axios.post(url, payload, {
+            responseType: 'multipart/form-data'
+        });
+    
+        return response;
+        },
+        
     }
 }
