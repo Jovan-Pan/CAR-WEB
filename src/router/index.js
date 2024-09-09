@@ -3,6 +3,7 @@ import Home from '../views/Home.vue';
 import issueSubmission from '../views/pages/issueSubmission.vue';
 import issueFeedBackRpt from '../views/pages/issueFeedBackRpt.vue';
 import rootCauseCategory from '../views/pages/rootCauseCategory';
+import sendemailsetting from '../views/pages/sendemailsetting.vue';
 import store from '../store';
 import NotFound from '../views/pages/error/notfound';
 import Unauthorized from '../views/pages/error/unauthorized';
@@ -38,6 +39,14 @@ const routes = [
     {
         path: '/pages/rootCauseCategory', name: 'rootCauseCategory',
         component: rootCauseCategory,
+        meta: {
+            requiresAuth: true
+        }
+    },
+    //sendemailsetting
+    {
+        path: '/pages/sendemailsetting', name: 'sendemailsetting',
+        component: sendemailsetting,
         meta: {
             requiresAuth: true
         }

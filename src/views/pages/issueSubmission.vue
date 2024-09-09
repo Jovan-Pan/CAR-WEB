@@ -2778,7 +2778,7 @@ const ProcessSubmit = async () => {
         if(result){
             if(result.success ==true){
                 
-                let urlsendemail= 'ism/sendemail';
+                let urlsendemail= 'sms/sendemail';
                 var sendmailresult = await store.dispatch(urlsendemail, data);
                 if(sendmailresult){
                     if(sendmailresult.success ==true){
@@ -2879,7 +2879,7 @@ const SubmitRejectOrVoid = async () => {
         if (result && result.success) {
             modalReject.value.hide();
 
-            let urlsendemail= 'ism/sendemail';
+            let urlsendemail= 'sms/sendemail';
             var sendmailresult = await store.dispatch(urlsendemail, data);
             if(sendmailresult){
                 if(sendmailresult.success ==true){

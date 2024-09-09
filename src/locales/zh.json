@@ -43,7 +43,9 @@
         "menu_Report":"Report",
         "menu_issueFeedBackRpt":"Issue Feed Back Report",
         "menu_masterData":"Master Data",
-        "menu_rootCauseCategory":"Root Cause Category"
+        "menu_rootCauseCategory":"Root Cause Category",
+        "menu_Setting":"Setting",
+        "menu_sendemailsetting":"Send Email Setting"
     },
 
     "issueFeedbckRpt":{
