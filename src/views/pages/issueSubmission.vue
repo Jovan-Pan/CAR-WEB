@@ -20,18 +20,55 @@
                     <div class="panel-body">
                         <div class="row  row-space-section">
                             <div class="row">
-                                <div class="col-md-12 text-center h2 fw-bold"><label> NCR /QFR Single Parts Feedback Report </label></div>
+                                <div class="col-md-12 text-center h2 fw-bold"><label> {{ FormTitle }} </label></div>
                             </div>
                             <div class="row">
-                                <div class="col-md-6 text-start"><label> Form No. : {{ FormNumber }}</label></div>
-                                <div class="col-md-6 text-end"><label> Status : <b> {{ IssueStatus }} </b></label></div>
+                                <div class="col-md-9">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="ddlFormType">Form Type<span class="text-danger">*</span></label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <Multiselect id="ddlFormType"
+                                                    v-model="FormType"
+                                                    :options="FormTypeoptions"
+                                                    :multiple="false"
+                                                    :close-on-select="true"
+                                                    :preserve-selection="true"
+                                                    placeholder="Select options"
+                                                    noOptionsText="No options available"
+                                                    label="text"
+                                                    track-by="id"
+                                                    :allow-clear="true"
+                                                    :disabled="!isddlFormTypeEnb"
+                                                    class="custom-multiselect"
+                                                    @open="onUserInteraction"
+                                                    >
+                                                    <template #noResult>
+                                                        Oops! No Matching Data Found.
+                                                    </template>
+                                                    </Multiselect>
+                                                    <p v-if="!isFormTypeSelected" class="error-message">
+                                                        Please select Form Type option from the list.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 text-start">
+                                            <label> Form No. : {{ FormNumber }}</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 text-end"><label> Status : <b> {{ IssueStatus }} </b></label></div>
                             </div>
                         </div>
                         
                         <div class="row  row-space-section">
                             <div class="col-md-9">
                                 <fieldset class="custom-fieldset">
-                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }">SECTION A</label> </legend>
+                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }"><h5>SECTION A</h5></label> </legend>
                                     <div class="row">
                                         <div class="col-md-6">
                                             <div class="row row-space">
@@ -183,7 +220,7 @@
                                             </div>
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="txtProducModel">Material Desc</label>
+                                                    <label for="txtMatCodeDesc">Material Desc</label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <textarea class="form-control form-control-sm text-black" v-model="MatCodeDesc" id="txtMatCodeDesc" rows="3" readonly></textarea>
@@ -203,7 +240,7 @@
                                             </div>
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="txtSuppOrDept">Supplier / Dept <span class="text-danger">*</span> </label>
+                                                    <label for="ddlSuppOrDept">Dept <span class="text-danger">*</span> </label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <Multiselect id="ddlSuppOrDept"
@@ -262,7 +299,7 @@
                                                 <div class="col-md-7">
                                                     <div class="row">
                                                         <div class="col-md-7">
-                                                            <input class="form-control form-control-sm text-black" type="number" v-model="TotQty" id="txtSuppOrDept" autocomplete="off"
+                                                            <input class="form-control form-control-sm text-black" type="number" v-model="TotQty" id="txtTotQty" autocomplete="off"
                                                             :disabled="!istxtTotQtyEnb" />
                                                         </div>
                                                         <div class="col-md-5">
@@ -305,30 +342,6 @@
 
                                     <div class="row">
                                         <div class="col-md-6">
-                                            <div class="row">
-                                                <div class="col-md-5">
-                                                    <label>NCR/QFR Status</label>
-                                                </div>
-                                                <div class="col-md-7">
-                                                    <div class="row">
-                                                        <div class="col-md-4">
-                                                            <input type="radio" id="rbNew" value="New" v-model="selectedNCStatus" name="NCStatus" checked
-                                                            :disabled="!isNCR_QFRStatusREnb"/><label for="rbNew">New</label>
-                                                        </div>
-                                                        <div class="col-md-8">
-                                                            <input type="radio" id="rbRepeated" value="Repeated" v-model="selectedNCStatus" name="NCStatus"
-                                                            :disabled="!isNCR_QFRStatusREnb"/><label for="rbRepeated">Repeated</label>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                        </div>
-                                    </div>
-
-                                    <div class="row">
-                                        <div class="col-md-6">
                                             <div class="row row-space">
                                                 <div class="col-md-5">
                                                     <label for="ddlNCCategory">NC Category <span class="text-danger">*</span></label>
@@ -363,7 +376,7 @@
                                                     <label for="txtNCDescription">NC Desription</label>
                                                 </div>
                                                 <div class="col-md-7">
-                                                    <textarea class="form-control form-control-sm text-black" v-model="NCDescription" id="txtMatCodeDesc" rows="3" 
+                                                    <textarea class="form-control form-control-sm text-black" v-model="NCDescription" id="txtNCDescription" rows="3" 
                                                     :disabled="!istxtNCDescriptionEnb"></textarea>
                                                 </div>
                                             </div>
@@ -483,9 +496,9 @@
                                     </div>
                                 </fieldset>
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-md-3" v-if="isShowSectionB">
                                 <fieldset class="custom-fieldset">
-                                    <legend><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }"> SECTION B </label></legend>
+                                    <legend><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }"><h5> SECTION B</h5> </label></legend>
                                     <div class="row">
                                         <div class="col-md-12 row-space">
                                             <div class="col-md-12" style="border-bottom: 1px dotted gray;" >
@@ -511,6 +524,9 @@
                                                 Oops! No Matching Data Found.
                                             </template>
                                             </Multiselect>
+                                            <p v-if="!isImmediteActCatPDASelected" class="error-message">
+                                                Please select Immediate Action Category.
+                                            </p>
                                         </div>
                                         <div class="col-md-12">
                                             <label for="txtPDADecComment">Comment</label>
@@ -541,15 +557,20 @@
                             </div>
                         </div>
 
-                        <div class="row row-space-section">
+                        <div class="row row-space-section" v-if="isShowSectionC">
                             <div class="col-md-12">
                                 <fieldset class="custom-fieldset">
-                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }">SECTION C</label> </legend>
-                                    <div class="row">
-                                        <div class="col-md-4">
+                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }"><h5>SECTION C</h5></label> </legend>
+                                    <div class="row row-space-section">
+                                        <div class="col-md-12 row-space-section">
+                                            <div class="col-md-12 line-border-task">
+                                                <h5>Immediete Action</h5>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="ddlImmediteActReceiver">Immediete Action<span class="text-danger">*</span></label>
+                                                    <label for="ddlImmediteActReceiver">Immediete Action Detail<span class="text-danger">*</span></label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <Multiselect id="ddlImmediteActReceiver"
@@ -571,11 +592,11 @@
                                                         </template>
                                                     </Multiselect>
                                                     <textarea class="form-control form-control-sm text-black" v-model="ImmActRecDetail" id="txtImmActRecDetail" rows="1" :disabled="!istxtImmActRecDetailEnb"></textarea>
+                                                    <p v-if="!isHaveImmActRecDetail" class="error-message">
+                                                        Please Enter Immediate Action Category.
+                                                    </p>
                                                 </div>
                                             </div>
-                                        </div>
-
-                                        <div class="col-md-4">
                                             <div class="row row-space">
                                                 <div class="col-md-5">
                                                     <label for="txtCostPC">Cost / PC<span class="text-danger">*</span></label>
@@ -603,121 +624,132 @@
                                                             </template>
                                                         </Multiselect>
                                                     </div>
+                                                    <p v-if="!isHaveCostPerPc" class="error-message">
+                                                        Please Enter Cost / PC And Currency.
+                                                    </p>
                                                 </div>
                                             </div>
-                                        </div>
-
-                                        <div class="col-md-4">
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="txtActionResult">Action Result<span class="text-danger">*</span></label>
+                                                    <label for="txtActionResult">Action Result (NC Qty)<span class="text-danger">*</span></label>
                                                 </div>
                                                 <div class="col-md-7">
-                                                    <textarea class="form-control form-control-sm text-black" v-model="ActionResult" id="txtActionResult" rows="1" :disabled="!istxtActionResultEnb"></textarea>
+                                                    <input class="form-control form-control-sm text-black" type="number" v-model="ActionResult" id="txtActionResult" autocomplete="off"
+                                                        :disabled="!istxtActionResultEnb" />
+                                                    <p v-if="!isHaveActionResult" class="error-message">
+                                                        Please Enter Action Result (NC Qty)
+                                                    </p>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
-
-                                    <div class="row row-space-section">
-                                        <div class="col-md-12">
-                                            <fieldset class="custom-fieldset">
-                                                <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }">Attachment <span class="text-danger">*</span></label></legend>
-                                                <div class="row">
-                                                    <div class="col-md-6">
-                                                        <div class="row row-space">
-                                                            <div class="col-md-5">
-                                                                <label for="FlrecieverImgImmediteAct">Picture</label>
+                                        <div class="col-md-6">
+                                            <div class="col-md-12">
+                                                <fieldset class="custom-fieldset">
+                                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }">Attachment <span class="text-danger">*</span></label></legend>
+                                                    <div class="row">
+                                                        <div class="col-md-12">
+                                                            <div class="row row-space">
+                                                                <div class="col-md-5">
+                                                                    <label for="FlrecieverImgImmediteAct">Picture</label>
+                                                                </div>
+                                                                <div class="col-md-7">
+                                                                    <input type="file" class="file-wrapper" id="FlrecieverImgImmediteAct" 
+                                                                    multiple @change="(event) => handleFilePctrChange('receiverImmedieteAct', event)" accept="image/*"
+                                                                    :disabled="!isFlrecieverImgImmediteActEnabled"
+                                                                    />
+                                                                </div>
                                                             </div>
-                                                            <div class="col-md-7">
-                                                                <input type="file" class="file-wrapper" id="FlrecieverImgImmediteAct" 
-                                                                multiple @change="(event) => handleFilePctrChange('receiverImmedieteAct', event)" accept="image/*"
-                                                                :disabled="!isFlrecieverImgImmediteActEnabled"
-                                                                />
-                                                            </div>
-                                                        </div>
-                                                        <div class="row row-space">
-                                                            <div class="col-md-12">
-                                                                <div class="image-thumbnails">
-                                                                    <div v-for="(image, index) in ReceveiverImmediteActimages" :key="index" class="thumbnail">
-                                                                        <img :src="image.previewUrl" alt="Image preview" @click="openModalpicture(index, 'receiverImmedieteAct')" />
-                                                                        <div class="imgfilename">{{ image.fileName }}</div>
-                                                                        <span @click="removeImage('receiverImmedieteAct', index)" style="background-color: white; padding: 0px 2px 0px 2px;">
-                                                                            <b><i class="btn-outline-danger bi bi-x-square-fill" style="color: darkred;"></i></b>
-                                                                        </span>
+                                                            <div class="row row-space">
+                                                                <div class="col-md-12">
+                                                                    <div class="image-thumbnails">
+                                                                        <div v-for="(image, index) in ReceveiverImmediteActimages" :key="index" class="thumbnail">
+                                                                            <img :src="image.previewUrl" alt="Image preview" @click="openModalpicture(index, 'receiverImmedieteAct')" />
+                                                                            <div class="imgfilename">{{ image.fileName }}</div>
+                                                                            <span @click="removeImage('receiverImmedieteAct', index)" style="background-color: white; padding: 0px 2px 0px 2px;">
+                                                                                <b><i class="btn-outline-danger bi bi-x-square-fill" style="color: darkred;"></i></b>
+                                                                            </span>
+                                                                        </div>
                                                                     </div>
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                    </div>
-                                                    <div class="col-md-6">
-                                                        <div class="row row-space">
-                                                            <div class="col-md-5">
-                                                                <label for="FlrecieverFlImmediteAct">File</label>
+                                                        <div class="col-md-12">
+                                                            <div class="row row-space">
+                                                                <div class="col-md-5">
+                                                                    <label for="FlrecieverFlImmediteAct">File</label>
+                                                                </div>
+                                                                <div class="col-md-7 file-wrapper">
+                                                                    <input type="file" class="file-wrapper" id="FlrecieverFlImmediteAct" ref="recieverFl" 
+                                                                    multiple @change="(event) => handleFileNCChange('receiverImmedieteAct', event)" accept="*/*" 
+                                                                    :disabled="!isFlrecieverFlImmediteActEnabled"
+                                                                    />
+                                                                </div>
                                                             </div>
-                                                            <div class="col-md-7 file-wrapper">
-                                                                <input type="file" class="file-wrapper" id="FlrecieverFlImmediteAct" ref="recieverFl" 
-                                                                multiple @change="(event) => handleFileNCChange('receiverImmedieteAct', event)" accept="*/*" 
-                                                                :disabled="!isFlrecieverFlImmediteActEnabled"
-                                                                />
-                                                            </div>
-                                                        </div>
-                                                        <div class="row row-space">
-                                                            <div class="col-md-12">
-                                                                <div v-for="(myfile, index) in ReceiverFileImmedieteAct" :key="index">
-                                                                    <i class="bi bi-file-earmark-fill">{{ myfile.fileName }}</i> &nbsp;
-                                                                    <i @click="previewFile(myfile)" class="bi bi-eye" style="color: darkblue" ></i>
-                                                                    <i class="bi bi-download" style="color: darkgreen"><a :href="myfile.downloadUrl" download :title="`Download ${myfile.fileName}`"></a></i>
-                                                                    <i @click="removeFile('receiverImmedieteAct', index)" class="bi bi-trash" style="color: darkred"></i>
+                                                            <div class="row row-space">
+                                                                <div class="col-md-12">
+                                                                    <div v-for="(myfile, index) in ReceiverFileImmedieteAct" :key="index">
+                                                                        <i class="bi bi-file-earmark-fill">{{ myfile.fileName }}</i> &nbsp;
+                                                                        <i @click="previewFile(myfile)" class="bi bi-eye" style="color: darkblue" ></i>
+                                                                        <i class="bi bi-download" style="color: darkgreen"><a :href="myfile.downloadUrl" download :title="`Download ${myfile.fileName}`"></a></i>
+                                                                        <i @click="removeFile('receiverImmedieteAct', index)" class="bi bi-trash" style="color: darkred"></i>
+                                                                    </div>
                                                                 </div>
                                                             </div>
                                                         </div>
+                                                        <p v-if="!isHaveImmActAtch" class="error-message">
+                                                            Please select Attachment.
+                                                        </p>
                                                     </div>
-                                                </div>
-                                            </fieldset>
+                                                </fieldset>
+                                            </div>
                                         </div>
                                     </div>
 
                                     <div class="row row-space-section">
-                                        <div class="col-md-4">
+                                        <div class="col-md-12 row-space-section">
+                                            <div class="col-md-12 line-border-task">
+                                                <h5>Root Cause</h5>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="ddlRootCauseReceiver">Root Cause<span class="text-danger">*</span></label>
+                                                    <label for="ddlRootCauseReceiver">Root Cause Category<span class="text-danger">*</span></label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <Multiselect id="ddlRootCauseReceiver"
-                                                    v-model="SelectedRootCause"
-                                                    :options="RootCauseoptions"
-                                                    :multiple="false"
-                                                    :close-on-select="true"
-                                                    :preserve-selection="true"
-                                                    placeholder="Select options"
-                                                    label="text"
-                                                    track-by="id"
-                                                    :disabled="!isddlRootCauseReceiverEnabled"
-                                                    class="custom-multiselect"
-                                                    @open="onUserInteraction"
-                                                    >
-                                                    <template #noResult>
-                                                        Oops! No Matching Data Found.
-                                                    </template>
-                                                </Multiselect>
+                                                        v-model="SelectedRootCause"
+                                                        :options="RootCauseoptions"
+                                                        :multiple="false"
+                                                        :close-on-select="true"
+                                                        :preserve-selection="true"
+                                                        placeholder="Select options"
+                                                        label="text"
+                                                        track-by="id"
+                                                        :disabled="!isddlRootCauseReceiverEnabled"
+                                                        class="custom-multiselect"
+                                                        @open="onUserInteraction"
+                                                        >
+                                                        <template #noResult>
+                                                            Oops! No Matching Data Found.
+                                                        </template>
+                                                    </Multiselect>
+                                                    <p v-if="!isRootCauseSelected" class="error-message">
+                                                        Please select Root Cause Category.
+                                                    </p>
                                                 </div>
                                             </div>
-                                        </div>
-
-                                        <div class="col-md-4">
                                             <div class="row row-space">
                                                 <div class="col-md-5">
                                                     <label for="txtRootCauseDet">Root Cause Detail<span class="text-danger">*</span></label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <textarea class="form-control form-control-sm text-black" v-model="RootCauseDet" id="txtRootCauseDet" rows="1" :disabled="!istxtRootCauseDetEnb"></textarea>
+                                                    <p v-if="!isHaveRootCauseDet" class="error-message">
+                                                        Please Enter Root Cause Detail.
+                                                    </p>
                                                 </div>
                                             </div>
-                                        </div>
-
-                                        <div class="col-md-4">
                                             <div class="row row-space">
                                                 <div class="col-md-5">
                                                     <label for="ddlProcessGrp">Process Group<span class="text-danger">*</span></label>
@@ -740,18 +772,18 @@
                                                             Oops! No Matching Data Found.
                                                         </template>
                                                     </Multiselect>
+                                                    <p v-if="!isProcessGroupSelected" class="error-message">
+                                                        Please select Process Group.
+                                                    </p>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
-
-                                    <div class="row row-space-section">
-                                        <div class="col-md-12 row-space">
+                                        <div class="col-md-6">
                                             <div class="col-md-12" >
                                                 <fieldset class="custom-fieldset">
                                                     <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }">Attachment <span class="text-danger">*</span></label> </legend>
                                                     <div class="row">
-                                                        <div class="col-md-6">
+                                                        <div class="col-md-12">
                                                             <div class="row row-space">
                                                                 <div class="col-md-5">
                                                                     <label for="FlrecieverImgRootCause">Picture</label>
@@ -776,7 +808,7 @@
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        <div class="col-md-6">
+                                                        <div class="col-md-12">
                                                             <div class="row row-space">
                                                                 <div class="col-md-5">
                                                                     <label for="FlrecieverFlRootCause">File</label>
@@ -798,82 +830,99 @@
                                                                 </div>
                                                             </div>
                                                         </div>
+                                                        <p v-if="!isHaveRootCauseAtch" class="error-message">
+                                                            Please select Attachment.
+                                                        </p>
                                                     </div>
                                                 </fieldset>
                                             </div>
                                         </div>
                                     </div>
                                     
-                                    <div class="row">
-                                        <div class="col-md-4">
+                                    <div class="row row-space-section">
+                                        <div class="col-md-12 row-space-section">
+                                            <div class="col-md-12 line-border-task">
+                                                <h5>Corrective Action</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6">
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="ddlCorrectiveActReceiver">Corrective Action<span class="text-danger">*</span></label>
+                                                    <label for="txtCorrectiveAct">Corrective Action Detail<span class="text-danger">*</span></label>
                                                 </div>
                                                 <div class="col-md-7">
-                                                    <textarea class="form-control form-control-sm text-black" v-model="CorrectiveAct" id="txtIssueerComment" rows="1" :disabled="!isTxtCorrectvActEnb"></textarea>
+                                                    <textarea class="form-control form-control-sm text-black" v-model="CorrectiveAct" id="txtCorrectiveAct" rows="1" :disabled="!isTxtCorrectvActEnb"></textarea>
+                                                    <p v-if="!isHaveCorrectiveAct" class="error-message">
+                                                        Please Enter Corrective Action Detail.
+                                                    </p>
                                                 </div>
                                             </div>
                                         </div>
 
-                                        <div class="col-md-4">
-                                        </div>
-                                    </div>
-
-                                    <div class="row row-space-section">
-                                        <div class="col-md-12 row-space">
-                                            <fieldset class="custom-fieldset">
-                                                <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }">Attachment <span class="text-danger">*</span></label> </legend>
-                                                <div class="row">
-                                                    <div class="col-md-6">
-                                                        <div class="row row-space">
-                                                            <div class="col-md-5">
-                                                                <label for="FlrecieverImgCorrectiveAct">Picture</label>
+                                        <div class="col-md-6">
+                                            <div class="col-md-12 row-space">
+                                                <fieldset class="custom-fieldset">
+                                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }">Attachment <span class="text-danger">*</span></label> </legend>
+                                                    <div class="row">
+                                                        <div class="col-md-12">
+                                                            <div class="row row-space">
+                                                                <div class="col-md-5">
+                                                                    <label for="FlrecieverImgCorrectiveAct">Picture</label>
+                                                                </div>
+                                                                <div class="col-md-7">
+                                                                    <input type="file" class="file-wrapper" id="FlrecieverImgCorrectiveAct" 
+                                                                    multiple @change="(event) => handleFilePctrChange('receiverCorrectiveAct', event)" accept="image/*"
+                                                                    :disabled="!isFlrecieverImgCorrectiveActEnabled" />
+                                                                </div>
                                                             </div>
-                                                            <div class="col-md-7">
-                                                                <input type="file" class="file-wrapper" id="FlrecieverImgCorrectiveAct" 
-                                                                multiple @change="(event) => handleFilePctrChange('receiverCorrectiveAct', event)" accept="image/*"
-                                                                :disabled="!isFlrecieverImgCorrectiveActEnabled" />
-                                                            </div>
-                                                        </div>
-                                                        <div class="row row-space">
-                                                            <div class="col-md-12">
-                                                                <div class="image-thumbnails">
-                                                                    <div v-for="(image, index) in ReceveiverCorrectiveActimages" :key="index" class="thumbnail">
-                                                                        <img :src="image.previewUrl" alt="Image preview" @click="openModalpicture(index, 'receiverCorrectiveAct')" />
-                                                                        <div class="imgfilename">{{ image.fileName }}</div>
-                                                                        <span @click="removeImage('receiverCorrectiveAct', index)" style="background-color: white; padding: 0px 2px 0px 2px;">
-                                                                            <b><i class="btn-outline-danger bi bi-x-square-fill" style="color: darkred;"></i></b>
-                                                                        </span>
+                                                            <div class="row row-space">
+                                                                <div class="col-md-12">
+                                                                    <div class="image-thumbnails">
+                                                                        <div v-for="(image, index) in ReceveiverCorrectiveActimages" :key="index" class="thumbnail">
+                                                                            <img :src="image.previewUrl" alt="Image preview" @click="openModalpicture(index, 'receiverCorrectiveAct')" />
+                                                                            <div class="imgfilename">{{ image.fileName }}</div>
+                                                                            <span @click="removeImage('receiverCorrectiveAct', index)" style="background-color: white; padding: 0px 2px 0px 2px;">
+                                                                                <b><i class="btn-outline-danger bi bi-x-square-fill" style="color: darkred;"></i></b>
+                                                                            </span>
+                                                                        </div>
                                                                     </div>
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                    </div>
-                                                    <div class="col-md-6">
-                                                        <div class="row row-space">
-                                                            <div class="col-md-5">
-                                                                <label for="FlrecieverFlCorrectiveAct">File</label>
+                                                        <div class="col-md-12">
+                                                            <div class="row row-space">
+                                                                <div class="col-md-5">
+                                                                    <label for="FlrecieverFlCorrectiveAct">File</label>
+                                                                </div>
+                                                                <div class="col-md-7 file-wrapper">
+                                                                    <input type="file" class="file-wrapper" id="FlrecieverFlCorrectiveAct" ref="recieverFl" 
+                                                                    multiple @change="(event) => handleFileNCChange('receiverCorrectiveAct', event)" accept="*/*"  
+                                                                    :disabled="!isFlrecieverFlCorrectiveActEnabled"/>
+                                                                </div>
                                                             </div>
-                                                            <div class="col-md-7 file-wrapper">
-                                                                <input type="file" class="file-wrapper" id="FlrecieverFlCorrectiveAct" ref="recieverFl" 
-                                                                multiple @change="(event) => handleFileNCChange('receiverCorrectiveAct', event)" accept="*/*"  
-                                                                :disabled="!isFlrecieverFlCorrectiveActEnabled"/>
-                                                            </div>
-                                                        </div>
-                                                        <div class="row row-space">
-                                                            <div class="col-md-12">
-                                                                <div v-for="(myfile, index) in  ReceiverFileCorrectiveAct" :key="index">
-                                                                    <i class="bi bi-file-earmark-fill">{{ myfile.fileName }}</i> &nbsp;
-                                                                    <i @click="previewFile(myfile)" class="bi bi-eye" style="color: darkblue" ></i>
-                                                                    <i class="bi bi-download" style="color: darkgreen"><a :href="myfile.downloadUrl" download :title="`Download ${myfile.fileName}`"></a></i>
-                                                                    <i @click="removeFile('receiverCorrectiveAct', index)" class="bi bi-trash" style="color: darkred"></i>
+                                                            <div class="row row-space">
+                                                                <div class="col-md-12">
+                                                                    <div v-for="(myfile, index) in  ReceiverFileCorrectiveAct" :key="index">
+                                                                        <i class="bi bi-file-earmark-fill">{{ myfile.fileName }}</i> &nbsp;
+                                                                        <i @click="previewFile(myfile)" class="bi bi-eye" style="color: darkblue" ></i>
+                                                                        <i class="bi bi-download" style="color: darkgreen"><a :href="myfile.downloadUrl" download :title="`Download ${myfile.fileName}`"></a></i>
+                                                                        <i @click="removeFile('receiverCorrectiveAct', index)" class="bi bi-trash" style="color: darkred"></i>
+                                                                    </div>
                                                                 </div>
                                                             </div>
                                                         </div>
+                                                        <p v-if="!isHaveCorrectiveActAtch" class="error-message">
+                                                            Please select Attachment
+                                                        </p>
                                                     </div>
-                                                </div>
-                                            </fieldset>
+                                                </fieldset>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-12 row-space">
+                                        <div class="col-md-12 line-border-task">
                                         </div>
                                     </div>
 
@@ -881,7 +930,24 @@
                                         <div class="col-md-4">
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="txtEffectiveDate">Effective Date</label>
+                                                    <label>NCR/QFR Status</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <div class="row">
+                                                        <div class="col-md-4">
+                                                            <input type="radio" id="rbNew" value="New" v-model="selectedNCStatus" name="NCStatus" checked
+                                                            :disabled="!isNCR_QFRStatusREnb"/><label for="rbNew">New</label>
+                                                        </div>
+                                                        <div class="col-md-8">
+                                                            <input type="radio" id="rbRepeated" value="Repeated" v-model="selectedNCStatus" name="NCStatus"
+                                                            :disabled="!isNCR_QFRStatusREnb"/><label for="rbRepeated">Repeated</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="txtEffectiveDate">Effective Date<span class="text-danger">*</span></label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <VueDatePicker
@@ -894,12 +960,12 @@
                                                         :range="false"
                                                         :clearable="true"
                                                         :format="dateFormat"
-                                                        :min-date="minPastMonthFormatted"
-                                                        :disabled="!isActionCommentEnabled"
+                                                        :min-date="minEffectivedate"
+                                                        :disabled="!istxtEffectiveDateEnb"
                                                         :class="{ 'input-dark-mode': isDarkMode }"
                                                     >
                                                     </VueDatePicker>
-                                                    <p v-if="!isDetectionDateSelected" class="error-message">
+                                                    <p v-if="!isEffectiveDateSelected" class="error-message">
                                                         Please select Effective Date.
                                                     </p>
                                                 </div>
@@ -930,6 +996,14 @@
                                                     <input class="form-control form-control-sm text-black" v-model="ActionOn" id="txtActionOn" autocomplete="off" readonly/>
                                                 </div>
                                             </div>
+                                            <div class="row row-space" v-if="isRejectReasonResultVisible" >
+                                                <div class="col-md-5">
+                                                    <label for="txtActionComment">Reject Reason</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <textarea class="form-control form-control-sm text-black" v-model="RejectReasonResult" id="txtRejectReasonResult" rows="1" readonly></textarea>
+                                                </div>
+                                            </div>
                                         </div>
                                         <div class="col-md-4">
                                             <div class="row row-space">
@@ -954,56 +1028,79 @@
                             </div>
                         </div>
 
-                        <div class="row row-space-section">
+                        <div class="row row-space-section" v-if="isShowSectionD">
                             <div class="col-md-12">
                                 <fieldset class="custom-fieldset">
-                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }">SECTION D</label> </legend>
-                                    <div class="row">
+                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }"><h5>SECTION D : PDA Review And Approval</h5></label> </legend>
+                                    <div class="row row-space-section">
                                         <div class="col-md-6">
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="txtReviewBy">Review By</label>
+                                                    <label for="txtReviewDate">Review Date</label>
                                                 </div>
                                                 <div class="col-md-7">
-                                                    <input class="form-control form-control-sm text-black" v-model="ReviewBy" id="txtReviewBy" autocomplete="off" readonly/>
-                                                </div>
-                                            </div>
-                                            <div class="row row-space">
-                                                <div class="col-md-5">
-                                                    <label for="txtReviewOn">Review On</label>
-                                                </div>
-                                                <div class="col-md-7">
-                                                    <input class="form-control form-control-sm text-black" v-model="ReviewOn" id="txtReviewOn" autocomplete="off" readonly/>
+                                                    <input class="form-control form-control-sm text-black" v-model="ReviewDate" id="txtReviewDate" autocomplete="off" readonly/>
+                                                    <p v-if="!isHaveReviewDate" class="error-message">
+                                                        Review Date Can Not Be Empty 
+                                                    </p>
                                                 </div>
                                             </div>
 
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="ddlReviewMethod">Review Method<span class="text-danger">*</span></label>
+                                                    <label for="txtPDAReviewComment">{{PDAReviewComentText}}</label>
                                                 </div>
                                                 <div class="col-md-7">
-                                                    <Multiselect id="ddlReviewMethod"
-                                                    v-model="SelectedReviewMethod"
-                                                    :options="ReviewMethodoptions"
-                                                    :multiple="false"
-                                                    :close-on-select="true"
-                                                    :preserve-selection="true"
-                                                    placeholder="Select options"
-                                                    label="text"
-                                                    track-by="id"
-                                                    :disabled="!isReviewMethodEnabled"
-                                                    class="custom-multiselect"
-                                                    @open="onUserInteraction"
-                                                    >
-                                                    <template #noResult>
-                                                        Oops! No Matching Data Found.
-                                                    </template>
-                                                </Multiselect>
+                                                    <textarea class="form-control form-control-sm text-black" v-model="PDAReviewComment" id="txtReviewComment" rows="1" :disabled="!isPDAReviewCommentEnabled"></textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="txtPDAReviewBy">{{ PDAReviewByText }}</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <input class="form-control form-control-sm text-black" v-model="PDAReviewBy" id="txtPDAReviewBy" autocomplete="off" readonly/>
                                                 </div>
                                             </div>
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="txtReviewComment">Comment</label>
+                                                    <label for="txtPDAReviewOn">{{PDAReviewOnText}}</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <input class="form-control form-control-sm text-black" v-model="PDAReviewOn" id="txtReviewOn" autocomplete="off" readonly/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+
+                        <div class="row row-space-section" v-if="isShowSectionE">
+                            <div class="col-md-12">
+                                <fieldset class="custom-fieldset">
+                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }"><h5>SECTION E : Issuer Review And Approval</h5></label> </legend>
+                                    <div class="row row-space-section">
+                                        <div class="col-md-6">
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="txtReviewMethod">Review Method<span class="text-danger">*</span></label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <textarea class="form-control form-control-sm text-black" v-model="ReviewMethod" 
+                                                    id="txtReviewMethod" rows="1" :disabled="!isReviewMethodEnabled"></textarea>
+                                                    <p v-if="!isHaveReviewMethod" class="error-message">
+                                                        Please Enter Review Method
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="txtReviewComment">{{ReviewComentText}}</label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <textarea class="form-control form-control-sm text-black" v-model="ReviewComment" id="txtReviewComment" rows="1" :disabled="!isReviewCommentEnabled"></textarea>
@@ -1012,7 +1109,7 @@
                                         </div>
 
                                         <div class="col-md-6">
-                                            <div class="col-md-12 row-space">
+                                            <div class="col-md-12">
                                                 <fieldset class="custom-fieldset">
                                                     <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }">Attachment <span class="text-danger">*</span></label></legend>
                                                     <div class="row">
@@ -1063,14 +1160,17 @@
                                                                 </div>
                                                             </div>
                                                         </div>
+                                                        <p v-if="!isHaveReviewAtch" class="error-message">
+                                                            Please select Attachment
+                                                        </p>
                                                     </div>
                                                 </fieldset>
                                             </div>
                                         </div>
                                     </div>
 
-                                    <div class="row">
-                                        <div class="col-md-12 row-space">
+                                    <div class="row row-space-section">
+                                        <div class="col-md-12">
                                             <div class="col-md-12" style="border-bottom: 2px outset gray;border-top: 1px outset gray;" ></div>
                                         </div>
                                     </div>
@@ -1079,18 +1179,18 @@
                                         <div class="col-md-6">
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="txtReviewAproveBy">Review Aprove By</label>
+                                                    <label for="txtReviewBy">{{ ReviewByText }}</label>
                                                 </div>
                                                 <div class="col-md-7">
-                                                    <input class="form-control form-control-sm text-black" v-model="ReviewAproveBy" id="txtReviewAproveBy" autocomplete="off" readonly/>
+                                                    <input class="form-control form-control-sm text-black" v-model="ReviewBy" id="txtReviewBy" autocomplete="off" readonly/>
                                                 </div>
                                             </div>
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="txtReviewAproveOn">Review Aprove On</label>
+                                                    <label for="txtReviewOn">{{ReviewOnText}}</label>
                                                 </div>
                                                 <div class="col-md-7">
-                                                    <input class="form-control form-control-sm text-black" v-model="ReviewAproveOn" id="txtReviewAproveOn" autocomplete="off" readonly/>
+                                                    <input class="form-control form-control-sm text-black" v-model="ReviewOn" id="txtReviewOn" autocomplete="off" readonly/>
                                                 </div>
                                             </div>
                                         </div>
@@ -1105,7 +1205,8 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <button type="button" v-if="isUserStatusAuth" class="btn btn-primary float-end" @click="onClickSubmit">{{ buttonText }}</button>
-                                <button type="button" v-if="isUserStatusAuth" class="btn float-end me-3" @click="onClickReset">Reset</button>
+                                <button type="button" v-if="isUserStatusAuthReject" class="btn btn-danger float-end me-3" @click="openModalreject('Reject')">Reject</button>
+                                <button type="button" v-if="isUserStatusAuthVoid" class="btn btn-dark float-end me-3" @click="openModalreject('Void')">Void</button>
                             </div>
                         </div>
                     </div>
@@ -1127,6 +1228,56 @@
                     <img v-if="currentImage" :src="currentImage.previewUrl" class="zoomable-image" :style="{ transform: `scale(${zoomLevel})` }" />
                 </div>
                 <button class="btn btn-secondary next-btn" @click="nextImage(activeType)">Next</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- modal reject -->
+<div class="modal fade" id="rejectModal" tabindex="-1" aria-labelledby="rejectModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h5 class="modal-title" id="rejectModalLabel">{{ ModalRejTitle }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            
+            <!-- Modal Body -->
+            <div class="modal-body">
+                Select Reason
+                <div class="col-md-12 row-space">
+                    <Multiselect id="ddlRejectReason"
+                    v-model="selectedRejectReason"
+                    :options="Rejectoptions"
+                    :multiple="false"
+                    :close-on-select="true"
+                    :preserve-selection="true"
+                    placeholder="Select options"
+                    noOptionsText="No options available"
+                    label="text"
+                    track-by="id"
+                    :allow-clear="true"
+                    class="custom-multiselect"
+                    @open="onUserInteraction"
+                    >
+                    <template #noResult>
+                        Oops! No Matching Data Found.
+                    </template>
+                    </Multiselect>
+                </div>
+                <div class="col-md-12">
+                    <textarea class="form-control form-control-sm text-black" v-model="RejectRemark" 
+                    id="txtRejectReasonRemark" rows="2" v-if="isRejectRemarkVisible" 
+                    maxlength="150" 
+                    placeholder="Enter your reason here... (maximum 150 Char) "></textarea>
+                </div>
+            </div>
+            
+            <!-- Modal Footer -->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" @click="SubmitRejectOrVoid">Submit</button>
             </div>
         </div>
     </div>
@@ -1154,14 +1305,14 @@ import Multiselect from '@suadelabs/vue3-multiselect';
 import '@suadelabs/vue3-multiselect/dist/vue3-multiselect.css';
 
 import { useStore } from 'vuex';
-import { useRoute } from 'vue-router'; 
-
+import { useRouter } from 'vue-router'; // Correct import
 
 import { debounce } from 'lodash';
 import moment from 'moment';
 import VueDatePicker from '@vuepic/vue-datepicker';
 import '@vuepic/vue-datepicker/dist/main.css';
-
+import Swal from 'sweetalert2';
+import { Modal } from 'bootstrap';
 
 const components = {
     VueDatePicker
@@ -1169,7 +1320,12 @@ const components = {
 
 const store = useStore()
 const toast = useToast();
-const route = useRoute();
+const router = useRouter();
+
+const navigateHome = () => {
+    store.dispatch('updateIssueData', { FormNumber: null, userAction: null });
+    router.push({ name: 'home' }); // Use router.push for navigation
+};
 
 const isDarkMode = computed(() => store.getters['isDarkMode']);
 const issueData = computed(() => store.getters.issueData);
@@ -1178,7 +1334,8 @@ const dateFormat = ref('dd-MM-yyyy');
 const IssueFeedbackdata = ref(null);
 const isreject = ref(false);
 
-const userAction = ref('NEW');
+const modalReject = ref(null);
+
 const FormNumber  = ref('');
 const IssueStatus = computed(() => {
     if(IssueFeedbackdata.value){
@@ -1189,9 +1346,77 @@ const IssueStatus = computed(() => {
     }
 });
 
+const isShowSectionB = computed(() => {
+    let isShow = true; 
+    if (IssueStatus.value === 'NEW' || IssueStatus.value === 'SUBMITED') {
+        isShow = false;
+    }
+    return isShow;
+});
+
+const isShowSectionC = computed(() => {
+    let isShow = true; 
+    if (IssueStatus.value === 'NEW' || IssueStatus.value === 'SUBMITED' || IssueStatus.value === 'OPEN'
+    || IssueStatus.value === 'PDA-DECISION' ) {
+        isShow = false;
+    }
+    return isShow;
+});
+
+const isShowSectionD = computed(() => {
+    let isShow = true; 
+    if (IssueStatus.value === 'NEW' || IssueStatus.value === 'SUBMITED' || IssueStatus.value === 'OPEN' || IssueStatus.value === 'PDA-DECISION'
+        || IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED'
+    ) {
+        isShow = false;
+    }
+    return isShow;
+});
+const isShowSectionE = computed(() => {
+    let isShow = true; 
+    if (IssueStatus.value === 'NEW' || IssueStatus.value === 'SUBMITED' || IssueStatus.value === 'OPEN' || IssueStatus.value === 'PDA-DECISION'
+        || IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED' || IssueStatus.value === 'ISSUED-REJECTED (WA)'
+        || IssueStatus.value === 'ISSUED-REJECTED'|| IssueStatus.value === 'ANALYZE'
+    ) {
+        isShow = false;
+    }
+    return isShow;
+});
+
+const userAction = ref('NEW');
+const FormType  = ref('');
+const FormTypeoptions = ref([]);
+const isddlFormTypeEnb = computed(() => {
+  return IssueStatus.value === 'NEW';
+});
+
+const FormTitle = computed(() => {
+    let text = '';
+    if (FormType.value?.id === 'NCR') {
+        text = 'NCR Single Parts Feedback Report';
+    } 
+    else if (FormType.value?.id === 'QFR') {
+        text = 'QFR Single Parts Feedback Report';
+    }
+    return text;
+});
+
 const UserStatusAuth = ref([]);
 const isUserStatusAuth = computed(() => {
-    return UserStatusAuth.value.includes(IssueStatus.value);
+    return UserStatusAuth.value.includes(IssueStatus.value) && userAction.value !== "PREVIEW" && buttonText.value !== 'Unknown Status';
+});
+const isUserStatusAuthReject = computed(() => {
+    return UserStatusAuth.value.includes(IssueStatus.value) 
+    && 
+    (
+       (userAction.value === 'RECEIVER-ACT' && (IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED' || IssueStatus.value === 'ISSUED-REJECTED (WA)') ) 
+    || (userAction.value === 'PDA-REVIEW' && isUserStatusAuth.value && IssueStatus.value === 'ANALYZE') 
+    || (userAction.value === 'REVIEWER-ACTION' && isUserStatusAuth.value && IssueStatus.value === 'REVIEW') 
+    );
+});
+const isUserStatusAuthVoid = computed(() => {
+    return UserStatusAuth.value.includes(IssueStatus.value) 
+    && (userAction.value === 'PDA-REVIEW' && isUserStatusAuth.value && IssueStatus.value === 'ANALYZE');
 });
 
 let userInteraction = ref(false);
@@ -1199,6 +1424,16 @@ const onUserInteraction = () => {
     userInteraction.value = true;
 };
 
+const selectedRejectReason = ref('');
+const Rejectoptions = ref([]);
+const RejectRemark = ref('');
+const isRejectRemarkVisible = computed(() => {
+  return selectedRejectReason.value?.id === "OTHERS";
+});
+const RejectReasonResult = ref('');
+const isRejectReasonResultVisible = computed(() => {
+  return IssueStatus.value === 'ISSUED-REJECTED (WA)';
+});
 
 const SettDetectionDt = ref(0);
 const DetectionDate = ref('');
@@ -1206,10 +1441,15 @@ const minPastMonth = ref(new Date());
 const minPastMonthFormatted = computed(() => {
   return moment(minPastMonth.value).format('YYYY-MM-DD');
 });
+const minEffectivedate = computed(() => {
+    return moment(new Date()).format('YYYY-MM-DD');
+});
+
 const istxtDetectionDateEnabled = computed(() => {
   return IssueStatus.value === 'NEW' || (userAction.value === "EDIT" && IssueStatus.value === 'SUBMITED' && isUserStatusAuth.value );
 });
 
+const productAuthorize = ref([]);
 const selectedProduct = ref('');
 const Productoptions = ref([]);
 const isddlProducEnabled = computed(() => {
@@ -1251,20 +1491,14 @@ const isddlMatCodeEnabled = computed(() => {
 const isShowclearMatSelection = computed(() => {
   return (IssueStatus.value === 'NEW' && selectedMatCode.value);
 });
+const MatCodeDesc  = ref('');
 
-
-const MatCodeDesc = computed(() => {
-    if(IssueFeedbackdata.value){
-        if(IssueFeedbackdata.value.materialDesc){
-            return IssueFeedbackdata.value.materialDesc+ ' - ' + IssueFeedbackdata.value.materialDesc;
-        }
-    }
-});
 const SamplingCheck = ref(null);
 const istxtSamplingCheckEnabled = computed(() => {
     return IssueStatus.value === 'NEW' || (userAction.value === "EDIT" && IssueStatus.value === 'SUBMITED' && isUserStatusAuth.value);
 });
 
+const DeptAuth = ref([]);
 const selectedSuppOrDept = ref('');
 const SuppOrDeptoptions = ref([]);
 const isddlSuppOrDeptEnabled = computed(() => {
@@ -1346,15 +1580,15 @@ const IssueerCommentEnabled = computed(() => {
 
 const AcknowledgeBy = computed(() => {
     if(IssueFeedbackdata.value){
-        if(IssueFeedbackdata.value.issueAcknowledgeBy){
-            return IssueFeedbackdata.value.issueAcknowledgeBy+ ' - ' + IssueFeedbackdata.value.issueAcknowledgeByname;
+        if(IssueFeedbackdata.value.acknowledgeBy){
+            return IssueFeedbackdata.value.acknowledgeBy+ ' - ' + IssueFeedbackdata.value.acknowledgeByname;
         }
     }
 });
 const AcknowledgeOn = computed(() => {
     if(IssueFeedbackdata.value){
-        if(IssueFeedbackdata.value.issueAcknowledgeBy){
-            return moment(IssueFeedbackdata.value.issueAcknowledgeByDate).format('DD-MM-YYYY HH:mm:ss');
+        if(IssueFeedbackdata.value.acknowledgeBy){
+            return moment(IssueFeedbackdata.value.acknowledgeByDate).format('DD-MM-YYYY HH:mm:ss');
         }
     }
 });
@@ -1368,9 +1602,9 @@ const selectedImmediteActCatPDA = ref('');
 const ImmediteActCatPDAoptions  = ref([]);
 const isImmediteActCatPDAEnabled = computed(() => {
   return( 
-    (IssueStatus.value === 'OPEN' && userAction.value === "PDA-DECISION") || 
-    (IssueStatus.value === 'PDA-DECISION' && userAction.value === "PDA-DECISION-EDIT") 
-    ) 
+    (
+        IssueStatus.value === 'OPEN' && userAction.value === "PDA-DECISION") || (IssueStatus.value === 'PDA-DECISION' && userAction.value === "PDA-DECISION") 
+    )
     && isUserStatusAuth.value;
 });
 
@@ -1385,14 +1619,14 @@ const PDADecionBy = computed(() => {
 const PDADecionOn = computed(() => {
     if(IssueFeedbackdata.value){
         if(IssueFeedbackdata.value.pdaActionBy){
-            return moment(IssueFeedbackdata.value.issueAcknowledgeByDate).format('DD-MM-YYYY HH:mm:ss');
+            return moment(IssueFeedbackdata.value.acknowledgeByDate).format('DD-MM-YYYY HH:mm:ss');
         }
     }
 });
 const isPDADecCommentEnabled = computed(() => {
   return( 
     (IssueStatus.value === 'OPEN' && userAction.value === "PDA-DECISION") || 
-    (IssueStatus.value === 'PDA-DECISION' && userAction.value === "PDA-DECISION-EDIT") 
+    (IssueStatus.value === 'PDA-DECISION' && userAction.value === "PDA-DECISION") 
     ) 
     && isUserStatusAuth.value;
 });
@@ -1406,8 +1640,10 @@ const PDADecionAckBy = computed(() => {
 });
 const PDADecionAckOn = computed(() => {
     if(IssueFeedbackdata.value){
-        if(IssueFeedbackdata.value.issueAcknowledgeBy){
-            return moment(IssueFeedbackdata.value.pdaAprovalDate).format('DD-MM-YYYY HH:mm:ss');
+        if(IssueFeedbackdata.value.pdaAprovalBy){
+            if(IssueFeedbackdata.value.acknowledgeBy){
+                return moment(IssueFeedbackdata.value.pdaAprovalDate).format('DD-MM-YYYY HH:mm:ss');
+            }
         }
     }
 });
@@ -1420,116 +1656,264 @@ const isImmedieteActReceiverEnabled = computed(() => {
 });
 const ImmActRecDetail = ref('');
 const istxtImmActRecDetailEnb = computed(() => {
-  return (IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED') && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
+  return (IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED' || IssueStatus.value === 'ISSUED-REJECTED (WA)') && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
 });
 const CostPC = ref('');
 const istxtCostPCEnb = computed(() => {
-  return (IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED') && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
+  return (IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED' || IssueStatus.value === 'ISSUED-REJECTED (WA)') && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
 });
 const CurencySelected = ref('');
 const CurrencyOptions = ref([]);
 const isddlCurrencyEnb = computed(() => {
-  return (IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED') && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
+  return (IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED' || IssueStatus.value === 'ISSUED-REJECTED (WA)') && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
 });
 const ActionResult = ref('');
 const istxtActionResultEnb = computed(() => {
-  return (IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED') && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
+  return (IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED' || IssueStatus.value === 'ISSUED-REJECTED (WA)') && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
 });
 
 const isFlrecieverImgImmediteActEnabled = computed(() => {
-  return (IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED') && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
+  return (IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED' || IssueStatus.value === 'ISSUED-REJECTED (WA)') && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
 });
 const isFlrecieverFlImmediteActEnabled = computed(() => {
-  return (IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED') && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
+  return (IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED' || IssueStatus.value === 'ISSUED-REJECTED (WA)') && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
 });
 
 const SelectedRootCause = ref('');
 const RootCauseoptions = ref([]);
 const isddlRootCauseReceiverEnabled = computed(() => {
-  return (IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED') && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
+  return (IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED' || IssueStatus.value === 'ISSUED-REJECTED (WA)') && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
 });
 const RootCauseDet = ref('');
 const istxtRootCauseDetEnb = computed(() => {
-  return (IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED') && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
+  return (IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED' || IssueStatus.value === 'ISSUED-REJECTED (WA)') && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
 });
 const ProcessGroupSelected = ref('');
 const ProcessGrpOptions = ref([]);
 const isddlProcessGrpEnb = computed(() => {
-  return (IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED') && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
+  return (IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED' || IssueStatus.value === 'ISSUED-REJECTED (WA)') && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
 });
 const isFlrecieverImgRootCauseEnabled = computed(() => {
-  return (IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED') && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
+  return (IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED' || IssueStatus.value === 'ISSUED-REJECTED (WA)') && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
 });
 const isFlrecieverFlRootCauseEnabled = computed(() => {
-  return (IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED') && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
+  return (IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED' || IssueStatus.value === 'ISSUED-REJECTED (WA)') && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
 });
 
 const CorrectiveAct = ref('');
 const isTxtCorrectvActEnb = computed(() => {
-  return (IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED') && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
+  return (IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED' || IssueStatus.value === 'ISSUED-REJECTED (WA)') && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
 });
 const isFlrecieverImgCorrectiveActEnabled = computed(() => {
-  return (IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED') && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
+  return (IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED' || IssueStatus.value === 'ISSUED-REJECTED (WA)') && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
 });
 const isFlrecieverFlCorrectiveActEnabled = computed(() => {
-  return (IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED') && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
+  return (IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED' || IssueStatus.value === 'ISSUED-REJECTED (WA)') && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
 });
 
 const ActionBy = computed(() => {
     if(IssueFeedbackdata.value){
-        if(IssueFeedbackdata.value.issueReceiveActionBy){
-            return IssueFeedbackdata.value.issueReceiveActionBy + '-' + IssueFeedbackdata.value.issueReceiveActionByName;
+        if(IssueFeedbackdata.value.receiveActionBy){
+            return IssueFeedbackdata.value.receiveActionBy + '-' + IssueFeedbackdata.value.receiveActionByName;
         }
     }
 });
 const ActionOn = computed(() => {
     if(IssueFeedbackdata.value){
-        if(IssueFeedbackdata.value.issueReceiveActionBy){
-            return moment(IssueFeedbackdata.value.issueReceiveActionDate).format('YYYY-MM-DD');
+        if(IssueFeedbackdata.value.receiveActionBy){
+            return moment(IssueFeedbackdata.value.receiveActionDate).format('YYYY-MM-DD');
         }
     }
 });
 const ActionComment  = ref('');
 const EffectiveDate  = ref('');
 const isActionCommentEnabled = computed(() => {
-    return (IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED') && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
+    return (IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED' || IssueStatus.value === 'ISSUED-REJECTED (WA)') && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
+});
+const istxtEffectiveDateEnb = computed(() => {
+    return (IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED' || IssueStatus.value === 'ISSUED-REJECTED (WA)') && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
 });
 
 const ActionApprBy = computed(() => {
     if(IssueFeedbackdata.value){
-        if(IssueFeedbackdata.value.issueReceiveAprovalBy){
-            return IssueFeedbackdata.value.issueReceiveAprovalBy + '-' + IssueFeedbackdata.value.issueReceiveAprovalByName;
+        if(IssueFeedbackdata.value.receiveAprovalBy){
+            return IssueFeedbackdata.value.receiveAprovalBy + '-' + IssueFeedbackdata.value.receiveAprovalByName;
         }
     }
 });
 const ActionApprOn = computed(() => {
     if(IssueFeedbackdata.value){
-        if(IssueFeedbackdata.value.issueReceiveAprovalBy){
-            return moment(IssueFeedbackdata.value.issueReceiveAprovalDate).format('YYYY-MM-DD');
+        if(IssueFeedbackdata.value.receiveAprovalBy){
+            return moment(IssueFeedbackdata.value.receiveAprovalDate).format('DD-MM-YYYY HH:mm:ss');
         }
     }
 });
-const SelectedReviewMethod = ref('');
-const ReviewMethodoptions  = ref([]);
-const isReviewMethodEnabled = computed(() => {
-  return IssueStatus.value === 'ANALYZE';
+
+const ReviewDate = computed(() => {
+    if(IssueFeedbackdata.value){
+        if(IssueFeedbackdata.value.reviewBy){
+            const revdate = new Date(IssueFeedbackdata.value.reviewDate);
+            return moment(revdate).format('DD-MM-YYYY');
+        }
+        else{
+            if(IssueFeedbackdata.value.effectivedate){
+                const effectiveDate = new Date(IssueFeedbackdata.value.effectivedate);
+                const newDate = new Date(effectiveDate);
+                newDate.setMonth(newDate.getMonth() + 1);
+                return moment(newDate).format('DD-MM-YYYY');
+            }
+        }
+    }
 });
 
-const ReviewBy = ref('');
-const ReviewOn = ref('');
+const PDAReviewComment  = ref('');
+const PDAReviewComentText = computed(() => {
+    let text = '';
+    if (isPDAReviewResultAprov.value == false && IssueStatus.value === 'VOID') {
+        text = 'Review Void Reason';
+    } 
+    else if (isPDAReviewResultAprov.value == false && IssueStatus.value === 'NOT EFFECTIVE') {
+        text = 'Review Reject Reason';
+    } 
+    else{
+        text = 'Review Coment';
+    }
+    return text;
+});
+const PDAReviewByText = computed(() => {
+    let text = '';
+    if (isPDAReviewResultAprov.value == false && IssueStatus.value === 'VOID') {
+        text = 'Review Void By';
+    } 
+    else if (isPDAReviewResultAprov.value == false && IssueStatus.value === 'NOT EFFECTIVE') {
+        text = 'Review Reject By';
+    } 
+    else if (isPDAReviewResultAprov.value == true && IssueStatus.value === 'REVIEW') {
+        text = 'Approve By';
+    } 
+    else{
+        text = 'Review By';
+    }
+    return text;
+});
+const PDAReviewOnText = computed(() => {
+    let text = '';
+    if (isPDAReviewResultAprov.value == false && IssueStatus.value === 'VOID') {
+        text = 'Review Void Date';
+    } 
+    else if (isPDAReviewResultAprov.value == false && IssueStatus.value === 'NOT EFFECTIVE') {
+        text = 'Review Reject Date';
+    } 
+    else if (isPDAReviewResultAprov.value == true && IssueStatus.value === 'REVIEW') {
+        text = 'Approve Date';
+    } 
+    else{
+        text = 'Review Date';
+    }
+    return text;
+});
+const PDAReviewBy = computed(() => {
+    if(IssueFeedbackdata.value){
+        if(IssueFeedbackdata.value.pdaReviewBy){
+            return IssueFeedbackdata.value.pdaReviewBy + '-' + IssueFeedbackdata.value.pdaReviewByName;
+        }
+    }
+});
+const PDAReviewOn = computed(() => {
+    if(IssueFeedbackdata.value){
+        if(IssueFeedbackdata.value.pdaReviewBy){
+            return moment(IssueFeedbackdata.value.pdaReviewDate).format('DD-MM-YYYY HH:mm:ss');
+        }
+    }
+});
+const isPDAReviewCommentEnabled = computed(() => {
+  return isUserStatusAuth.value && IssueStatus.value === 'ANALYZE' && userAction.value === 'PDA-REVIEW';
+});
+
+const ReviewBy = computed(() => {
+    if(IssueFeedbackdata.value){
+        if(IssueFeedbackdata.value.reviewBy){
+            return IssueFeedbackdata.value.reviewBy + '-' + IssueFeedbackdata.value.reviewByName;
+        }
+    }
+});
+const ReviewOn = computed(() => {
+    if(IssueFeedbackdata.value){
+        if(IssueFeedbackdata.value.reviewBy){
+            return moment(IssueFeedbackdata.value.reviewSubmitDate).format('DD-MM-YYYY HH:mm:ss');
+        }
+    }
+});
 const ReviewComment = ref('');
 const isReviewCommentEnabled = computed(() => {
-  return IssueStatus.value === 'ANALYZE';
+  return isUserStatusAuth.value && IssueStatus.value === 'REVIEW';
 });
-const isFlImgReviewEnabled = computed(() => {
-  return IssueStatus.value === 'ANALYZE';
-});
-const isFlReviewFileEnabled = computed(() => {
-  return IssueStatus.value === 'ANALYZE';
+const isPDAReviewResultAprov = computed(() => {
+    if(IssueFeedbackdata.value){
+        if(IssueFeedbackdata.value.pdaReviewBy){
+            return  IssueFeedbackdata.value.isPDAReviewResultAprov;
+        }
+    }
+    return false;
 });
 
-const ReviewAproveBy = ref('');
-const ReviewAproveOn = ref('');
+const ReviewMethod = ref('');
+const isReviewMethodEnabled = computed(() => {
+  return IssueStatus.value === 'REVIEW' && userAction.value ==="REVIEWER-ACTION" && isUserStatusAuth;
+});
+const isFlImgReviewEnabled = computed(() => {
+  return IssueStatus.value === 'REVIEW' && isUserStatusAuth.value;
+});
+const isFlReviewFileEnabled = computed(() => {
+  return IssueStatus.value === 'REVIEW' && isUserStatusAuth.value;
+});
+const isReviewResultAprov = computed(() => {
+    if(IssueFeedbackdata.value){
+        if(IssueFeedbackdata.value.issueReviewAprovalBy){
+            return  IssueFeedbackdata.value.isReviewResultAprov;
+        }
+    }
+    return false;
+});
+const ReviewByText = computed(() => {
+    let text = '';
+    if (isReviewResultAprov.value == false && IssueStatus.value === 'VOID') {
+        text = 'Review Void By';
+    } 
+    else if (isReviewResultAprov.value == false && IssueStatus.value === 'NOT EFFECTIVE') {
+        text = 'Review Reject By';
+    } 
+    else{
+        text = 'Review By';
+    }
+    return text;
+});
+const ReviewOnText = computed(() => {
+    let text = '';
+    if (isReviewResultAprov.value == false && IssueStatus.value === 'VOID') {
+        text = 'Review Void Date';
+    } 
+    else if (isReviewResultAprov.value == false && IssueStatus.value === 'NOT EFFECTIVE') {
+        text = 'Review Reject Date';
+    } 
+    else{
+        text = 'Review Date';
+    }
+    return text;
+});
+const ReviewComentText = computed(() => {
+    let text = '';
+    if (isReviewResultAprov.value == false && IssueStatus.value === 'VOID') {
+        text = 'Review Void Reason';
+    } 
+    else if (isReviewResultAprov.value == false && IssueStatus.value === 'NOT EFFECTIVE') {
+        text = 'Review Reject Reason';
+    } 
+    else{
+        text = 'Review Coment';
+    }
+    return text;
+});
 
 const currentImage = computed(() => {
   if (activeType.value === 'issuer') {
@@ -1548,26 +1932,129 @@ const currentImage = computed(() => {
   }
 });
 
-const isDetectionDateSelected = computed(() => DetectionDate.value !== null && DetectionDate.value !== '');
-const isProductSelected = computed(() => selectedProduct.value !== null && selectedProduct.value !== '');
-const isModelSelected = computed(() => selectedModel.value !== null && selectedModel.value !== '');
-const isMatTypeSelected = computed(() => selectedMatType.value !== null && selectedMatType.value !== '');
-const isMatCodeSelected = computed(() => selectedMatCode.value !== null && selectedMatCode.value !== '');
-const isSuppOrDeptSelected = computed(() => selectedSuppOrDept.value !== null && selectedSuppOrDept.value !== '');
-const isVendorSelected = computed(() => {
-  return (
-    (isSuppOrDeptSelected.value && 
-     selectedSuppOrDept.value.id === 'VEND' && 
-     selectedVendor.value !== null && 
-     selectedVendor.value !== '') 
-     ||
-    selectedSuppOrDept.value.id !== 'VEND'
-  );
+const isFormTypeSelected = computed(() => {
+    return FormType.value || (!FormType.value && isddlFormTypeEnb.value === false)
 });
-const isTotQtySelected = computed(() => TotQty.value !== null && TotQty.value !== '' && selectedTtlQtyUOM.value !== null  && selectedTtlQtyUOM.value !== '');
-const isNCCategorySelected = computed(() => selectedNCCategory.value !== null && selectedNCCategory.value !== '');
+const isDetectionDateSelected = computed(() => {
+    return DetectionDate.value || (!DetectionDate.value && istxtDetectionDateEnabled.value === false)
+});
+const isProductSelected = computed(() => {
+    return selectedProduct.value || (!selectedProduct.value && isddlProducEnabled.value === false)
+});
+const isModelSelected = computed(() => {
+    return selectedModel.value || (!selectedModel.value && isddlModelEnabled.value === false)
+});
+const isMatTypeSelected = computed(() => {
+    return selectedMatType.value || (!selectedMatType.value && isddlMatTypeEnabled.value === false)
+});
+const isMatCodeSelected = computed(() => {
+    return selectedMatCode.value || (!selectedMatCode.value && isddlMatCodeEnabled.value === false)
+});
+const isSuppOrDeptSelected = computed(() => {
+    return selectedSuppOrDept.value || (!selectedSuppOrDept.value && isddlSuppOrDeptEnabled.value === false)
+});
+const isVendorSelected = computed(() => {
+  return selectedSuppOrDept.value?.id !== 'VEND' 
+  || (isSuppOrDeptSelected.value && selectedSuppOrDept.value?.id === 'VEND' && selectedVendor.value)
+});
+const isTotQtySelected = computed(() => {
+    return (TotQty.value && selectedTtlQtyUOM.value) || ((!TotQty.value || !selectedTtlQtyUOM.value) && istxtTotQtyEnb.value === false)
+});
+const isNCCategorySelected = computed(() => {
+    return selectedNCCategory.value || (!selectedNCCategory.value && isddlNCCategoryEnb.value === false)
+} );
 const isHaveIssuerFileNCSelected = computed(() => {
-  return IssuerFileNC.value.length > 0 || Issuerimages.value.length > 0;
+  return (IssuerFileNC.value.length > 0 || Issuerimages.value.length > 0) 
+  || ((IssuerFileNC.value.length === 0 || Issuerimages.value.length === 0) && isFlissuerFileInputEnb.value === false)
+});
+
+const isImmediteActCatPDASelected = computed(() => {
+    return selectedImmediteActCatPDA.value || (!selectedImmediteActCatPDA.value && isImmediteActCatPDAEnabled.value === false)
+} );
+
+const isHaveImmActRecDetail = computed(() => {
+    return ImmActRecDetail.value || (!ImmActRecDetail.value && isImmedieteActReceiverEnabled.value === false)
+} );
+const isHaveCostPerPc = computed(() => {
+    return (CostPC.value && CurencySelected.value) || ((!CostPC.value || !CurencySelected.value?.id) && istxtCostPCEnb.value === false)
+});
+const isHaveActionResult = computed(() => {
+    return ActionResult.value || (!ActionResult.value && istxtActionResultEnb.value === false)
+});
+const isHaveImmActAtch = computed(() => {
+    return (ReceveiverImmediteActimages.value.length > 0 || ReceiverFileImmedieteAct.value.length > 0) 
+    || ((ReceveiverImmediteActimages.value.length === 0 || ReceiverFileImmedieteAct.value.length === 0) && (isFlrecieverImgImmediteActEnabled.value === false || isFlrecieverFlImmediteActEnabled.value === false))
+});
+const isRootCauseSelected = computed(() => {
+    return SelectedRootCause.value || (!SelectedRootCause.value && isddlRootCauseReceiverEnabled.value === false)
+} );
+const isHaveRootCauseDet = computed(() => RootCauseDet.value || (!RootCauseDet.value && istxtRootCauseDetEnb.value === false) );
+const isProcessGroupSelected = computed(() => ProcessGroupSelected.value?.id || (!ProcessGroupSelected.value?.id && isddlProcessGrpEnb.value === false) );
+const isHaveRootCauseAtch = computed(() => {
+    return (ReceveiverRootCauseimages.value.length > 0 || ReceiverFileRootCause.value.length > 0) 
+    || ((ReceveiverRootCauseimages.value.length === 0 || ReceiverFileRootCause.value.length === 0) && (isFlrecieverImgRootCauseEnabled.value === false || isFlrecieverFlRootCauseEnabled.value === false))
+});
+const isHaveCorrectiveAct = computed(() => CorrectiveAct.value || (!CorrectiveAct.value && isTxtCorrectvActEnb.value === false));
+const isHaveCorrectiveActAtch = computed(() => {
+    return (ReceveiverCorrectiveActimages.value.length > 0 || ReceiverFileCorrectiveAct.value.length > 0) 
+    || ((ReceveiverCorrectiveActimages.value.length == 0 || ReceiverFileCorrectiveAct.value.length == 0) && (isFlrecieverImgCorrectiveActEnabled.value === false || isFlrecieverFlCorrectiveActEnabled.value === false))
+});
+const isEffectiveDateSelected = computed(() => EffectiveDate.value || (!EffectiveDate.value && istxtEffectiveDateEnb.value === false) );
+
+const isHaveReviewDate = computed(() => ReviewDate.value );
+const isHaveReviewMethod = computed(() => {return ReviewMethod.value || (!ReviewMethod.value && isReviewMethodEnabled.value === false) });
+const isHaveReviewAtch = computed(() => {
+    return (Reviewerimages.value.length > 0 || ReviewerFiles.value.length > 0) 
+    || ( (Reviewerimages.value.length == 0 || ReviewerFiles.value.length == 0) && (isFlImgReviewEnabled.value === false || isFlReviewFileEnabled.value === false))
+});
+
+const buttonText = computed(() => {
+    let text = '';
+    if (userAction.value === 'NEW') {
+        text = 'Submit';
+    } 
+    else if (userAction.value === 'EDIT' && IssueStatus.value === 'SUBMITED') {
+        text = 'Update';
+    }
+    else if (userAction.value === 'ACKNOWLEDGE' && IssueStatus.value === 'SUBMITED') {
+        text = 'Acknowledge';
+    } else if (userAction.value === 'PDA-DECISION' && IssueStatus.value === 'OPEN') {
+        text = 'Submit';
+    } else if (userAction.value === 'PDA-DECISION' && IssueStatus.value === 'PDA-DECISION') {
+        text = 'Update';
+    }else if (userAction.value === 'PDA-APPROVAL' && IssueStatus.value === 'PDA-DECISION') {
+        text = 'Approve';
+    }else if (userAction.value === 'RECEIVER-ACT' && IssueStatus.value === 'ISSUED') {
+        text = 'Submit';
+    }else if (userAction.value === 'RECEIVER-ACT' && IssueStatus.value === 'ACTION-ISSUED') {
+        text = 'Update';
+    }else if (userAction.value === 'RECEIVER-ACT' && IssueStatus.value === 'ISSUED-REJECTED (WA)') {
+        text = 'Cancel Reject & Submit';
+    }else if (userAction.value === 'RECEIVER-APPROVAL' && IssueStatus.value === 'ACTION-ISSUED') {
+        text = 'Approve';
+    }else if (userAction.value === 'RECEIVER-APPROVAL' && IssueStatus.value === 'ISSUED-REJECTED (WA)') {
+        text = 'Approve To Reject';
+    }
+    else if (userAction.value === 'PDA-REVIEW' && IssueStatus.value === 'ANALYZE') {
+        text = 'Submit & Approve';
+    }else if (userAction.value === 'REVIEWER-ACTION' && IssueStatus.value === 'REVIEW') {
+        text = 'Submit & Approve';
+    }else {
+        text = 'Unknown Status';
+    }
+    return text;
+});
+
+const RejectOrVoid  = ref('');
+const ModalRejTitle = computed(() => {
+    let text = '';
+    if (RejectOrVoid.value === 'REJECT') {
+        text = 'Reject Reason';
+    } 
+    else {
+        text = 'Void Reason';
+    }
+    return text;
 });
 
 const isFileDuplicate = (file, existingFiles) => {
@@ -1833,6 +2320,15 @@ const getUserStatusAuthorize = async () => {
     return await store.dispatch('ism/getUserStatusAuthorize', data);
 }
 
+const getReason = async (reasontype) => {
+    const data = {
+        plant: store.getters['auth/getUserPlant'],
+        reasontype: reasontype
+    }
+
+    return await store.dispatch('ism/getReason', data);
+}
+
 const getGlobalsetting = async (settingid) => {
     const data = {
         plant: store.getters['auth/getUserPlant'],
@@ -1842,6 +2338,14 @@ const getGlobalsetting = async (settingid) => {
 
     return await store.dispatch('common/GetGlobalsetting', data);
     
+}
+
+const getFormType = async () => {
+    const OptNCR ={ id: 'NCR', text: 'NCR' };
+    const OptQFR = { id: 'QFR', text: 'QFR' };
+    FormTypeoptions.value.push(OptNCR);
+    FormTypeoptions.value.push(OptQFR);
+    FormType.value = OptNCR;
 }
 
 const getProduct = async () => {
@@ -1856,6 +2360,7 @@ const getProduct = async () => {
             id: item.product, 
             text: item.product
         }));
+        productAuthorize.value = result.map((item) => item.product);
     }
 }
 
@@ -1956,6 +2461,7 @@ const GetSystemDeptVsUser = async () => {
             id: item.dept, 
             text: (item.dept + ' - ' + item.deptName),
         }));
+        DeptAuth.value = result.map((item) => item.dept);
     }
 }
 
@@ -2032,30 +2538,6 @@ const getProcessGrp = async () => {
     }
 }
 
-const buttonText = computed(() => {
-    let text = '';
-    if (userAction.value === 'NEW') {
-        text = 'Submit';
-    } 
-    else if (userAction.value === 'EDIT' && IssueStatus.value === 'SUBMITED') {
-        text = 'Update';
-    }
-    else if (userAction.value === 'ACKNOWLEDGE' && IssueStatus.value === 'SUBMITED') {
-        text = 'Acknowledge';
-    } else if (userAction.value === 'PDA-DECISION' && IssueStatus.value === 'OPEN') {
-        text = 'Submit';
-    } else if (userAction.value === 'PDA-DECISION-EDIT' && IssueStatus.value === 'PDA-DECISION') {
-        text = 'Update';
-    }else if (userAction.value === 'PDA-APPROVER' && IssueStatus.value === 'PDA-DECISION') {
-        text = 'Approve';
-    }else if (userAction.value === 'RECEIVER-ACT' && IssueStatus.value === 'ISSUED') {
-        text = 'Submit';
-    }else {
-        text = 'Unknown Status';
-    }
-    return text;
-});
-
 const onClickSubmit = async () => {
     if(await submitValidation()){
         await ProcessSubmit();
@@ -2064,13 +2546,38 @@ const onClickSubmit = async () => {
 
 const submitValidation = async () => {
     let valid= true;
-    if(IssueStatus.value == "NEW"){
-        if(!isDetectionDateSelected.value || !isProductSelected.value|| !isModelSelected.value|| !isMatTypeSelected.value|| !isMatCodeSelected.value
+    if((userAction.value == "NEW" && IssueStatus.value == "NEW")  || (userAction.value == "EDIT" && IssueStatus.value == 'SUBMITED') ){
+        if(!isFormTypeSelected.value || !isDetectionDateSelected.value || !isProductSelected.value|| !isModelSelected.value|| !isMatTypeSelected.value|| !isMatCodeSelected.value
         || !isSuppOrDeptSelected.value|| !isVendorSelected.value|| !isTotQtySelected.value|| !isNCCategorySelected.value|| !isHaveIssuerFileNCSelected.value
         ){
-            toast.warning("Please Please Complete Mandatory Form Info");
             valid= false;
         }
+    }
+    else if((userAction.value == "PDA-DECISION" && IssueStatus.value == "OPEN")  || (userAction.value == "PDA-DECISION" && IssueStatus.value == 'PDA-DECISION') )
+    {
+        if(!isImmediteActCatPDASelected.value){
+            valid= false;
+        }
+    }
+    else if((userAction.value == "RECEIVER-ACT" && IssueStatus.value == "ISSUED")  || (userAction.value == "RECEIVER-ACT" && IssueStatus.value == 'ACTION-ISSUED') )
+    {
+        if(!isHaveImmActRecDetail.value || !isHaveCostPerPc.value|| !isHaveActionResult.value|| !isHaveImmActAtch.value|| !isRootCauseSelected.value|| !isHaveRootCauseDet.value|| !isProcessGroupSelected.value|| !isHaveRootCauseAtch.value|| !isHaveCorrectiveAct.value|| !isHaveCorrectiveActAtch.value|| !isEffectiveDateSelected.value){
+            valid= false;
+        }
+    }
+    else if((userAction.value == "PDA-REVIEW" && IssueStatus.value == "ANALYZE"))
+    {
+        if(!isHaveReviewDate.value){
+            valid= false;
+        }
+    }else if((userAction.value == "REVIEWER-ACTION" && IssueStatus.value == "REVIEW"))
+    {
+        if(!isHaveReviewMethod.value|| !isHaveReviewAtch.value){
+            valid= false;
+        }
+    }
+    if(valid == false){
+        toast.warning("Please Please Complete Mandatory Form Info");
     }
     return valid;
 };
@@ -2078,6 +2585,33 @@ const submitValidation = async () => {
 const ProcessSubmit = async () => {
     var data = new FormData();
     let url= '';
+
+    data.append('FormType', FormType.value?.id);
+    data.append('FormNumber', FormNumber.value !== undefined ? FormNumber.value : null);
+    data.append('UserId', store.getters['auth/getUserId']);
+    data.append('UserName', store.getters['auth/getUserName']);
+    data.append('UserPlant', store.getters['auth/getUserPlant']);
+    const formattedDetectionDate = DetectionDate.value.toISOString();
+    data.append('IssueStatus', 'SUBMITED');
+    data.append('DetectionDate', formattedDetectionDate);
+    data.append('Product', selectedProduct.value?.id);
+    data.append('Model', selectedModel.value?.id);
+    data.append('MaterialType', selectedMatType.value?.id);
+    data.append('MaterialCode', selectedMatCode.value?.id);
+    data.append('MaterialDesc', selectedMatCode.value?.desc);
+    data.append('SamplingCheck', SamplingCheck.value !== undefined ? (SamplingCheck.value?.toString() || '') : null);
+    data.append('Dept', selectedSuppOrDept.value?.id);
+    data.append('VendorCode', selectedVendor.value !== undefined ? (selectedVendor.value?.id?.toString() || '') : null);
+    data.append('VendorDesc', selectedVendor.value !== undefined ? (selectedVendor.value?.vendDesc?.toString() || '') : null);
+    data.append('TttlQty', TotQty.value !== undefined ? (TotQty.value?.toString() || '') :null );
+    data.append('TttlQtyUOM', selectedTtlQtyUOM.value !== undefined ? selectedTtlQtyUOM.value?.id :null);
+    data.append('AffectedCavity', AffectedCavity.value !== undefined ? (AffectedCavity.value?.toString() || '') : null);
+    data.append('IssueType', selectedNCStatus.value);
+    data.append('NCCode', selectedNCCategory.value?.ncCode);
+    data.append('NCCategory', selectedNCCategory.value?.ncCategory);
+    data.append('NCReason', selectedNCCategory.value?.ncReason);
+    data.append('NCDescription', NCDescription.value !== undefined && NCDescription.value !== null ? NCDescription.value : '');
+    
     if(IssueStatus.value === "NEW"){
         url= 'ism/ProcessSubmit';
         Issuerimages.value.forEach(image => {
@@ -2087,27 +2621,10 @@ const ProcessSubmit = async () => {
         IssuerFileNC.value.forEach(files => {
             data.append('NCCategoryFiles', files.file);
         });
-        
-        const formattedDate = DetectionDate.value.toISOString();
-        data.append('IssueStatus', 'SUBMITED');
-        data.append('DetectionDate', formattedDate);
-        data.append('Product', selectedProduct.value?.id);
-        data.append('Model', selectedModel.value?.id);
-        data.append('MaterialType', selectedMatType.value?.id);
-        data.append('MaterialCode', selectedMatCode.value?.id);
-        data.append('SamplingCheck', SamplingCheck.value !== undefined ? (SamplingCheck.value?.toString() || '') : null);
-        data.append('Dept', selectedSuppOrDept.value?.id);
-        data.append('VendorCode', selectedVendor.value !== undefined ? (selectedVendor.value?.id?.toString() || '') : null);
-        data.append('VendorDesc', selectedVendor.value !== undefined ? (selectedVendor.value?.vendDesc?.toString() || '') : null);
-        data.append('TttlQty', TotQty.value !== undefined ? (TotQty.value?.toString() || '') :null );
-        data.append('TttlQtyUOM', selectedTtlQtyUOM.value !== undefined ? selectedTtlQtyUOM.value?.id :null);
-        data.append('AffectedCavity', AffectedCavity.value !== undefined ? (AffectedCavity.value?.toString() || '') : null);
-        data.append('IssueType', selectedNCStatus.value);
-        data.append('NCCode', selectedNCCategory.value?.ncCode);
-        data.append('NCCategory', selectedNCCategory.value?.ncCategory);
-        data.append('NCReason', selectedNCCategory.value?.ncReason);
-        data.append('NCDescription', NCDescription.value !== undefined ? NCDescription.value : null);
-        data.append('Comment', IssueerComment.value !== undefined ? IssueerComment.value : null);
+        data.append('IssueStatus', 'SUBMITTED');
+        data.append('Comment', IssueerComment.value !== undefined && IssueerComment.value !== null ? IssueerComment.value : '');
+        data.append('mailactionType', "ProcessSubmit");
+        data.append('sendmailUserAction', "Submitted");
     }
     else if (userAction.value === 'EDIT' && IssueStatus.value === 'SUBMITED' && buttonText.value == 'Update'){
         url= 'ism/issuerUpdate';
@@ -2119,102 +2636,308 @@ const ProcessSubmit = async () => {
             data.append('NCCategoryFiles', files.file);
         });
         
-        const formattedDate = DetectionDate.value.toISOString();
-        data.append('DetectionDate', formattedDate);
-        data.append('SamplingCheck', SamplingCheck.value !== undefined ? (SamplingCheck.value?.toString() || '') : null);
-        data.append('TttlQty', TotQty.value !== undefined ? (TotQty.value?.toString() || '') :null );
-        data.append('TttlQtyUOM', selectedTtlQtyUOM.value !== undefined ? selectedTtlQtyUOM.value?.id :null);
-        data.append('AffectedCavity', AffectedCavity.value !== undefined ? (AffectedCavity.value?.toString() || '') : null);
-        data.append('NCCode', selectedNCCategory.value?.ncCode);
-        data.append('NCCategory', selectedNCCategory.value?.ncCategory);
-        data.append('NCReason', selectedNCCategory.value?.ncReason);
-        data.append('NCDescription', NCDescription.value !== undefined ? NCDescription.value : null);
-        data.append('Comment', IssueerComment.value !== undefined ? IssueerComment.value : null);
+        data.append('IssueStatus', 'SUBMITTED');
+        data.append('Comment', IssueerComment.value !== undefined && IssueerComment.value !== null ? IssueerComment.value : '');
+        data.append('mailactionType', "issuerUpdate");
+        data.append('sendmailUserAction', "Updated");
     }
     else if (userAction.value === 'ACKNOWLEDGE' && IssueStatus.value === 'SUBMITED' && buttonText.value == 'Acknowledge'){
         url= 'ism/issuerMngUpdate';
         
-        data.append('Comment', AcknowledgeComment.value !== undefined ? AcknowledgeComment.value : null);
+        data.append('IssueStatus', 'SUBMITTED');
+        data.append('Comment', AcknowledgeComment.value !== undefined && AcknowledgeComment.value !== null ? AcknowledgeComment.value : '');
+        data.append('mailactionType', "issuerMngUpdate");
+        data.append('sendmailUserAction', "Updated");
     }
     else if (userAction.value === 'PDA-DECISION' && IssueStatus.value === 'OPEN' && buttonText.value == 'Submit'){
         url= 'ism/pdaDecision';
         
         data.append('IssueStatus', 'PDA-DECISION');
         data.append('PDAImmediteAct', selectedImmediteActCatPDA.value !== undefined ? (selectedImmediteActCatPDA.value?.id?.toString() || '') : null);
-        data.append('Comment', PDADecComment.value !== undefined ? PDADecComment.value : null);
+        data.append('Comment', PDADecComment.value !== undefined && PDADecComment.value !== null ? PDADecComment.value : '');
+
+        data.append('mailactionType', "pdaDecision");
+        data.append('sendmailUserAction', "Submit The PDA Decision ");
     }
-    else if (userAction.value === 'PDA-DECISION-EDIT' && IssueStatus.value === 'PDA-DECISION' && buttonText.value == 'Update'){
+    else if (userAction.value === 'PDA-DECISION' && IssueStatus.value === 'PDA-DECISION' && buttonText.value == 'Update'){
         url= 'ism/pdaDecisionUpdate';
         
         data.append('IssueStatus', 'PDA-DECISION');
         data.append('PDAImmediteAct', selectedImmediteActCatPDA.value !== undefined ? (selectedImmediteActCatPDA.value?.id?.toString() || '') : null);
-        data.append('Comment', PDADecComment.value !== undefined ? PDADecComment.value : null);
+        data.append('Comment', PDADecComment.value !== undefined && PDADecComment.value !== null ? PDADecComment.value : '');
+
+        data.append('mailactionType', "pdaDecisionUpdate");
+        data.append('sendmailUserAction', "PDA Decision Update");
     }
-    else if (userAction.value === 'PDA-APPROVER' && IssueStatus.value === 'PDA-DECISION' && buttonText.value == 'Approve'){
+    else if (userAction.value === 'PDA-APPROVAL' && IssueStatus.value === 'PDA-DECISION' && buttonText.value == 'Approve'){
         url= 'ism/pdaApproval';
         
         data.append('IssueStatus', 'ISSUED');
+        data.append('mailactionType', "pdaDecisionUpdate");
+        data.append('sendmailUserAction', "PDA Decision Approved");
     }
-    else if (userAction.value === 'RECEIVER-ACT' && IssueStatus.value === 'ISSUED' && buttonText.value == 'Approve'){
-        url= 'ism/ReceiverAction';
-        if(isreject.value == true){
-            data.append('IssueStatus', 'ISSUED-REJECTED (WA)');
+    else if (userAction.value === 'RECEIVER-ACT' && (IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED'|| IssueStatus.value === 'ISSUED-REJECTED (WA)') 
+    && (buttonText.value == 'Submit' || buttonText.value == 'Update' || buttonText.value == 'Cancel Reject & Submit')){
+        if(buttonText.value == 'Submit' && IssueStatus.value === 'ISSUED'){
+            url= 'ism/ReceiverAction';
+            data.append('sendmailUserAction', "Supllier Submited");
+            data.append('mailactionType', "ReceiverAction");
+        } else if(buttonText.value == 'Update' && IssueStatus.value === 'ACTION-ISSUED'){
+            url= 'ism/ReceiverActionUpdate';
+            data.append('sendmailUserAction', "Supllier Action Update");
+            data.append('mailactionType', "ReceiverActionUpdate");
+        }else if(buttonText.value == 'Cancel Reject & Submit' && IssueStatus.value === 'ISSUED-REJECTED (WA)'){
+            url= 'ism/ReceiverAction';
+            data.append('sendmailUserAction', "Supllier Action Update");
+            data.append('mailactionType', "ReceiverAction");
         }
-        else{
-            data.append('IssueStatus', 'ACTION-ISSUED');
+        data.append('IssueStatus', 'ACTION-ISSUED');
+        data.append('ImmActRecDetail', ImmActRecDetail.value !== undefined ? ImmActRecDetail.value : null);
+        data.append('CostPC', CostPC.value !== undefined ? (CostPC.value?.toString() || '') :null );
+        data.append('Curency', CurencySelected.value !== undefined ? (CurencySelected.value?.id?.toString() || '') : null);
+        data.append('ActionResult', ActionResult.value !== undefined ? (ActionResult.value?.toString() || '') :null );
+        data.append('rootcause', SelectedRootCause.value !== undefined ? (SelectedRootCause.value?.id?.toString() || '') : null);
+        data.append('RootCauseDetail', RootCauseDet.value !== undefined ? RootCauseDet.value : null);
+        data.append('procecessGrpCode', ProcessGroupSelected.value !== undefined ? (ProcessGroupSelected.value?.id?.toString() || '') : null);
+        data.append('correctiveAct', CorrectiveAct.value !== undefined ? CorrectiveAct.value : null);
+        const formattedDate = EffectiveDate.value.toISOString();
+        data.append('EffectiveDate', formattedDate);
+        data.append('Comment', ActionComment.value !== undefined && ActionComment.value !== null ? ActionComment.value : '');
+        ReceveiverImmediteActimages.value.forEach(image => {
+            data.append('immediteActReceiverImgFiles', image.file);
+        });
+        ReceiverFileImmedieteAct.value.forEach(files => {
+            data.append('immediteActReceiverFiles', files.file);
+        });
 
-            data.append('ImmActRecDetail', ImmActRecDetail.value !== undefined ? ImmActRecDetail.value : null);
-            data.append('CostPC', CostPC.value !== undefined ? CostPC.value : null);
-            data.append('Curency', CurencySelected.value !== undefined ? CurencySelected.value : null);
-            data.append('ActionResult', ActionResult.value !== undefined ? ActionResult.value : null);
-            data.append('rootcause', SelectedRootCause.value !== undefined ? (SelectedRootCause.value?.id?.toString() || '') : null);
-            data.append('RootCauseDetail', RootCauseDet.value !== undefined ? RootCauseDet.value : null);
-            data.append('procecessGrpCode', ProcessGroupSelected.value !== undefined ? (ProcessGroupSelected.value?.id?.toString() || '') : null);
-            data.append('correctiveAct', CorrectiveAct.value !== undefined ? CorrectiveAct.value : null);
-            const formattedDate = EffectiveDate.value.toISOString();
-            data.append('EffectiveDate', formattedDate);
-            data.append('Comment', ActionComment.value !== undefined ? ActionComment.value : null);
+        ReceveiverRootCauseimages.value.forEach(image => {
+            data.append('rootCauseReceiverImgFiles', image.file);
+        });
+        ReceiverFileRootCause.value.forEach(files => {
+            data.append('rootCauseReceiverFiles', files.file);
+        });
 
-            ReceveiverImmediteActimages.value.forEach(image => {
-                data.append('immediteActReceiverImgFiles', image.file);
-            });
-            ReceiverFileImmedieteAct.value.forEach(files => {
-                data.append('immediteActReceiverFiles', files.file);
-            });
+        ReceveiverCorrectiveActimages.value.forEach(image => {
+            data.append('correctiveActReceiverImgFiles', image.file);
+        });
+        ReceiverFileCorrectiveAct.value.forEach(files => {
+            data.append('correctiveActReceiverFiles', files.file);
+        });
 
-            ReceveiverRootCauseimages.value.forEach(image => {
-                data.append('rootCauseReceiverImgFiles', image.file);
-            });
-            ReceiverFileRootCause.value.forEach(files => {
-                data.append('rootCauseReceiverFiles', files.file);
-            });
+       
+    }
+    else if (userAction.value === 'RECEIVER-APPROVAL' && IssueStatus.value === 'ACTION-ISSUED' && buttonText.value == 'Approve'){
+        url= 'ism/ReceiverApproval';
+        
+        data.append('IssueStatus', 'ANALYZE');
+        data.append('sendmailUserAction', "Supllier Action Approved");
+        data.append('mailactionType', "ReceiverApproval");
+    }
+    else if (userAction.value === 'RECEIVER-APPROVAL' && IssueStatus.value === 'ISSUED-REJECTED (WA)' && buttonText.value == 'Approve To Reject'){
+        url= 'ism/ReceiverApprovalToReject';
+        
+        data.append('IssueStatus', 'ISSUED-REJECTED');
+        data.append('sendmailUserAction', "Supllier Approve To Rejec");
+        data.append('mailactionType', "ReceiverApprovalToReject");
+    }
+    else if (userAction.value === 'PDA-REVIEW' && IssueStatus.value === 'ANALYZE' && buttonText.value == 'Submit & Approve'){
+        url= 'ism/PDAReviewerAprove';
+        data.append('IssueStatus', 'REVIEW');
+        
+        const dateStr = ReviewDate.value;
+        const [day, month, year] = dateStr.split('-').map(Number);
+        const date = new Date(year, month - 1, day);
+        date.setHours(23, 59, 59, 999);
+        
+        data.append('ReviewDate', date.toISOString());
+        data.append('Comment', PDAReviewComment.value !== undefined && PDAReviewComment.value !== null ? PDAReviewComment.value : '');
 
-            ReceveiverCorrectiveActimages.value.forEach(image => {
-                data.append('correctiveActReceiverImgFiles', image.file);
-            });
-            ReceiverFileCorrectiveAct.value.forEach(files => {
-                data.append('correctiveActReceiverFiles', files.file);
-            });
+        data.append('sendmailUserAction', "PDA Review & Approved");
+        data.append('mailactionType', "PDAReviewerAprove");
+    }
+    else if (userAction.value === 'REVIEWER-ACTION' && IssueStatus.value === 'REVIEW' && buttonText.value == 'Submit & Approve'){
+        url= 'ism/ReviewerSubmit';
+        data.append('IssueStatus', 'COMPLETE');
+        
+        data.append('Comment', ReviewComment.value !== undefined && ReviewComment.value !== null ? ReviewComment.value : '');
+        data.append('ReviewMethod', ReviewMethod.value !== undefined && ReviewMethod.value !== null ? ReviewMethod.value : '');
+        Reviewerimages.value.forEach(image => {
+            data.append('reviewerImgFiles', image.file);
+        });
+
+        ReviewerFiles.value.forEach(files => {
+            data.append('reviewerFiles', files.file);
+        });
+
+        data.append('sendmailUserAction', "Issue Approve To Complete");
+        data.append('mailactionType', "ReviewerSubmit");
+    }
+
+    if(url != ''){
+        var result = await store.dispatch(url, data);
+        if(result){
+            if(result.success ==true){
+                
+                let urlsendemail= 'ism/sendemail';
+                var sendmailresult = await store.dispatch(urlsendemail, data);
+                if(sendmailresult){
+                    if(sendmailresult.success ==true){
+                        if(!sendmailresult.message){
+                            toast.success("Mail notif Sended");
+                        }
+                        else{
+                            toast.warning(sendmailresult.message);
+                        }
+                    }
+                    else{
+                        toast.warning(sendmailresult.message);
+                    }
+                }
+
+                Swal.fire({
+                    title: 'Success!',
+                    text: result.message,
+                    icon: 'success',
+                    confirmButtonText: 'OK',
+                    allowOutsideClick: false 
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        navigateHome();
+                    }
+                });
+            }
         }
     }
+}
+
+const SubmitRejectOrVoid = async () => {
+    const data = new FormData();
+    let url = '';
+    data.append('FormType', FormType.value?.id);
     data.append('FormNumber', FormNumber.value !== undefined ? FormNumber.value : null);
     data.append('UserId', store.getters['auth/getUserId']);
     data.append('UserName', store.getters['auth/getUserName']);
     data.append('UserPlant', store.getters['auth/getUserPlant']);
+    const formattedDetectionDate = DetectionDate.value.toISOString();
+    data.append('IssueStatus', 'SUBMITED');
+    data.append('DetectionDate', formattedDetectionDate);
+    data.append('Product', selectedProduct.value?.id);
+    data.append('Model', selectedModel.value?.id);
+    data.append('MaterialType', selectedMatType.value?.id);
+    data.append('MaterialCode', selectedMatCode.value?.id);
+    data.append('MaterialDesc', selectedMatCode.value?.desc);
+    data.append('SamplingCheck', SamplingCheck.value !== undefined ? (SamplingCheck.value?.toString() || '') : null);
+    data.append('Dept', selectedSuppOrDept.value?.id);
+    data.append('VendorCode', selectedVendor.value !== undefined ? (selectedVendor.value?.id?.toString() || '') : null);
+    data.append('VendorDesc', selectedVendor.value !== undefined ? (selectedVendor.value?.vendDesc?.toString() || '') : null);
+    data.append('TttlQty', TotQty.value !== undefined ? (TotQty.value?.toString() || '') :null );
+    data.append('TttlQtyUOM', selectedTtlQtyUOM.value !== undefined ? selectedTtlQtyUOM.value?.id :null);
+    data.append('AffectedCavity', AffectedCavity.value !== undefined ? (AffectedCavity.value?.toString() || '') : null);
+    data.append('IssueType', selectedNCStatus.value);
+    data.append('NCCode', selectedNCCategory.value?.ncCode);
+    data.append('NCCategory', selectedNCCategory.value?.ncCategory);
+    data.append('NCReason', selectedNCCategory.value?.ncReason);
+    data.append('NCDescription', NCDescription.value !== undefined && NCDescription.value !== null ? NCDescription.value : '');
+    
+    if((IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ISSUED-REJECTED (WA)') && userAction.value =="RECEIVER-ACT" && RejectOrVoid.value == "REJECT"){
+        url = 'ism/ReceiverActionReject';
+        data.append('IssueStatus', 'ISSUED-REJECTED (WA)');
+        data.append('mailactionType', "ReceiverIssueReject");
+        data.append('sendmailUserAction', "Reject (Supplier)");
+    }
+    else if( IssueStatus.value === 'ANALYZE' && userAction.value =="PDA-REVIEW" && RejectOrVoid.value == "REJECT"){
+        url = 'ism/PDAReviewerReject';
+        data.append('IssueStatus', 'REJECT');
 
-    var result = await store.dispatch(url, data);
-    if(result){
-        if(result.success ==true){
-            toast.success(result.message);
-        }
-        else{
-            toast.error(result.message);
-        }
+        data.append('mailactionType', "PDAReviewerReject");
+        data.append('sendmailUserAction', "Reject (PDA Review)");
+    } 
+    else if( IssueStatus.value === 'ANALYZE' && userAction.value =="PDA-REVIEW" && RejectOrVoid.value == "VOID"){
+        url = 'ism/PDAReviewerVoid';
+        data.append('IssueStatus', 'VOID');
+
+        data.append('mailactionType', "PDAReviewerVoid");
+        data.append('sendmailUserAction', "VOID (PDA Review)");
+    } 
+    else if( IssueStatus.value === 'REVIEW' && userAction.value =="REVIEWER-ACTION" && RejectOrVoid.value == "REJECT"){
+        url = 'ism/ReviewerReject';
+        data.append('IssueStatus', 'NOT EFFECTIVE');
+
+        data.append('mailactionType', "ReviewerReject");
+        data.append('sendmailUserAction', "REJECT (Issue Reviewer)");
+    } 
+    if( selectedRejectReason.value?.id !== "OTHERS"){
+        data.append('rejectReason', selectedRejectReason.value !== undefined ? selectedRejectReason.value?.id : null);
     }
     else{
-        toast.error('API Not Found');
+        data.append('rejectReason', RejectRemark.value !== undefined ? RejectRemark.value : null);
     }
-}
+    
+    
+    if(url !== ''){
+        const result = await store.dispatch(url, data);
+        if (result && result.success) {
+            modalReject.value.hide();
+
+            let urlsendemail= 'ism/sendemail';
+            var sendmailresult = await store.dispatch(urlsendemail, data);
+            if(sendmailresult){
+                if(sendmailresult.success ==true){
+                    if(!sendmailresult.message){
+                        toast.success("Mail notif Sended");
+                    }
+                    else{
+                        toast.warning(sendmailresult.message);
+                    }
+                }
+                else{
+                    toast.warning(sendmailresult.message);
+                }
+            }
+
+            Swal.fire({
+                title: 'Success!',
+                text: result.message,
+                icon: 'success',
+                confirmButtonText: 'OK',
+                allowOutsideClick: false 
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    navigateHome();
+                }
+            });
+        } else {
+            toast.error('An error occurred while rejecting the item.', { closeOnClick: false });
+        }
+    }
+};
+
+const openModalreject = async (btnsource) => {
+    Rejectoptions.value = [];
+    if(btnsource == 'Reject'){
+        const resonforReject= await getReason('REJECTION');
+        if(resonforReject){
+            Rejectoptions.value = resonforReject.map((item, index) => ({
+                id: item, 
+                text: item
+            }));
+            Rejectoptions.value.push({ id: 'OTHERS', text: 'OTHERS' });
+        }
+        RejectOrVoid.value = "REJECT";
+    }
+    else{
+        const resonforReject= await getReason('VOID');
+        if(resonforReject){
+            Rejectoptions.value = resonforReject.map((item, index) => ({
+                id: item, 
+                text: item
+            }));
+            Rejectoptions.value.push({ id: 'OTHERS', text: 'OTHERS' });
+        }
+        RejectOrVoid.value = "VOID";
+    }
+    modalReject.value.show();
+};
 
 const GetData = async () => {
     var colmn = [{
@@ -2236,6 +2959,8 @@ const GetData = async () => {
         Plant: store.getters['auth/getUserPlant'],
         columns: colmn,
         order: order,
+        deptAuthList: DeptAuth.value,
+        productAuthList: productAuthorize.value,
     };
     var result = await store.dispatch('ism/GetDataReport', payload);
     if(result){
@@ -2244,9 +2969,19 @@ const GetData = async () => {
             result = result.content;
             if(result.maindata.length > 0){
                 IssueFeedbackdata.value =result.maindata[0]; 
-                console.log(result.maindata)
+
+                const formTypeId = result.maindata[0].formType;
+                const FTOption = FormTypeoptions.value.find(option => option.id === formTypeId);
+                if (!FTOption) {
+                    const newopt = { id: formTypeId, text: `${formTypeId}` };
+                    FormTypeoptions.value.push(newopt);
+                    FormType.value = newopt;
+                } else {
+                    FormType.value = FTOption;
+                }
+
                 FormNumber.value = result.maindata[0].formNo;
-                DetectionDate.value = result.maindata[0].detectionDate;
+                DetectionDate.value = new Date(result.maindata[0].detectionDate);
                 
                 const productId = result.maindata[0].product;
                 const product = Productoptions.value.find(option => option.id === productId);
@@ -2348,9 +3083,9 @@ const GetData = async () => {
                 IssueOn.value = moment(result.maindata[0].issueDate).format('DD-MM-YYYY HH:mm:ss');
                 IssueerComment.value = result.maindata[0].issueByComment;
 
-                AcknowledgeComment.value = result.maindata[0].issueAcknowledgeByComment;
+                AcknowledgeComment.value = result.maindata[0].acknowledgeByComment;
 
-                if (((userAction.value === 'PDA-DECISION' && IssueStatus.value === 'OPEN') || (userAction.value === 'PDA-DECISION-EDIT' && IssueStatus.value === 'PDA-DECISION') ) 
+                if (((userAction.value === 'PDA-DECISION' && IssueStatus.value === 'OPEN') || (userAction.value === 'PDA-DECISION' && IssueStatus.value === 'PDA-DECISION') ) 
                     && isUserStatusAuth.value){
                     await getImmidateActionList();
                 }
@@ -2370,7 +3105,22 @@ const GetData = async () => {
                 }
                 PDADecComment.value = result.maindata[0].pdaActionComment;
                 
-                const RecRootCausetid = result.maindata[0].issueReceiveActionRootCause;
+                ImmActRecDetail.value = result.maindata[0].immActRecDetail;
+                CostPC.value = result.maindata[0].costPC;
+                const curencyid = result.maindata[0].curency;
+                const currencyDescription = result.maindata[0].currencyDescription
+                const curencyOpt = CurrencyOptions.value.find(option => option.id === curencyid);
+                if(curencyid){
+                    if (!curencyOpt) {
+                        const newOpt = { id: curencyid, text: `${curencyid}`,Desc: `${currencyDescription}`};
+                        CurrencyOptions.value.push(newOpt);
+                        CurencySelected.value = newOpt;
+                    } else {
+                        CurencySelected.value = curencyOpt;
+                    }
+                }
+                ActionResult.value = result.maindata[0].actionResult;
+                const RecRootCausetid = result.maindata[0].receiveActionRootCause;
                 const RecRootCauseOpt = RootCauseoptions.value.find(option => option.id === RecRootCausetid);
                 if(RecRootCausetid){
                     if (!RecRootCauseOpt) {
@@ -2381,9 +3131,31 @@ const GetData = async () => {
                         SelectedRootCause.value = RecRootCauseOpt;
                     }
                 }
+                RootCauseDet.value = result.maindata[0].rootCauseDetail;
+                const procGrpid = result.maindata[0].procecessGrpCode;
+                const procGrpdesc = result.maindata[0].procecessGrpDesc;
+                const procGrpOpt = ProcessGrpOptions.value.find(option => option.id === procGrpid);
+                if(procGrpid){
+                    if (!procGrpOpt) {
+                        const newOpt = { id: procGrpid, text: `${procGrpid + ' - ' + procGrpdesc}`,desc:`${procGrpdesc}` };
+                        ProcessGrpOptions.value.push(newOpt);
+                        ProcessGroupSelected.value = newOpt;
+                    } else {
+                        ProcessGroupSelected.value = procGrpOpt;
+                    }
+                }
+                CorrectiveAct.value = result.maindata[0].receiveCorrectiveAct;
+                if (result.maindata[0].effectivedate) {
+                    EffectiveDate.value = new Date(result.maindata[0].effectivedate);
+                }
+                
+                ActionComment.value = result.maindata[0].receiveActionComment;
+                RejectReasonResult.value = result.maindata[0].ReceiveActionRejectReason;
 
-                EffectiveDate.value = result.maindata[0].effectivedate === "0001-01-01T00:00:00" ? null: moment(result.maindata[0].effectivedate).format('DD-MM-YYYY HH:mm:ss');
-                ActionComment.value = result.maindata[0].issueReceiveActionComment;
+                PDAReviewComment.value = result.maindata[0].pdaReviewComment;
+
+                ReviewComment.value = result.maindata[0].reviewComment;
+                ReviewMethod.value = result.maindata[0].reviewMethod;
             }
             else{
                 toast.error("Data Not Found");
@@ -2445,11 +3217,21 @@ onBeforeMount(async () => {
 
 onMounted(async () => {
     document.addEventListener('keydown', handleKeydown);
+    
     const usrSttsAuth= await getUserStatusAuthorize();
     if(usrSttsAuth){
+        if (usrSttsAuth.includes('ACTION-ISSUED')) {
+            usrSttsAuth.push('ISSUED-REJECTED (WA)');
+        }
         UserStatusAuth.value = usrSttsAuth;
     }
+
+    if(IssueStatus.value === 'NEW'){
+        await getFormType();
+    }
     await fetchData();
+
+    modalReject.value = new Modal(document.getElementById('rejectModal'));
 });
 
 
@@ -2467,13 +3249,14 @@ watch(
 
             if(newMatCode){
                 if (newMatCode !== oldMatCode) {
-                    MatCodeDesc.value = newMatCode?.desc;
                     if (newMatCode?.product !== (selectedProduct.value?.id)) {
                         selectedProduct.value = Productoptions.value.find(p => p.id === newMatCode?.product) || '';
                         await getModel();
                         selectedModel.value = Modeloptions.value.find(p => p.id === newMatCode?.matgrp) || '';
                         selectedMatType.value = MatTypeoptions.value.find(p => p.id === newMatCode?.materialType) || '';
+                        
                     }
+                    MatCodeDesc.value = newMatCode?.desc;
                 }
             }
             else{
@@ -2531,6 +3314,9 @@ const fetchData = async () => {
 
     if ((issueData.value.FormNumber || '') !== '') {
         FormNumber.value = issueData.value.FormNumber || '';
+
+        await getProduct();
+        await GetSystemDeptVsUser();
         await GetData();
     }
     else{

@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import Home from '../views/Home.vue';
 import issueSubmission from '../views/pages/issueSubmission.vue';
+import issueFeedBackRpt from '../views/pages/issueFeedBackRpt.vue';
 import rootCauseCategory from '../views/pages/rootCauseCategory';
 import store from '../store';
 import NotFound from '../views/pages/error/notfound';
@@ -21,6 +22,14 @@ const routes = [
     {
         path: '/pages/issueSubmission', name: 'issueSubmission',
         component: issueSubmission,
+        meta: {
+            requiresAuth: true
+        }
+    },
+    //Report issue feedback
+    {
+        path: '/pages/issueFeedBackRpt', name: 'issueFeedBackRpt',
+        component: issueFeedBackRpt,
         meta: {
             requiresAuth: true
         }

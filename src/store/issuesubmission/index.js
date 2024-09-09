@@ -38,6 +38,25 @@ export default {
                 globals.$store.commit('triggerLoading', false)
             }
         },
+        async getReason(_, payload) {
+            try {
+                globals.$store.commit('triggerLoading', true);
+                let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/MasterData/getReason?plant=${payload.plant}&reasontype=${payload.reasontype}`;
+    
+                const response = await globals.$axios.get(url);
+                if (!response.data.success) {
+                    toast.error(response.data.message)
+                    return;
+                }
+                return response.data.content;
+            }
+            catch (e) {
+                toast.error(e.message)
+            }
+            finally {
+                globals.$store.commit('triggerLoading', false)
+            }
+        },
         async GetProduct(_, payload) {
             try {
                 globals.$store.commit('triggerLoading', true);
@@ -339,16 +358,40 @@ export default {
             }
         },
         async ProcessSubmit(_, payload) {
-            globals.$store.commit('triggerLoading', true);
-            var url = globals.$store.getters['config/getTransactionApiUrl'] + '/api/IssueSubmission/ProcessSubmit'
-            const response = await globals.$axios.post(url, payload, {
-              headers: {
-                'Content-Type': 'multipart/form-data'
-              }
-            });
-            globals.$store.commit('triggerLoading', false)
-            return response.data;
-            
+            try {
+                globals.$store.commit('triggerLoading', true);
+                var url = globals.$store.getters['config/getTransactionApiUrl'] + '/api/IssueSubmission/ProcessSubmit'
+                const response = await globals.$axios.post(url, payload, {
+                headers: {
+                    'Content-Type': 'multipart/form-data'
+                }
+                });
+                return response.data;
+            }
+            catch (e) {
+                toast.error(e.message)
+            }
+            finally {
+                globals.$store.commit('triggerLoading', false)
+            }
+        },
+        async sendemail(_, payload) {
+            try {
+                globals.$store.commit('triggerLoading', true);
+                var url = globals.$store.getters['config/getTransactionApiUrl'] + '/api/SendMailSetting/sendemail'
+                const response = await globals.$axios.post(url, payload, {
+                headers: {
+                    'Content-Type': 'multipart/form-data'
+                }
+                });
+                return response.data;
+            }
+            catch (e) {
+                toast.error(e.message)
+            }
+            finally {
+                globals.$store.commit('triggerLoading', false)
+            }
         },
         async issuerUpdate(_, payload) {
         globals.$store.commit('triggerLoading', true);
@@ -407,6 +450,186 @@ export default {
             });
             globals.$store.commit('triggerLoading', false)
             return response.data;
+        },
+        async ReceiverAction(_, payload) {
+            try {
+                globals.$store.commit('triggerLoading', true);
+                var url = globals.$store.getters['config/getTransactionApiUrl'] + '/api/IssueSubmission/ReceiverAction'
+                const response = await globals.$axios.post(url, payload, {
+                headers: {
+                    'Content-Type': 'multipart/form-data'
+                }
+                });
+                return response.data;
+            }
+            catch (e) {
+                toast.error(e.message)
+            }
+            finally {
+                globals.$store.commit('triggerLoading', false)
+            }
+        },
+        async ReceiverActionUpdate(_, payload) {
+            try {
+                globals.$store.commit('triggerLoading', true);
+                var url = globals.$store.getters['config/getTransactionApiUrl'] + '/api/IssueSubmission/ReceiverActionUpdate'
+                const response = await globals.$axios.post(url, payload, {
+                headers: {
+                    'Content-Type': 'multipart/form-data'
+                }
+                });
+                return response.data;
+            }
+            catch (e) {
+                toast.error(e.message)
+            }
+            finally {
+                globals.$store.commit('triggerLoading', false)
+            }
+        },
+        async ReceiverActionReject(_, payload) {
+            try {
+                globals.$store.commit('triggerLoading', true);
+                var url = globals.$store.getters['config/getTransactionApiUrl'] + '/api/IssueSubmission/ReceiverIssueReject'
+                const response = await globals.$axios.post(url, payload, {
+                headers: {
+                    'Content-Type': 'multipart/form-data'
+                }
+                });
+                return response.data;
+            }
+            catch (e) {
+                toast.error(e.message)
+            }
+            finally {
+                globals.$store.commit('triggerLoading', false)
+            }
+        },
+        async ReceiverApproval(_, payload) {
+            try {
+                globals.$store.commit('triggerLoading', true);
+                var url = globals.$store.getters['config/getTransactionApiUrl'] + '/api/IssueSubmission/ReceiverApproval'
+                const response = await globals.$axios.post(url, payload, {
+                headers: {
+                    'Content-Type': 'multipart/form-data'
+                }
+                });
+                return response.data;
+            }
+            catch (e) {
+                toast.error(e.message)
+            }
+            finally {
+                globals.$store.commit('triggerLoading', false)
+            }
+        },
+        async ReceiverApprovalToReject(_, payload) {
+            try {
+                globals.$store.commit('triggerLoading', true);
+                var url = globals.$store.getters['config/getTransactionApiUrl'] + '/api/IssueSubmission/ReceiverApprovalToReject'
+                const response = await globals.$axios.post(url, payload, {
+                headers: {
+                    'Content-Type': 'multipart/form-data'
+                }
+                });
+                return response.data;
+            }
+            catch (e) {
+                toast.error(e.message)
+            }
+            finally {
+                globals.$store.commit('triggerLoading', false)
+            }
+        },
+        async PDAReviewerVoid(_, payload) {
+            try {
+                globals.$store.commit('triggerLoading', true);
+                var url = globals.$store.getters['config/getTransactionApiUrl'] + '/api/IssueSubmission/PDAReviewerVoid'
+                const response = await globals.$axios.post(url, payload, {
+                headers: {
+                    'Content-Type': 'multipart/form-data'
+                }
+                });
+                return response.data;
+            }
+            catch (e) {
+                toast.error(e.message)
+            }
+            finally {
+                globals.$store.commit('triggerLoading', false)
+            }
+        },
+        async PDAReviewerReject(_, payload) {
+            try {
+                globals.$store.commit('triggerLoading', true);
+                var url = globals.$store.getters['config/getTransactionApiUrl'] + '/api/IssueSubmission/PDAReviewerReject'
+                const response = await globals.$axios.post(url, payload, {
+                headers: {
+                    'Content-Type': 'multipart/form-data'
+                }
+                });
+                return response.data;
+            }
+            catch (e) {
+                toast.error(e.message)
+            }
+            finally {
+                globals.$store.commit('triggerLoading', false)
+            }
+        },
+        async PDAReviewerAprove(_, payload) {
+            try {
+                globals.$store.commit('triggerLoading', true);
+                var url = globals.$store.getters['config/getTransactionApiUrl'] + '/api/IssueSubmission/PDAReviewerAprove'
+                const response = await globals.$axios.post(url, payload, {
+                headers: {
+                    'Content-Type': 'multipart/form-data'
+                }
+                });
+                return response.data;
+            }
+            catch (e) {
+                toast.error(e.message)
+            }
+            finally {
+                globals.$store.commit('triggerLoading', false)
+            }
+        },
+        async ReviewerSubmit(_, payload) {
+            try {
+                globals.$store.commit('triggerLoading', true);
+                var url = globals.$store.getters['config/getTransactionApiUrl'] + '/api/IssueSubmission/ReviewerSubmit'
+                const response = await globals.$axios.post(url, payload, {
+                headers: {
+                    'Content-Type': 'multipart/form-data'
+                }
+                });
+                return response.data;
+            }
+            catch (e) {
+                toast.error(e.message)
+            }
+            finally {
+                globals.$store.commit('triggerLoading', false)
+            }
+        },
+        async ReviewerReject(_, payload) {
+            try {
+                globals.$store.commit('triggerLoading', true);
+                var url = globals.$store.getters['config/getTransactionApiUrl'] + '/api/IssueSubmission/ReviewerReject'
+                const response = await globals.$axios.post(url, payload, {
+                headers: {
+                    'Content-Type': 'multipart/form-data'
+                }
+                });
+                return response.data;
+            }
+            catch (e) {
+                toast.error(e.message)
+            }
+            finally {
+                globals.$store.commit('triggerLoading', false)
+            }
         },
         async GetDataReport(_, payload) {
         var url = globals.$store.getters['config/getTransactionApiUrl'] + '/api/IssueFeedbackReport/GetDataReport'

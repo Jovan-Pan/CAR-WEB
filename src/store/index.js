@@ -6,6 +6,7 @@ import commonModule from './common/index'
 import configModule from './config/index'
 
 import IssueSubmissionModule from './issuesubmission/index'
+import issueFeedBackRptModule from './issueFeedBackRpt/index'
 
 import createPersistedState from "vuex-persistedstate";
 import packageInfo from "../../package.json";
@@ -16,6 +17,7 @@ export default new createStore({
         common: commonModule,
         config: configModule,
         ism:IssueSubmissionModule,
+        ifbr:issueFeedBackRptModule,
     },
     state: {
         packageVersion: packageInfo.version,
@@ -35,7 +37,10 @@ export default new createStore({
         issueData: {
             FormNumber: null,
             userAction: null,
-          }
+        },
+        ParamDashboardToReport: {
+            paramStatus: null,
+        },
     },
     mutations: {
         setLayout(state, payload) {
@@ -99,7 +104,10 @@ export default new createStore({
         },
         setIssueData(state, data) {
             state.issueData = data;
-          }
+        },
+        setParamDashboardToReport(state, data) {
+            state.paramStatus = data;
+        }
     },
     getters: {
         appVersion: (state) => {
@@ -114,7 +122,8 @@ export default new createStore({
         isDarkMode(state){
             return state.is_dark_mode
         },
-        issueData: (state) => state.issueData
+        issueData: (state) => state.issueData,
+        paramStatus: (state) => state.paramStatus
     },
     actions: {
         logout({dispatch}){
@@ -122,6 +131,9 @@ export default new createStore({
         },
         updateIssueData({ commit }, data) {
             commit('setIssueData', data);
+        },
+        sendParamDashboardToReport({ commit }, data) {
+            commit('setParamDashboardToReport', data);
         }
     },
     plugins: [
