@@ -37,5 +37,137 @@ export default {
                 globals.$store.commit('triggerLoading', false)
             }
         },
+        async GetSendMailSetting(_, payload) {
+            try {
+                globals.$store.commit('triggerLoading', true);
+                let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/SendMailSetting/GetSendMailSetting`;
+    
+                const response = await globals.$axios.post(url,payload, {
+                    headers: {
+                      'Content-Type': 'multipart/form-data'
+                    }
+                  });
+                if (!response.data.success) {
+                    toast.error(response.data.message)
+                    return;
+                }
+                // else if(response.data.content == null || response.data.content.length == 0){
+                //     toast.warning(`Data Not Found in Root Cause Category `);
+                // }
+                return response.data.content;
+            }
+            catch (e) {
+                if (e.response) {
+                    if (e.response.status === 404) {
+                        toast.warning(`Data Not Found in Send Email Setting`);
+                        return false;
+                    }
+                }
+    
+                toast.error(e.message)
+            }
+            finally {
+                globals.$store.commit('triggerLoading', false)
+            }
+        },
+        async InsertNewSendMailSetting(_, payload) {
+            try {
+                globals.$store.commit('triggerLoading', true);
+                let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/SendMailSetting/InsertNewSendMailSetting`;
+    
+                const response = await globals.$axios.post(url,payload, {
+                    headers: {
+                      'Content-Type': 'multipart/form-data'
+                    }
+                  });
+                if (!response.data.success) {
+                    toast.error(response.data.message)
+                    return;
+                }
+                else if(response.data.content == null || response.data.content.length == 0){
+                    toast.success(`Send Email Setting saved successfully`);
+                }
+                return response.data.content;
+            }
+            catch (e) {
+                if (e.response) {
+                    if (e.response.status === 404) {
+                        toast.warning(`Data Not Found in Send Email Setting`);
+                        return false;
+                    }
+                }
+    
+                toast.error(e.message)
+            }
+            finally {
+                globals.$store.commit('triggerLoading', false)
+            }
+        },
+        async UpdateSendMailSetting(_, payload) {
+            try {
+                globals.$store.commit('triggerLoading', true);
+                let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/SendMailSetting/UpdateSendMailSetting`;
+    
+                const response = await globals.$axios.post(url,payload, {
+                    headers: {
+                      'Content-Type': 'multipart/form-data'
+                    }
+                  });
+                if (!response.data.success) {
+                    toast.error(response.data.message)
+                    return;
+                }
+                else if(response.data.content == null || response.data.content.length == 0){
+                    toast.success(`Send Email Setting Updated successfully`);
+                }
+                return response.data.content;
+            }
+            catch (e) {
+                if (e.response) {
+                    if (e.response.status === 404) {
+                        toast.warning(`Data Not Found in Send Email Setting`);
+                        return false;
+                    }
+                }
+    
+                toast.error(e.message)
+            }
+            finally {
+                globals.$store.commit('triggerLoading', false)
+            }
+        },
+        async DataDelete(_, payload) {
+            try {
+                globals.$store.commit('triggerLoading', true);
+                let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/SendMailSetting/DataDelete`;
+    
+                const response = await globals.$axios.post(url,payload, {
+                    headers: {
+                      'Content-Type': 'multipart/form-data'
+                    }
+                  });
+                if (!response.data.success) {
+                    toast.error(response.data.message)
+                    return;
+                }
+                else if(response.data.content == null || response.data.content.length == 0){
+                    toast.success(`Send Email Setting Deleted successfully`);
+                }
+                return response.data.content;
+            }
+            catch (e) {
+                if (e.response) {
+                    if (e.response.status === 404) {
+                        toast.warning(`Data Not Found in Send Email Setting`);
+                        return false;
+                    }
+                }
+    
+                toast.error(e.message)
+            }
+            finally {
+                globals.$store.commit('triggerLoading', false)
+            }
+        },
     }
 }

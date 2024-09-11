@@ -116,6 +116,8 @@ window.$appSetting = appSetting;
 window.$appSetting.init();
 
 import PrimeVue from "primevue/config";
+import ConfirmationService from 'primevue/confirmationservice';
+import ConfirmDialog from 'primevue/confirmdialog';
 import "primeflex/primeflex.css";
 import 'primeicons/primeicons.css'
 
@@ -140,12 +142,14 @@ app.component('InputText', InputText);
 app.component('Dialog', Dialog);
 app.component('Tag', Tag);
 app.component('SpeedDial', SpeedDial);
+app.component('ConfirmDialog', ConfirmDialog);
 
 app.component(VueFeather.name, VueFeather);
 
 app.use(store)
     .use(router)
     .use(PrimeVue)
+    .use(ConfirmationService)
     .use(VueCookies)
     .use(i18n)
     .use(PerfectScrollbar)

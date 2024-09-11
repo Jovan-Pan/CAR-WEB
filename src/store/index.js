@@ -8,6 +8,7 @@ import configModule from './config/index'
 import IssueSubmissionModule from './issuesubmission/index'
 import issueFeedBackRptModule from './issueFeedBackRpt/index'
 import sendemailsettingModule from './sendemailsetting/index'
+import MasterDataModule from './MasterData/index'
 
 import createPersistedState from "vuex-persistedstate";
 import packageInfo from "../../package.json";
@@ -20,6 +21,7 @@ export default new createStore({
         ism:IssueSubmissionModule,
         ifbr:issueFeedBackRptModule,
         sms:sendemailsettingModule,
+        msd:MasterDataModule,
     },
     state: {
         packageVersion: packageInfo.version,

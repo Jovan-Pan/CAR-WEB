@@ -252,4 +252,133 @@ left: 10px; /* Distance from the left edge of the modal */
 .next-btn {
 right: 10px; /* Distance from the right edge of the modal */
 }
+/* Root Cause Category */
+
+.toolbar-custom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: nowrap; 
+    background-color: white;
+    border: none;
+    }
+
+    .tab-buttons{
+        background-color:#E9E9E9;
+    }
+
+    .small-input {
+        padding: 0.25rem; /* Adjust padding to make the input smaller */
+        font-size: 0.75rem; /* Smaller font size */
+        width: 100%;   
+        /* height: max-content; */
+    }
+    .small-input-DBsearch
+    {
+        padding: 0.25rem; /* Adjust padding to make the input smaller */
+        font-size: 0.75rem; /* Smaller font size */
+    }
+    .small-button {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.75rem;
+    }
+    .custom-checkbox {
+    transform: scale(1.5); /* Adjust the scale as needed */
+    width: 20px; /* Optional: Set a specific width */
+    height: 20px; /* Optional: Set a specific height */
+    }
+    .dialog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid #dee2e6; /* Optional: Add a bottom border */
+    }
+
+    .dialog-content {
+        padding: 1.5rem;
+        text-align: center;
+        font-size: 1.1rem;
+        color: #333;
+    }
+
+.dialog-footer {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.p-dialog-close {
+    font-size: 1.2rem;
+    color: #333; /* Optional: Color of the close icon */
+}
+.red-background {
+  background-color: red !important;
+  color: white !important; 
+}
+.small-dialog
+{
+    width: 30vw; 
+    border-radius: 8px;
+}
+.medium-dialog
+{
+    width: 70vw; 
+    border-radius: 8px;
+}
+.dialog-content-row {
+    display: flex;
+    gap: 1rem; /* Adds space between the two input fields */
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+.dialog-input
+{
+    padding: 0.25rem;
+    width: 100%;   
+}
+
+/* Root Cause Category Tab 2 */
+.edit-form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 15px;
+    background-color: #f9f9f9;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+}
+
+.edit-form label {
+    margin-bottom: 5px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    width: 100%; /* Adjust this based on how wide you want your input fields */
+}
+
+.field label {
+    margin-bottom: 5px;
+}
+#RootCauseName {
+    width: 25%;
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+.action-center .button-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px; /* Adds space between the buttons */
+}
+
 
