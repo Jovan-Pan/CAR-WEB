@@ -405,7 +405,7 @@
                                                                 <div v-for="(image, index) in Issuerimages" :key="index" class="thumbnail">
                                                                     <img :src="image.previewUrl" alt="Image preview" @click="openModalpicture(index, 'issuer')" />
                                                                     <div class="imgfilename">{{ image.fileName }}</div>
-                                                                    <span @click="removeImage('issuer', index)" style="background-color: white; padding: 0px 2px 0px 2px;">
+                                                                    <span v-if="isFlissuerFileInputEnb" @click="removeImage('issuer', index)" style="background-color: white; padding: 0px 2px 0px 2px;">
                                                                         <b><i class="btn-outline-danger bi bi-x-square-fill" style="color: darkred;"></i></b>
                                                                     </span>
                                                                 </div>
@@ -431,9 +431,9 @@
                                                             <div class="col-md-12">
                                                                 <div v-for="(myfile, index) in IssuerFileNC" :key="index">
                                                                     <i class="bi bi-file-earmark-fill">{{ myfile.fileName }}</i> &nbsp;
-                                                                    <i @click="previewFile(myfile)" class="bi bi-eye" style="color: darkblue" ></i>
-                                                                    <i class="bi bi-download" style="color: darkgreen"><a :href="myfile.downloadUrl" download :title="`Download ${myfile.fileName}`"></a></i>
-                                                                    <i @click="removeFile('issuer', index)" class="bi bi-trash" style="color: darkred"></i>
+                                                                    <i v-if="isPreviewableFile(myfile)" @click="previewFile(myfile)" class="bi bi-eye" style="color: darkblue" ></i>
+                                                                    <i @click="downloadFile(myfile)" class="bi bi-download" style="color: darkgreen"></i>
+                                                                    <i v-if="isFlIssuerNCFileEnb" @click="removeFile('issuer', index)" class="bi bi-trash" style="color: darkred"></i>
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -665,7 +665,7 @@
                                                                         <div v-for="(image, index) in ReceveiverImmediteActimages" :key="index" class="thumbnail">
                                                                             <img :src="image.previewUrl" alt="Image preview" @click="openModalpicture(index, 'receiverImmedieteAct')" />
                                                                             <div class="imgfilename">{{ image.fileName }}</div>
-                                                                            <span @click="removeImage('receiverImmedieteAct', index)" style="background-color: white; padding: 0px 2px 0px 2px;">
+                                                                            <span v-if="isFlrecieverImgImmediteActEnabled" @click="removeImage('receiverImmedieteAct', index)" style="background-color: white; padding: 0px 2px 0px 2px;">
                                                                                 <b><i class="btn-outline-danger bi bi-x-square-fill" style="color: darkred;"></i></b>
                                                                             </span>
                                                                         </div>
@@ -689,9 +689,9 @@
                                                                 <div class="col-md-12">
                                                                     <div v-for="(myfile, index) in ReceiverFileImmedieteAct" :key="index">
                                                                         <i class="bi bi-file-earmark-fill">{{ myfile.fileName }}</i> &nbsp;
-                                                                        <i @click="previewFile(myfile)" class="bi bi-eye" style="color: darkblue" ></i>
-                                                                        <i class="bi bi-download" style="color: darkgreen"><a :href="myfile.downloadUrl" download :title="`Download ${myfile.fileName}`"></a></i>
-                                                                        <i @click="removeFile('receiverImmedieteAct', index)" class="bi bi-trash" style="color: darkred"></i>
+                                                                        <i v-if="isPreviewableFile(myfile)" @click="previewFile(myfile)" class="bi bi-eye" style="color: darkblue" ></i>
+                                                                        <i @click="downloadFile(myfile)" class="bi bi-download" style="color: darkgreen"></i>
+                                                                        <i v-if="isFlrecieverFlImmediteActEnabled" @click="removeFile('receiverImmedieteAct', index)" class="bi bi-trash" style="color: darkred"></i>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -767,6 +767,7 @@
                                                         :disabled="!isddlProcessGrpEnb"
                                                         class="custom-multiselect"
                                                         @open="onUserInteraction"
+                                                        @update:modelValue="ddlProcessGrponChange"
                                                         >
                                                         <template #noResult>
                                                             Oops! No Matching Data Found.
@@ -800,7 +801,7 @@
                                                                         <div v-for="(image, index) in ReceveiverRootCauseimages" :key="index" class="thumbnail">
                                                                             <img :src="image.previewUrl" alt="Image preview" @click="openModalpicture(index, 'receiverRootCause')" />
                                                                             <div class="imgfilename">{{ image.fileName }}</div>
-                                                                            <span @click="removeImage('receiverRootCause', index)" style="background-color: white; padding: 0px 2px 0px 2px;">
+                                                                            <span v-if="isFlrecieverImgRootCauseEnabled" @click="removeImage('receiverRootCause', index)" style="background-color: white; padding: 0px 2px 0px 2px;">
                                                                                 <b><i class="btn-outline-danger bi bi-x-square-fill" style="color: darkred;"></i></b>
                                                                             </span>
                                                                         </div>
@@ -823,9 +824,9 @@
                                                                 <div class="col-md-12">
                                                                     <div v-for="(myfile, index) in ReceiverFileRootCause" :key="index">
                                                                         <i class="bi bi-file-earmark-fill">{{ myfile.fileName }}</i> &nbsp;
-                                                                        <i @click="previewFile(myfile)" class="bi bi-eye" style="color: darkblue" ></i>
-                                                                        <i class="bi bi-download" style="color: darkgreen"><a :href="myfile.downloadUrl" download :title="`Download ${myfile.fileName}`"></a></i>
-                                                                        <i @click="removeFile('receiverRootCause', index)" class="bi bi-trash" style="color: darkred"></i>
+                                                                        <i v-if="isPreviewableFile(myfile)" @click="previewFile(myfile)" class="bi bi-eye" style="color: darkblue" ></i>
+                                                                        <i @click="downloadFile(myfile)" class="bi bi-download" style="color: darkgreen"></i>
+                                                                        <i v-if="isFlrecieverFlRootCauseEnabled" @click="removeFile('receiverRootCause', index)" class="bi bi-trash" style="color: darkred"></i>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -882,7 +883,7 @@
                                                                         <div v-for="(image, index) in ReceveiverCorrectiveActimages" :key="index" class="thumbnail">
                                                                             <img :src="image.previewUrl" alt="Image preview" @click="openModalpicture(index, 'receiverCorrectiveAct')" />
                                                                             <div class="imgfilename">{{ image.fileName }}</div>
-                                                                            <span @click="removeImage('receiverCorrectiveAct', index)" style="background-color: white; padding: 0px 2px 0px 2px;">
+                                                                            <span v-if="isFlrecieverImgCorrectiveActEnabled" @click="removeImage('receiverCorrectiveAct', index)" style="background-color: white; padding: 0px 2px 0px 2px;">
                                                                                 <b><i class="btn-outline-danger bi bi-x-square-fill" style="color: darkred;"></i></b>
                                                                             </span>
                                                                         </div>
@@ -905,9 +906,9 @@
                                                                 <div class="col-md-12">
                                                                     <div v-for="(myfile, index) in  ReceiverFileCorrectiveAct" :key="index">
                                                                         <i class="bi bi-file-earmark-fill">{{ myfile.fileName }}</i> &nbsp;
-                                                                        <i @click="previewFile(myfile)" class="bi bi-eye" style="color: darkblue" ></i>
-                                                                        <i class="bi bi-download" style="color: darkgreen"><a :href="myfile.downloadUrl" download :title="`Download ${myfile.fileName}`"></a></i>
-                                                                        <i @click="removeFile('receiverCorrectiveAct', index)" class="bi bi-trash" style="color: darkred"></i>
+                                                                        <i v-if="isPreviewableFile(myfile)" @click="previewFile(myfile)" class="bi bi-eye" style="color: darkblue" ></i>
+                                                                        <i @click="downloadFile(myfile)" class="bi bi-download" style="color: darkgreen"></i>
+                                                                        <i v-if="isFlrecieverFlCorrectiveActEnabled" @click="removeFile('receiverCorrectiveAct', index)" class="bi bi-trash" style="color: darkred"></i>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -1130,7 +1131,7 @@
                                                                         <div v-for="(image, index) in Reviewerimages" :key="index" class="thumbnail">
                                                                             <img :src="image.previewUrl" alt="Image preview" @click="openModalpicture(index, 'Reviewer')" />
                                                                             <div class="imgfilename">{{ image.fileName }}</div>
-                                                                            <span @click="removeImage('Reviewer', index)" style="background-color: white; padding: 0px 2px 0px 2px;">
+                                                                            <span v-if="isFlImgReviewEnabled" @click="removeImage('Reviewer', index)" style="background-color: white; padding: 0px 2px 0px 2px;">
                                                                                 <b><i class="btn-outline-danger bi bi-x-square-fill" style="color: darkred;"></i></b>
                                                                             </span>
                                                                         </div>
@@ -1153,9 +1154,9 @@
                                                                 <div class="col-md-12">
                                                                     <div v-for="(myfile, index) in ReviewerFiles" :key="index">
                                                                         <i class="bi bi-file-earmark-fill">{{ myfile.fileName }}</i> &nbsp;
-                                                                        <i @click="previewFile(myfile)" class="bi bi-eye" style="color: darkblue" ></i>
-                                                                        <i class="bi bi-download" style="color: darkgreen"><a :href="myfile.downloadUrl" download :title="`Download ${myfile.fileName}`"></a></i>
-                                                                        <i @click="removeFile('Reviewer', index)" class="bi bi-trash" style="color: darkred"></i>
+                                                                        <i v-if="isPreviewableFile(myfile)" @click="previewFile(myfile)" class="bi bi-eye" style="color: darkblue" ></i>
+                                                                        <i @click="downloadFile(myfile)" class="bi bi-download" style="color: darkgreen"></i>
+                                                                        <i v-if="isFlReviewFileEnabled" @click="removeFile('Reviewer', index)" class="bi bi-trash" style="color: darkred"></i>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -1436,6 +1437,7 @@ const isRejectReasonResultVisible = computed(() => {
 });
 
 const SettDetectionDt = ref(0);
+const SetFormTypeStatusRange = ref(0);
 const DetectionDate = ref('');
 const minPastMonth = ref(new Date());
 const minPastMonthFormatted = computed(() => {
@@ -2201,7 +2203,6 @@ const removeImage = (type, index) => {
     if (imagesArray && imagesArray[index]) {
         URL.revokeObjectURL(imagesArray[index].previewUrl); // Free up memory
         imagesArray.splice(index, 1);
-
         // Update the file input
         const fileInput = document.getElementById(fileInputId);
         if (fileInput) {
@@ -2537,6 +2538,28 @@ const getProcessGrp = async () => {
         }));
     }
 }
+
+const ddlProcessGrponChange = async () => {
+    const data = {
+        plant: store.getters['auth/getUserPlant'],
+        material: selectedMatCode.value?.id,
+        dept: selectedSuppOrDept.value?.id,
+        vendor: (selectedVendor.value !== undefined ? (selectedVendor.value?.id?.toString() || '') : null),
+        processgroup: (ProcessGroupSelected.value !== undefined ? (ProcessGroupSelected.value?.id?.toString() || '') : null),
+        SetFormTypeStatusRange: SetFormTypeStatusRange.value,
+    }
+
+    const result = await store.dispatch('ism/cekAvailableCompletePastIssue', data);
+    if(result != null){
+        if(result.content){
+            selectedNCStatus.value = "Repeated"
+        }
+        else{
+            selectedNCStatus.value = "New"
+        }
+    }
+}
+
 
 const onClickSubmit = async () => {
     if(await submitValidation()){
@@ -3161,31 +3184,262 @@ const GetData = async () => {
                 toast.error("Data Not Found");
             }
 
-            if (result && result.files) {
-                // if (data.files.ncCategoryFiles) {
-                //    const atchFl = data.files.ncCategoryFiles.map(async (file) => {
-                //         try {
-                //             console.log("Base64 String:", file.Content); // Debugging
-                //             const blob = await base64ToBlob(file.Content, file.ContentType);
-                //             const fileObj = new File([blob], file.FileName, { type: file.ContentType });
-                //             return fileObj;
-                //         } catch (error) {
-                //             console.error("Error decoding base64:", error);
-                //         }
-                //     });
-                //     IssuerFileNC.value = atchFl;
-                //     console.log(IssuerFileNC.value);
-                // }
+            if (result && result.maindata[0].dataAtch){
+                const NCCatAtch = result.maindata[0].dataAtch.filter(item => item.actionType === "NC Category");
+                const RecImActAtch = result.maindata[0].dataAtch.filter(item => item.actionType === "RECEIVER IMMIDIATE ACTION");
+                const RootCauseAtch = result.maindata[0].dataAtch.filter(item => item.actionType === "ROOT CAUSE");
+                const CorrectvActAtch = result.maindata[0].dataAtch.filter(item => item.actionType === "CORRECTIVE ACTION");
+                const ReviewAtch = result.maindata[0].dataAtch.filter(item => item.actionType === "REVIEW");
+                
+                if(NCCatAtch){
+                    if(NCCatAtch.length > 0){
+                        const files = await GetFilesAttchment(NCCatAtch);
+                        if(files){
+                            files.forEach(file => {
+                                const base64Content = file.base64Content;
+                                const byteCharacters = atob(base64Content);
+                                const byteNumbers = new Array(byteCharacters.length);
+                                for (let i = 0; i < byteCharacters.length; i++) {
+                                    byteNumbers[i] = byteCharacters.charCodeAt(i);
+                                }
+                                const byteArray = new Uint8Array(byteNumbers);
+                                const blob = new Blob([byteArray], { type: file.mimeType});
 
-                // if (data.files.ncCategoryImgFiles) {
-                //     const atchFl = data.files.ncCategoryImgFiles.map(async (file) => {
-                //         const blob = await base64ToBlob(file.Content, file.ContentType);
-                //             const fileObj = new File([blob], file.FileName, { type: file.ContentType });
-                //             return fileObj;
-                //     });
-                //     Issuerimages.value = await atchFl;
-                //     console.log(Issuerimages.value);
-                // }
+                                const previewUrl = URL.createObjectURL(blob);
+                                const myfile = new File([blob], file.fileName, { type: file.mimeType });
+                                const newfile = {
+                                    file: myfile,
+                                    previewUrl: previewUrl,
+                                    fileName: file.fileName,
+                                };
+
+                                const fileMimeType = file.mimeType;
+                                if (isImage(fileMimeType)) {
+                                    Issuerimages.value.push(newfile);
+                                } else {
+                                    
+                                    IssuerFileNC.value.push(newfile)
+                                }
+                            });
+                        }
+
+                        let imagesArray = Issuerimages.value;
+                        const fileInputImg = document.getElementById('FlissuerFileInput');
+                        if (fileInputImg) {
+                            let dataTransfer = new DataTransfer();
+                            imagesArray.forEach(image => dataTransfer.items.add(image.file));
+                            fileInputImg.files = dataTransfer.files;
+                        }
+
+                        let FileArray = IssuerFileNC.value;
+                        const InputFile = document.getElementById('FlIssuerNCFile');
+                        if (InputFile) {
+                            let dataTransfer = new DataTransfer();
+                            FileArray.forEach(fl => dataTransfer.items.add(fl.file));
+                            InputFile.files = dataTransfer.files;
+                        }
+                    }
+                }
+
+                if(RecImActAtch){
+                    if(RecImActAtch.length > 0){
+                        const files = await GetFilesAttchment(RecImActAtch);
+                        if(files){
+                            files.forEach(file => {
+                                const base64Content = file.base64Content;
+                                const byteCharacters = atob(base64Content);
+                                const byteNumbers = new Array(byteCharacters.length);
+                                for (let i = 0; i < byteCharacters.length; i++) {
+                                    byteNumbers[i] = byteCharacters.charCodeAt(i);
+                                }
+                                const byteArray = new Uint8Array(byteNumbers);
+                                const blob = new Blob([byteArray], { type: file.mimeType});
+
+                                const previewUrl = URL.createObjectURL(blob);
+                                const myfile = new File([blob], file.fileName, { type: file.mimeType });
+                                const newfile = {
+                                    file: myfile,
+                                    previewUrl: previewUrl,
+                                    fileName: file.fileName,
+                                };
+
+                                const fileMimeType = file.mimeType;
+                                if (isImage(fileMimeType)) {
+                                    ReceveiverImmediteActimages.value.push(newfile);
+                                } else {
+                                    
+                                    ReceiverFileImmedieteAct.value.push(newfile)
+                                }
+                            });
+                        }
+
+                        let imagesArray = ReceveiverImmediteActimages.value;
+                        const fileInputImg = document.getElementById('FlrecieverImgImmediteAct');
+                        if (fileInputImg) {
+                            let dataTransfer = new DataTransfer();
+                            imagesArray.forEach(image => dataTransfer.items.add(image.file));
+                            fileInputImg.files = dataTransfer.files;
+                        }
+
+                        let FileArray = ReceiverFileImmedieteAct.value;
+                        const InputFile = document.getElementById('FlrecieverFlImmediteAct');
+                        if (InputFile) {
+                            let dataTransfer = new DataTransfer();
+                            FileArray.forEach(fl => dataTransfer.items.add(fl.file));
+                            InputFile.files = dataTransfer.files;
+                        }
+                    }
+                }
+
+                if(RootCauseAtch){
+                    if(RootCauseAtch.length > 0){
+                        const files = await GetFilesAttchment(RootCauseAtch);
+                        if(files){
+                            files.forEach(file => {
+                                const base64Content = file.base64Content;
+                                const byteCharacters = atob(base64Content);
+                                const byteNumbers = new Array(byteCharacters.length);
+                                for (let i = 0; i < byteCharacters.length; i++) {
+                                    byteNumbers[i] = byteCharacters.charCodeAt(i);
+                                }
+                                const byteArray = new Uint8Array(byteNumbers);
+                                const blob = new Blob([byteArray], { type: file.mimeType});
+
+                                const previewUrl = URL.createObjectURL(blob);
+                                const myfile = new File([blob], file.fileName, { type: file.mimeType });
+                                const newfile = {
+                                    file: myfile,
+                                    previewUrl: previewUrl,
+                                    fileName: file.fileName,
+                                };
+
+                                const fileMimeType = file.mimeType;
+                                if (isImage(fileMimeType)) {
+                                    ReceveiverRootCauseimages.value.push(newfile);
+                                } else {
+                                    
+                                    ReceiverFileRootCause.value.push(newfile)
+                                }
+                            });
+                        }
+
+                        let imagesArray = ReceveiverRootCauseimages.value;
+                        const fileInputImg = document.getElementById('FlrecieverImgRootCause');
+                        if (fileInputImg) {
+                            let dataTransfer = new DataTransfer();
+                            imagesArray.forEach(image => dataTransfer.items.add(image.file));
+                            fileInputImg.files = dataTransfer.files;
+                        }
+
+                        let FileArray = ReceiverFileRootCause.value;
+                        const InputFile = document.getElementById('FlrecieverFlRootCause');
+                        if (InputFile) {
+                            let dataTransfer = new DataTransfer();
+                            FileArray.forEach(fl => dataTransfer.items.add(fl.file));
+                            InputFile.files = dataTransfer.files;
+                        }
+                    }
+                }
+
+                if(CorrectvActAtch){
+                    if(CorrectvActAtch.length > 0){
+                        const files = await GetFilesAttchment(CorrectvActAtch);
+                        if(files){
+                            files.forEach(file => {
+                                const base64Content = file.base64Content;
+                                const byteCharacters = atob(base64Content);
+                                const byteNumbers = new Array(byteCharacters.length);
+                                for (let i = 0; i < byteCharacters.length; i++) {
+                                    byteNumbers[i] = byteCharacters.charCodeAt(i);
+                                }
+                                const byteArray = new Uint8Array(byteNumbers);
+                                const blob = new Blob([byteArray], { type: file.mimeType});
+
+                                const previewUrl = URL.createObjectURL(blob);
+                                const myfile = new File([blob], file.fileName, { type: file.mimeType });
+                                const newfile = {
+                                    file: myfile,
+                                    previewUrl: previewUrl,
+                                    fileName: file.fileName,
+                                };
+
+                                const fileMimeType = file.mimeType;
+                                if (isImage(fileMimeType)) {
+                                    ReceveiverCorrectiveActimages.value.push(newfile);
+                                } else {
+                                    
+                                    ReceiverFileCorrectiveAct.value.push(newfile)
+                                }
+                            });
+                        }
+
+                        let imagesArray = ReceveiverCorrectiveActimages.value;
+                        const fileInputImg = document.getElementById('FlrecieverImgCorrectiveAct');
+                        if (fileInputImg) {
+                            let dataTransfer = new DataTransfer();
+                            imagesArray.forEach(image => dataTransfer.items.add(image.file));
+                            fileInputImg.files = dataTransfer.files;
+                        }
+
+                        let FileArray = ReceiverFileCorrectiveAct.value;
+                        const InputFile = document.getElementById('FlrecieverFlCorrectiveAct');
+                        if (InputFile) {
+                            let dataTransfer = new DataTransfer();
+                            FileArray.forEach(fl => dataTransfer.items.add(fl.file));
+                            InputFile.files = dataTransfer.files;
+                        }
+                    }
+                }
+
+                if(ReviewAtch){
+                    if(ReviewAtch.length > 0){
+                        const files = await GetFilesAttchment(ReviewAtch);
+                        if(files){
+                            files.forEach(file => {
+                                const base64Content = file.base64Content;
+                                const byteCharacters = atob(base64Content);
+                                const byteNumbers = new Array(byteCharacters.length);
+                                for (let i = 0; i < byteCharacters.length; i++) {
+                                    byteNumbers[i] = byteCharacters.charCodeAt(i);
+                                }
+                                const byteArray = new Uint8Array(byteNumbers);
+                                const blob = new Blob([byteArray], { type: file.mimeType});
+
+                                const previewUrl = URL.createObjectURL(blob);
+                                const myfile = new File([blob], file.fileName, { type: file.mimeType });
+                                const newfile = {
+                                    file: myfile,
+                                    previewUrl: previewUrl,
+                                    fileName: file.fileName,
+                                };
+
+                                const fileMimeType = file.mimeType;
+                                if (isImage(fileMimeType)) {
+                                    Reviewerimages.value.push(newfile);
+                                } else {
+                                    
+                                    ReviewerFiles.value.push(newfile)
+                                }
+                            });
+                        }
+
+                        let imagesArray = Reviewerimages.value;
+                        const fileInputImg = document.getElementById('FlImgReview');
+                        if (fileInputImg) {
+                            let dataTransfer = new DataTransfer();
+                            imagesArray.forEach(image => dataTransfer.items.add(image.file));
+                            fileInputImg.files = dataTransfer.files;
+                        }
+
+                        let FileArray = ReviewerFiles.value;
+                        const InputFile = document.getElementById('FlReviewFile');
+                        if (InputFile) {
+                            let dataTransfer = new DataTransfer();
+                            FileArray.forEach(fl => dataTransfer.items.add(fl.file));
+                            InputFile.files = dataTransfer.files;
+                        }
+                    }
+                }
             }
         }
         else{
@@ -3194,16 +3448,55 @@ const GetData = async () => {
     }
 }
 
-const base64ToBlob = async (base64, contentType) => {
-    const byteCharacters = atob(base64);
-    const byteNumbers = new Array(byteCharacters.length);
-    for (let i = 0; i < byteCharacters.length; i++) {
-        byteNumbers[i] = byteCharacters.charCodeAt(i);
-    }
-    const byteArray = new Uint8Array(byteNumbers);
-    return new Blob([byteArray], { type: contentType });
+const isImage = (mimeType) => {
+    const imageMimeTypes = ['image/jpg','image/jpeg','image/JPG','image/JPEG', 'image/png', 'image/gif', 'image/webp', 'image/bmp', 'image/svg+xml'];
+    return imageMimeTypes.includes(mimeType);
 };
 
+const GetFilesAttchment = async (data) => {
+    const param = data.map(file => ({
+        plant: store.getters['auth/getUserPlant'],
+        filepath: file.filePath,
+        filename: file.oriFileName,
+        fileExt: file.fileExt
+    }));
+
+    return await store.dispatch('ifbr/GetFilesAttchment', param);
+}
+
+const previewFile = async (myfile) => {
+    const file = myfile.file;
+    const fileType = file.type; 
+    const fileURL = URL.createObjectURL(file); 
+    
+    if (fileType === 'application/pdf' || fileType.startsWith('image/')) {
+        window.open(fileURL);
+    } else {
+        const link = document.createElement('a');
+        link.href = fileURL;
+        link.download = myfile.fileName || 'downloaded_file';
+        link.click();
+    }
+}
+
+const downloadFile = async (myfile) => {
+    const file = myfile.file;
+    const fileType = file.type; 
+    const fileURL = URL.createObjectURL(file); 
+    
+    const link = document.createElement('a');
+    link.href = fileURL;
+    link.download = myfile.fileName || 'downloaded_file';
+    link.click();
+}
+
+const isPreviewableFile = (file) => {
+  const allowedFileTypes = ['image/jpeg', 'image/png', 'image/gif', 'application/pdf'];
+  const fileExtension = file.fileName.split('.').pop().toLowerCase();
+  const allowedExtensions = ['jpg', 'jpeg', 'png', 'gif', 'pdf'];
+
+  return allowedFileTypes.includes(file.mimeType) || allowedExtensions.includes(fileExtension);
+};
 
 onBeforeMount(async () => {
     try {
@@ -3315,6 +3608,11 @@ const fetchData = async () => {
     if ((issueData.value.FormNumber || '') !== '') {
         FormNumber.value = issueData.value.FormNumber || '';
 
+        const FormTypeStatusRange = await getGlobalsetting('FormTypeStatusRange'); 
+        if(FormTypeStatusRange != null){
+            SetFormTypeStatusRange.value = FormTypeStatusRange[0].settingValue;
+        }
+        
         await getProduct();
         await GetSystemDeptVsUser();
         await GetData();
@@ -3331,8 +3629,10 @@ const fetchData = async () => {
                 text: item.settingValue
             }));
         }
-
-
+        const FormTypeStatusRange = await getGlobalsetting('FormTypeStatusRange'); 
+        if(FormTypeStatusRange != null){
+            SetFormTypeStatusRange.value = FormTypeStatusRange[0].settingValue;
+        }
         const currentDate = new Date();
         const pastDate = new Date(currentDate);
         pastDate.setMonth(currentDate.getMonth() - SettDetectionDt.value);

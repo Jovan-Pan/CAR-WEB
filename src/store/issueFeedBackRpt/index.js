@@ -234,5 +234,81 @@ export default {
                 globals.$store.commit('triggerLoading', false)
             }
         },
+        async FilePreview(_, payload) {
+            try {
+                globals.$store.commit('triggerLoading', true);
+                let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/IssueFeedbackReport/FilePreview`;
+    
+                const response = await globals.$axios.post(url, payload, {
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    responseType: 'blob'
+                });
+                const fileType = response.data.type; 
+                const fileURL = URL.createObjectURL(response.data);  
+                if (fileType === 'application/pdf' || fileType.startsWith('image/') ) {
+                    window.open(fileURL);
+                } 
+                else {
+                    const link = document.createElement('a');
+                    link.href = fileURL;
+                    link.download = (payload.filename+'.'+payload.fileExt);
+                    link.click();
+                }
+            }
+            catch (e) {
+                toast.error(e.message)
+            }
+            finally {
+                globals.$store.commit('triggerLoading', false)
+            }
+        },
+        async FileDownload(_, payload) {
+            try {
+                globals.$store.commit('triggerLoading', true);
+                let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/IssueFeedbackReport/FilePreview`;
+    
+                const response = await globals.$axios.post(url, payload, {
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    responseType: 'blob'
+                });
+                const fileType = response.data.type; 
+                const fileURL = URL.createObjectURL(response.data);  
+                const link = document.createElement('a');
+                link.href = fileURL;
+                link.download = (payload.filename+'.'+payload.fileExt);
+                link.click();
+            }
+            catch (e) {
+                toast.error(e.message)
+            }
+            finally {
+                globals.$store.commit('triggerLoading', false)
+            }
+        },
+        async GetFilesAttchment(_, payload) {
+            try {
+                globals.$store.commit('triggerLoading', true);
+                let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/IssueFeedbackReport/GetFilesAttchment`;
+        
+                const response = await globals.$axios.post(url, payload, {
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+        
+                const files = response.data; 
+                return files;
+            }
+            catch (e) {
+                toast.error(e.message);
+            }
+            finally {
+                globals.$store.commit('triggerLoading', false);
+            }
+        }
     }
 }

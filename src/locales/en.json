@@ -178,6 +178,10 @@
         "recApproval":"RECEIVER-APPROVAL",
         "pdaReview":"PDA-REVIEW",
         "revAction":"ISSUER REVIEW",
-        "preview":"PREVIEW"
+        "preview":"PREVIEW",
+
+        "actionType":"Attachment Of",
+        "fileName":"File Name",
+        "fileExt":"File Ext"
     }
 }

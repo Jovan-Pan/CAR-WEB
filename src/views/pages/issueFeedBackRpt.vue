@@ -59,10 +59,16 @@
                                 <div v-if="activeTab === 'tab1'" class="tab-pane active">
                                     <div class="row  row-space-section"></div>
                                     <div class="col-md-12">
-                                        <DataTable :value="issuFeedbackContent" showGridlines stripedRows style="font-size:12px;" 
+                                        <DataTable dataKey="formNo" :value="issuFeedbackContent" showGridlines stripedRows style="font-size:12px;" 
                                                 paginator :rows="tablerowsPerPage" :rowsPerPageOptions="tablerowsPerPageOption"
                                                 paginatorTemplate="RowsPerPageDropdown FirstPageLink PrevPageLink CurrentPageReport NextPageLink LastPageLink"
-                                                currentPageReportTemplate="{first} to {last} of {totalRecords}">
+                                                currentPageReportTemplate="{first} to {last} of {totalRecords}"
+                                                v-model:expandedRows="expandedRows"
+                                                @row-expand="onRowExpand"
+                                                @row-collapse="onRowCollapse"
+                                                :sortField="'formNo'"
+                                                :sortOrder="-1" 
+                                                >
                                             <template #header>
                                                 <div>show <input type="number" class="form-control-sm showentrieInput" id="txtShowentries" v-model="tablerowsPerPage" @change="showentriesChange"/> entries</div>
                                             </template>
@@ -84,92 +90,45 @@
                                                     :header="col.header" 
                                                     :sortable="col.sortable">
                                                 <template v-if="col.format" #body="slotProps">
-                                                    {{ col.format === 'formatDate' ? formatDate(slotProps.data[col.field]) : formatDatefull(slotProps.data[col.field]) }}
+                                                    {{slotProps.data[col.field] !== null ? (col.format === 'formatDate' ? formatDate(slotProps.data[col.field]) : formatDatefull(slotProps.data[col.field])):'' }} 
                                                 </template>
                                             </Column>
-                                            <Column field="status" :header="$t('issueFeedbckRpt.status')" :sortable= "true"></Column>
-                                            <Column field="status" :header="$t('issueFeedbckRpt.action')">
+                                            <Column field="status" :header="$t('issueFeedbckRpt.action')" :frozen="true">
                                                 <template #body="slotProps">
-                                                    <div class="d-flex justify-content-center align-items-center h-100">
-                                                        <div class="dropdown">
-                                                            <!-- Main button -->
-                                                            <button 
-                                                                class="btn btn-primary btn-sm dropdown-toggle" 
-                                                                type="button" 
-                                                                id="dropdownMenuButton" 
-                                                                data-bs-toggle="dropdown" 
-                                                                aria-expanded="false" >
-                                                                {{ $t('issueFeedbckRpt.action') }} &nbsp;&nbsp;&nbsp;
-                                                                <i class="bi bi-caret-down-square-fill" style="color: white;"></i>
-                                                            </button>
-
-                                                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton">
-                                                                <!-- Preview button -->
-                                                                <li>
-                                                                    <a class="dropdown-item" @click="onClickAction(slotProps.data.formNo, 'PREVIEW')" >
-                                                                        <i class="bi bi-eye" style="color: blue;"></i> {{$t('issueFeedbckRpt.preview')}}
-                                                                    </a>
-                                                                </li>
-
-                                                                <!-- Conditionally render Edit button -->
-                                                                <li v-if="isbtnActionAuthorize(slotProps.data.status, 'EDIT')">
-                                                                    <a class="dropdown-item" @click="onClickAction(slotProps.data.formNo, 'EDIT')" >
-                                                                        <i class="bi bi-pencil-square" style="color: orangered;"></i> {{ $t('issueFeedbckRpt.edit') }}
-                                                                    </a>
-                                                                </li>
-
-                                                                <!-- Conditionally render Acknowledge button -->
-                                                                <li v-if="isbtnActionAuthorize(slotProps.data.status, 'ACKNOWLEDGE')">
-                                                                    <a class="dropdown-item" @click="onClickAction(slotProps.data.formNo, 'ACKNOWLEDGE')">
-                                                                        <i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.acknowledge') }}
-                                                                    </a>
-                                                                </li>
-
-                                                                <li v-if="isbtnActionAuthorize(slotProps.data.status, 'PDA-DECISION')">
-                                                                    <a class="dropdown-item" @click="onClickAction(slotProps.data.formNo, 'PDA-DECISION')">
-                                                                        <i class="bi bi-pencil-square" style="color: orangered;"></i> {{ $t('issueFeedbckRpt.pdaDecision') }}
-                                                                    </a>
-                                                                </li>
-
-                                                                <li v-if="isbtnActionAuthorize(slotProps.data.status, 'PDA-APPROVAL')">
-                                                                    <a class="dropdown-item" @click="onClickAction(slotProps.data.formNo, 'PDA-APPROVAL')">
-                                                                        <i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.pdaApproval') }}
-                                                                    </a>
-                                                                </li>
-
-                                                                <li v-if="isbtnActionAuthorize(slotProps.data.status, 'RECEIVER-ACT')">
-                                                                    <a class="dropdown-item" @click="onClickAction(slotProps.data.formNo, 'RECEIVER-ACT')">
-                                                                        <i class="bi bi-pencil-square" style="color: orangered;"></i> {{ $t('issueFeedbckRpt.recAction') }}
-                                                                    </a>
-                                                                </li>
-
-                                                                <li v-if="isbtnActionAuthorize(slotProps.data.status, 'RECEIVER-APPROVAL')">
-                                                                    <a class="dropdown-item" @click="onClickAction(slotProps.data.formNo, 'RECEIVER-APPROVAL')">
-                                                                        <i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.recApproval') }}
-                                                                    </a>
-                                                                </li>
-
-                                                                <li v-if="isbtnActionAuthorize(slotProps.data.status, 'PDA-REVIEW')">
-                                                                    <a class="dropdown-item" @click="onClickAction(slotProps.data.formNo, 'PDA-REVIEW')">
-                                                                        <i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.pdaReview') }}
-                                                                    </a>
-                                                                </li>
-
-                                                                <li v-if="isbtnActionAuthorize(slotProps.data.status, 'REVIEWER-ACTION')">
-                                                                    <a class="dropdown-item" @click="onClickAction(slotProps.data.formNo, 'REVIEWER-ACTION')">
-                                                                        <i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.revAction') }}
-                                                                    </a>
-                                                                </li>
-                                                            </ul>
-                                                        </div>
+                                                    <div class="btn-group" role="group" aria-label="Basic example">
+                                                    <button type="button" class="btn btn-outline-primary btn-sm" @click="onClickAction(slotProps.data.formNo, 'PREVIEW')" ><i class="bi bi-eye" style="color: blue;"></i> {{$t('issueFeedbckRpt.preview')}}</button>
+                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data.status, 'EDIT')" @click="onClickAction(slotProps.data.formNo, 'EDIT')"><i class="bi bi-pencil-square" style="color: orangered;"></i> {{ $t('issueFeedbckRpt.edit') }}</button>
+                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data.status, 'ACKNOWLEDGE')" @click="onClickAction(slotProps.data.formNo, 'ACKNOWLEDGE')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.acknowledge') }}</button>
+                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data.status, 'PDA-DECISION')" @click="onClickAction(slotProps.data.formNo, 'PDA-DECISION')"><i class="bi bi-pencil-square" style="color: orangered;"></i> {{ $t('issueFeedbckRpt.pdaDecision') }}</button>
+                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data.status, 'PDA-APPROVAL')" @click="onClickAction(slotProps.data.formNo, 'PDA-APPROVAL')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.pdaApproval') }}</button>
+                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data.status, 'RECEIVER-ACT')" @click="onClickAction(slotProps.data.formNo, 'RECEIVER-ACT')"><i class="bi bi-pencil-square" style="color: orangered;"></i> {{ $t('issueFeedbckRpt.recAction') }}</button>
+                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data.status, 'RECEIVER-APPROVAL')" @click="onClickAction(slotProps.data.formNo, 'RECEIVER-APPROVAL')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.recApproval') }}</button>
+                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data.status, 'PDA-REVIEW')" @click="onClickAction(slotProps.data.formNo, 'PDA-REVIEW')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.pdaReview') }}</button>
+                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data.status, 'REVIEWER-ACTION')" @click="onClickAction(slotProps.data.formNo, 'REVIEWER-ACTION')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.revAction') }}</button>
                                                     </div>
                                                 </template>
                                             </Column>
                                             <template #expansion="slotProps">
-                                            <div class="p-4">
-                                                <h5>Details for {{ slotProps.data.name }}</h5>
-                                                <p>Additional details here...</p>
-                                            </div>
+                                                <DataTable :value="slotProps.data.dataAtch" showGridlines stripedRows style="font-size:12px;" >
+                                                    <Column field="actionType" :header="$t('issueFeedbckRpt.actionType')" sortable></Column>
+                                                    <Column field="oriFileName" :header="$t('issueFeedbckRpt.fileName')" sortable></Column>
+                                                    <Column field="fileExt" :header="$t('issueFeedbckRpt.fileExt')" sortable></Column>
+                                                    <Column :header="$t('issueFeedbckRpt.action')">
+                                                        <template #body="detailSlotProps">
+                                                            <div style="display: flex; justify-content: center; align-items: center;">
+                                                                <a title="Preview File" v-if="isPreviewable(detailSlotProps.data.fileExt)" 
+                                                                class="bi bi-eye" 
+                                                                style="font-size: 18px; color: blue; cursor: pointer; margin-right: 10px;" 
+                                                                @click="FilePreview(detailSlotProps.data.filePath, detailSlotProps.data.oriFileName, detailSlotProps.data.fileExt)">
+                                                                </a>
+                                                                <a title="Download File" class="bi bi-download" 
+                                                                style="font-size: 18px; color: green; cursor: pointer;" 
+                                                                @click="FileDownload(detailSlotProps.data.filePath, detailSlotProps.data.oriFileName, detailSlotProps.data.fileExt)">
+                                                                </a>
+                                                            </div>
+                                                        </template>
+                                                    </Column>
+                                                </DataTable>
                                             </template>
                                         </DataTable>
                                     </div>
@@ -646,7 +605,6 @@ const getProcGrp = async () => {
     }
 
     const result = await store.dispatch('ifbr/GetprocecessGrpCodeFilter', data);
-    console.log(result)
     if(result != null){
         ProcGrpoptions.value = result.map((item, index) => ({
             id: item.procecessGrpCode == null ? 'NA' : item.procecessGrpCode, 
@@ -782,7 +740,13 @@ const selectedToDate = ref(null);
 const issuFeedbackContent = ref([]);
 const tablerowsPerPage = ref(5);
 const tablerowsPerPageOption = ref([5]);
-const issuFeedbackContentDet = ref([]);
+const expandedRows = ref([]);
+const onRowExpand = (event) => {
+    // console.log('Row expanded', event.data);
+};
+const onRowCollapse = (event) => {
+    // console.log('Row collapsed', event.data);
+};
 
 const showentriesChange = async () => {
     tablerowsPerPageOption.value = [tablerowsPerPage];
@@ -846,6 +810,7 @@ const columns = computed(() =>[
     { field: 'plant', header: t('issueFeedbckRpt.plant'),sortable: true },
     //{ field: 'formType', header: t('issueFeedbckRpt.formType'), sortable: true },
     //{ field: 'formNo', header: t('issueFeedbckRpt.formNo'), sortable: true },
+    { field: 'status', header: t('issueFeedbckRpt.status'), sortable: true },
     { field: 'detectionDate', header: t('issueFeedbckRpt.detectionDate'), format: 'formatDate', sortable: true },
     { field: 'product', header: t('issueFeedbckRpt.product'), sortable: true },
     { field: 'model', header: t('issueFeedbckRpt.model'), sortable: true },
@@ -859,9 +824,9 @@ const columns = computed(() =>[
     { field: 'tttlQtyUOM', header: t('issueFeedbckRpt.tttlQtyUOM'), sortable: true },
     { field: 'affectedCavity', header: t('issueFeedbckRpt.affectedCavity'), sortable: true },
     { field: 'issueType', header: t('issueFeedbckRpt.issueType'), sortable: true },
-    { field: 'nCCategory', header: t('issueFeedbckRpt.nCCategory'), sortable: true },
-    { field: 'nCReason', header: t('issueFeedbckRpt.nCReason'), sortable: true },
-    { field: 'nCDescription', header: t('issueFeedbckRpt.nCDescription'), sortable: true },
+    { field: 'ncCategory', header: t('issueFeedbckRpt.nCCategory'), sortable: true },
+    { field: 'ncReason', header: t('issueFeedbckRpt.nCReason'), sortable: true },
+    { field: 'ncDescription', header: t('issueFeedbckRpt.nCDescription'), sortable: true },
     // { field: 'status', header: t('issueFeedbckRpt.status'), sortable: true },
     { field: 'issueBy', header: t('issueFeedbckRpt.issueBy'), sortable: true },
     { field: 'isssueByName', header: t('issueFeedbckRpt.issueByName'), sortable: true },
@@ -874,17 +839,17 @@ const columns = computed(() =>[
     { field: 'acknowledgeByname', header: t('issueFeedbckRpt.acknowledgeByname'), sortable: true },
     { field: 'acknowledgeByDate', header: t('issueFeedbckRpt.acknowledgeByDate'), format: 'formatDatefull', sortable: true },
     { field: 'acknowledgeByComment', header: t('issueFeedbckRpt.acknowledgeByComment'), sortable: true },
-    { field: 'pDAActionBy', header: t('issueFeedbckRpt.pDAActionBy'), sortable: true },
-    { field: 'pDAActionByName', header: t('issueFeedbckRpt.pDAActionByName'), sortable: true },
-    { field: 'pDAActionDate', header: t('issueFeedbckRpt.pDAActionDate'), format: 'formatDatefull', sortable: true },
-    { field: 'pDAActionImmAct', header: t('issueFeedbckRpt.pDAActionImmAct'), sortable: true },
-    { field: 'pDAActionComment', header: t('issueFeedbckRpt.pDAActionComment'), sortable: true },
-    { field: 'pDAActionUpdatedBy', header: t('issueFeedbckRpt.pDAActionUpdatedBy'), sortable: true },
-    { field: 'pDAActionUpdatedByName', header: t('issueFeedbckRpt.pDAActionUpdatedByName'), sortable: true },
-    { field: 'pDAActionUpdatedDate', header: t('issueFeedbckRpt.pDAActionUpdatedDate'), format: 'formatDatefull', sortable: true },
-    { field: 'pDAAprovalBy', header: t('issueFeedbckRpt.pDAAprovalBy'), sortable: true },
-    { field: 'pDAAprovalByName', header: t('issueFeedbckRpt.pDAAprovalByName'), sortable: true },
-    { field: 'pDAAprovalDate', header: t('issueFeedbckRpt.pDAAprovalDate'), format: 'formatDatefull', sortable: true },
+    { field: 'pdaActionBy', header: t('issueFeedbckRpt.pDAActionBy'), sortable: true },
+    { field: 'pdaActionByName', header: t('issueFeedbckRpt.pDAActionByName'), sortable: true },
+    { field: 'pdaActionDate', header: t('issueFeedbckRpt.pDAActionDate'), format: 'formatDatefull', sortable: true },
+    { field: 'pdaActionImmAct', header: t('issueFeedbckRpt.pDAActionImmAct'), sortable: true },
+    { field: 'pdaActionComment', header: t('issueFeedbckRpt.pDAActionComment'), sortable: true },
+    { field: 'pdaActionUpdatedBy', header: t('issueFeedbckRpt.pDAActionUpdatedBy'), sortable: true },
+    { field: 'pdaActionUpdatedByName', header: t('issueFeedbckRpt.pDAActionUpdatedByName'), sortable: true },
+    { field: 'pdaActionUpdatedDate', header: t('issueFeedbckRpt.pDAActionUpdatedDate'), format: 'formatDatefull', sortable: true },
+    { field: 'pdaAprovalBy', header: t('issueFeedbckRpt.pDAAprovalBy'), sortable: true },
+    { field: 'pdaAprovalByName', header: t('issueFeedbckRpt.pDAAprovalByName'), sortable: true },
+    { field: 'pdaAprovalDate', header: t('issueFeedbckRpt.pDAAprovalDate'), format: 'formatDatefull', sortable: true },
     { field: 'immActRecDetail', header: t('issueFeedbckRpt.immActRecDetail'), sortable: true },
     { field: 'costPC', header: t('issueFeedbckRpt.costPC'), sortable: true },
     { field: 'curency', header: t('issueFeedbckRpt.curency'), sortable: true },
@@ -906,10 +871,10 @@ const columns = computed(() =>[
     { field: 'receiveAprovalBy', header: t('issueFeedbckRpt.receiveAprovalBy'), sortable: true },
     { field: 'receiveAprovalByName', header: t('issueFeedbckRpt.receiveAprovalByName'), sortable: true },
     { field: 'receiveAprovalDate', header: t('issueFeedbckRpt.receiveAprovalDate'), format: 'formatDatefull', sortable: true },
-    { field: 'pDAReviewBy', header: t('issueFeedbckRpt.pDAReviewBy'), sortable: true },
-    { field: 'pDAReviewByName', header: t('issueFeedbckRpt.pDAReviewByName'), sortable: true },
-    { field: 'pDAReviewDate', header: t('issueFeedbckRpt.pDAReviewDate'), format: 'formatDatefull', sortable: true },
-    { field: 'pDAReviewComment', header: t('issueFeedbckRpt.pDAReviewComment'), sortable: true },
+    { field: 'pdaReviewBy', header: t('issueFeedbckRpt.pDAReviewBy'), sortable: true },
+    { field: 'pdaReviewByName', header: t('issueFeedbckRpt.pDAReviewByName'), sortable: true },
+    { field: 'pdaReviewDate', header: t('issueFeedbckRpt.pDAReviewDate'), format: 'formatDatefull', sortable: true },
+    { field: 'pdaReviewComment', header: t('issueFeedbckRpt.pDAReviewComment'), sortable: true },
     { field: 'reviewBy', header: t('issueFeedbckRpt.reviewBy'), sortable: true },
     { field: 'reviewByName', header: t('issueFeedbckRpt.reviewByName'), sortable: true },
     { field: 'reviewMethod', header: t('issueFeedbckRpt.reviewMethod'), sortable: true }
@@ -921,21 +886,15 @@ const selectedColumns = computed(() => {
 const filteredColumns = ref([]);
 const onSelectddlColToShowChange = computed(() => {
     const colmselectd = JSON.stringify(filteredColumns.value);
-    
-    Cookies.set('ColToShow', colmselectd, {
-        secure: true,             // Ensures the cookie is sent only over HTTPS
-        sameSite: 'Strict',       // Prevents cross-site request forgery (CSRF) attacks
-        expires: 365 * 100,       // Set expiration (in days)
-        path: '/',                // Path for which the cookie is valid
-      });
+    localStorage.setItem('ColToShow', colmselectd);
 });
 
 
 const getDefToShow = async () => {
-    const cookieValue = Cookies.get('ColToShow');
-    if(cookieValue != null){
-        if(cookieValue.length > 0){
-            filteredColumns.value = JSON.parse(cookieValue);
+    const storedColumns = JSON.parse(localStorage.getItem('ColToShow'));
+    if(storedColumns != null){
+        if(storedColumns.length > 0){
+            filteredColumns.value = storedColumns;
         }
     }
 }
@@ -996,7 +955,6 @@ onMounted(async () => {
     if(ReportParam.value){
         const sttsID = ReportParam.value?.paramStatus;
         const sttsOpt = statusOption.value.find(option => option.id === sttsID);
-        console.log(sttsOpt)
         if(sttsID){
             if (!sttsOpt) {
                 const newOpt = { id: sttsID, text: `${sttsID}` };
@@ -1109,8 +1067,7 @@ const GetData = async () => {
         if(result.success ==true){
             result = result.content;
             issuFeedbackContent.value = result.maindata;
-            issuFeedbackContentDet.value = result.dataAtch;
-            activeTab.value = 'tab1'
+            activeTab.value = 'tab1';
         }
         else{
             toast.success(result.message);
@@ -1118,4 +1075,30 @@ const GetData = async () => {
     }
 }
 
+const isPreviewable = (fileExt) => {
+    const previewableExtensions = ['pdf', 'jpg', 'jpeg', 'png', 'gif', 'bmp', 'svg'];
+    return previewableExtensions.includes(fileExt.toLowerCase());
+};
+
+const FilePreview = async (flpath,flname,flext) => {
+    const data = {
+        plant: store.getters['auth/getUserPlant'],
+        filepath: flpath,
+        filename: flname,
+        fileExt: flext,
+    }
+
+    return await store.dispatch('ifbr/FilePreview', data);
+}
+
+const FileDownload = async (flpath,flname,flext) => {
+    const data = {
+        plant: store.getters['auth/getUserPlant'],
+        filepath: flpath,
+        filename: flname,
+        fileExt: flext,
+    }
+
+    return await store.dispatch('ifbr/FileDownload', data);
+}
 </script>
