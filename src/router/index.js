@@ -4,6 +4,8 @@ import Home from '../views/Home.vue';
 import issueSubmission from '../views/pages/issueSubmission.vue';
 import issueFeedBackRpt from '../views/pages/issueFeedBackRpt.vue';
 import rootCauseCategory from '../views/pages/rootCauseCategory';
+import immedieteActionCategory from '../views/pages/immedieteActionCategory';
+
 import sendemailsetting from '../views/pages/sendemailsetting.vue';
 import errorLog from '../views/pages/errorLog.vue';
 import store from '../store';
@@ -49,6 +51,14 @@ const routes = [
     {
         path: '/pages/rootCauseCategory', name: 'rootCauseCategory',
         component: rootCauseCategory,
+        meta: {
+            requiresAuth: true
+        }
+    },
+    //immedieteActionCategory
+    {
+        path: '/pages/immedieteActionCategory', name: 'immedieteActionCategory',
+        component: immedieteActionCategory,
         meta: {
             requiresAuth: true
         }

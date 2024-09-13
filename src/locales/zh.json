@@ -51,6 +51,7 @@
         "menu_issueFeedBackRpt": "问题反馈报告",
         "menu_masterData": "主数据",
         "menu_rootCauseCategory": "根本原因类别",
+        "menu_immedieteActionCategory": "立即行动类别",
         "menu_Setting": "设置",
         "menu_sendemailsetting": "发送邮件设置",
         "menu_errorLog":"错误日志"
