@@ -219,12 +219,6 @@ import { useToast } from 'vue-toastification';
 import { useStore } from 'vuex';
 import { useRouter } from 'vue-router'; // Correct import
 
-//import MultiselectPrime from 'primevue/multiselect';
-//import FloatLabel from 'primevue/floatlabel';
-// import 'primevue/resources/themes/saga-blue/theme.css';   
-// import 'primevue/resources/primevue.min.css';            
-// import 'primeicons/primeicons.css';
-
 const components = {
     
 };
@@ -237,12 +231,14 @@ const isDarkMode = computed(() => store.getters['isDarkMode']);
 
 const UserStatusAuth = ref([]);
 const getUserStatusAuthorize = async () => {
-    const data = {
-        plant: store.getters['auth/getUserPlant'],
-        Userid: store.getters['auth/getUserId']
-    }
+    if(store.getters['auth/getUserPlant']){
+        const data = {
+            plant: store.getters['auth/getUserPlant'],
+            Userid: store.getters['auth/getUserId']
+        }
 
-    return await store.dispatch('ism/getUserStatusAuthorize', data);
+        return await store.dispatch('ism/getUserStatusAuthorize', data);   
+    }
 }
 
 const SuppOrDeptoptions = ref([]);
@@ -257,46 +253,52 @@ const ttlreview  = ref(0);
 const ttlComplete = ref(0);
 
 const GetSystemDeptVsUser = async () => {
-    const data = {
-        plant: store.getters['auth/getUserPlant'],
-        Userid: store.getters['auth/getUserId']
-    }
+    if(store.getters['auth/getUserPlant']){
+        const data = {
+            plant: store.getters['auth/getUserPlant'],
+            Userid: store.getters['auth/getUserId']
+        }
 
-    const result = await store.dispatch('ism/GetSystemDeptVsUser', data);
-    if(result != null){
-        SuppOrDeptoptions.value = result.map((item) => item.dept);
+        const result = await store.dispatch('ism/GetSystemDeptVsUser', data);
+        if(result != null){
+            SuppOrDeptoptions.value = result.map((item) => item.dept);
+        }
     }
 }
 
 const getProduct = async () => {
-    const data = {
-        plant: store.getters['auth/getUserPlant'],
-        Userid: store.getters['auth/getUserId']
-    }
+    if(store.getters['auth/getUserPlant']){
+        const data = {
+            plant: store.getters['auth/getUserPlant'],
+            Userid: store.getters['auth/getUserId']
+        }
 
-    const result = await store.dispatch('ism/GetProduct', data);
-    if(result != null){
-        Productoptions.value = result.map((item) => item.product);
+        const result = await store.dispatch('ism/GetProduct', data);
+        if(result != null){
+            Productoptions.value = result.map((item) => item.product);
+        }
     }
 }
 
 const GetTotalRecordForEachStts = async () => {
-    const data = {
-        plant: store.getters['auth/getUserPlant'],
-        DeptList: SuppOrDeptoptions.value,
-        ProductList : Productoptions.value
-    }
+    if(store.getters['auth/getUserPlant']){
+        const data = {
+            plant: store.getters['auth/getUserPlant'],
+            DeptList: SuppOrDeptoptions.value,
+            ProductList : Productoptions.value
+        }
 
-    const result = await store.dispatch('ifbr/GetTotalRecordForEachStts', data);
-    if(result != null){
-        ttlSubmitted.value = result.submitted;
-        ttlOpen.value = result.open;
-        ttlPdaDecision.value = result.pdaDecision;
-        ttlissued.value = result.issued;
-        ttliActIssued.value = result.actIssued;
-        ttlAnalize.value = result.analize;
-        ttlreview.value = result.review;
-        ttlComplete.value = result.complete;
+        const result = await store.dispatch('ifbr/GetTotalRecordForEachStts', data);
+        if(result != null){
+            ttlSubmitted.value = result.submitted;
+            ttlOpen.value = result.open;
+            ttlPdaDecision.value = result.pdaDecision;
+            ttlissued.value = result.issued;
+            ttliActIssued.value = result.actIssued;
+            ttlAnalize.value = result.analize;
+            ttlreview.value = result.review;
+            ttlComplete.value = result.complete;
+        }   
     }
 }
 
@@ -306,30 +308,25 @@ const onClickAction = async (status) => {
 };
 
 onBeforeMount(async () => {
-    try {
-        //prevent calling api for menu before login
-        if (!store.getters['auth/isLoggedIn']) return;
-    }
-    catch (e) {
-        toast.error(e.message)
-    }
+    if (!store.getters['auth/isLoggedIn']) return;
 });
 
 onMounted(async () => {
-    
-    const usrSttsAuth= await getUserStatusAuthorize();
-    if(usrSttsAuth){
-        if (usrSttsAuth.includes('ACTION-ISSUED')) {
-            usrSttsAuth.push('ISSUED-REJECTED (WA)');
+    if(store.getters['auth/getUserPlant']){
+        const usrSttsAuth= await getUserStatusAuthorize();
+        if(usrSttsAuth){
+            if (usrSttsAuth.includes('ACTION-ISSUED')) {
+                usrSttsAuth.push('ISSUED-REJECTED (WA)');
+            }
+            UserStatusAuth.value = usrSttsAuth;
         }
-        UserStatusAuth.value = usrSttsAuth;
-    }
 
-    await GetSystemDeptVsUser();
-    await getProduct();
+        await GetSystemDeptVsUser();
+        await getProduct();
 
-    if(SuppOrDeptoptions.value && Productoptions.value){
-        await GetTotalRecordForEachStts();
+        if(SuppOrDeptoptions.value && Productoptions.value){
+            await GetTotalRecordForEachStts();
+        }
     }
 });
 

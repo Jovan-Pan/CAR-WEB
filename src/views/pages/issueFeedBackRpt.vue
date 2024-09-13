@@ -31,7 +31,7 @@
                                     :class="{ active: activeTab === 'tab1' }"
                                     @click="activeTab = 'tab1'"
                                     >
-                                    Data
+                                    {{ $t('issueFeedbckRpt.data') }}
                                     </button>
                                 </li>
                                 <li class="nav-item">
@@ -40,7 +40,7 @@
                                     :class="{ active: activeTab === 'tab2' }"
                                     @click="activeTab = 'tab2'"
                                     >
-                                    Advance Filter
+                                    {{ $t('issueFeedbckRpt.advancefilter') }}
                                     </button>
                                 </li>
                                 <li class="nav-item">
@@ -49,7 +49,7 @@
                                     :class="{ active: activeTab === 'tab3' }"
                                     @click="activeTab = 'tab3'"
                                     >
-                                    Setting
+                                    {{$t('menu.menu_Setting') }}
                                     </button>
                                 </li>
                             </ul>
@@ -70,7 +70,8 @@
                                                 :sortOrder="-1" 
                                                 >
                                             <template #header>
-                                                <div>show <input type="number" class="form-control-sm showentrieInput" id="txtShowentries" v-model="tablerowsPerPage" @change="showentriesChange"/> entries</div>
+                                                <div>{{$t('issueFeedbckRpt.show')}} <input type="number" class="form-control-sm showentrieInput" id="txtShowentries" 
+                                                    v-model="tablerowsPerPage" @change="showentriesChange"/> {{$t('issueFeedbckRpt.entries')}}</div>
                                             </template>
                                             <Column expander style="width: 2rem" />
                                             <Column header="No.">
@@ -143,8 +144,8 @@
                                                 :multiple="true"
                                                 :close-on-select="true"
                                                 :preserve-selection="true"
-                                                noOptionsText="No options available"
-                                                placeholder="Select options"
+                                                :noOptionsText="$t('global.nooptions')"
+                                                :placeholder="$t('global.selectoptions')"
                                                 selectLabel="Select"
                                                 deselectLabel="remove"
                                                 :showLabels="true"
@@ -154,7 +155,7 @@
                                                 class="custom-multiselect" 
                                                 openDirection="below">
                                                 <template #noResult>
-                                                    Oops! No Matching Data Found.
+                                                    {{$t('global.nomatchingData')}}
                                                 </template>
                                             </Multiselect>
                                         </div>
@@ -166,8 +167,8 @@
                                                 :multiple="true"
                                                 :close-on-select="true"
                                                 :preserve-selection="true"
-                                                noOptionsText="No options available"
-                                                placeholder="Select options"
+                                                :noOptionsText="$t('global.nooptions')"
+                                                :placeholder="$t('global.selectoptions')"
                                                 selectLabel="Select"
                                                 deselectLabel="remove"
                                                 :showLabels="true"
@@ -177,7 +178,7 @@
                                                 class="custom-multiselect" 
                                                 openDirection="below">
                                                 <template #noResult>
-                                                    Oops! No Matching Data Found.
+                                                    {{$t('global.nomatchingData')}}
                                                 </template>
                                             </Multiselect>
                                         </div>
@@ -188,8 +189,8 @@
                                             :multiple="true"
                                             :close-on-select="true"
                                             :preserve-selection="true"
-                                            noOptionsText="No options available"
-                                            placeholder="Select options"
+                                            :noOptionsText="$t('global.nooptions')"
+                                            :placeholder="$t('global.selectoptions')"
                                             selectLabel="Select"
                                             deselectLabel="remove"
                                             :showLabels="true"
@@ -199,7 +200,7 @@
                                             class="custom-multiselect" 
                                             openDirection="below">
                                             <template #noResult>
-                                                Oops! No Matching Data Found.
+                                                {{$t('global.nomatchingData')}}
                                             </template>
                                             </Multiselect>    
                                         </div>
@@ -211,8 +212,8 @@
                                                 :multiple="true"
                                                 :close-on-select="true"
                                                 :preserve-selection="true"
-                                                noOptionsText="No options available"
-                                                placeholder="Select options"
+                                                :noOptionsText="$t('global.nooptions')"
+                                                :placeholder="$t('global.selectoptions')"
                                                 selectLabel="Select"
                                                 deselectLabel="remove"
                                                 :showLabels="true"
@@ -222,21 +223,21 @@
                                                 class="custom-multiselect" 
                                                 openDirection="below">
                                                 <template #noResult>
-                                                    Oops! No Matching Data Found.
+                                                    {{$t('global.nomatchingData')}}
                                                 </template>
                                             </Multiselect>
                                         </div>
 
                                         <div class="col-md-3">
-                                            <label for="ddlProcGrp">Process Group</label>
+                                            <label for="ddlProcGrp" v-text="$t('issueFeedbckRpt.procecessGrpCode')"></label>
                                             <Multiselect id="ddlProcGrp"
                                                 v-model="selectedProcGrp"
                                                 :options="ProcGrpoptions"
                                                 :multiple="true"
                                                 :close-on-select="true"
                                                 :preserve-selection="true"
-                                                noOptionsText="No options available"
-                                                placeholder="Select options"
+                                                :noOptionsText="$t('global.nooptions')"
+                                                :placeholder="$t('global.selectoptions')"
                                                 selectLabel="Select"
                                                 deselectLabel="remove"
                                                 :showLabels="true"
@@ -247,21 +248,21 @@
                                                 class="custom-multiselect"
                                                 >
                                                 <template #noResult>
-                                                    Oops! No Matching Data Found.
+                                                    {{$t('global.nomatchingData')}}
                                                 </template>
                                             </Multiselect>
                                         </div>
 
                                         <div class="col-md-3">
-                                            <label for="ddlProduc">Product</label>
+                                            <label for="ddlProduc" v-text="$t('issueFeedbckRpt.product')"></label>
                                             <Multiselect id="ddlProduc"
                                             v-model="selectedProduct"
                                             :options="Productoptions"
                                             :multiple="true"
                                             :close-on-select="true"
                                             :preserve-selection="true"
-                                            noOptionsText="No options available"
-                                            placeholder="Select options"
+                                            :noOptionsText="$t('global.nooptions')"
+                                            :placeholder="$t('global.selectoptions')"
                                             selectLabel="Select"
                                             deselectLabel="remove"
                                             :showLabels="true"
@@ -272,21 +273,21 @@
                                             class="custom-multiselect"
                                             >
                                             <template #noResult>
-                                                Oops! No Matching Data Found.
+                                                {{$t('global.nomatchingData')}}
                                             </template>
                                             </Multiselect>
                                         </div>
 
                                         <div class="col-md-3">
-                                            <label for="ddlModel">Model</label>
+                                            <label for="ddlModel" v-text="$t('issueFeedbckRpt.model')"></label>
                                             <Multiselect id="ddlModel"
                                             v-model="selectedModel"
                                             :options="Modeloptions"
                                             :multiple="true"
                                             :close-on-select="true"
                                             :preserve-selection="true"
-                                            noOptionsText="No options available"
-                                            placeholder="Select options"
+                                            :noOptionsText="$t('global.nooptions')"
+                                            :placeholder="$t('global.selectoptions')"
                                             selectLabel="Select"
                                             deselectLabel="remove"
                                             :showLabels="true"
@@ -297,21 +298,21 @@
                                             openDirection="below"
                                             >
                                             <template #noResult>
-                                                Oops! No Matching Data Found.
+                                                {{$t('global.nomatchingData')}}
                                             </template>
                                             </Multiselect>
                                         </div>
 
                                         <div class="col-md-3">
-                                            <label for="ddlMatType">Material Type</label>
+                                            <label for="ddlMatType" v-text="$t('issueFeedbckRpt.materialType')"></label>
                                             <Multiselect id="ddlMatType"
                                                 v-model="selectedMatType"
                                                 :options="MatTypeoptions"
                                                 :multiple="true"
                                                 :close-on-select="true"
                                                 :preserve-selection="true"
-                                                noOptionsText="No options available"
-                                                placeholder="Select options"
+                                                :noOptionsText="$t('global.nooptions')"
+                                                :placeholder="$t('global.selectoptions')"
                                                 selectLabel="Select"
                                                 deselectLabel="remove"
                                                 :showLabels="true"
@@ -322,13 +323,13 @@
                                                 class="custom-multiselect"
                                                 >
                                                 <template #noResult>
-                                                    Oops! No Matching Data Found.
+                                                    {{$t('global.nomatchingData')}}
                                                 </template>
                                             </Multiselect>
                                         </div>
 
                                         <div class="col-md-6">
-                                            <label for="txtMatCode">Material</label>
+                                            <label for="txtMatCode" v-text="$t('issueFeedbckRpt.material')"></label>
                                             <div class="custom-multiselect-wrapper">
                                                 <Multiselect id="ddlMatCode"
                                                     v-model="selectedMatCode"
@@ -336,8 +337,8 @@
                                                     :multiple="true"
                                                     :close-on-select="true"
                                                     :preserve-selection="true"
-                                                    noOptionsText="No options available"
-                                                    placeholder="Select options"
+                                                    :noOptionsText="$t('global.nooptions')"
+                                                    :placeholder="$t('global.selectoptions')"
                                                     selectLabel="Select"
                                                     deselectLabel="remove"
                                                     :showLabels="true"
@@ -361,15 +362,15 @@
                                         </div>
 
                                         <div class="col-md-6">
-                                            <label for="ddlVendor">Vendor</label>
+                                            <label for="ddlVendor" v-text="$t('issueFeedbckRpt.vendor')"></label>
                                             <Multiselect id="ddlVendor"
                                                 v-model="selectedVendor"
                                                 :options="Vendoroptions"
                                                 :multiple="true"
                                                 :close-on-select="true"
                                                 :preserve-selection="true"
-                                                noOptionsText="No options available"
-                                                placeholder="Select options"
+                                                :noOptionsText="$t('global.nooptions')"
+                                                :placeholder="$t('global.selectoptions')"
                                                 selectLabel="Select"
                                                 deselectLabel="remove"
                                                 :showLabels="true"
@@ -380,7 +381,7 @@
                                                 class="custom-multiselect"
                                                 >
                                                 <template #noResult>
-                                                    Oops! No Matching Data Found.
+                                                    {{$t('global.nomatchingData')}}
                                                 </template>
                                             </Multiselect>
                                         </div>
@@ -394,8 +395,8 @@
                                                 :multiple="false"
                                                 :close-on-select="true"
                                                 :preserve-selection="true"
-                                                noOptionsText="No options available"
-                                                placeholder="Select options"
+                                                :noOptionsText="$t('global.nooptions')"
+                                                :placeholder="$t('global.selectoptions')"
                                                 selectLabel="Select"
                                                 deselectLabel="remove"
                                                 :showLabels="true"
@@ -405,7 +406,7 @@
                                                 class="custom-multiselect" 
                                                 >
                                                 <template #noResult>
-                                                    Oops! No Matching Data Found.
+                                                    {{$t('global.nomatchingData')}}
                                                 </template>
                                             </Multiselect>
                                         </div>
@@ -414,7 +415,7 @@
                                             <VueDatePicker
                                                 id="txtFromDate"
                                                 auto-apply
-                                                placeholder="Select Date"
+                                               :placeholder="$t('global.selectDate')"
                                                 v-model="selectedFromDate"
                                                 :enable-time-picker="false"
                                                 :auto-position="true"
@@ -430,7 +431,7 @@
                                             <VueDatePicker
                                                 id="txtToDate"
                                                 auto-apply
-                                                placeholder="Select Date"
+                                               :placeholder="$t('global.selectDate')"
                                                 v-model="selectedToDate"
                                                 :enable-time-picker="false"
                                                 :auto-position="true"
@@ -457,7 +458,7 @@
                                                 :options="columns" 
                                                 :multiple="true"
                                                 :close-on-select="false"
-                                                noOptionsText="No options available"
+                                                :noOptionsText="$t('global.nooptions')"
                                                 placeholder="Select Column To Show options"
                                                 selectLabel="Select"
                                                 deselectLabel="remove"
@@ -469,7 +470,7 @@
                                                 openDirection="below"
                                                 @update:modelValue="onSelectddlColToShowChange">
                                                 <template #noResult>
-                                                    Oops! No Matching Data Found.
+                                                    {{$t('global.nomatchingData')}}
                                                 </template>
                                             </Multiselect>
                                         </div>
@@ -752,12 +753,14 @@ const showentriesChange = async () => {
     tablerowsPerPageOption.value = [tablerowsPerPage];
 }
 const getUserStatusAuthorize = async () => {
-    const data = {
-        plant: store.getters['auth/getUserPlant'],
-        Userid: store.getters['auth/getUserId']
-    }
+    if(store.getters['auth/getUserPlant']){
+        const data = {
+            plant: store.getters['auth/getUserPlant'],
+            Userid: store.getters['auth/getUserId']
+        }
 
-    return await store.dispatch('ism/getUserStatusAuthorize', data);
+        return await store.dispatch('ism/getUserStatusAuthorize', data);   
+    }
 }
 
 const isbtnActionAuthorize = (status, useraction) => {
@@ -910,7 +913,25 @@ onBeforeMount(async () => {
 });
 
 onMounted(async () => {
+    if(store.getters['auth/getUserPlant']){
+        await pageinit();
+    }
+});
+
+
+watch(
+  [selectedColumns],
+  async ([newSelection], [oldSelection]) => {
+
     
+  }
+);
+
+
+onUnmounted(() => {
+});
+
+const pageinit = async () => {
     const usrSttsAuth= await getUserStatusAuthorize();
     if(usrSttsAuth){
         if (usrSttsAuth.includes('ACTION-ISSUED')) {
@@ -966,21 +987,7 @@ onMounted(async () => {
             await GetData();
         }
     }
-});
-
-
-watch(
-  [selectedColumns],
-  async ([newSelection], [oldSelection]) => {
-
-    
-  }
-);
-
-
-onUnmounted(() => {
-});
-
+}
 
 const GetData = async () => {
     var colmn = [{

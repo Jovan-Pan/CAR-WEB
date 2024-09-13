@@ -152,7 +152,7 @@
                                                     </p>
                                                 </div>
                                             </div>
-                                            <div class="row row-space">
+                                            <div class="row row-space" style="display: none;" >
                                                 <div class="col-md-5">
                                                     <label for="ddlMatType">Material type <span class="text-danger">*</span></label>
                                                 </div>
@@ -1333,7 +1333,9 @@ const issueData = computed(() => store.getters.issueData);
 
 const dateFormat = ref('dd-MM-yyyy');
 const IssueFeedbackdata = ref(null);
-const isreject = ref(false);
+
+const ImgAtchExtension = ref(false);
+const FileAtchExtension = ref(false);
 
 const modalReject = ref(null);
 
@@ -2067,10 +2069,15 @@ const isFileDuplicate = (file, existingFiles) => {
 const handleFileNCChange = (type, event) => {
   const files = event.target.files;
   if (files) {
-    const newFiles = Array.from(files).map(file => ({
-      file,
-      fileName: file.name,
-    }));
+    const newFiles = Array.from(files).map(file => {
+      const fileName = file.name;
+      const fileExtension = fileName.split('.').pop(); // Extract file extension
+      return {
+        file,
+        fileName,
+        fileExtension, // Add file extension here
+      };
+    });
 
     // Determine the existing files based on the type
     let existingFiles;
@@ -2092,12 +2099,18 @@ const handleFileNCChange = (type, event) => {
     // Separate duplicates and non-duplicates
     const duplicates = [];
     const nonDuplicates = [];
+    const invalidfile = [];
 
     newFiles.forEach(newFile => {
       if (isFileDuplicate(newFile, existingFiles)) {
         duplicates.push(newFile.fileName);
       } else {
-        nonDuplicates.push(newFile);
+        if(FileAtchExtension.value.includes(newFile.fileExtension)){
+            nonDuplicates.push(newFile);
+        }
+        else{
+            invalidfile.push(newFile.fileName);
+        }
       }
     });
 
@@ -2106,33 +2119,61 @@ const handleFileNCChange = (type, event) => {
       toast.warning(duplicateMessage);
     }
 
+    if (invalidfile.length > 0) {
+      const msg = `Invalid files Extension: ${invalidfile.join(', ')} please select File with extension ${FileAtchExtension.value.join(', ')} only` ;
+      toast.warning(msg);
+    }
+
     // Update the appropriate list with non-duplicate files
+    let fileInputId = ''
+    let FileArray;
     if (type === 'issuer') {
       IssuerFileNC.value.push(...nonDuplicates);
+      fileInputId = 'FlIssuerNCFile';
+      FileArray = IssuerFileNC.value;
     } else if (type === 'receiverImmedieteAct') {
         ReceiverFileImmedieteAct.value.push(...nonDuplicates);
+        fileInputId = 'FlrecieverFlImmediteAct';
+        FileArray = ReceiverFileImmedieteAct.value;
     }
     else if (type === 'receiverRootCause') {
         ReceiverFileRootCause.value.push(...nonDuplicates);
+        fileInputId = 'FlrecieverFlRootCause';
+        FileArray = ReceiverFileRootCause.value;
     }
     else if (type === 'receiverCorrectiveAct') {
         ReceiverFileCorrectiveAct.value.push(...nonDuplicates);
+        fileInputId = 'FlrecieverFlCorrectiveAct';
+        FileArray = ReceiverFileCorrectiveAct.value;
     }
     else if (type === 'Reviewer') {
         ReviewerFiles.value.push(...nonDuplicates);
+        fileInputId = 'FlReviewFile';
+        FileArray = ReviewerFiles.value;
+    }
+
+    const InputFile = document.getElementById(fileInputId);
+    if (InputFile) {
+        let dataTransfer = new DataTransfer();
+        FileArray.forEach(fl => dataTransfer.items.add(fl.file));
+        InputFile.files = dataTransfer.files;
     }
   }
 };
 const handleFilePctrChange = (type, event) => {
   const files = event.target.files;
   if (files) {
-    const newImages = Array.from(files).map(file => ({
-      file,
-      previewUrl: URL.createObjectURL(file),
-      fileName: file.name,
-    }));
+    const newImages = Array.from(files).map(file => {
+      const fileName = file.name;
+      const fileExtension = fileName.split('.').pop();
+      return {
+        file,
+        previewUrl: URL.createObjectURL(file),
+        fileName,
+        fileExtension, 
+      };
+    });
 
-    // Determine the list to check for duplicates based on the type
     let existingFiles;
     switch (type) {
         case 'issuer': existingFiles = Issuerimages.value;
@@ -2148,15 +2189,21 @@ const handleFilePctrChange = (type, event) => {
         default: existingFiles = null; // or handle other types if needed
         break;
     }
-    // Separate duplicates and non-duplicates
+    
     const duplicates = [];
     const nonDuplicates = [];
-
+    const invalidfile = [];
+    
     newImages.forEach(newImage => {
       if (isFileDuplicate(newImage, existingFiles)) {
         duplicates.push(newImage.fileName);
       } else {
-        nonDuplicates.push(newImage);
+        if(ImgAtchExtension.value.includes(newImage.fileExtension)){
+            nonDuplicates.push(newImage);
+        }
+        else{
+            invalidfile.push(newImage.fileName);
+        }
       }
     });
 
@@ -2165,17 +2212,40 @@ const handleFilePctrChange = (type, event) => {
       toast.warning(duplicateMessage);
     }
 
-    // Update the appropriate list with non-duplicate files
+    if (invalidfile.length > 0) {
+      const msg = `Invalid files Extension: ${invalidfile.join(', ')} please select File with extension ${ImgAtchExtension.value.join(', ')} only` ;
+      toast.warning(msg);
+    }
+
+    let fileInputId = ''
+    let imagesArray;
     if (type === 'issuer') {
       Issuerimages.value.push(...nonDuplicates);
+      fileInputId = 'FlissuerFileInput';
+      imagesArray = Issuerimages.value;
     } else if (type === 'receiverImmedieteAct') {
         ReceveiverImmediteActimages.value.push(...nonDuplicates);
+        fileInputId = 'FlrecieverImgImmediteAct';
+        imagesArray = ReceveiverImmediteActimages.value;
     } else if (type === 'receiverRootCause') {
         ReceveiverRootCauseimages.value.push(...nonDuplicates);
+        fileInputId = 'FlrecieverImgRootCause';
+        imagesArray = ReceveiverRootCauseimages.value;
     } else if (type === 'receiverCorrectiveAct') {
         ReceveiverCorrectiveActimages.value.push(...nonDuplicates);
+        fileInputId = 'FlrecieverImgCorrectiveAct';
+        imagesArray = ReceveiverCorrectiveActimages.value;
     } else if (type === 'Reviewer') {
         Reviewerimages.value.push(...nonDuplicates);
+        fileInputId = 'FlImgReview';
+        imagesArray = Reviewerimages.value;
+    }
+
+    const fileInputImg = document.getElementById(fileInputId);
+    if (fileInputImg) {
+        let dataTransfer = new DataTransfer();
+        imagesArray.forEach(image => dataTransfer.items.add(image.file));
+        fileInputImg.files = dataTransfer.files;
     }
   }
 };
@@ -2313,12 +2383,14 @@ const handleKeydown = (event) => {
 };
 
 const getUserStatusAuthorize = async () => {
-    const data = {
-        plant: store.getters['auth/getUserPlant'],
-        Userid: store.getters['auth/getUserId']
-    }
+    if(store.getters['auth/getUserPlant']){
+        const data = {
+            plant: store.getters['auth/getUserPlant'],
+            Userid: store.getters['auth/getUserId']
+        }
 
-    return await store.dispatch('ism/getUserStatusAuthorize', data);
+        return await store.dispatch('ism/getUserStatusAuthorize', data);   
+    }
 }
 
 const getReason = async (reasontype) => {
@@ -2451,18 +2523,20 @@ const getNCCategory = async () => {
 }
 
 const GetSystemDeptVsUser = async () => {
-    const data = {
-        plant: store.getters['auth/getUserPlant'],
-        Userid: store.getters['auth/getUserId']
-    }
+    if(store.getters['auth/getUserPlant']){
+        const data = {
+            plant: store.getters['auth/getUserPlant'],
+            Userid: store.getters['auth/getUserId']
+        }
 
-    const result = await store.dispatch('ism/GetSystemDeptVsUser', data);
-    if(result != null){
-        SuppOrDeptoptions.value = result.map((item, index) => ({
-            id: item.dept, 
-            text: (item.dept + ' - ' + item.deptName),
-        }));
-        DeptAuth.value = result.map((item) => item.dept);
+        const result = await store.dispatch('ism/GetSystemDeptVsUser', data);
+        if(result != null){
+            SuppOrDeptoptions.value = result.map((item, index) => ({
+                id: item.dept, 
+                text: (item.dept + ' - ' + item.deptName),
+            }));
+            DeptAuth.value = result.map((item) => item.dept);
+        }
     }
 }
 
@@ -3510,20 +3584,28 @@ onBeforeMount(async () => {
 
 onMounted(async () => {
     document.addEventListener('keydown', handleKeydown);
-    
-    const usrSttsAuth= await getUserStatusAuthorize();
-    if(usrSttsAuth){
-        if (usrSttsAuth.includes('ACTION-ISSUED')) {
-            usrSttsAuth.push('ISSUED-REJECTED (WA)');
+    if(store.getters['auth/getUserPlant']){
+        const ImgAtchExt = await getGlobalsetting('ImgAtchExtension');
+        if(ImgAtchExt != null){
+            ImgAtchExtension.value = ImgAtchExt.map((item) => item.settingValue);
         }
-        UserStatusAuth.value = usrSttsAuth;
-    }
+        const FileAtchExt = await getGlobalsetting('FileAtchExtension');
+        if(FileAtchExt != null){
+            FileAtchExtension.value = FileAtchExt.map((item) => item.settingValue);
+        }
+        const usrSttsAuth= await getUserStatusAuthorize();
+        if(usrSttsAuth){
+            if (usrSttsAuth.includes('ACTION-ISSUED')) {
+                usrSttsAuth.push('ISSUED-REJECTED (WA)');
+            }
+            UserStatusAuth.value = usrSttsAuth;
+        }
 
-    if(IssueStatus.value === 'NEW'){
-        await getFormType();
+        if(IssueStatus.value === 'NEW'){
+            await getFormType();
+        }
+        await fetchData();
     }
-    await fetchData();
-
     modalReject.value = new Modal(document.getElementById('rejectModal'));
 });
 

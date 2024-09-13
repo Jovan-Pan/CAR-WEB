@@ -57,6 +57,13 @@
     "error":"Error occured, please contact administrator",
     "personalization": "Personalization",
 
+    "global":{
+        "selectoptions":"Select options",
+        "nooptions":"No options available",
+        "nomatchingData":"Oops! No Matching Data Found.",
+        "selectDate":"Select Date"
+    },
+
     "menu":{
         "menu_home":"HOME",
         "menu_issueSubmission":"Create Issue",
@@ -65,7 +72,8 @@
         "menu_masterData":"Master Data",
         "menu_rootCauseCategory":"Root Cause Category",
         "menu_Setting":"Setting",
-        "menu_sendemailsetting":"Send Email Setting"
+        "menu_sendemailsetting":"Send Email Setting",
+        "menu_errorLog":"Error Log"
     },
 
     "homePage":{
@@ -94,6 +102,10 @@
         "fromDate":"From Date",
         "toDate":"To Date",
         "loadData":"View",
+        "advancefilter":"Advance Filter",
+        "data":"Data",
+        "show":"show",
+        "entries":"entries",
 
         "plant":"Plant",
         "formType":"Form Type",
@@ -103,8 +115,10 @@
         "model":"Model",
         "materialType":"Material Type",
         "materialCode":"Material Code",
+        "material":"Material",
         "samplingCheck":"Sampling Check",
         "dept":"Dept",
+        "vendor":"Vendor",
         "vendorCode":"Vendor Code",
         "vendorDesc":"Vendor Desc",
         "tttlQty":"Total Qty",
