@@ -121,7 +121,12 @@ export default {
     },
     computed: {
         userName() {
-            return this.$store.getters['auth/getUserName'] + ' | ' + this.$store.getters['auth/getUserPlant'] + ' | ' + this.$store.getters['auth/getUserDept'];
+            if(this.$store.getters['auth/getUserDept'] === "VEND"){
+                return this.$store.getters['auth/getUserName'] + ' | ' + this.$store.getters['auth/getUserPlant'] + ' | ' + this.$store.getters['auth/getUserDept']+ ' | ' + this.$store.getters['auth/getVendorcode']+ ' ( ' + this.$store.getters['auth/getVendorname']+ ' ) ';
+            }
+            else{
+                return this.$store.getters['auth/getUserName'] + ' | ' + this.$store.getters['auth/getUserPlant'] + ' | ' + this.$store.getters['auth/getUserDept'];
+            }
         },
         navItems() {
             return this._navItems

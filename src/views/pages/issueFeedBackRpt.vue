@@ -205,7 +205,7 @@
                                             </Multiselect>    
                                         </div>
 
-                                        <div class="col-md-3">
+                                        <div class="col-md-3" v-show="!isUserVendor" >
                                             <label for="ddldept" v-text="$t('issueFeedbckRpt.dept')"></label>
                                             <Multiselect id="ddlFormType" v-model="selectedDept" 
                                                 :options="deptOption" 
@@ -361,7 +361,7 @@
                                             </div>
                                         </div>
 
-                                        <div class="col-md-6">
+                                        <div class="col-md-6" v-show="!isUserVendor">
                                             <label for="ddlVendor" v-text="$t('issueFeedbckRpt.vendor')"></label>
                                             <Multiselect id="ddlVendor"
                                                 v-model="selectedVendor"
@@ -537,6 +537,15 @@ const router = useRouter();
 const isDarkMode = computed(() => store.getters['isDarkMode']);
 const ReportParam = computed(() => store.getters.paramStatus);
 const activeTab = ref('tab2');
+
+const isUserVendor = computed(() => {
+    if(store.getters['auth/getUserDept'] === "VEND"){
+        return true;
+    }
+    else{
+        return false;
+    }
+});
 
 const UserStatusAuth = ref([]);
 const formTypeOption = ref([
@@ -764,20 +773,20 @@ const getUserStatusAuthorize = async () => {
 }
 
 const isbtnActionAuthorize = (status, useraction) => {
-    if(status === 'SUBMITED' && UserStatusAuth.value.includes(status) && useraction === "EDIT"){
+    if(status === 'SUBMITED' && UserStatusAuth.value.includes("SUBMITED-EDIT") && useraction === "EDIT"){
         return true;
     }
     else if(status === 'SUBMITED' && UserStatusAuth.value.includes(status) && useraction === "ACKNOWLEDGE"){
         return true;
     }
-    else if( (status === 'OPEN' || status === 'PDA-DECISION') && UserStatusAuth.value.includes(status) && useraction === "PDA-DECISION"){
+    else if( (status === 'OPEN' || status === 'PDA-DECISION') && UserStatusAuth.value.includes("OPEN-EDIT") && useraction === "PDA-DECISION"){
         return true;
     }
     else if(status === 'PDA-DECISION' && UserStatusAuth.value.includes(status) && useraction === "PDA-APPROVAL"){
         return true;
     }
     else if( (status === 'ISSUED' || status === 'ISSUED-REJECTED (WA)' || status === 'ACTION-ISSUED') 
-    && UserStatusAuth.value.includes(status) && useraction === "RECEIVER-ACT"){
+    && UserStatusAuth.value.includes("ISSUED-EDIT") && useraction === "RECEIVER-ACT"){
         return true;
     }
     else if( (status === 'ISSUED-REJECTED (WA)' || status === 'ACTION-ISSUED') 
@@ -940,15 +949,37 @@ const pageinit = async () => {
         UserStatusAuth.value = usrSttsAuth;
     }
 
-    await GetSystemDeptVsUser();
-    await getProductAuth();
-    await GetDeptListFilter();
-    await getFormNumber();
-    await getProcGrp();
-    await getProduct();
-    await getModel();
-    await getMatType();
-    await getVendor();
+    if(store.getters['auth/getUserDept'] !== "VEND"){
+        await GetSystemDeptVsUser();
+        await getProductAuth();
+        await GetDeptListFilter();
+        await getFormNumber();
+        await getProcGrp();
+        await getProduct();
+        await getModel();
+        await getMatType();
+        await getVendor();
+    }
+    else{
+        productAuthList.value.push("ALL");
+        SuppOrDeptoptions.value.push("VEND");
+
+        const vendorId = store.getters['auth/getVendorcode'];
+        const vendordesc = store.getters['auth/getVendorname'];
+        const vendorOpt = Vendoroptions.value?.find(option => option.id === vendorId);
+        if (!vendorOpt) {
+            const newvendorOpt = { id: vendorId, text: `${vendorId+ ` - ` + vendordesc}`,vendDesc:`${vendordesc}` };
+            Vendoroptions.value.push(newvendorOpt);
+            selectedVendor.value = [newvendorOpt];
+        } else {
+            selectedVendor.value = vendorOpt;
+        }
+        console.log(selectedVendor.value)
+        await getFormNumber();
+        await getProcGrp();
+        await getModel();
+        await getMatType();
+    }
 
     selectedStatus.value = [];
     statusOption.value = [

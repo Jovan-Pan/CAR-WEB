@@ -16,5 +16,11 @@ export default {
     },
     getUserDept(state){
         return state.userDep
+    },
+    getVendorcode(state){
+        return state.vendorcode
+    },
+    getVendorname(state){
+        return state.vendorname
     }
 }

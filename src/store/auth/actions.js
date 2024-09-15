@@ -34,7 +34,9 @@ function handleResponse(context, payload, responseData) {
         userName: responseData.useNam,
         userDep: responseData.useDep,
         plant: payload.plant,
-        userEmail: responseData.useEmail
+        userEmail: responseData.useEmail,
+        vendorcode: responseData.vendorcode,
+        vendorname: responseData.vendorname
     });
 }
 

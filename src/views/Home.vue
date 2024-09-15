@@ -14,7 +14,7 @@
             </ul>
         </teleport>
 
-        <div class="row">
+        <div class="row" v-show="!isUserVendor">
             <div class="col-md-12">
                 <h8 class="float-end" style="color:orangered;font-weight:bolder;">{{ $t('homePage.homeRemark') }}</h8>
             </div>
@@ -27,7 +27,7 @@
                     <div class="col-md-4 row-space" @click="onClickAction('SUBMITED')">
                         <div class="card custom-shadow">
                             <div class="card-body cb-home">
-                                <h5 class="card-title text-center" >{{ $t('homePage.submitted') }}</h5>
+                                <h5 class="card-title text-center">{{ $t('homePage.submitted') }}</h5>
                                 <hr class="glowing-hr"/>
                                 <p class="card-text">
                                     {{ $t('homePage.submittedRemark') }}
@@ -80,7 +80,7 @@
                     </div>
 
                     <!-- ACTION-ISSUED	 -->
-                    <div class="col-md-4 row-space" @click="onClickAction('ACTION-ISSUED')">
+                    <div class="col-md-4 row-space" >
                         <div class="card custom-shadow">
                             <div class="card-body cb-home">
                                 <h5 class="card-title text-center">{{ $t('homePage.ActIssued') }}</h5>
@@ -88,7 +88,21 @@
                                 <p class="card-text">
                                     {{ $t('homePage.ActIssuedRemark') }}
                                 </p>
-                                <p class="float-end ttlRecord-Sty">{{ttliActIssued}}</p>
+
+                                <div class="d-flex col-md-12">
+                                    <div class="col-md-6 p-0">
+                                        <div class="d-flex">
+                                            <label for="ttliActIssued" class="me-3">{{ $t('homePage.ActIssuedTotLbl') }}</label>
+                                            <label id="ttliActIssued" class="ttlRecord-Sty" @click="onClickAction('ACTION-ISSUED')">{{ttliActIssued}}</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 p-0">
+                                        <div class="d-flex justify-content-end">
+                                            <label for="ttlActIssuedRejecWA" class="me-3">{{ $t('homePage.ActIssuedRejTotLbl') }}</label>
+                                            <label id="ttlActIssuedRejecWA" class="ttlRecord-Sty" @click="onClickAction('ISSUED-REJECTED (WA)')">{{ttlActIssuedRejecWA}}</label>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -148,12 +162,23 @@
     .card-body{
         padding-bottom: 5px;
     }
-    .card-text{
-        min-height: 30px;
+    /* .card-text{
+        min-height: 20px;
+    } */
+    .card-title{
+        background: linear-gradient(to bottom, #009EDD 99%, rgb(204,229,242) 1%);
+        padding: 8px;
+        border-top-left-radius: 5px;
+        border-top-right-radius: 5px;
+        margin: 0px;
+        font-size: 14px;
     }
     .cb-home{
-        background: linear-gradient(to bottom, #52A4D7 0%, rgba(255, 255, 255, 0) 50%);
+        /* background: linear-gradient(to bottom, #1c71f1 20%, rgba(255, 255, 255, 0) 50%); */
         cursor: pointer;
+        border: 1px solid #009EDD;
+        border-radius: 5px;
+        min-height: 165px;
     }
     .custom-shadow {
         box-shadow: 0 4px 8px rgba(167, 123, 2, 0.219); /* Example shadow */
@@ -229,6 +254,15 @@ const router = useRouter();
 
 const isDarkMode = computed(() => store.getters['isDarkMode']);
 
+const isUserVendor = computed(() => {
+    if(store.getters['auth/getUserDept'] === "VEND"){
+        return true;
+    }
+    else{
+        return false;
+    }
+});
+
 const UserStatusAuth = ref([]);
 const getUserStatusAuthorize = async () => {
     if(store.getters['auth/getUserPlant']){
@@ -248,6 +282,7 @@ const ttlOpen = ref(0);
 const ttlPdaDecision = ref(0);
 const ttlissued = ref(0);
 const ttliActIssued = ref(0);
+const ttlActIssuedRejecWA = ref(0);
 const ttlAnalize = ref(0);
 const ttlreview  = ref(0);
 const ttlComplete = ref(0);
@@ -284,17 +319,20 @@ const GetTotalRecordForEachStts = async () => {
     if(store.getters['auth/getUserPlant']){
         const data = {
             plant: store.getters['auth/getUserPlant'],
+            vendorcode: store.getters['auth/getVendorcode'],
             DeptList: SuppOrDeptoptions.value,
             ProductList : Productoptions.value
         }
 
         const result = await store.dispatch('ifbr/GetTotalRecordForEachStts', data);
         if(result != null){
+            console.log(result)
             ttlSubmitted.value = result.submitted;
             ttlOpen.value = result.open;
             ttlPdaDecision.value = result.pdaDecision;
             ttlissued.value = result.issued;
             ttliActIssued.value = result.actIssued;
+            ttlActIssuedRejecWA.value = result.actIssuedRejecWA;
             ttlAnalize.value = result.analize;
             ttlreview.value = result.review;
             ttlComplete.value = result.complete;
@@ -321,8 +359,10 @@ onMounted(async () => {
             UserStatusAuth.value = usrSttsAuth;
         }
 
-        await GetSystemDeptVsUser();
-        await getProduct();
+        if(store.getters['auth/getUserDept'] !== "VEND"){
+            await GetSystemDeptVsUser();
+            await getProduct();
+        }
 
         if(SuppOrDeptoptions.value && Productoptions.value){
             await GetTotalRecordForEachStts();
@@ -337,7 +377,6 @@ onMounted(async () => {
 
 //   }
 // );
-
 
 onUnmounted(() => {
 });

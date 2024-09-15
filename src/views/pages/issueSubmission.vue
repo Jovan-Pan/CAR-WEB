@@ -28,7 +28,7 @@
                                         <div class="col-md-6">
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="ddlFormType">Form Type<span class="text-danger">*</span></label>
+                                                    <label for="ddlFormType">{{$t('issueFeedbckRpt.formType')}}<span class="text-danger">*</span></label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <Multiselect id="ddlFormType"
@@ -37,8 +37,8 @@
                                                     :multiple="false"
                                                     :close-on-select="true"
                                                     :preserve-selection="true"
-                                                    placeholder="Select options"
-                                                    noOptionsText="No options available"
+                                                    :placeholder="$t('global.selectoptions')"
+                                                    :noOptionsText="$t('global.nooptions')"
                                                     label="text"
                                                     track-by="id"
                                                     :allow-clear="true"
@@ -47,7 +47,7 @@
                                                     @open="onUserInteraction"
                                                     >
                                                     <template #noResult>
-                                                        Oops! No Matching Data Found.
+                                                        {{$t('global.nomatchingData')}}
                                                     </template>
                                                     </Multiselect>
                                                     <p v-if="!isFormTypeSelected" class="error-message">
@@ -57,29 +57,29 @@
                                             </div>
                                         </div>
                                         <div class="col-md-6 text-start">
-                                            <label> Form No. : {{ FormNumber }}</label>
+                                            <label> {{$t('issueFeedbckRpt.formNo')}} : {{ FormNumber }}</label>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-3 text-end"><label> Status : <b> {{ IssueStatus }} </b></label></div>
+                                <div class="col-md-3 text-end"><label> {{$t('issueFeedbckRpt.status')}} : <b> {{ IssueStatus }} </b></label></div>
                             </div>
                         </div>
                         
                         <div class="row  row-space-section">
                             <div class="col-md-9">
                                 <fieldset class="custom-fieldset">
-                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }"><h5>SECTION A</h5></label> </legend>
+                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }"><h5>{{$t('issuesubmission.sectionA')}}</h5></label> </legend>
                                     <div class="row">
                                         <div class="col-md-6">
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="txtDetectionDate">Detection Date</label>
+                                                    <label for="txtDetectionDate">{{$t('issueFeedbckRpt.detectionDate')}}</label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <VueDatePicker
                                                         id="txtDetectionDate"
                                                         auto-apply
-                                                        placeholder="Select Date"
+                                                        :placeholder="$t('global.selectDate')"
                                                         v-model="DetectionDate"
                                                         :enable-time-picker="false"
                                                         :auto-position="true"
@@ -92,13 +92,13 @@
                                                     >
                                                     </VueDatePicker>
                                                     <p v-if="!isDetectionDateSelected" class="error-message">
-                                                        Please select Detection Date.
+                                                        {{$t('issuesubmission.SlectDetectionDate')}}
                                                     </p>
                                                 </div>
                                             </div>
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="ddlProduc">Product <span class="text-danger">*</span></label>
+                                                    <label for="ddlProduc">{{$t('issueFeedbckRpt.product')}} <span class="text-danger">*</span></label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <Multiselect id="ddlProduc"
@@ -107,8 +107,8 @@
                                                     :multiple="false"
                                                     :close-on-select="true"
                                                     :preserve-selection="true"
-                                                    placeholder="Select options"
-                                                    noOptionsText="No options available"
+                                                    :placeholder="$t('global.selectoptions')"
+                                                    :noOptionsText="$t('global.nooptions')"
                                                     label="text"
                                                     track-by="id"
                                                     :allow-clear="true"
@@ -117,17 +117,17 @@
                                                     @open="onUserInteraction"
                                                     >
                                                     <template #noResult>
-                                                        Oops! No Matching Data Found.
+                                                        {{$t('global.nomatchingData')}}
                                                     </template>
                                                     </Multiselect>
                                                     <p v-if="!isProductSelected" class="error-message">
-                                                        Please select Product option from the list.
+                                                        {{$t('issuesubmission.SlectProduct')}}
                                                     </p>
                                                 </div>
                                             </div>
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="ddlModel">Model <span class="text-danger">*</span></label>
+                                                    <label for="ddlModel">{{$t('issueFeedbckRpt.model')}} <span class="text-danger">*</span></label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <Multiselect id="ddlModel"
@@ -136,7 +136,7 @@
                                                         :multiple="false"
                                                         :close-on-select="true"
                                                         :preserve-selection="true"
-                                                        placeholder="Select options"
+                                                        :placeholder="$t('global.selectoptions')"
                                                         label="text"
                                                         track-by="id"
                                                         :disabled="!isddlModelEnabled"
@@ -144,11 +144,11 @@
                                                         @open="onUserInteraction"
                                                         >
                                                         <template #noResult>
-                                                            Oops! No Matching Data Found.
+                                                            {{$t('global.nomatchingData')}}
                                                         </template>
                                                     </Multiselect>
                                                     <p v-if="!isModelSelected" class="error-message">
-                                                        Please select Model option from the list.
+                                                        {{$t('issuesubmission.SlectModel')}}
                                                     </p>
                                                 </div>
                                             </div>
@@ -163,7 +163,7 @@
                                                         :multiple="false"
                                                         :close-on-select="true"
                                                         :preserve-selection="true"
-                                                        placeholder="Select options"
+                                                        :placeholder="$t('global.selectoptions')"
                                                         label="text"
                                                         track-by="id"
                                                         :disabled="!isddlMatTypeEnabled"
@@ -171,7 +171,7 @@
                                                         @open="onUserInteraction"
                                                         >
                                                         <template #noResult>
-                                                            Oops! No Matching Data Found.
+                                                            {{$t('global.nomatchingData')}}
                                                         </template>
                                                     </Multiselect>
                                                     <p v-if="!isMatTypeSelected" class="error-message">
@@ -181,7 +181,7 @@
                                             </div>
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="txtMatCode">Material Code<span class="text-danger">*</span></label>
+                                                    <label for="txtMatCode">{{$t('issueFeedbckRpt.materialCode')}}<span class="text-danger">*</span></label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <div class="custom-multiselect-wrapper">
@@ -191,7 +191,7 @@
                                                             :multiple="false"
                                                             :close-on-select="true"
                                                             :preserve-selection="true"
-                                                            placeholder="Select options"
+                                                            :placeholder="$t('global.selectoptions')"
                                                             label="text"
                                                             track-by="id"
                                                             :disabled="!isddlMatCodeEnabled"
@@ -199,7 +199,7 @@
                                                             @open="onUserInteraction"
                                                             @search-change="onSearchMatChange">
                                                             <template #noResult>
-                                                                {{ searchTermMatcode.length === 0 ? '' : (searchTermMatcode.length < 3 ? 'Please enter Min 3 char' : 'Oops! No Matching Data Found.') }}
+                                                                {{ searchTermMatcode.length === 0 ? '' : (searchTermMatcode.length < 3 ? `${t('issuesubmission.minChar')}` : `${t('global.nomatchingData')}`) }}
                                                             </template>
                                                             <template #noOptions>
                                                                 Please enter Min 3 char
@@ -212,7 +212,7 @@
                                                             </template>
                                                         </Multiselect>
                                                         <p v-if="!isMatCodeSelected" class="error-message">
-                                                            Please select Material Code option from the list.
+                                                            {{$t('issuesubmission.Slectmaterial')}}
                                                         </p>
                                                     </div>
                                                     
@@ -220,7 +220,7 @@
                                             </div>
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="txtMatCodeDesc">Material Desc</label>
+                                                    <label for="txtMatCodeDesc">{{$t('issueFeedbckRpt.materialDesc')}}</label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <textarea class="form-control form-control-sm text-black" v-model="MatCodeDesc" id="txtMatCodeDesc" rows="3" readonly></textarea>
@@ -231,7 +231,7 @@
                                         <div class="col-md-6">
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="txtSamplingCheck">NC % (Sampling Check)</label>
+                                                    <label for="txtSamplingCheck">{{$t('issueFeedbckRpt.samplingCheck')}}</label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <input class="form-control form-control-sm text-black" type="number" v-model="SamplingCheck" id="txtSamplingCheck" autocomplete="off"
@@ -240,7 +240,7 @@
                                             </div>
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="ddlSuppOrDept">Dept <span class="text-danger">*</span> </label>
+                                                    <label for="ddlSuppOrDept">{{$t('issueFeedbckRpt.dept')}} <span class="text-danger">*</span> </label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <Multiselect id="ddlSuppOrDept"
@@ -249,7 +249,7 @@
                                                         :multiple="false"
                                                         :close-on-select="true"
                                                         :preserve-selection="true"
-                                                        placeholder="Select options"
+                                                        :placeholder="$t('global.selectoptions')"
                                                         label="text"
                                                         track-by="id"
                                                         :disabled="!isddlSuppOrDeptEnabled"
@@ -257,17 +257,17 @@
                                                         @open="onUserInteraction"
                                                         >
                                                         <template #noResult>
-                                                            Oops! No Matching Data Found.
+                                                            {{$t('global.nomatchingData')}}
                                                         </template>
                                                     </Multiselect>
                                                     <p v-if="!isSuppOrDeptSelected" class="error-message">
-                                                        Please select Supplier / Dept option from the list.
+                                                        {{$t('issuesubmission.SlectSupplier')}}
                                                     </p>
                                                 </div>
                                             </div>
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="ddlVendor">Vendor</label>
+                                                    <label for="ddlVendor">{{$t('issueFeedbckRpt.vendor')}}</label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <Multiselect id="ddlVendor"
@@ -276,7 +276,7 @@
                                                         :multiple="false"
                                                         :close-on-select="true"
                                                         :preserve-selection="true"
-                                                        placeholder="Select options"
+                                                        :placeholder="$t('global.selectoptions')"
                                                         label="text"
                                                         track-by="id"
                                                         :disabled="!isVendorEnabled"
@@ -284,7 +284,7 @@
                                                         @open="onUserInteraction"
                                                         >
                                                         <template #noResult>
-                                                            Oops! No Matching Data Found.
+                                                            {{$t('global.nomatchingData')}}
                                                         </template>
                                                     </Multiselect>
                                                     <p v-if="!isVendorSelected" class="error-message">
@@ -294,7 +294,7 @@
                                             </div>
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="txtTotQty">Total Qty <span class="text-danger">*</span> </label>
+                                                    <label for="txtTotQty">{{$t('issueFeedbckRpt.tttlQty')}} <span class="text-danger">*</span> </label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <div class="row">
@@ -318,19 +318,19 @@
                                                                 @open="onUserInteraction"
                                                                 >
                                                                 <template #noResult>
-                                                                    Oops! No Matching Data Found.
+                                                                    {{$t('global.nomatchingData')}}
                                                                 </template>
                                                             </Multiselect>
                                                         </div>
                                                         <p v-if="!isTotQtySelected" class="error-message">
-                                                            Please enter Total Qty & UOM.
+                                                            {{$t('issuesubmission.SlectTtlQty')}}
                                                         </p>
                                                     </div>
                                                 </div>
                                             </div>
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="txtAffectedCavity">Affected Cavity</label>
+                                                    <label for="txtAffectedCavity">{{$t('issueFeedbckRpt.affectedCavity')}}</label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <input class="form-control form-control-sm text-black" type="number" v-model="AffectedCavity" id="txtAffectedCavity" autocomplete="off"
@@ -344,7 +344,7 @@
                                         <div class="col-md-6">
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="ddlNCCategory">NC Category <span class="text-danger">*</span></label>
+                                                    <label for="ddlNCCategory">{{$t('issueFeedbckRpt.nCCategory')}} <span class="text-danger">*</span></label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <Multiselect id="ddlNCCategory"
@@ -353,7 +353,7 @@
                                                         :multiple="false"
                                                         :close-on-select="true"
                                                         :preserve-selection="true"
-                                                        placeholder="Select options"
+                                                        :placeholder="$t('global.selectoptions')"
                                                         label="text"
                                                         track-by="id"
                                                         :disabled="!isddlNCCategoryEnb"
@@ -361,11 +361,11 @@
                                                         @open="onUserInteraction"
                                                         >
                                                         <template #noResult>
-                                                            Oops! No Matching Data Found.
+                                                            {{$t('global.nomatchingData')}}
                                                         </template>
                                                     </Multiselect>
                                                     <p v-if="!isNCCategorySelected" class="error-message">
-                                                        Please select NC Category option from the list.
+                                                        {{$t('issuesubmission.SlectNCCategory')}}
                                                     </p>
                                                 </div>
                                             </div>
@@ -373,7 +373,7 @@
                                         <div class="col-md-6">
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="txtNCDescription">NC Desription</label>
+                                                    <label for="txtNCDescription">{{$t('issueFeedbckRpt.nCDescription')}}</label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <textarea class="form-control form-control-sm text-black" v-model="NCDescription" id="txtNCDescription" rows="3" 
@@ -383,19 +383,19 @@
                                         </div>
                                         <div class="col-md-12 row-space">
                                             <fieldset class="custom-fieldset">
-                                                <legend><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }">Attachment <span class="text-danger">*</span></label> </legend>
+                                                <legend><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }">{{$t('issuesubmission.attachment')}} <span class="text-danger">*</span></label> </legend>
                                                 <div class="row">
                                                     <div class="col-md-6">
                                                     <div class="row row-space">
                                                         <div class="col-md-5">
-                                                            <label for="FlissuerFileInput">NC Picture</label>
+                                                            <label for="FlissuerFileInput">{{$t('issuesubmission.ncPicture')}}</label>
                                                         </div>
                                                         <div class="col-md-7">
                                                             <input type="file" class="file-wrapper" id="FlissuerFileInput" ref="issuerFileInput" 
                                                             multiple @change="(event) => handleFilePctrChange('issuer', event)" accept="image/*" 
                                                             :disabled="!isFlissuerFileInputEnb"/>
                                                             <p v-if="!isHaveIssuerFileNCSelected" class="error-message">
-                                                                Please select Attachment.
+                                                                {{$t('issuesubmission.Slectattachment')}}
                                                             </p>
                                                         </div>
                                                     </div>
@@ -416,14 +416,14 @@
                                                     <div class="col-md-6">
                                                         <div class="row row-space">
                                                             <div class="col-md-5">
-                                                                <label for="FlIssuerNCFile">NC File</label>
+                                                                <label for="FlIssuerNCFile">{{$t('issuesubmission.ncFile')}}</label>
                                                             </div>
                                                             <div class="col-md-7 file-wrapper">
                                                                 <input type="file" class="file-wrapper" id="FlIssuerNCFile" ref="IssuerNCFile" 
                                                                 multiple @change="(event) => handleFileNCChange('issuer', event)" accept="*/*" 
                                                                 :disabled="!isFlIssuerNCFileEnb" />
                                                                 <p v-if="!isHaveIssuerFileNCSelected" class="error-message">
-                                                                    Please select Attachment.
+                                                                    {{$t('issuesubmission.Slectattachment')}}
                                                                 </p>
                                                             </div>
                                                         </div>
@@ -444,7 +444,7 @@
                                         <div class="col-md-6">
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="txtIssueBy">Issue By</label>
+                                                    <label for="txtIssueBy">{{$t('issueFeedbckRpt.issueBy')}}</label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <input class="form-control form-control-sm text-black" v-model="IssueBy" id="txtIssueBy" autocomplete="off" readonly/>
@@ -452,7 +452,7 @@
                                             </div>
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="txtIssueOn">Issue On</label>
+                                                    <label for="txtIssueOn">{{$t('issueFeedbckRpt.issueDate')}}</label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <input class="form-control form-control-sm text-black" v-model="IssueOn" id="txtIssueOn" autocomplete="off" readonly/>
@@ -460,7 +460,7 @@
                                             </div>
                                             <div class="row row-space">
                                             <div class="col-md-5">
-                                                <label for="txtIssueerComment">Issuer Comment</label>
+                                                <label for="txtIssueerComment">{{$t('issueFeedbckRpt.issueByComment')}}</label>
                                             </div>
                                             <div class="col-md-7">
                                                 <textarea class="form-control form-control-sm text-black" v-model="IssueerComment" id="txtIssueerComment" rows="1" :disabled="!IssueerCommentEnabled"></textarea>
@@ -470,7 +470,7 @@
                                     <div class="col-md-6">
                                         <div class="row row-space">
                                             <div class="col-md-5">
-                                                <label for="txtAcknowledgeBy">Acknowledge By</label>
+                                                <label for="txtAcknowledgeBy">{{$t('issueFeedbckRpt.acknowledgeBy')}}</label>
                                             </div>
                                             <div class="col-md-7">
                                                 <input class="form-control form-control-sm text-black" v-model="AcknowledgeBy" id="txtAcknowledgeBy" autocomplete="off" readonly/>
@@ -478,7 +478,7 @@
                                         </div>
                                         <div class="row row-space">
                                             <div class="col-md-5">
-                                                <label for="txtAcknowledgeOn">Acknowledge On</label>
+                                                <label for="txtAcknowledgeOn">{{$t('issueFeedbckRpt.acknowledgeByDate')}}</label>
                                             </div>
                                             <div class="col-md-7">
                                                 <input class="form-control form-control-sm text-black" v-model="AcknowledgeOn" id="txtAcknowledgeOn" autocomplete="off" readonly/>
@@ -486,7 +486,7 @@
                                         </div>
                                         <div class="row row-space">
                                             <div class="col-md-5">
-                                                <label for="txtAcknowledgeComment">Acknowledge Comment</label>
+                                                <label for="txtAcknowledgeComment">{{$t('issueFeedbckRpt.acknowledgeByComment')}}</label>
                                             </div>
                                             <div class="col-md-7">
                                                 <textarea class="form-control form-control-sm text-black" v-model="AcknowledgeComment" id="txtAcknowledgeComment" rows="1" :disabled="!AcknowledgeCommentEnabled"></textarea>
@@ -498,22 +498,22 @@
                             </div>
                             <div class="col-md-3" v-if="isShowSectionB">
                                 <fieldset class="custom-fieldset">
-                                    <legend><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }"><h5> SECTION B</h5> </label></legend>
+                                    <legend><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }"><h5> {{$t('issuesubmission.sectionB')}}</h5> </label></legend>
                                     <div class="row">
                                         <div class="col-md-12 row-space">
                                             <div class="col-md-12" style="border-bottom: 1px dotted gray;" >
-                                                <label >Decision For NC Deposition </label>
+                                                <label >{{$t('issuesubmission.decisionForNCDeposition')}} </label>
                                             </div>
                                         </div>
                                         <div class="col-md-12">
-                                            <label for="ddlImmediteActCatPDA">Immediate Action Category <span class="text-danger">*</span></label>
+                                            <label for="ddlImmediteActCatPDA">{{$t('issuesubmission.immediateActionCategory')}}<span class="text-danger">*</span></label>
                                             <Multiselect id="ddlImmediteActCatPDA"
                                             v-model="selectedImmediteActCatPDA"
                                             :options="ImmediteActCatPDAoptions"
                                             :multiple="false"
                                             :close-on-select="true"
                                             :preserve-selection="true"
-                                            placeholder="Select options"
+                                            :placeholder="$t('global.selectoptions')"
                                             label="text"
                                             track-by="id"
                                             :disabled="!isImmediteActCatPDAEnabled"
@@ -521,23 +521,23 @@
                                             @open="onUserInteraction"
                                             >
                                             <template #noResult>
-                                                Oops! No Matching Data Found.
+                                                {{$t('global.nomatchingData')}}
                                             </template>
                                             </Multiselect>
                                             <p v-if="!isImmediteActCatPDASelected" class="error-message">
-                                                Please select Immediate Action Category.
+                                                {{$t('issuesubmission.SlectImmActCat')}}
                                             </p>
                                         </div>
                                         <div class="col-md-12">
-                                            <label for="txtPDADecComment">Comment</label>
+                                            <label for="txtPDADecComment">{{$t('issuesubmission.Comment')}}</label>
                                             <textarea class="form-control form-control-sm text-black" v-model="PDADecComment" id="txtPDAComment" rows="1" :disabled="!isPDADecCommentEnabled"></textarea>
                                         </div>
                                         <div class="col-md-12">
-                                            <label for="txtPDADecionBy">Decision By</label>
+                                            <label for="txtPDADecionBy">{{$t('issuesubmission.decisionBy')}}</label>
                                             <input class="form-control form-control-sm text-black" v-model="PDADecionBy" id="txtPDADecionBy" autocomplete="off" readonly/>
                                         </div>
                                         <div class="col-md-12 row-space">
-                                            <label for="txtPDADecionOn">Decision On</label>
+                                            <label for="txtPDADecionOn">{{$t('issuesubmission.decisionOn')}}</label>
                                             <input class="form-control form-control-sm text-black" v-model="PDADecionOn" id="txtPDADecionOn" autocomplete="off" readonly/>
                                         </div>
                                         <div class="col-md-12 row-space">
@@ -545,11 +545,11 @@
                                             </div>
                                         </div>
                                         <div class="col-md-12">
-                                            <label for="txtPDADecionAckBy">Acknowledge By</label>
+                                            <label for="txtPDADecionAckBy">{{$t('issuesubmission.acknowledgeBy')}}</label>
                                             <input class="form-control form-control-sm text-black" v-model="PDADecionAckBy" id="txtPDADecionAckBy" autocomplete="off" readonly/>
                                         </div>
                                         <div class="col-md-12">
-                                            <label for="txtPDADecionAckOn">Acknowledge On</label>
+                                            <label for="txtPDADecionAckOn">{{$t('issuesubmission.acknowledgeOn')}}</label>
                                             <input class="form-control form-control-sm text-black" v-model="PDADecionAckOn" id="txtPDADecionAckOn" autocomplete="off" readonly/>
                                         </div>
                                     </div>
@@ -560,17 +560,17 @@
                         <div class="row row-space-section" v-if="isShowSectionC">
                             <div class="col-md-12">
                                 <fieldset class="custom-fieldset">
-                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }"><h5>SECTION C</h5></label> </legend>
+                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }"><h5>{{$t('issuesubmission.sectionC')}}</h5></label> </legend>
                                     <div class="row row-space-section">
                                         <div class="col-md-12 row-space-section">
                                             <div class="col-md-12 line-border-task">
-                                                <h5>Immediete Action</h5>
+                                                <h5>{{$t('issuesubmission.immedieteAction')}}</h5>
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="ddlImmediteActReceiver">Immediete Action Detail<span class="text-danger">*</span></label>
+                                                    <label for="ddlImmediteActReceiver">{{$t('issuesubmission.immedieteActionDetail')}}<span class="text-danger">*</span></label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <Multiselect id="ddlImmediteActReceiver"
@@ -579,7 +579,7 @@
                                                         :multiple="false"
                                                         :close-on-select="true"
                                                         :preserve-selection="true"
-                                                        placeholder="Select options"
+                                                        :placeholder="$t('global.selectoptions')"
                                                         label="text"
                                                         track-by="id"
                                                         :disabled="!isImmedieteActReceiverEnabled"
@@ -588,7 +588,7 @@
                                                         v-show="false"
                                                         >
                                                         <template #noResult>
-                                                            Oops! No Matching Data Found.
+                                                            {{$t('global.nomatchingData')}}
                                                         </template>
                                                     </Multiselect>
                                                     <textarea class="form-control form-control-sm text-black" v-model="ImmActRecDetail" id="txtImmActRecDetail" rows="1" :disabled="!istxtImmActRecDetailEnb"></textarea>
@@ -599,7 +599,7 @@
                                             </div>
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="txtCostPC">Cost / PC<span class="text-danger">*</span></label>
+                                                    <label for="txtCostPC">{{$t('issuesubmission.costPC')}}<span class="text-danger">*</span></label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <div class="input-group mb-3">
@@ -620,7 +620,7 @@
                                                             @open="onUserInteraction"
                                                             >
                                                             <template #noResult>
-                                                                Oops! No Matching Data Found.
+                                                                {{$t('global.nomatchingData')}}
                                                             </template>
                                                         </Multiselect>
                                                     </div>
@@ -631,7 +631,7 @@
                                             </div>
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="txtActionResult">Action Result (NC Qty)<span class="text-danger">*</span></label>
+                                                    <label for="txtActionResult">{{$t('issuesubmission.actionResultNCQty')}}<span class="text-danger">*</span></label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <input class="form-control form-control-sm text-black" type="number" v-model="ActionResult" id="txtActionResult" autocomplete="off"
@@ -645,12 +645,12 @@
                                         <div class="col-md-6">
                                             <div class="col-md-12">
                                                 <fieldset class="custom-fieldset">
-                                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }">Attachment <span class="text-danger">*</span></label></legend>
+                                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }">{{$t('issuesubmission.attachment')}} <span class="text-danger">*</span></label></legend>
                                                     <div class="row">
                                                         <div class="col-md-12">
                                                             <div class="row row-space">
                                                                 <div class="col-md-5">
-                                                                    <label for="FlrecieverImgImmediteAct">Picture</label>
+                                                                    <label for="FlrecieverImgImmediteAct">{{$t('global.picture')}}</label>
                                                                 </div>
                                                                 <div class="col-md-7">
                                                                     <input type="file" class="file-wrapper" id="FlrecieverImgImmediteAct" 
@@ -676,7 +676,7 @@
                                                         <div class="col-md-12">
                                                             <div class="row row-space">
                                                                 <div class="col-md-5">
-                                                                    <label for="FlrecieverFlImmediteAct">File</label>
+                                                                    <label for="FlrecieverFlImmediteAct">{{$t('global.file')}}</label>
                                                                 </div>
                                                                 <div class="col-md-7 file-wrapper">
                                                                     <input type="file" class="file-wrapper" id="FlrecieverFlImmediteAct" ref="recieverFl" 
@@ -697,7 +697,7 @@
                                                             </div>
                                                         </div>
                                                         <p v-if="!isHaveImmActAtch" class="error-message">
-                                                            Please select Attachment.
+                                                            {{$t('issuesubmission.Slectattachment')}}
                                                         </p>
                                                     </div>
                                                 </fieldset>
@@ -708,13 +708,13 @@
                                     <div class="row row-space-section">
                                         <div class="col-md-12 row-space-section">
                                             <div class="col-md-12 line-border-task">
-                                                <h5>Root Cause</h5>
+                                                <h5>{{$t('issuesubmission.rootCause')}}</h5>
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="ddlRootCauseReceiver">Root Cause Category<span class="text-danger">*</span></label>
+                                                    <label for="ddlRootCauseReceiver">{{$t('issuesubmission.rootCauseCategory')}}<span class="text-danger">*</span></label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <Multiselect id="ddlRootCauseReceiver"
@@ -723,7 +723,7 @@
                                                         :multiple="false"
                                                         :close-on-select="true"
                                                         :preserve-selection="true"
-                                                        placeholder="Select options"
+                                                        :placeholder="$t('global.selectoptions')"
                                                         label="text"
                                                         track-by="id"
                                                         :disabled="!isddlRootCauseReceiverEnabled"
@@ -731,7 +731,7 @@
                                                         @open="onUserInteraction"
                                                         >
                                                         <template #noResult>
-                                                            Oops! No Matching Data Found.
+                                                            {{$t('global.nomatchingData')}}
                                                         </template>
                                                     </Multiselect>
                                                     <p v-if="!isRootCauseSelected" class="error-message">
@@ -741,7 +741,7 @@
                                             </div>
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="txtRootCauseDet">Root Cause Detail<span class="text-danger">*</span></label>
+                                                    <label for="txtRootCauseDet">{{$t('issuesubmission.rootCauseDetail')}}<span class="text-danger">*</span></label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <textarea class="form-control form-control-sm text-black" v-model="RootCauseDet" id="txtRootCauseDet" rows="1" :disabled="!istxtRootCauseDetEnb"></textarea>
@@ -752,7 +752,7 @@
                                             </div>
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="ddlProcessGrp">Process Group<span class="text-danger">*</span></label>
+                                                    <label for="ddlProcessGrp">{{$t('issuesubmission.processGroup')}}<span class="text-danger">*</span></label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <Multiselect id="ddlProcessGrp"
@@ -770,7 +770,7 @@
                                                         @update:modelValue="ddlProcessGrponChange"
                                                         >
                                                         <template #noResult>
-                                                            Oops! No Matching Data Found.
+                                                            {{$t('global.nomatchingData')}}
                                                         </template>
                                                     </Multiselect>
                                                     <p v-if="!isProcessGroupSelected" class="error-message">
@@ -782,12 +782,12 @@
                                         <div class="col-md-6">
                                             <div class="col-md-12" >
                                                 <fieldset class="custom-fieldset">
-                                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }">Attachment <span class="text-danger">*</span></label> </legend>
+                                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }">{{$t('issuesubmission.attachment')}} <span class="text-danger">*</span></label> </legend>
                                                     <div class="row">
                                                         <div class="col-md-12">
                                                             <div class="row row-space">
                                                                 <div class="col-md-5">
-                                                                    <label for="FlrecieverImgRootCause">Picture</label>
+                                                                    <label for="FlrecieverImgRootCause">{{$t('global.picture')}}</label>
                                                                 </div>
                                                                 <div class="col-md-7">
                                                                     <input type="file" class="file-wrapper" id="FlrecieverImgRootCause" 
@@ -812,7 +812,7 @@
                                                         <div class="col-md-12">
                                                             <div class="row row-space">
                                                                 <div class="col-md-5">
-                                                                    <label for="FlrecieverFlRootCause">File</label>
+                                                                    <label for="FlrecieverFlRootCause">{{$t('global.file')}}</label>
                                                                 </div>
                                                                 <div class="col-md-7 file-wrapper">
                                                                     <input type="file" class="file-wrapper" id="FlrecieverFlRootCause" ref="recieverFl" 
@@ -832,7 +832,7 @@
                                                             </div>
                                                         </div>
                                                         <p v-if="!isHaveRootCauseAtch" class="error-message">
-                                                            Please select Attachment.
+                                                            {{$t('issuesubmission.Slectattachment')}}
                                                         </p>
                                                     </div>
                                                 </fieldset>
@@ -843,14 +843,14 @@
                                     <div class="row row-space-section">
                                         <div class="col-md-12 row-space-section">
                                             <div class="col-md-12 line-border-task">
-                                                <h5>Corrective Action</h5>
+                                                <h5> {{$t('issuesubmission.correctiveAction')}}</h5>
                                             </div>
                                         </div>
 
                                         <div class="col-md-6">
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="txtCorrectiveAct">Corrective Action Detail<span class="text-danger">*</span></label>
+                                                    <label for="txtCorrectiveAct">{{$t('issuesubmission.Slectattachment')}}<span class="text-danger">*</span></label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <textarea class="form-control form-control-sm text-black" v-model="CorrectiveAct" id="txtCorrectiveAct" rows="1" :disabled="!isTxtCorrectvActEnb"></textarea>
@@ -864,12 +864,12 @@
                                         <div class="col-md-6">
                                             <div class="col-md-12 row-space">
                                                 <fieldset class="custom-fieldset">
-                                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }">Attachment <span class="text-danger">*</span></label> </legend>
+                                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }">{{$t('issuesubmission.attachment')}} <span class="text-danger">*</span></label> </legend>
                                                     <div class="row">
                                                         <div class="col-md-12">
                                                             <div class="row row-space">
                                                                 <div class="col-md-5">
-                                                                    <label for="FlrecieverImgCorrectiveAct">Picture</label>
+                                                                    <label for="FlrecieverImgCorrectiveAct">{{$t('global.picture')}}</label>
                                                                 </div>
                                                                 <div class="col-md-7">
                                                                     <input type="file" class="file-wrapper" id="FlrecieverImgCorrectiveAct" 
@@ -894,7 +894,7 @@
                                                         <div class="col-md-12">
                                                             <div class="row row-space">
                                                                 <div class="col-md-5">
-                                                                    <label for="FlrecieverFlCorrectiveAct">File</label>
+                                                                    <label for="FlrecieverFlCorrectiveAct">{{$t('global.file')}}</label>
                                                                 </div>
                                                                 <div class="col-md-7 file-wrapper">
                                                                     <input type="file" class="file-wrapper" id="FlrecieverFlCorrectiveAct" ref="recieverFl" 
@@ -914,7 +914,7 @@
                                                             </div>
                                                         </div>
                                                         <p v-if="!isHaveCorrectiveActAtch" class="error-message">
-                                                            Please select Attachment
+                                                            {{$t('issuesubmission.Slectattachment')}}
                                                         </p>
                                                     </div>
                                                 </fieldset>
@@ -931,7 +931,7 @@
                                         <div class="col-md-4">
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label>NCR/QFR Status</label>
+                                                    <label>{{FormStatusTitle}}</label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <div class="row">
@@ -948,13 +948,13 @@
                                             </div>
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="txtEffectiveDate">Effective Date<span class="text-danger">*</span></label>
+                                                    <label for="txtEffectiveDate">{{$t('issueFeedbckRpt.effectivedate')}}<span class="text-danger">*</span></label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <VueDatePicker
                                                         id="txtEffectiveDate"
                                                         auto-apply
-                                                        placeholder="Select Date"
+                                                        :placeholder="$t('global.selectDate')"
                                                         v-model="EffectiveDate"
                                                         :enable-time-picker="false"
                                                         :auto-position="true"
@@ -973,7 +973,7 @@
                                             </div>
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="txtActionComment">Comment</label>
+                                                    <label for="txtActionComment">{{$t('issuesubmission.Comment')}}</label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <textarea class="form-control form-control-sm text-black" v-model="ActionComment" id="txtIssueerComment" rows="1" :disabled="!isActionCommentEnabled"></textarea>
@@ -983,7 +983,7 @@
                                         <div class="col-md-4">
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="txtActionBy">Action By</label>
+                                                    <label for="txtActionBy">{{$t('issuesubmission.actionBy')}}</label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <input class="form-control form-control-sm text-black" v-model="ActionBy" id="txtActionBy" autocomplete="off" readonly/>
@@ -991,7 +991,7 @@
                                             </div>
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="txtActionOn">Action On</label>
+                                                    <label for="txtActionOn">{{$t('issuesubmission.actionOn')}}</label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <input class="form-control form-control-sm text-black" v-model="ActionOn" id="txtActionOn" autocomplete="off" readonly/>
@@ -999,7 +999,7 @@
                                             </div>
                                             <div class="row row-space" v-if="isRejectReasonResultVisible" >
                                                 <div class="col-md-5">
-                                                    <label for="txtActionComment">Reject Reason</label>
+                                                    <label for="txtActionComment">{{$t('global.rejectReason')}}</label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <textarea class="form-control form-control-sm text-black" v-model="RejectReasonResult" id="txtRejectReasonResult" rows="1" readonly></textarea>
@@ -1009,7 +1009,7 @@
                                         <div class="col-md-4">
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="txtActionApprBy">Action Approved By</label>
+                                                    <label for="txtActionApprBy">{{ActionApprByText}}</label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <input class="form-control form-control-sm text-black" v-model="ActionApprBy" id="txtActionApprBy" autocomplete="off" readonly/>
@@ -1017,7 +1017,7 @@
                                             </div>
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="txtActionApprOn">Action Appr On</label>
+                                                    <label for="txtActionApprOn">{{ActionApprOnText}}</label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <input class="form-control form-control-sm text-black" v-model="ActionApprOn" id="txtActionApprOn" autocomplete="off" readonly/>
@@ -1032,12 +1032,12 @@
                         <div class="row row-space-section" v-if="isShowSectionD">
                             <div class="col-md-12">
                                 <fieldset class="custom-fieldset">
-                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }"><h5>SECTION D : PDA Review And Approval</h5></label> </legend>
+                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }"><h5>{{$t('issuesubmission.sectionD')}}</h5></label> </legend>
                                     <div class="row row-space-section">
                                         <div class="col-md-6">
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="txtReviewDate">Review Date</label>
+                                                    <label for="txtReviewDate">{{$t('issuesubmission.reviewDate')}}</label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <input class="form-control form-control-sm text-black" v-model="ReviewDate" id="txtReviewDate" autocomplete="off" readonly/>
@@ -1083,12 +1083,12 @@
                         <div class="row row-space-section" v-if="isShowSectionE">
                             <div class="col-md-12">
                                 <fieldset class="custom-fieldset">
-                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }"><h5>SECTION E : Issuer Review And Approval</h5></label> </legend>
+                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }"><h5>{{$t('issuesubmission.sectionE')}}</h5></label> </legend>
                                     <div class="row row-space-section">
                                         <div class="col-md-6">
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="txtReviewMethod">Review Method<span class="text-danger">*</span></label>
+                                                    <label for="txtReviewMethod">{{$t('issuesubmission.reviewMethod')}}<span class="text-danger">*</span></label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <textarea class="form-control form-control-sm text-black" v-model="ReviewMethod" 
@@ -1112,12 +1112,12 @@
                                         <div class="col-md-6">
                                             <div class="col-md-12">
                                                 <fieldset class="custom-fieldset">
-                                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }">Attachment <span class="text-danger">*</span></label></legend>
+                                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }">{{$t('issuesubmission.attachment')}} <span class="text-danger">*</span></label></legend>
                                                     <div class="row">
                                                         <div class="col-md-12">
                                                             <div class="row row-space">
                                                                 <div class="col-md-5">
-                                                                    <label for="FlImgReview">Picture</label>
+                                                                    <label for="FlImgReview">{{$t('global.picture')}}</label>
                                                                 </div>
                                                                 <div class="col-md-7">
                                                                     <input type="file" class="file-wrapper" id="FlImgReview" 
@@ -1142,7 +1142,7 @@
                                                         <div class="col-md-12">
                                                             <div class="row row-space">
                                                                 <div class="col-md-5">
-                                                                    <label for="FlReviewFile">File</label>
+                                                                    <label for="FlReviewFile">{{$t('global.file')}}</label>
                                                                 </div>
                                                                 <div class="col-md-7 file-wrapper">
                                                                     <input type="file" class="file-wrapper" id="FlReviewFile" ref="FlReviewFile" 
@@ -1162,7 +1162,7 @@
                                                             </div>
                                                         </div>
                                                         <p v-if="!isHaveReviewAtch" class="error-message">
-                                                            Please select Attachment
+                                                            {{$t('issuesubmission.Slectattachment')}}
                                                         </p>
                                                     </div>
                                                 </fieldset>
@@ -1254,8 +1254,8 @@
                     :multiple="false"
                     :close-on-select="true"
                     :preserve-selection="true"
-                    placeholder="Select options"
-                    noOptionsText="No options available"
+                    :placeholder="$t('global.selectoptions')"
+                    :noOptionsText="$t('global.nooptions')"
                     label="text"
                     track-by="id"
                     :allow-clear="true"
@@ -1263,7 +1263,7 @@
                     @open="onUserInteraction"
                     >
                     <template #noResult>
-                        Oops! No Matching Data Found.
+                        {{$t('global.nomatchingData')}}
                     </template>
                     </Multiselect>
                 </div>
@@ -1324,7 +1324,9 @@ const toast = useToast();
 const router = useRouter();
 
 const navigateHome = () => {
+    store.dispatch('setParamDashboardToReport', { paramStatus: null});
     store.dispatch('updateIssueData', { FormNumber: null, userAction: null });
+    
     router.push({ name: 'home' }); // Use router.push for navigation
 };
 
@@ -1369,7 +1371,7 @@ const isShowSectionC = computed(() => {
 const isShowSectionD = computed(() => {
     let isShow = true; 
     if (IssueStatus.value === 'NEW' || IssueStatus.value === 'SUBMITED' || IssueStatus.value === 'OPEN' || IssueStatus.value === 'PDA-DECISION'
-        || IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED'
+        || IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED' || IssueStatus.value === 'ISSUED-REJECTED (WA)' || IssueStatus.value === 'ISSUED-REJECTED'
     ) {
         isShow = false;
     }
@@ -1396,17 +1398,29 @@ const isddlFormTypeEnb = computed(() => {
 const FormTitle = computed(() => {
     let text = '';
     if (FormType.value?.id === 'NCR') {
-        text = 'NCR Single Parts Feedback Report';
+        text = `${t('issuesubmission.PageTitleNCR')}`;
     } 
     else if (FormType.value?.id === 'QFR') {
-        text = 'QFR Single Parts Feedback Report';
+        text = `${t('issuesubmission.PageTitleQFR')}`;
+    }
+    return text;
+});
+
+const FormStatusTitle = computed(() => {
+    let text = '';
+    if (FormType.value?.id === 'NCR') {
+        text = `${t('issuesubmission.NCRStatus')}`;
+    } 
+    else if (FormType.value?.id === 'QFR') {
+        text = `${t('issuesubmission.QFRStatus')}`;
     }
     return text;
 });
 
 const UserStatusAuth = ref([]);
 const isUserStatusAuth = computed(() => {
-    return UserStatusAuth.value.includes(IssueStatus.value) && userAction.value !== "PREVIEW" && buttonText.value !== 'Unknown Status';
+    return UserStatusAuth.value.includes(IssueStatus.value) && userAction.value !== "PREVIEW" 
+    && buttonText.value !== 'Unknown Status';
 });
 const isUserStatusAuthReject = computed(() => {
     return UserStatusAuth.value.includes(IssueStatus.value) 
@@ -1738,6 +1752,26 @@ const istxtEffectiveDateEnb = computed(() => {
     return (IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED' || IssueStatus.value === 'ISSUED-REJECTED (WA)') && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
 });
 
+const ActionApprByText = computed(() => {
+    let text = '';
+    if (IssueStatus.value === 'ISSUED-REJECTED') {
+        text = t('issuesubmission.actionApprToRejBy');
+    }
+    else{
+        text = t('issuesubmission.actionApprovedBy');
+    }
+    return text;
+});
+const ActionApprOnText = computed(() => {
+    let text = '';
+    if (IssueStatus.value === 'ISSUED-REJECTED') {
+        text = t('issuesubmission.actionApprToRejOn');
+    } 
+    else{
+        text = t('issuesubmission.actionApprToRejOn');
+    }
+    return text;
+});
 const ActionApprBy = computed(() => {
     if(IssueFeedbackdata.value){
         if(IssueFeedbackdata.value.receiveAprovalBy){
@@ -1753,6 +1787,7 @@ const ActionApprOn = computed(() => {
     }
 });
 
+const ReviewDateRange = ref(0);
 const ReviewDate = computed(() => {
     if(IssueFeedbackdata.value){
         if(IssueFeedbackdata.value.reviewBy){
@@ -1763,7 +1798,7 @@ const ReviewDate = computed(() => {
             if(IssueFeedbackdata.value.effectivedate){
                 const effectiveDate = new Date(IssueFeedbackdata.value.effectivedate);
                 const newDate = new Date(effectiveDate);
-                newDate.setMonth(newDate.getMonth() + 1);
+                newDate.setMonth(newDate.getMonth() + ReviewDateRange.value);
                 return moment(newDate).format('DD-MM-YYYY');
             }
         }
@@ -1774,45 +1809,45 @@ const PDAReviewComment  = ref('');
 const PDAReviewComentText = computed(() => {
     let text = '';
     if (isPDAReviewResultAprov.value == false && IssueStatus.value === 'VOID') {
-        text = 'Review Void Reason';
+        text = t('issuesubmission.reviewReviewVoidReason');
     } 
     else if (isPDAReviewResultAprov.value == false && IssueStatus.value === 'NOT EFFECTIVE') {
-        text = 'Review Reject Reason';
+        text = t('issuesubmission.reviewReviewRejectReason');
     } 
     else{
-        text = 'Review Coment';
+        text = t('issuesubmission.reviewComent');
     }
     return text;
 });
 const PDAReviewByText = computed(() => {
     let text = '';
     if (isPDAReviewResultAprov.value == false && IssueStatus.value === 'VOID') {
-        text = 'Review Void By';
+        text = t('issuesubmission.reviewVoidBy');
     } 
     else if (isPDAReviewResultAprov.value == false && IssueStatus.value === 'NOT EFFECTIVE') {
-        text = 'Review Reject By';
+        text = t('issuesubmission.reviewRejectBy');
     } 
     else if (isPDAReviewResultAprov.value == true && IssueStatus.value === 'REVIEW') {
-        text = 'Approve By';
+        text = t('issuesubmission.ApproveBy');
     } 
     else{
-        text = 'Review By';
+        text = t('issuesubmission.reviewBy');
     }
     return text;
 });
 const PDAReviewOnText = computed(() => {
     let text = '';
     if (isPDAReviewResultAprov.value == false && IssueStatus.value === 'VOID') {
-        text = 'Review Void Date';
+        text = t('issuesubmission.reviewVoidDate');
     } 
     else if (isPDAReviewResultAprov.value == false && IssueStatus.value === 'NOT EFFECTIVE') {
-        text = 'Review Reject Date';
+        text = t('issuesubmission.reviewRejectDate');
     } 
     else if (isPDAReviewResultAprov.value == true && IssueStatus.value === 'REVIEW') {
-        text = 'Approve Date';
+        text = t('issuesubmission.approveDate');
     } 
     else{
-        text = 'Review Date';
+        text = t('issuesubmission.reviewSubmitDate');
     }
     return text;
 });
@@ -1882,39 +1917,39 @@ const isReviewResultAprov = computed(() => {
 const ReviewByText = computed(() => {
     let text = '';
     if (isReviewResultAprov.value == false && IssueStatus.value === 'VOID') {
-        text = 'Review Void By';
+        text = t('issuesubmission.reviewVoidBy');
     } 
     else if (isReviewResultAprov.value == false && IssueStatus.value === 'NOT EFFECTIVE') {
-        text = 'Review Reject By';
+        text = t('issuesubmission.reviewRejectBy');
     } 
     else{
-        text = 'Review By';
+        text = t('issuesubmission.issuerReviewBy');'Review By';
     }
     return text;
 });
 const ReviewOnText = computed(() => {
     let text = '';
     if (isReviewResultAprov.value == false && IssueStatus.value === 'VOID') {
-        text = 'Review Void Date';
+        text = t('issuesubmission.reviewVoidDate');
     } 
     else if (isReviewResultAprov.value == false && IssueStatus.value === 'NOT EFFECTIVE') {
-        text = 'Review Reject Date';
+        text = t('issuesubmission.reviewRejectDate');
     } 
     else{
-        text = 'Review Date';
+        text = t('issuesubmission.issuerReviewDate');
     }
     return text;
 });
 const ReviewComentText = computed(() => {
     let text = '';
     if (isReviewResultAprov.value == false && IssueStatus.value === 'VOID') {
-        text = 'Review Void Reason';
+        text = t('issuesubmission.reviewReviewVoidReason');
     } 
     else if (isReviewResultAprov.value == false && IssueStatus.value === 'NOT EFFECTIVE') {
-        text = 'Review Reject Reason';
+        text = t('issuesubmission.reviewReviewRejectReason');
     } 
     else{
-        text = 'Review Coment';
+        text = t('issuesubmission.reviewComent');
     }
     return text;
 });
@@ -2514,7 +2549,7 @@ const getNCCategory = async () => {
     if(result != null){
         NCCategoryoptions.value = result.map((item, index) => ({
             id: item.id, 
-            text: (item.ncCategory + ' - ' + item.ncReason),
+            text: item.ncReason,
             ncCode: item.ncCode,
             ncCategory: item.ncCategory, 
             ncReason: item.ncReason, 
@@ -2616,7 +2651,9 @@ const getProcessGrp = async () => {
 const ddlProcessGrponChange = async () => {
     const data = {
         plant: store.getters['auth/getUserPlant'],
-        material: selectedMatCode.value?.id,
+        // material: selectedMatCode.value?.id,
+        nccategory: selectedNCCategory.value?.ncCategory,
+        ncreason: selectedNCCategory.value?.ncReason,
         dept: selectedSuppOrDept.value?.id,
         vendor: (selectedVendor.value !== undefined ? (selectedVendor.value?.id?.toString() || '') : null),
         processgroup: (ProcessGroupSelected.value !== undefined ? (ProcessGroupSelected.value?.id?.toString() || '') : null),
@@ -2657,6 +2694,12 @@ const submitValidation = async () => {
         }
     }
     else if((userAction.value == "RECEIVER-ACT" && IssueStatus.value == "ISSUED")  || (userAction.value == "RECEIVER-ACT" && IssueStatus.value == 'ACTION-ISSUED') )
+    {
+        // if(!isHaveImmActRecDetail.value || !isHaveCostPerPc.value|| !isHaveActionResult.value|| !isHaveImmActAtch.value|| !isRootCauseSelected.value|| !isHaveRootCauseDet.value|| !isProcessGroupSelected.value|| !isHaveRootCauseAtch.value|| !isHaveCorrectiveAct.value|| !isHaveCorrectiveActAtch.value|| !isEffectiveDateSelected.value){
+        //     valid= false;
+        // }
+    }
+    else if(userAction.value === 'RECEIVER-APPROVAL' && IssueStatus.value === 'ACTION-ISSUED' && buttonText.value == 'Approve')
     {
         if(!isHaveImmActRecDetail.value || !isHaveCostPerPc.value|| !isHaveActionResult.value|| !isHaveImmActAtch.value|| !isRootCauseSelected.value|| !isHaveRootCauseDet.value|| !isProcessGroupSelected.value|| !isHaveRootCauseAtch.value|| !isHaveCorrectiveAct.value|| !isHaveCorrectiveActAtch.value|| !isEffectiveDateSelected.value){
             valid= false;
@@ -2789,16 +2832,20 @@ const ProcessSubmit = async () => {
             data.append('mailactionType', "ReceiverAction");
         }
         data.append('IssueStatus', 'ACTION-ISSUED');
-        data.append('ImmActRecDetail', ImmActRecDetail.value !== undefined ? ImmActRecDetail.value : null);
+        data.append('ImmActRecDetail', ImmActRecDetail.value !== undefined && ImmActRecDetail.value !== null ? ImmActRecDetail.value : '');
         data.append('CostPC', CostPC.value !== undefined ? (CostPC.value?.toString() || '') :null );
         data.append('Curency', CurencySelected.value !== undefined ? (CurencySelected.value?.id?.toString() || '') : null);
         data.append('ActionResult', ActionResult.value !== undefined ? (ActionResult.value?.toString() || '') :null );
         data.append('rootcause', SelectedRootCause.value !== undefined ? (SelectedRootCause.value?.id?.toString() || '') : null);
-        data.append('RootCauseDetail', RootCauseDet.value !== undefined ? RootCauseDet.value : null);
+        data.append('RootCauseDetail', RootCauseDet.value !== undefined && RootCauseDet.value !== null ? RootCauseDet.value : '');
         data.append('procecessGrpCode', ProcessGroupSelected.value !== undefined ? (ProcessGroupSelected.value?.id?.toString() || '') : null);
-        data.append('correctiveAct', CorrectiveAct.value !== undefined ? CorrectiveAct.value : null);
-        const formattedDate = EffectiveDate.value.toISOString();
-        data.append('EffectiveDate', formattedDate);
+        data.append('correctiveAct', CorrectiveAct.value !== undefined && CorrectiveAct.value !== null ? CorrectiveAct.value : '');
+        let formattedDate = EffectiveDate.value;
+        if(formattedDate){
+            formattedDate = EffectiveDate.value?.toISOString();
+            data.append('EffectiveDate', formattedDate);
+        }
+        
         data.append('Comment', ActionComment.value !== undefined && ActionComment.value !== null ? ActionComment.value : '');
         ReceveiverImmediteActimages.value.forEach(image => {
             data.append('immediteActReceiverImgFiles', image.file);
@@ -2936,7 +2983,7 @@ const SubmitRejectOrVoid = async () => {
     data.append('NCReason', selectedNCCategory.value?.ncReason);
     data.append('NCDescription', NCDescription.value !== undefined && NCDescription.value !== null ? NCDescription.value : '');
     
-    if((IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ISSUED-REJECTED (WA)') && userAction.value =="RECEIVER-ACT" && RejectOrVoid.value == "REJECT"){
+    if((IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED' || IssueStatus.value === 'ISSUED-REJECTED (WA)') && userAction.value =="RECEIVER-ACT" && RejectOrVoid.value == "REJECT"){
         url = 'ism/ReceiverActionReject';
         data.append('IssueStatus', 'ISSUED-REJECTED (WA)');
         data.append('mailactionType', "ReceiverIssueReject");
@@ -3142,10 +3189,10 @@ const GetData = async () => {
                     const vendorOpt = Vendoroptions.value.find(option => option.id === vendorId);
                     if (!vendorOpt) {
                         const newvendorOpt = { id: vendorId, text: `${vendorId+ ` - ` + vendordesc}`,vendDesc:`${vendordesc}` };
-                        Vendoroptions.value.push(newvendorOpt);
+                        Vendoroptions.value.push([newvendorOpt]);
                         selectedVendor.value = newvendorOpt;
                     } else {
-                        selectedVendor.value = deptOpt;
+                        selectedVendor.value = vendorOpt;
                     }
                 }
 
@@ -3258,7 +3305,7 @@ const GetData = async () => {
                 toast.error("Data Not Found");
             }
 
-            if (result && result.maindata[0].dataAtch){
+            if (result && result.maindata[0] && result.maindata[0].dataAtch){
                 const NCCatAtch = result.maindata[0].dataAtch.filter(item => item.actionType === "NC Category");
                 const RecImActAtch = result.maindata[0].dataAtch.filter(item => item.actionType === "RECEIVER IMMIDIATE ACTION");
                 const RootCauseAtch = result.maindata[0].dataAtch.filter(item => item.actionType === "ROOT CAUSE");
@@ -3593,18 +3640,33 @@ onMounted(async () => {
         if(FileAtchExt != null){
             FileAtchExtension.value = FileAtchExt.map((item) => item.settingValue);
         }
+        const rvDtRange= await getGlobalsetting('ReviewDateRange');
+        if(rvDtRange){
+            ReviewDateRange.value = rvDtRange[0].settingValue;
+        }
         const usrSttsAuth= await getUserStatusAuthorize();
         if(usrSttsAuth){
             if (usrSttsAuth.includes('ACTION-ISSUED')) {
                 usrSttsAuth.push('ISSUED-REJECTED (WA)');
             }
-            UserStatusAuth.value = usrSttsAuth;
+            if (usrSttsAuth.includes('SUBMITED-EDIT')) {
+                usrSttsAuth.push('SUBMITED');
+            }
+            if (usrSttsAuth.includes('OPEN-EDIT')) {
+                usrSttsAuth.push('PDA-DECISION');
+            }
+            if (usrSttsAuth.includes('ISSUED-EDIT')) {
+                usrSttsAuth.push('ACTION-ISSUED');
+                usrSttsAuth.push('ISSUED-REJECTED (WA)');
+            }
         }
 
         if(IssueStatus.value === 'NEW'){
             await getFormType();
         }
+        UserStatusAuth.value = usrSttsAuth;
         await fetchData();
+        
     }
     modalReject.value = new Modal(document.getElementById('rejectModal'));
 });
@@ -3695,37 +3757,59 @@ const fetchData = async () => {
             SetFormTypeStatusRange.value = FormTypeStatusRange[0].settingValue;
         }
         
-        await getProduct();
-        await GetSystemDeptVsUser();
+        if(store.getters['auth/getUserDept'] !== "VEND"){
+            await GetSystemDeptVsUser();
+            await getProduct();
+        }
+        else{
+            DeptAuth.value.push("VEND");
+            productAuthorize.value.push("ALL");
+        }
+        
         await GetData();
     }
     else{
-        const detdate = await getGlobalsetting('DetectionDateLimit'); 
-        if(detdate != null){
-            SettDetectionDt.value = detdate[0].settingValue;
+        if(userAction.value === "NEW" && !UserStatusAuth.value.includes("NEW")){
+            Swal.fire({
+                title: `${t('global.pageUnauthorize')}`,
+                text: `${t('global.contactAdmin')}`,
+                icon: 'warning',
+                confirmButtonText: 'OK',
+                allowOutsideClick: false 
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    navigateHome();
+                }
+            });
         }
-        const uomlist = await getGlobalsetting('CarUOMOption');
-        if(uomlist != null){
-            TtlQtyUOMoptions.value = uomlist.map((item, index) => ({
-                id: item.settingValue, 
-                text: item.settingValue
-            }));
-        }
-        const FormTypeStatusRange = await getGlobalsetting('FormTypeStatusRange'); 
-        if(FormTypeStatusRange != null){
-            SetFormTypeStatusRange.value = FormTypeStatusRange[0].settingValue;
-        }
-        const currentDate = new Date();
-        const pastDate = new Date(currentDate);
-        pastDate.setMonth(currentDate.getMonth() - SettDetectionDt.value);
-        minPastMonth.value = pastDate;
+        else{
+            const detdate = await getGlobalsetting('DetectionDateLimit'); 
+            if(detdate != null){
+                SettDetectionDt.value = detdate[0].settingValue;
+            }
+            const uomlist = await getGlobalsetting('CarUOMOption');
+            if(uomlist != null){
+                TtlQtyUOMoptions.value = uomlist.map((item, index) => ({
+                    id: item.settingValue, 
+                    text: item.settingValue
+                }));
+            }
+            const FormTypeStatusRange = await getGlobalsetting('FormTypeStatusRange'); 
+            if(FormTypeStatusRange != null){
+                SetFormTypeStatusRange.value = FormTypeStatusRange[0].settingValue;
+            }
+            const currentDate = new Date();
+            const pastDate = new Date(currentDate);
+            pastDate.setMonth(currentDate.getMonth() - SettDetectionDt.value);
+            minPastMonth.value = pastDate;
 
-        await getProduct();
-        await getModel();
-        await getMatType();
-        await getNCCategory();
-        await GetSystemDeptVsUser();
-        await GetVendor();
+            await getProduct();
+            await getModel();
+            await getMatType();
+            await getNCCategory();
+            await GetSystemDeptVsUser();
+            await GetVendor();
+        }
     }
 };
 

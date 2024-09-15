@@ -8,6 +8,8 @@ export default {
         state.userDep = payload.userDep;
         state.plant = payload.plant;
         state.userEmail = payload.userEmail;
+        state.vendorcode = payload.vendorcode;
+        state.vendorname = payload.vendorname;
 
         const userData = {
             userId: state.userId,
@@ -15,6 +17,8 @@ export default {
             userDep: state.userDep,
             plant: state.plant,
             userEmail: state.userEmail,
+            vendorcode: state.vendorcode,
+            vendorname: state.vendorname, 
         }
         //CLEAR PAST COOKIE FOR USERDATA
         window.$cookies.remove('carformUserData' + state.userId)
@@ -37,6 +41,8 @@ export default {
             state.userDep = userData.userDep
             state.plant = userData.plant
             state.userEmail = userData.userEmail
+            state.vendorcode= userData.vendorcode
+            state.vendorname= userData.vendorname
         }
         
     },
@@ -51,6 +57,8 @@ export default {
         state.userDep = null
         state.plant = null
         state.userEmail = null
+        state.vendorcode = null
+        state.vendorname = null
         // //REDIRECT TO LOGIN
         router.push({ name: 'login' })
     },

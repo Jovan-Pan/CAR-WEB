@@ -6,7 +6,7 @@
 
             <perfect-scrollbar class="list-unstyled menu-categories" tag="ul"
                 :options="{ wheelSpeed: 0.5, swipeEasing: !0, minScrollbarLength: 40, maxScrollbarLength: 300, suppressScrollX: true }">
-                <li class="menu" v-for="item in navItems" :key="item.menuId">
+                <li class="menu" v-for="item in navItems" :key="item.menuId" @click="onMenuClick(item.menuId)">
                     <sidebarItem v-if="item.visible == true" :menuName="item.menuName" :controllerName="item.controllerName"
                         :nature="item.nature" :icon="item.icon" :subMenus="item.subMenus" :menuId="item.menuId">
                     </sidebarItem>
@@ -19,11 +19,24 @@
 
 <script>
 import sidebarItem from '../nav/sidebar/sidebarNavList.vue';
+import { useStore } from 'vuex';
 
 export default {
     props: ['_navItems'],
     components: {
         sidebarItem
+    },
+    setup() {
+        const store = useStore();
+
+        const onMenuClick = (menuId) => {
+            store.dispatch('updateIssueData', { FormNumber: null, userAction: null }); 
+        };
+
+        return {
+            onMenuClick,
+            store,
+        };
     },
     computed: {
         navItems() {
