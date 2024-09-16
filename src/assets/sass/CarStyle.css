@@ -381,4 +381,8 @@ right: 10px; /* Distance from the right edge of the modal */
     gap: 10px; /* Adds space between the buttons */
 }
 
-
+/* Error Log */
+#txtToDate{
+    padding: 0.25rem; /* Adjust padding to make the input smaller */
+        font-size: 0.75rem; /* Smaller font size */
+}

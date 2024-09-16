@@ -22,12 +22,11 @@ export default {
         async getdata(_, payload) {
             try {
                 globals.$store.commit('triggerLoading', true);
-                var url = globals.$store.getters['config/getTransactionApiUrl'] + '/api/ErrorLog/GetDataReport'
-                const response = await globals.$axios.post(url, payload, {
-                headers: {
-                    'Content-Type': 'multipart/form-data'
-                }
-                });
+                console.log(payload)
+                var url = globals.$store.getters['config/getTransactionApiUrl'] 
+                + '/api/ErrorLog/GetDataReport?startDate=' 
+                + payload.startdate + '&endDate=' + payload.enddate
+                const response = await globals.$axios.post(url,payload);
                 return response.data;
             }
             catch (e) {

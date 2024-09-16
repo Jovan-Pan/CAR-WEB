@@ -42,7 +42,7 @@
                                     </template>
                                     <template #end>
                                         <Button label="Add" icon="pi pi-plus" severity="info" @click="addNewRecord" class="small-button"  /> 
-                                        <Button label="Export" icon="pi pi-file-import" @click="exportXLSX($event)"class="small-button ml-2"   />
+                                        <Button label="Export" icon="pi pi-file-import" @click="exportXLSX"class="small-button ml-2"   />
                                         <Button label="Upload" icon="pi pi-upload" severity="info"  @click="triggerFileUpload" class="small-button ml-2" />
                                         <Button label="Download Template" icon="pi pi-info" severity="warning" @click="Template" class="small-button ml-2" />
                                         <input type="file" ref="fileInput" style="display: none" @change="handleFileUpload" />
@@ -71,7 +71,7 @@
                                         </label>
                                     </template>
                                 </Toolbar>
-                                <DataTable ref=dt :value="tableData" :filters="filters" filterDisplay="row" paginator :rows="rowsPerPage" 
+                                <DataTable :value="tableData" ref="dt" v-model:filters="filters" filterDisplay="row" paginator :rows="rowsPerPage" 
                                             :paginatorTemplate="customPaginatorTemplate" class="small-input" dataKey="id"
                                             currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries" 
                                             tableStyle="min-width: 100%" :rowClass="rowClass" >
@@ -93,7 +93,9 @@
                                             </Column>
                                             <Column field="isSendEmail" header="isSendEmail" sortable >
                                                 <template #body="slotProps">
-                                                    <input type="checkbox" v-model="slotProps.data.isSendEmail" :true-value="true" :false-value="false" />
+                                                    <div class="text-center">
+                                                        <input type="checkbox" v-model="slotProps.data.isSendEmail" :true-value="true" :false-value="false"  disabled />
+                                                    </div>
                                                 </template>
                                             </Column>
                                             <Column field="CreatedBy" header="CreatedBy" sortable  v-if="ShowAllColumns">
@@ -171,12 +173,12 @@
                                 </div>
                                 <div v-if="activeTab === 'edit'">
                                     <div class="edit-form">
-                                        <label for="RootCauseName">Action Type</label>
-                                        <InputText id="RootCauseName" type="text" v-model="editForm.ActionType " :disabled />
-                                        <label for="RootCauseName">Action Type Desc</label>
-                                        <InputText id="RootCauseName" type="text" v-model="editForm.ActionTypeDesc " />
+                                        <label for="ActionType">Action Type</label>
+                                        <InputText id="ActionType" type="text" v-model="editForm.ActionType " />
+                                        <label for="ActionTypeDesc">Action Type Desc</label>
+                                        <InputText id="ActionTypeDesc" type="text" v-model="editForm.ActionTypeDesc " />
                                         <label class="ml-2">
-                                            <input type="checkbox" v-model="editForm.issendemail ">
+                                            <input type="checkbox" v-model="editForm.issendemail"  :true-value="true" :false-value="false" >
                                             Is Send Email
                                         </label>
                                     <div class="button-container">
@@ -214,7 +216,7 @@
                                         label="Yes" 
                                         icon="pi pi-check" 
                                         class="p-button-text p-button-outlined p-button-success" 
-                                        @click="confirmDelete" 
+                                        @click="DataDelete" 
                                     />
                                 </div>
                             </Dialog>
@@ -325,6 +327,7 @@
     import { FilterMatchMode } from 'primevue/api';
     import { format } from 'date-fns';
     import { useConfirm } from 'primevue/useconfirm';
+    import {exportToExcel} from '@/utils/excelUtils.js';
 
     const store = useStore();
     const toast = useToast();
@@ -334,7 +337,7 @@
     const tableData = ref([]);
     const rowsPerPage = ref(100);
     const activeTab = ref('list');
-    const dt = ref();
+    const dt = ref(null);
     const filteredTableData = ref(null);
     let selectedRecord = ref(null);
     const isDeletedialogVisible = ref(false);
@@ -345,20 +348,17 @@
     const isEditMode = ref(false);
     const ShowAllColumns =ref(false);
     const includeDeleted = ref(false); 
-    const issendemail = ref(false);
     const fileInput = ref(null); 
     const file = ref(null);
     const searchTriggered = ref(false);
     const editForm = ref({
     ActionType: '',
     ActionTypeDesc:'',
-    issendemail:false,
+    issendemail:false
     });
     const SearchValue = ref('');
     const ATSearchADVValue = ref('');
     const ATDSearchADVValue = ref('');
-    const ActionTypeDesc = ref('');
-    const ActionType =ref('');
     const triggerFileUpload = () => {
         fileInput.value.click();  
     };
@@ -384,7 +384,7 @@
         CreatedDate: { value: null, matchMode: FilterMatchMode.CONTAINS },
         UpdatedBy: { value: null, matchMode: FilterMatchMode.CONTAINS },
         updatedByName: { value: null, matchMode: FilterMatchMode.CONTAINS },
-        UpdatedDate: { value: null, matchMode: FilterMatchMode.CONTAINS },
+        UpdatedDate: { value: null, matchMode: FilterMatchMode.CONTAINS }
         
     });
     
@@ -469,9 +469,10 @@
     };
 
     const editRecord = (record) =>{
-        editForm.value.ActionType = record.ActionType;
-        editForm.value.ActionTypeDesc = record.ActionTypeDesc;
-        editForm.value.issendemail = record.issendemail;
+        console.log(record)
+        editForm.value.ActionType = record.actionType;
+        editForm.value.ActionTypeDesc = record.actionTypeDesc;
+        editForm.value.issendemail = record.isSendEmail;
 
         isEditMode.value = true; 
         activeTab.value = 'edit'; 
@@ -523,65 +524,122 @@
     const selectItem = async (item) => {
             selectedID.value = item.ID;
     }
-    const exportXLSX = () => {
-    // Use filtered data if available, otherwise use the full tableData
-    const exportData = tableData.value;
+//     const exportXLSX = function() {
+//     const dataTable = dt.value;
 
-    const dataToExport = exportData.map(row => ({
-        NO: row.NO,
-        Plant: row.Plant,
-        RootCauseName: row.RootCauseName,
-        CreatedBy: row.CreatedBy,
-        CreatedDate: row.CreatedDate,
-        UpdatedBy: row.UpdatedBy,
-        UpdatedDate: row.UpdatedDate,
-    }));
+//     // Check if the DataTable reference is properly assigned
+//     if (!dataTable) {
+//         console.error('DataTable reference not found.');
+//         return;
+//     }
 
-    // Create the worksheet and export file
-    const worksheet = XLSX.utils.json_to_sheet(dataToExport);
-    const workbook = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(workbook, worksheet, "RootCauseData");
-    const fileName = "RootCauseCategory.xlsx";
-    XLSX.writeFile(workbook, fileName);
+//     // Get the filtered and paginated data from tableData manually
+//     const filters = dataTable.filters|| tableData.value;
+//     let filteredData = tableData.value;
+
+//     // Apply filters manually if applicable
+//     if (filters) {
+//         // Implement filter logic here
+//         // Example: Assuming filters is an object with key-value pairs
+//         for (const key in filters) {
+//             if (filters.hasOwnProperty(key)) {
+//                 const filter = filters[key];
+//                 if (filter && filter.value) {
+//                     filteredData = filteredData.filter(row => row[key].toString().includes(filter.value));
+//                 }
+//             }
+//         }
+//     }
+
+//     // Get data for the current page
+//     const startIndex = dataTable.first;
+//     const endIndex = startIndex + dataTable.rows;
+//     const pageData = filteredData.slice(startIndex, endIndex);
+
+//     // Define headers based on your data structure
+//     const headers = Object.keys(pageData[0] || {}).map(key => key);
+
+//     // Convert data to an array of arrays format with headers
+//     const aoaData = [headers, ...pageData.map(row => Object.values(row))]; // Add headers as the first row
+
+//     // Create the worksheet and export file
+//     const worksheet = XLSX.utils.aoa_to_sheet(aoaData);
+//     const workbook = XLSX.utils.book_new();
+//     XLSX.utils.book_append_sheet(workbook, worksheet, "SendEmailSetting");
+//     const fileName = "SendEmailSetting.xlsx";
+//     XLSX.writeFile(workbook, fileName);
+// };
+const exportXLSX = () => {
+    const fileName = "SendEmailSetting.xlsx";
+
+    // Check if tableData is empty
+    if (tableData.value.length === 0) {
+        toast.warning(t('No data available'));
+        return;
+    }
+
+    // Retrieve filter values
+    const globalfilter = filters.value.global.value || "";
+    const Plant = filters.value.Plant.value || "";
+    const actionType = filters.value.actionType.value || "";
+    const actionTypeDesc = filters.value.actionTypeDesc.value || "";
+    const CreatedBy = filters.value.CreatedBy.value || "";
+    const CreatedByName = filters.value.CreatedByName.value || "";
+    const CreatedDate = filters.value.CreatedDate.value || "";
+    const UpdatedBy = filters.value.UpdatedBy.value || "";
+    const updatedByName = filters.value.updatedByName.value || "";
+    const UpdatedDate = filters.value.UpdatedDate.value || "";
+    const search = SearchValue.value || "";
+    const ATsearchADV = ATSearchADVValue.value || "";
+    const ATDsearchADV = ATDSearchADVValue.value || "";
+
+    // Filter data based on active filters
+    var filteredData = tableData.value.filter(val => {
+        return (
+            (!CreatedBy || val.CreatedBy.includes(CreatedBy)) &&
+            (!Plant || val.Plant.includes(Plant)) &&
+            (!actionType || val.actionType.includes(actionType)) &&
+            (!actionTypeDesc || val.actionTypeDesc.includes(actionTypeDesc)) &&
+            (!CreatedByName || val.CreatedByName.includes(CreatedByName)) &&
+            (!CreatedDate || val.CreatedDate.includes(CreatedDate)) &&
+            (!UpdatedBy || val.UpdatedBy.includes(UpdatedBy)) &&
+            (!updatedByName || val.updatedByName.includes(updatedByName)) &&
+            (!UpdatedDate || val.UpdatedDate.includes(UpdatedDate)) &&
+            (!search || val.search.includes(search)) &&
+            (!ATsearchADV || val.ATsearchADV.includes(ATsearchADV)) &&
+            (!ATDsearchADV || val.ATDsearchADV.includes(ATDsearchADV)) &&
+            (!globalfilter || val.globalfilter.includes(globalfilter))
+        );
+    });
+
+    // Define custom headers
+    const headers = [
+        { key: 'NO', label: 'NO' },
+        { key: 'Plant', label: 'Plant' },
+        { key: 'actionType', label: 'Action Type' },
+        { key: 'actionTypeDesc', label: 'Action Type Description' },
+        { key: 'CreatedBy', label: 'Created By' },
+        { key: 'CreatedByName', label: 'Created By Name' },
+        { key: 'CreatedDate', label: 'Created Date' },
+        { key: 'UpdatedBy', label: 'Updated By' },
+        { key: 'updatedByName', label: 'Updated By Name' },
+        { key: 'UpdatedDate', label: 'Updated Date' },
+    ];
+
+    // Function to format data with headers
+    const formatDataForExport = (data, headers) => {
+        const headerRow = headers.map(header => header.label);
+
+        const dataRows = data.map(row => headers.map(header => row[header.key]));
+
+        return [headerRow, ...dataRows];
+    };
+    // Format data with headers
+    const formattedData = formatDataForExport(filteredData, headers);
+
+    // Export to Excel
+    exportToExcel(formattedData, fileName);
 };
-
-    // const GetRootCauseCategory = async () => {
-    //     const search = SearchValue.value;
-    //     const searchADV = SearchADVValue.value;
-    // const data = {
-    //     search: search,
-    //     searchADV:searchADV
-    // }
-    // const result = await store.dispatch('msd/GetRootCauseCategory', data);
-    // if (result != null) {
-    //     tableData.value = result
-    //     .filter(item => includeDeleted.value || !item.isDeleted)
-    //     .map((item) => ({
-    //             ID: item.id,
-    //             Plant: item.plant,
-    //             RootCauseName: item.rootCauseName,
-    //             CreatedBy: item.createdBy,
-    //             CreatedDate: item.createdDate
-    //                 ? format(new Date(item.createdDate), 'dd-MM-yyyy HH:mm:ss.SSS')
-    //                 : null,
-    //             UpdatedBy: item.updatedBy,
-    //             UpdatedDate: item.updatedDate
-    //                 ? format(new Date(item.updatedDate), 'dd-MM-yyyy HH:mm:ss.SSS')
-    //                 : null,
-    //             isDeleted: item.isDeleted
-    //         }))
-    //         .sort((a, b) => {
-    //             if (includeDeleted.value) {
-    //                 return b.isDeleted - a.isDeleted;
-    //             }
-    //             return 0; 
-    //         })
-    //         .map((item, index) => ({
-    //             ...item,
-    //             NO: index + 1 +'.' 
-    //         }));
-    // }
-    // };
 
     const GetSendMailSetting = async () => {
         debugger
@@ -603,8 +661,9 @@
                 actionType: item.actionType,
                 actionTypeDesc: item.actionTypeDesc,
                 isSendEmail: item.isSendEmail,
+                isDeleted: item.isDeleted,
                 CreatedBy: item.createdBy,
-                CreatedByName: item.CreatedByName,
+                CreatedByName: item.createdByName,
                 CreatedDate: item.createdDate
                     ? format(new Date(item.createdDate), 'dd-MM-yyyy HH:mm:ss.SSS')
                     : null,
@@ -612,8 +671,7 @@
                 updatedByName: item.updatedByName,
                 UpdatedDate: item.updatedDate
                     ? format(new Date(item.updatedDate), 'dd-MM-yyyy HH:mm:ss.SSS')
-                    : null,
-                    isDeleted: item.isDeleted
+                    : null
             }))
             .sort((a, b) => {
                 if (includeDeleted.value) {
@@ -632,7 +690,7 @@
         debugger
         const ActionType =  editForm.value.ActionType;
         const ActionTypeDesc = editForm.value.ActionTypeDesc;
-        const issendemail = editForm.value.issendemail;
+        const issendemail = editForm.value.isSendEmail;
         const data = {
             plant: store.getters['auth/getUserPlant'],
             actionType: ActionType,
@@ -649,7 +707,7 @@
     const UpdateSendMailSetting = async () => {
         const ActionType =  editForm.value.ActionType;
         const ActionTypeDesc = editForm.value.ActionTypeDesc;
-        const issendemail = editForm.value.issendemail;
+        const issendemail = editForm.value.isSendEmail;
     const data = {
         actionType: ActionType,
         actionTypeDesc:ActionTypeDesc,
@@ -661,10 +719,10 @@
         }
     }
 
-    const confirmDelete = async () => {
+    const DataDelete = async () => {
         if (selectedRecord) {
-            const data = { id: selectedRecord.ID };
-            const response = await store.dispatch('msd/DataDelete', data);
+            const data = { actionType: selectedRecord.actionType };
+            const response = await store.dispatch('sms/DataDelete', data);
                 hideDeleteDialog();
                 await GetSendMailSetting(); 
         }
@@ -672,8 +730,8 @@
 
     const DataRecover = async () => {
         if (selectedRecord) {
-            const data = { id: selectedRecord.ID };
-            const response = await store.dispatch('msd/DataRecover', data);
+            const data = { actionType: selectedRecord.actionType };
+            const response = await store.dispatch('sms/DataRecover', data);
                 hideRecoverDialog();
                 await GetSendMailSetting(); 
         }
@@ -681,15 +739,15 @@
 
     const DataPermDelete = async () => {
         if (selectedRecord) {
-            const data = { id: selectedRecord.ID };
-            const response = await store.dispatch('msd/DataPermDelete', data);
+            const data = { actionType: selectedRecord.actionType };
+            const response = await store.dispatch('sms/DataPermDelete', data);
                 hideDelPermanentDialog();
                 await GetSendMailSetting(); 
         }
     };
   
     const Template = async () => {
-        const response = await store.dispatch('msd/Template');
+        const response = await store.dispatch('sms/Template');
         if (response && response.success) {
             toast.success('Root Cause Category saved successfully');
             
@@ -715,15 +773,51 @@
             file:file.value,
             Userid: store.getters['auth/getUserId']
         }
-        const response = await store.dispatch('msd/Import', data);
+        const response = await store.dispatch('sms/Import', data);
 
     };
 
+
+    const Export = async () => {
+    debugger
+     const globalfilter =filters.value.global.value;
+     const Plantfilter = filters.value.Plant.value;
+     const actionTypefilter = filters.value.actionType.value;
+     const actionTypeDescfilter = filters.value.actionTypeDesc.value;
+     const CreatedByfilter = filters.value.CreatedBy.value;
+     const CreatedByNamefilter = filters.value.CreatedByName.value;
+     const CreatedDatefilter = filters.value.CreatedDate.value;
+     const UpdatedByfilter = filters.value.UpdatedBy.value;
+     const updatedByNamefilter = filters.value.updatedByName.value;
+     const UpdatedDatefilter = filters.value.UpdatedDate.value;
+     const search = SearchValue.value;
+     const ATsearchADV = ATSearchADVValue.value;
+     const ATDsearchADV =ATDSearchADVValue.value;
+        const data = {
+        globalfilter: globalfilter,
+        Plant: Plantfilter,
+        actionType: actionTypefilter,
+        actionTypeDesc: actionTypeDescfilter,
+        CreatedBy: CreatedByfilter,
+        CreatedByName: CreatedByNamefilter,
+        CreatedDate: CreatedDatefilter,
+        UpdatedBy: UpdatedByfilter,
+        updatedByName: updatedByNamefilter,
+        UpdatedDate: UpdatedDatefilter,
+        search: search,
+        ATsearchADV: ATsearchADV,
+        ATDsearchADV: ATDsearchADV
+        }
+        const response = await store.dispatch('sms/Export', data);
+    };
+
     onMounted(async () => {
-        await GetSendMailSetting();
+      await GetSendMailSetting();
+
     });
 
     watch(includeDeleted, async (newVal) => {
     await GetSendMailSetting();
     });
+
 </script>

@@ -10,6 +10,7 @@ import issueFeedBackRptModule from './issueFeedBackRpt/index'
 import sendemailsettingModule from './sendemailsetting/index'
 import MasterDataModule from './MasterData/index'
 import errorLogModule from './errorLog/index'
+import immediateActionModule from './ImmediateActionCategory/index'
 
 import createPersistedState from "vuex-persistedstate";
 import packageInfo from "../../package.json";
@@ -24,6 +25,7 @@ export default new createStore({
         sms:sendemailsettingModule,
         msd:MasterDataModule,
         el:errorLogModule,
+        iac:immediateActionModule
     },
     state: {
         packageVersion: packageInfo.version,
@@ -144,7 +146,7 @@ export default new createStore({
     },
     plugins: [
         createPersistedState({
-          paths: ['auth', 'issueData'],
+          paths: ['auth'],
         }),
       ],
 });
