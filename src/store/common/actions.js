@@ -89,7 +89,6 @@ export default {
                 toast.error(response.data.message)
                 return;
             }
-            console.log(response);
             return response.data.content;
         }
         catch (e) {

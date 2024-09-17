@@ -994,7 +994,7 @@ const pageinit = async () => {
         } else {
             selectedVendor.value = vendorOpt;
         }
-        console.log(selectedVendor.value)
+        
         await getFormNumber();
         await getProcGrp();
         await getModel();

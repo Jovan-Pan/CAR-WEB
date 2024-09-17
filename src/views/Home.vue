@@ -360,12 +360,14 @@ const GetFormAuthorize = async () => {
 }
 
 onBeforeMount(async () => {
+    let cek = store.getters['auth/getUserPlant'];
     if (!store.getters['auth/isLoggedIn']) return;
-    await GetFormAuthorize();
+    
 });
 
 onMounted(async () => {
     if(store.getters['auth/getUserPlant']){
+        await GetFormAuthorize();
         const usrSttsAuth= await getUserStatusAuthorize();
         if(usrSttsAuth){
             if (usrSttsAuth.includes('ACTION-ISSUED')) {
@@ -386,12 +388,11 @@ onMounted(async () => {
 });
 
 
-// watch(
-//   [selectedColumns],
-//   async ([newSelection], [oldSelection]) => {
-
-//   }
-// );
+watch(() => store.getters['auth/getUserPlant'], (newVal) => {
+    if (!newVal) {
+        router.push({ name: 'login' });
+    }
+});
 
 onUnmounted(() => {
 });
