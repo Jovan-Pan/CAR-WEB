@@ -537,6 +537,7 @@ const router = useRouter();
 const isDarkMode = computed(() => store.getters['isDarkMode']);
 const ReportParam = computed(() => store.getters.paramStatus);
 const activeTab = ref('tab2');
+const isviewOnly = ref(true);
 
 const isUserVendor = computed(() => {
     if(store.getters['auth/getUserDept'] === "VEND"){
@@ -773,30 +774,30 @@ const getUserStatusAuthorize = async () => {
 }
 
 const isbtnActionAuthorize = (status, useraction) => {
-    if(status === 'SUBMITED' && UserStatusAuth.value.includes("SUBMITED-EDIT") && useraction === "EDIT"){
+    if(isviewOnly.value === false && status === 'SUBMITED' && UserStatusAuth.value.includes("SUBMITED-EDIT") && useraction === "EDIT"){
         return true;
     }
-    else if(status === 'SUBMITED' && UserStatusAuth.value.includes(status) && useraction === "ACKNOWLEDGE"){
+    else if(isviewOnly.value === false && status === 'SUBMITED' && UserStatusAuth.value.includes(status) && useraction === "ACKNOWLEDGE"){
         return true;
     }
-    else if( (status === 'OPEN' || status === 'PDA-DECISION') && UserStatusAuth.value.includes("OPEN-EDIT") && useraction === "PDA-DECISION"){
+    else if( (isviewOnly.value === false && status === 'OPEN' || status === 'PDA-DECISION') && UserStatusAuth.value.includes("OPEN-EDIT") && useraction === "PDA-DECISION"){
         return true;
     }
-    else if(status === 'PDA-DECISION' && UserStatusAuth.value.includes(status) && useraction === "PDA-APPROVAL"){
+    else if(isviewOnly.value === false && status === 'PDA-DECISION' && UserStatusAuth.value.includes(status) && useraction === "PDA-APPROVAL"){
         return true;
     }
-    else if( (status === 'ISSUED' || status === 'ISSUED-REJECTED (WA)' || status === 'ACTION-ISSUED') 
+    else if( isviewOnly.value === false && (status === 'ISSUED' || status === 'ISSUED-REJECTED (WA)' || status === 'ACTION-ISSUED') 
     && UserStatusAuth.value.includes("ISSUED-EDIT") && useraction === "RECEIVER-ACT"){
         return true;
     }
-    else if( (status === 'ISSUED-REJECTED (WA)' || status === 'ACTION-ISSUED') 
+    else if( isviewOnly.value === false &&  (status === 'ISSUED-REJECTED (WA)' || status === 'ACTION-ISSUED') 
     && UserStatusAuth.value.includes(status) && useraction === "RECEIVER-APPROVAL"){
         return true;
     }
-    else if(status === 'ANALYZE' && UserStatusAuth.value.includes(status) && useraction === "PDA-REVIEW"){
+    else if(isviewOnly.value === false &&  status === 'ANALYZE' && UserStatusAuth.value.includes(status) && useraction === "PDA-REVIEW"){
         return true;
     }
-    else if(status === 'REVIEW' && UserStatusAuth.value.includes(status) && useraction === "REVIEWER-ACTION"){
+    else if(isviewOnly.value === false && status === 'REVIEW' && UserStatusAuth.value.includes(status) && useraction === "REVIEWER-ACTION"){
         return true;
     }
     else{
@@ -911,10 +912,29 @@ const getDefToShow = async () => {
     }
 }
 
+const GetFormAuthorize = async () => {
+    if(store.getters['auth/getUserPlant']){
+        const data = {
+            plant: store.getters['auth/getUserPlant'],
+            userId:store.getters['auth/getUserId'],
+            FormId: ['ISSUEFEEDBACKRPT'],
+        }
+
+        const result = await store.dispatch('common/GetFormAuthorize', data);
+        if(result === null){
+            router.push({ name: 'unauthorized' }); 
+        } 
+        else{
+            isviewOnly.value = result.isuserAuViewOnly;
+        }
+    }
+}
+
 onBeforeMount(async () => {
     try {
         //prevent calling api for menu before login
         if (!store.getters['auth/isLoggedIn']) return;
+        await GetFormAuthorize();
     }
     catch (e) {
         toast.error(e.message)

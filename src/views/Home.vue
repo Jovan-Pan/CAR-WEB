@@ -16,7 +16,7 @@
 
         <div class="row" v-show="!isUserVendor">
             <div class="col-md-12">
-                <h8 class="float-end" style="color:orangered;font-weight:bolder;">{{ $t('homePage.homeRemark') }}</h8>
+                <h6 class="float-end" style="color:orangered;font-weight:bolder;">{{ $t('homePage.homeRemark') }}</h6>
             </div>
         </div>
 
@@ -326,7 +326,6 @@ const GetTotalRecordForEachStts = async () => {
 
         const result = await store.dispatch('ifbr/GetTotalRecordForEachStts', data);
         if(result != null){
-            console.log(result)
             ttlSubmitted.value = result.submitted;
             ttlOpen.value = result.open;
             ttlPdaDecision.value = result.pdaDecision;
@@ -345,8 +344,24 @@ const onClickAction = async (status) => {
     router.push({ name: 'issueFeedBackRpt' });
 };
 
+const GetFormAuthorize = async () => {
+    if(store.getters['auth/getUserPlant']){
+        const data = {
+            plant: store.getters['auth/getUserPlant'],
+            userId:store.getters['auth/getUserId'],
+            FormId: ['Home'],
+        }
+
+        const result = await store.dispatch('common/GetFormAuthorize', data);
+        if(result === null){
+            router.push({ name: 'unauthorized' }); 
+        } 
+    }
+}
+
 onBeforeMount(async () => {
     if (!store.getters['auth/isLoggedIn']) return;
+    await GetFormAuthorize();
 });
 
 onMounted(async () => {

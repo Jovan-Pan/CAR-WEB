@@ -3619,14 +3619,24 @@ const isPreviewableFile = (file) => {
   return allowedFileTypes.includes(file.mimeType) || allowedExtensions.includes(fileExtension);
 };
 
+const GetFormAuthorize = async () => {
+    if(store.getters['auth/getUserPlant']){
+        const data = {
+            plant: store.getters['auth/getUserPlant'],
+            userId:store.getters['auth/getUserId'],
+            FormId: ['IS_NEW','IS_SUBMITED-EDIT','IS_SUBMITED','IS_SUBMITED','IS_OPEN','IS_OPEN-EDIT','IS_PDA-DECISION','IS_ISSUED','IS_ISSUED-EDIT','IS_ACTION-ISSUED','IS_ISSUED-REJECTED (WA)','IS_ANALYZE','IS_REVIEW'],
+        }
+
+        const result = await store.dispatch('common/GetFormAuthorize', data);
+        if(result === null){
+            router.push({ name: 'unauthorized' }); 
+        } 
+    }
+}
+
 onBeforeMount(async () => {
-    try {
-        //prevent calling api for menu before login
-        if (!store.getters['auth/isLoggedIn']) return;
-    }
-    catch (e) {
-        toast.error(e.message)
-    }
+    if (!store.getters['auth/isLoggedIn']) return;
+    await GetFormAuthorize();
 });
 
 onMounted(async () => {
