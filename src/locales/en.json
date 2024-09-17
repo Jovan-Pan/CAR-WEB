@@ -137,6 +137,7 @@
     },
 
     "menu":{
+        "menu_about":"About",
         "menu_home":"HOME",
         "menu_issueSubmission":"Create Issue",
         "menu_Report":"Report",

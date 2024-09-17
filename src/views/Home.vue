@@ -360,7 +360,6 @@ const GetFormAuthorize = async () => {
 }
 
 onBeforeMount(async () => {
-    let cek = store.getters['auth/getUserPlant'];
     if (!store.getters['auth/isLoggedIn']) return;
     
 });

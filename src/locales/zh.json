@@ -135,6 +135,7 @@
     },
 
     "menu": {
+        "menu_about":"关于",
         "menu_home": "主页",
         "menu_issueSubmission": "创建问题",
         "menu_Report": "报告",

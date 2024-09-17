@@ -3640,8 +3640,9 @@ onBeforeMount(async () => {
 });
 
 onMounted(async () => {
-    document.addEventListener('keydown', handleKeydown);
+    
     if(store.getters['auth/getUserPlant']){
+        document.addEventListener('keydown', handleKeydown);
         const ImgAtchExt = await getGlobalsetting('ImgAtchExtension');
         if(ImgAtchExt != null){
             ImgAtchExtension.value = ImgAtchExt.map((item) => item.settingValue);
@@ -3677,8 +3678,8 @@ onMounted(async () => {
         UserStatusAuth.value = usrSttsAuth;
         await fetchData();
         
+        modalReject.value = new Modal(document.getElementById('rejectModal'));
     }
-    modalReject.value = new Modal(document.getElementById('rejectModal'));
 });
 
 
@@ -3753,7 +3754,7 @@ watch(
 
 
 onUnmounted(() => {
-  document.removeEventListener('keydown', handleKeydown);
+    document.removeEventListener('keydown', handleKeydown);
 });
 
 const fetchData = async () => {
@@ -3779,7 +3780,7 @@ const fetchData = async () => {
         await GetData();
     }
     else{
-        if(userAction.value === "NEW" && !UserStatusAuth.value.includes("NEW")){
+        if(userAction.value === "NEW" && !UserStatusAuth.value?.includes("NEW")){
             Swal.fire({
                 title: `${t('global.pageUnauthorize')}`,
                 text: `${t('global.contactAdmin')}`,

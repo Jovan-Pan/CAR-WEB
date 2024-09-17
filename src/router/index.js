@@ -109,7 +109,7 @@ const routes = [
             requiresAuth: true
         },
     },
-    //about
+    //personalization
     {
         name: 'personalization',
         path: '/personalization',
