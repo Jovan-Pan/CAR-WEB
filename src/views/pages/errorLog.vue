@@ -57,10 +57,11 @@
                                             </VueDatePicker>
                                         </div>
                                     </div>
-
                                     <div class="col-md-4">
+                                        <div class="form-group">
                                             <label style="color: transparent;"> - </label>
                                             <button type="button" class="btn btn-primary w-100" @click="getdata" v-text="$t('issueFeedbckRpt.loadData')"></button>
+                                        </div>
                                     </div>
                                 </div>
                             </template>
@@ -127,7 +128,6 @@
     import { useRoute } from 'vue-router'; 
     import { useToast } from 'vue-toastification';
     import { useI18n } from 'vue-i18n';
-    import * as XLSX from 'xlsx';
 
     const { t } = useI18n();
     useMeta({ title: t('errorlog') });
@@ -142,6 +142,7 @@
     import { format } from 'date-fns';
     import { useConfirm } from 'primevue/useconfirm';
     import VueDatePicker from '@vuepic/vue-datepicker';
+    import {exportToExcel} from '@/utils/excelUtils.js';
 
     const store = useStore();
     const toast = useToast();
@@ -182,21 +183,19 @@
     };
 
     const exportXLSX = () => {
-    const fileName = "ErrorLog.xlsx";
+        debugger
+    const fileName = "ErrorLog";
 
-    // Check if tableData is empty
     if (tableData.value.length === 0) {
         toast.warning(t('No data available'));
         return;
     }
 
-    // Retrieve filter values
     const globalfilter = filters.value.global.value || "";
     const Description = filters.value.Description.value || "";
     const UserID = filters.value.UserID.value || "";
     const DateOccured = filters.value.DateOccured.value || "";
 
-    // Filter data based on active filters
     var filteredData = tableData.value.filter(val => {
         return (
             (!Description || val.Description.includes(Description)) &&
@@ -206,7 +205,6 @@
         );
     });
 
-    // Define custom headers
     const headers = [
         { key: 'NO', label: 'NO' },
         { key: 'Description', label: 'Description' },
@@ -214,59 +212,72 @@
         { key: 'DateOccured', label: 'Date Occured' },
     ];
 
-    // Function to format data with headers
     const formatDataForExport = (data, headers) => {
         const headerRow = headers.map(header => header.label);
-
+        
         const dataRows = data.map(row => headers.map(header => row[header.key]));
 
         return [headerRow, ...dataRows];
     };
-    // Format data with headers
     const formattedData = formatDataForExport(filteredData, headers);
 
-    // Export to Excel
     exportToExcel(formattedData, fileName);
 };
 
 
-    const getFormattedDate = (date) => date ? format(date, 'yyyy-MM-dd') : null;
-    const getdata = async () => {
-    try {
-        debugger;
-        const fromDateFormatted = getFormattedDate(selectedFromDate.value);
-        const toDateFormatted = getFormattedDate(selectedToDate.value);
-
-        // Prepare the payload
+const getUserStatusAuthorize = async () => {
+    debugger
+    if(store.getters['auth/getUserPlant']){
         const data = {
-            startdate: fromDateFormatted,
-            enddate: toDateFormatted
-        };
-
-        const result = await store.dispatch('el/getdata',data);
-        
-        if (result && Array.isArray(result.content)) {
-            tableData.value = result.content.map((item, index) => ({
-                NO: index + 1 + '.',
-                ID: item.id,
-                Description: item.errDescription,
-                errType: item.errType,
-                errSource: item.errSource,
-                errUrl: item.errUrl,
-                UserID: item.UserID,
-                addedBy: item.addedBy,
-                DateOccured: item.addedOn
-                    ? format(new Date(item.addedOn), 'dd-MM-yyyy HH:mm:ss')
-                    : null,
-            }));
-        } else {
-            console.error('Expected an array in result.content but got:', result);
+            plant: store.getters['auth/getUserPlant'],
+            Userid: store.getters['auth/getUserId']
         }
+
+        return await store.dispatch('el/getUserStatusAuthorize', data);   
+    }
+}
+
+    const getFormattedDate = (date) => date ? format(date, 'yyyy-MM-dd') : '';
+
+    const getdata = async () => {
+        debugger
+        try {
+            const usrSttsAuth= await getUserStatusAuthorize();
+        if(usrSttsAuth){
+          
+            const fromDateFormatted = getFormattedDate(selectedFromDate.value);
+            const toDateFormatted = getFormattedDate(selectedToDate.value);
+
+            // Prepare the payload
+            const data = {
+                startdate: fromDateFormatted,
+                enddate: toDateFormatted
+            };
+
+            const result = await store.dispatch('el/getdata',data);
+            
+            if (result && Array.isArray(result.content)) {
+                tableData.value = result.content.map((item, index) => ({
+                    NO: index + 1 + '.',
+                    // ID: item.id,
+                    Description: item.errDescription,
+                    // errType: item.errType,
+                    // errSource: item.errSource,
+                    // errUrl: item.errUrl,
+                    UserID: item.UserID,
+                    // addedBy: item.addedBy,
+                    DateOccured: item.addedOn
+                        ? format(new Date(item.addedOn), 'dd-MM-yyyy HH:mm:ss')
+                        : null,
+                }));
+            }
+            } else {
+                console.error('Expected an array in result.content but got:', result);
+            }
         } catch (error) {
             console.error('Error fetching data:', error);
         }
     };
-
 
     onMounted(async () => {
         await getdata();

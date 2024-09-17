@@ -174,7 +174,7 @@
                                 <div v-if="activeTab === 'edit'">
                                     <div class="edit-form">
                                         <label for="ActionType">Action Type</label>
-                                        <InputText id="ActionType" type="text" v-model="editForm.ActionType " />
+                                        <InputText id="ActionType" type="text" v-model="editForm.ActionType "  :disabled="isEditMode"/>
                                         <label for="ActionTypeDesc">Action Type Desc</label>
                                         <InputText id="ActionTypeDesc" type="text" v-model="editForm.ActionTypeDesc " />
                                         <label class="ml-2">
@@ -469,7 +469,6 @@
     };
 
     const editRecord = (record) =>{
-        console.log(record)
         editForm.value.ActionType = record.actionType;
         editForm.value.ActionTypeDesc = record.actionTypeDesc;
         editForm.value.issendemail = record.isSendEmail;
@@ -569,6 +568,19 @@
 //     const fileName = "SendEmailSetting.xlsx";
 //     XLSX.writeFile(workbook, fileName);
 // };
+
+const getUserStatusAuthorize = async () => {
+    debugger
+    if(store.getters['auth/getUserPlant']){
+        const data = {
+            plant: store.getters['auth/getUserPlant'],
+            Userid: store.getters['auth/getUserId']
+        }
+
+        return await store.dispatch('sms/getUserStatusAuthorize', data);   
+    }
+}
+
 const exportXLSX = () => {
     const fileName = "SendEmailSetting.xlsx";
 
@@ -643,6 +655,9 @@ const exportXLSX = () => {
 
     const GetSendMailSetting = async () => {
         debugger
+        const usrSttsAuth= await getUserStatusAuthorize();
+        if(usrSttsAuth){
+          
         const search = SearchValue.value;
         const ATsearchADV = ATSearchADVValue.value;
         const ATDsearchADV =ATDSearchADVValue.value;
@@ -683,7 +698,7 @@ const exportXLSX = () => {
                 ...item,
                 NO: index + 1 +'.' 
             }));
-    }
+    }}
     };
 
     const InsertNewSendMailSetting = async () => {

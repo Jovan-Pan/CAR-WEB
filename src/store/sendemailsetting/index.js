@@ -19,6 +19,27 @@ export default {
         
     },
     actions: {
+        async getUserStatusAuthorize(_, payload) {
+            try {
+                if(payload.plant){
+                    globals.$store.commit('triggerLoading', true);
+                    let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/MasterData/getUserStatusAuthorize?plant=${payload.plant}&Userid=${payload.Userid}`;
+        
+                    const response = await globals.$axios.get(url);
+                    if (!response.data.success) {
+                        toast.error(response.data.message)
+                        return;
+                    }
+                    return response.data.content;
+                }
+            }
+            catch (e) {
+                toast.error(e.message)
+            }
+            finally {
+                globals.$store.commit('triggerLoading', false)
+            }
+        },
         async sendemail(_, payload) {
             try {
                 globals.$store.commit('triggerLoading', true);

@@ -487,7 +487,23 @@
     XLSX.writeFile(workbook, fileName);
 };
 
+    const getUserStatusAuthorize = async () => {
+        debugger
+        if(store.getters['auth/getUserPlant']){
+            const data = {
+                plant: store.getters['auth/getUserPlant'],
+                Userid: store.getters['auth/getUserId']
+            }
+
+            return await store.dispatch('msd/getUserStatusAuthorize', data);   
+        }
+    }
+
     const GetRootCauseCategory = async () => {
+        debugger
+        const usrSttsAuth= await getUserStatusAuthorize();
+        if(usrSttsAuth){
+          
         const search = SearchValue.value;
         const searchADV = SearchADVValue.value;
     const data = {
@@ -522,7 +538,7 @@
                 ...item,
                 NO: index + 1 +'.' 
             }));
-    }
+        }}
     };
 
     const SendRootCauseCategory = async () => {
