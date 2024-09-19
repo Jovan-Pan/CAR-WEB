@@ -7,7 +7,7 @@
                         <div class="form-content">
                             <img src="@/assets/images/logo_shimano.svg" class="navbar-logo shimano-logo logo-login mb-3"
                                  alt="logo" />
-                            <p class="">CRCU {{ $t('system') }}</p>
+                            <p class="">CAR {{ $t('system') }}</p>
 
                             <form class="text-start" v-on:submit.prevent="submitForm">
                                 <div class="form">
@@ -53,7 +53,8 @@
                                     <div id="plant-field" class="field-wrapper input">
                                         <label for="plant">{{ $t('plant').toUpperCase() }}</label>
                                         <select v-model="plant" class="form-control">
-                                            <option v-for="plant in plantList" :value="plant">
+                                            
+                                            <option v-for="plant in plantList" :value="plant" :key="plant">
                                                 {{ plant }}
                                             </option>
                                         </select>
@@ -64,7 +65,7 @@
                                     <div class="d-sm-flex justify-content-between mb-3">
                                         <div class="field-wrapper">
                                             <Button class="text-center" style="width:100%" raised label="Login"
-                                                    severity="info" type="submit" />
+                                                    severity="info" type="submit" ></Button>
                                         </div>
                                     </div>
                                     <div class="d-sm-flex justify-content-between">
@@ -141,9 +142,10 @@
         if (!userId.value) return;
 
         plantList.value = await store.dispatch('common/getPlantListForCRCUSystemByUserId', userId.value);
-
-        if (plantList.value.length === 1) {
-            plant.value = plantList.value[0];
+        if(plantList.value != null){
+            if (plantList.value.length === 1) {
+                plant.value = plantList.value[0];
+            }
         }
     };
 

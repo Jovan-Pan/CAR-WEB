@@ -2895,7 +2895,7 @@
     border-bottom-right-radius: 6px;
   }
 
-  .p-column-filter-row .p-column-filter-menu-button,
+  /* .p-column-filter-row .p-column-filter-menu-button,
 .p-column-filter-row .p-column-filter-clear-button {
     margin-left: 0.5rem;
   }
@@ -2926,7 +2926,16 @@
     outline: 0 none;
     outline-offset: 0;
     box-shadow: 0 0 0 0.2rem #a7f3d0;
-  }
+  } */
+
+  /* css comment for hide filter button in column searching */
+  /* Global styles for hiding PrimeVue filter buttons */
+.p-column-filter-menu-button, 
+.p-column-filter-clear-button {
+    display: none !important;
+}
+
+
 
   .p-column-filter-clear-button {
     width: 2rem;

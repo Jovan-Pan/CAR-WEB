@@ -1,7 +1,7 @@
 const path = require('path');
 module.exports = {
     devServer: {
-        https: true
+        https: true,
     },
     publicPath: '/carform/',
     pluginOptions: {
@@ -24,7 +24,7 @@ module.exports = {
         }
     },
     pwa: {
-        name: 'CRCU',
+        name: 'CAR',
         themeColor: '#52a4d7',
         msTileColor: '#000000',
         start_url: '/carform/',

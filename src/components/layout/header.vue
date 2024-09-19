@@ -57,10 +57,14 @@
                                     <vue-feather type="monitor" size="18" tag="svg"></vue-feather>
                                     {{ $t('personalization') }}
                                 </router-link>
-                                <router-link to="#" class="dropdown-item" v-on:click="logout">
+                                <!-- <router-link to="#" class="dropdown-item" v-on:click="logout">
                                     <vue-feather type="log-out" size="18" tag="svg"></vue-feather>
                                     {{ $t('sign_out') }}
-                                </router-link>
+                                </router-link> -->
+                                <span class="dropdown-item" v-on:click="logout" style="padding-left: 20px;cursor: pointer;">
+                                    <vue-feather type="log-out" size="18" tag="svg"></vue-feather>
+                                    {{ $t('sign_out') }}
+                                </span>
                             </li>
                         </ul>
                     </div>
@@ -121,7 +125,12 @@ export default {
     },
     computed: {
         userName() {
-            return this.$store.getters['auth/getUserName'] + ' | ' + this.$store.getters['auth/getUserPlant'] + ' | ' + this.$store.getters['auth/getUserDept'];
+            if(this.$store.getters['auth/getUserDept'] === "VEND"){
+                return this.$store.getters['auth/getUserName'] + ' | ' + this.$store.getters['auth/getUserPlant'] + ' | ' + this.$store.getters['auth/getUserDept']+ ' | ' + this.$store.getters['auth/getVendorcode']+ ' ( ' + this.$store.getters['auth/getVendorname']+ ' ) ';
+            }
+            else{
+                return this.$store.getters['auth/getUserName'] + ' | ' + this.$store.getters['auth/getUserPlant'] + ' | ' + this.$store.getters['auth/getUserDept'];
+            }
         },
         navItems() {
             return this._navItems

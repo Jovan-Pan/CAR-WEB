@@ -5,6 +5,13 @@ import authModule from './auth/index'
 import commonModule from './common/index'
 import configModule from './config/index'
 
+import IssueSubmissionModule from './issuesubmission/index'
+import issueFeedBackRptModule from './issueFeedBackRpt/index'
+import sendemailsettingModule from './sendemailsetting/index'
+import MasterDataModule from './MasterData/index'
+import errorLogModule from './errorLog/index'
+import immediateActionModule from './ImmediateActionCategory/index'
+
 import createPersistedState from "vuex-persistedstate";
 import packageInfo from "../../package.json";
 
@@ -13,6 +20,12 @@ export default new createStore({
         auth: authModule,
         common: commonModule,
         config: configModule,
+        ism:IssueSubmissionModule,
+        ifbr:issueFeedBackRptModule,
+        sms:sendemailsettingModule,
+        msd:MasterDataModule,
+        el:errorLogModule,
+        iac:immediateActionModule
     },
     state: {
         packageVersion: packageInfo.version,
@@ -28,7 +41,14 @@ export default new createStore({
         countryList: [
             { code: 'zh', name: 'Chinese' },
             { code: 'en', name: 'English' }
-        ]
+        ],
+        issueData: {
+            FormNumber: null,
+            userAction: null,
+        },
+        ParamDashboardToReport: {
+            paramStatus: null,
+        },
     },
     mutations: {
         setLayout(state, payload) {
@@ -89,6 +109,12 @@ export default new createStore({
         triggerLoading(state, value){
             state.loadingMessage = '';
             state.isLoading = value;
+        },
+        setIssueData(state, data) {
+            state.issueData = data;
+        },
+        setParamDashboardToReport(state, data) {
+            state.paramStatus = data;
         }
     },
     getters: {
@@ -103,11 +129,19 @@ export default new createStore({
         },
         isDarkMode(state){
             return state.is_dark_mode
-        }
+        },
+        issueData: (state) => state.issueData,
+        paramStatus: (state) => state.paramStatus
     },
     actions: {
         logout({dispatch}){
             dispatch('auth/logout')     
+        },
+        updateIssueData({ commit }, data) {
+            commit('setIssueData', data);
+        },
+        sendParamDashboardToReport({ commit }, data) {
+            commit('setParamDashboardToReport', data);
         }
     },
     plugins: [

@@ -1,0 +1,388 @@
+.layout-px-spacing {
+    min-height: calc(100vh - 170px) !important;
+}
+.bi-eye, .bi-download, .bi-trash{
+    cursor: pointer;
+}
+
+.p-datatable-tbody tr td {
+    padding:5px 10px 5px 10px; 
+}
+.p-datatable-tbody tr th {
+    padding:10px; 
+}
+.showentrieInput{
+    width: 65px;
+    border-color: #E8E8E8;
+}
+.p-dropdown{
+    display: none!important;
+}
+.error-message{
+color: red;
+font-size: 11px;
+}
+.dark-mode{
+    background-color: #0E1726!important;
+}
+.dp-input.input-dark-mode{
+    background-color: #1B2E4B!important;
+}
+
+.btn-dark{
+    background-color: #0E1726;
+}
+
+.line-border-task{
+    border-bottom: 3px outset gray;
+    padding-left: 10px;
+}
+
+.p-datatable-header{
+    padding-top: 25px;
+    font-size: 12px;
+}
+.input-group.mb-3{
+margin-bottom: 0rem!important;
+}
+.multiselect--disabled.multiselect.form-select.custom-multiselect{
+padding: 0px;
+}
+.multiselect.multiselect.form-select.custom-multiselect{
+padding: 0px;
+}
+
+.custom-multiselect-wrapper {
+position: relative;
+}
+
+.custom-clear-button {
+position: absolute;
+top: 50%;
+right: 30px; /* Adjust the distance from the right edge */
+transform: translateY(-50%);
+padding: 0px 0px;
+border: solid;
+background-color: transparent;
+color: white;
+border-radius: 10px;
+cursor: pointer;
+z-index: 1;
+}
+
+.custom-clear-button:hover {
+background-color: #cdcdcf;
+}
+
+.custom-multiselect .multiselect__single {
+font-size: 14px; 
+}
+
+.custom-multiselect .multiselect__tags {
+font-size: 14px; 
+}
+
+.custom-multiselect .multiselect__placeholder {
+font-size: 14px; 
+white-space: nowrap;
+}
+
+.custom-multiselect .multiselect__option {
+font-size: 14px; 
+}
+
+.custom-fieldset {
+border: 2px solid gray;
+border-radius: 5px;
+padding: 10px;
+box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.2);
+position: relative;
+}
+
+.custom-legend {
+font-size: 16px;
+padding: 0px; /* Adjust padding to give some space around the text */
+position: absolute;
+top: -13px; /* Adjust to position the legend correctly */
+left: 10px; /* Aligns the legend text to the left */
+background-color: white; /* Match this to your background color to avoid overlap */
+display: inline-block; /* Makes the width of the legend match the text */
+width: auto; /* Ensures the legend only takes up as much space as the text */
+}
+
+.row-space {
+padding-bottom: 5px;
+}
+
+.row-space-section {
+padding-bottom: 20px;
+}
+
+.file-wrapper{
+text-overflow: ellipsis;
+max-width: 210px;
+}
+
+.image-container {
+position: relative;
+overflow: hidden;
+display: flex;
+flex-direction: column; /* Allows the image and filename to stack vertically */
+align-items: center;
+justify-content: center;
+max-width: 100%;
+max-height: 100%;
+}
+
+.image-filename {
+margin-top: 10px;
+font-size: 14px;
+color: black;
+text-align: center;
+white-space: normal;
+overflow-wrap: break-word;
+word-break: break-word;
+word-wrap: break-word;
+hyphens: auto;
+max-width: 90%; /* Ensure filename doesn't overflow modal width */
+}
+
+.image-thumbnails {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+gap: 10px;
+}
+
+.thumbnail {
+position: relative;
+width: 100px;
+height: auto; /* Increased height to accommodate the filename */
+overflow: hidden;
+cursor: pointer;
+}
+
+.thumbnail img {
+width: 100px;
+height: 100px;
+object-fit: cover;
+transition: transform 0.3s ease;
+}
+
+.thumbnail img:hover {
+transform: scale(1.1); /* Slight zoom effect on hover */
+}
+
+.thumbnail .imgfilename {
+position: absolute;
+bottom: 0;
+left: 0;
+right: 0;
+background-color: rgba(255, 255, 255, 0.7);
+padding: 2px;
+font-size: 12px;
+text-align: center;
+white-space: normal;
+overflow-wrap: break-word;
+word-break: break-word;
+word-wrap: break-word;
+hyphens: auto; /* Optional for adding hyphens */
+max-height: 40px;
+overflow: hidden;
+}
+
+.thumbnail span {
+position: absolute;
+top: 5px;
+right: 5px;
+background-color: rgba(255, 255, 255, 0.7);
+border-radius: 50%;
+padding: 2px;
+cursor: pointer;
+z-index: 1;
+}
+
+.custom-modal-size {
+position: relative; /* Ensure that positioning is relative to the modal dialog */
+max-width: 90vw; /* Adjust the width as needed */
+max-height: 90vh; /* Adjust the height as needed */
+}
+
+.custom-modal-size .modal-content {
+width: 100%; /* Ensure modal content spans the full width of modal dialog */
+height: 100%; /* Ensure modal content spans the full height of modal dialog */
+display: flex;
+align-items: center;
+justify-content: center;
+position: relative; /* Make sure the modal-content is positioned relatively */
+}
+
+.image-container {
+position: relative;
+overflow: hidden;
+display: flex;
+align-items: center;
+justify-content: center;
+max-width: 100%;
+max-height: 100%;
+}
+
+.zoomable-image {
+transition: transform 0.3s ease;
+max-width: 100%;
+max-height: 100%;
+}
+
+.prev-btn, .next-btn {
+position: absolute;
+top: 50%;
+transform: translateY(-50%);
+z-index: 10;
+background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
+color: white;
+border: none;
+padding: 10px;
+cursor: pointer;
+/* Ensure the buttons are positioned relative to the modal dialog */
+}
+
+.prev-btn {
+left: 10px; /* Distance from the left edge of the modal */
+}
+
+.next-btn {
+right: 10px; /* Distance from the right edge of the modal */
+}
+/* Root Cause Category */
+
+.toolbar-custom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: nowrap; 
+    background-color: white;
+    border: none;
+    }
+
+    .tab-buttons{
+        background-color:#E9E9E9;
+    }
+
+    .small-input {
+        padding: 0.25rem; /* Adjust padding to make the input smaller */
+        font-size: 0.75rem; /* Smaller font size */
+        width: 100%;   
+        /* height: max-content; */
+    }
+    .small-input-DBsearch
+    {
+        padding: 0.25rem; /* Adjust padding to make the input smaller */
+        font-size: 0.75rem; /* Smaller font size */
+    }
+    .small-button {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.75rem;
+    }
+    .custom-checkbox {
+    transform: scale(1.5); /* Adjust the scale as needed */
+    width: 20px; /* Optional: Set a specific width */
+    height: 20px; /* Optional: Set a specific height */
+    }
+    .dialog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid #dee2e6; /* Optional: Add a bottom border */
+    }
+
+    .dialog-content {
+        padding: 1.5rem;
+        text-align: center;
+        font-size: 1.1rem;
+        color: #333;
+    }
+
+.dialog-footer {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.p-dialog-close {
+    font-size: 1.2rem;
+    color: #333; /* Optional: Color of the close icon */
+}
+.red-background {
+  background-color: red !important;
+  color: white !important; 
+}
+.small-dialog
+{
+    width: 30vw; 
+    border-radius: 8px;
+}
+.medium-dialog
+{
+    width: 70vw; 
+    border-radius: 8px;
+}
+.dialog-content-row {
+    display: flex;
+    gap: 1rem; /* Adds space between the two input fields */
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+.dialog-input
+{
+    padding: 0.25rem;
+    width: 100%;   
+}
+
+/* Root Cause Category Tab 2 */
+.edit-form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 15px;
+    background-color: #f9f9f9;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+}
+
+.edit-form label {
+    margin-bottom: 5px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    width: 100%; /* Adjust this based on how wide you want your input fields */
+}
+
+.field label {
+    margin-bottom: 5px;
+}
+#RootCauseName {
+    width: 25%;
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+.action-center .button-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px; /* Adds space between the buttons */
+}
+
+/* Error Log */
+#txtToDate{
+    padding: 0.25rem; /* Adjust padding to make the input smaller */
+        font-size: 0.75rem; /* Smaller font size */
+}

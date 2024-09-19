@@ -2900,7 +2900,7 @@
     margin-left: 0.5rem;
   }
 
-  .p-column-filter-menu-button {
+  /* .p-column-filter-menu-button {
     width: 2rem;
     height: 2rem;
     color: rgba(255, 255, 255, 0.6);
@@ -2926,8 +2926,14 @@
     outline: 0 none;
     outline-offset: 0;
     box-shadow: 0 0 0 0.2rem rgba(52, 211, 153, 0.2);
+  } */
+ 
+  /* Global styles for hiding PrimeVue filter buttons */
+  .p-column-filter-menu-button, 
+  .p-column-filter-clear-button {
+      display: none !important;
   }
-
+  
   .p-column-filter-clear-button {
     width: 2rem;
     height: 2rem;
