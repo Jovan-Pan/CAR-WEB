@@ -36,7 +36,7 @@
                                         <div class="log mb-2">
                                             <div class="log-change d-flex align-items-start mb-2">
                                                 <span class="badge badge-pills outline-badge-primary me-3">New</span>
-                                                <p class="change d-inline-block">Initial Deployment</p>
+                                                <p class="change d-inline-block">Initial Deployment.</p>
                                             </div>
                                         </div>
                                     </div>
