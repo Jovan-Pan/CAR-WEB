@@ -68,43 +68,48 @@
                         </Toolbar>
                         <Toolbar class="toolbar-custom">
                             <template #start>
-                                <label class="mr-2">Show <input class="form-control form-control-sm " v-model="rowsPerPage" @input="updateRowsPerPage" value="100" style="width:80px; display:unset;" type="number" min="1"> entries</label>
-                                <InputText v-model="filters['global'].value" placeholder="Filter All Columns" />
+                                <label class="mr-2">{{ $t('Masterdata.show') }} <input class="form-control form-control-sm " v-model="rowsPerPage" @input="updateRowsPerPage" value="100" style="width:80px; display:unset;" type="number" min="1"> {{ $t('Masterdata.entries') }}</label>
+                                <InputText v-model="filters['global'].value" :placeholder="$t('Masterdata.filterallcolumns')"/>
                             </template>
                             <template #end>
-                                <Button label="Export" icon="pi pi-file-import" @click="exportXLSX"class="small-button ml-2"   />
+                                <Button :label="$t('Masterdata.export')" icon="pi pi-file-import" @click="exportXLSX"class="small-button ml-2"   />
                             </template>
                         </Toolbar>
                         <DataTable ref=dt :value="tableData" :filters="filters" filterDisplay="row" paginator :rows="rowsPerPage" 
                                             :paginatorTemplate="customPaginatorTemplate" class="small-input" dataKey="id"
-                                            currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries" 
+                                            :currentPageReportTemplate="
+                                             $t('showing') + ' {first} ' +
+                                             $t('to') + ' {last} ' +
+                                             $t('of') + ' {totalRecords} ' +
+                                             $t('Masterdata.entries')
+                                           "
                                             tableStyle="min-width: 100%" :rowClass="rowClass" >
-                                            <Column field="NO" header="NO." sortable style="min-width: 5rem" />
-                                            <Column field="Description" header="Description" sortable>
+                                            <Column field="NO" :header="$t('errorlog.no')" sortable style="min-width: 5rem" />
+                                            <Column field="Description" :header="$t('errorlog.Description')" sortable>
                                                 <template #body="slotProps">
                                                     <span @click="showFullDescription(slotProps.data.Description)" class="short-text">
                                                         {{ truncateText(slotProps.data.Description, 50) }}
                                                     </span>
                                                 </template>
                                                 <template #filter>
-                                                    <InputText v-model="filters['Description'].value" placeholder="Filter Description" class="small-input"/>
+                                                    <InputText v-model="filters['Description'].value" :placeholder="$t('errorlog.FilterDescription')" class="small-input"/>
                                                 </template> 
                                             </Column>
-                                            <Column field="UserID" header="UserID" sortable >
+                                            <Column field="UserID" :header="$t('errorlog.UserID')" sortable >
                                                 <template #filter>
-                                                    <InputText v-model="filters['UserID'].value" placeholder="Filter User ID" class="small-input"  />
+                                                    <InputText v-model="filters['UserID'].value" :placeholder="$t('errorlog.FilterUserID')" class="small-input"  />
                                                 </template> 
                                             </Column>
-                                            <Column field="DateOccured" header="DateOccured" sortable>
+                                            <Column field="DateOccured" :header="$t('errorlog.DateOccured')" sortable>
                                                 <template #filter>
-                                                    <InputText v-model="filters['DateOccured'].value"  placeholder="Filter Date Occured" class="small-input"/>
+                                                    <InputText v-model="filters['DateOccured'].value" :placeholder="$t('errorlog.FilterDateOccured')" class="small-input"/>
                                                 </template>
                                             </Column>
                         </DataTable>
                         <Dialog v-model:visible="isDialogVisible" header="Full Description" :modal="true" :closable="false">
                             <template #header>
                                     <div class="dialog-header">
-                                        <span>Full Description</span>
+                                        <span>{{ $t('errorlog.FullDescription') }}</span>
                                         <Button icon="pi pi-times" class="p-button-text p-dialog-close" @click="hideDialog" />
                                     </div>
                             </template>
@@ -125,7 +130,7 @@
 <script setup>
     import { useMeta } from '@/utils/use-meta';
     import { useStore } from 'vuex';
-    import { useRoute } from 'vue-router'; 
+    import { useRouter } from 'vue-router'; 
     import { useToast } from 'vue-toastification';
     import { useI18n } from 'vue-i18n';
 
@@ -146,9 +151,10 @@
 
     const store = useStore();
     const toast = useToast();
-    const route = useRoute();
+    const router = useRouter();
     const confirm = useConfirm();
 
+    const dateFormat = ref('dd-MM-yyyy');
     const tableData = ref([]);
     const rowsPerPage = ref(100);
     const dt = ref();
@@ -156,6 +162,7 @@
     const fullDescription = ref('');
     const selectedFromDate = ref(null);
     const selectedToDate = ref(null);
+    const isviewOnly = ref(true);
     const components = {
     VueDatePicker
     };
@@ -163,6 +170,13 @@
     const hideDialog = () => {
         isDialogVisible.value=false;
     };
+
+    const customPaginatorTemplate = ref(`
+        FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink 
+        <span class="p-mx-3">Rows per page: </span>
+        <InputText v-model="rowsPerPage" @input="updateRowsPerPage" class="p-ml-2" style="width: 50px;" />
+        CurrentPageReport
+    `);
 
     const filters = ref({
         global: { value: null, matchMode: FilterMatchMode.CONTAINS },
@@ -191,19 +205,33 @@
         return;
     }
 
-    const globalfilter = filters.value.global.value || "";
-    const Description = filters.value.Description.value || "";
-    const UserID = filters.value.UserID.value || "";
-    const DateOccured = filters.value.DateOccured.value || "";
+    const getFilterValue = (filter) => (filter.value ?? '').toString();
+    const global = getFilterValue(filters.value.global);
+    const Description = getFilterValue(filters.value.Description);
+    const UserID = getFilterValue(filters.value.UserID);
+    const DateOccured = getFilterValue(filters.value.DateOccured);
+
+    // Helper function for filtering
+    function includesFilter(dataValue, filterValue) {
+        if (!filterValue) return true;
+        const lowerDataValue = (dataValue ?? '').toString().toLowerCase();
+        const lowerFilterValue = filterValue.toLowerCase();
+        return lowerDataValue.includes(lowerFilterValue);
+    }
 
     var filteredData = tableData.value.filter(val => {
         return (
-            (!Description || val.Description.includes(Description)) &&
-            (!UserID || val.UserID.includes(UserID)) &&
-            (!DateOccured || val.DateOccured.includes(DateOccured)) &&
-            (!globalfilter || val.globalfilter.includes(globalfilter))
+            includesFilter(val.Description, Description) &&
+            includesFilter(val.UserID, UserID) &&
+            includesFilter(val.DateOccured, DateOccured) &&
+            (includesFilter(val.Description, global) || 
+                includesFilter(val.UserID, global) || 
+                includesFilter(val.DateOccured, global)
+            )
         );
     });
+
+
 
     const headers = [
         { key: 'NO', label: 'NO' },
@@ -224,26 +252,11 @@
     exportToExcel(formattedData, fileName);
 };
 
-
-const getUserStatusAuthorize = async () => {
-    debugger
-    if(store.getters['auth/getUserPlant']){
-        const data = {
-            plant: store.getters['auth/getUserPlant'],
-            Userid: store.getters['auth/getUserId']
-        }
-
-        return await store.dispatch('el/getUserStatusAuthorize', data);   
-    }
-}
-
     const getFormattedDate = (date) => date ? format(date, 'yyyy-MM-dd') : '';
 
     const getdata = async () => {
         debugger
         try {
-            const usrSttsAuth= await getUserStatusAuthorize();
-        if(usrSttsAuth){
           
             const fromDateFormatted = getFormattedDate(selectedFromDate.value);
             const toDateFormatted = getFormattedDate(selectedToDate.value);
@@ -264,13 +277,12 @@ const getUserStatusAuthorize = async () => {
                     // errType: item.errType,
                     // errSource: item.errSource,
                     // errUrl: item.errUrl,
-                    UserID: item.UserID,
+                    UserID: item.addedBy,
                     // addedBy: item.addedBy,
                     DateOccured: item.addedOn
                         ? format(new Date(item.addedOn), 'dd-MM-yyyy HH:mm:ss')
                         : null,
                 }));
-            }
             } else {
                 console.error('Expected an array in result.content but got:', result);
             }
@@ -278,6 +290,35 @@ const getUserStatusAuthorize = async () => {
             console.error('Error fetching data:', error);
         }
     };
+
+    const GetFormAuthorize = async () => {
+    if(store.getters['auth/getUserPlant']){
+        const data = {
+            plant: store.getters['auth/getUserPlant'],
+            userId:store.getters['auth/getUserId'],
+            FormId: ['errorLog'],
+        }
+
+        const result = await store.dispatch('common/GetFormAuthorize', data);
+        if(result === null){
+            router.push({ name: 'unauthorized' }); 
+        } 
+        else{
+            isviewOnly.value = result.isuserAuViewOnly;
+        }
+    }
+}
+
+onBeforeMount(async () => {
+    try {
+        //prevent calling api for menu before login
+        if (!store.getters['auth/isLoggedIn']) return;
+        await GetFormAuthorize();
+    }
+    catch (e) {
+        toast.error(e.message)
+    }
+});
 
     onMounted(async () => {
         await getdata();
