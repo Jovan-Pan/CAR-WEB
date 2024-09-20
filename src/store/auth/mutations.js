@@ -8,8 +8,8 @@ export default {
         state.userDep = payload.userDep;
         state.plant = payload.plant;
         state.userEmail = payload.userEmail;
-        state.vendorcode = payload.vendorcode;
-        state.vendorname = payload.vendorname;
+        state.vendorcode = payload.vendor;
+        state.vendorname = payload.vendorDescription;
 
         const userData = {
             userId: state.userId,
