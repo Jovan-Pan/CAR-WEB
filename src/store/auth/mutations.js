@@ -32,7 +32,6 @@ export default {
         var currentUser = globals.$store.getters['auth/getUserId'];
         //GET CURRENT SESSION BASED ON COOKIE
         var userData = window.$cookies.get('carformUserData' + currentUser)
-        console.log(userData)
         if (userData === null){
             router.push({ name: 'login' });
         } 
