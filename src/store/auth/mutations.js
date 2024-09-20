@@ -18,7 +18,7 @@ export default {
             plant: state.plant,
             userEmail: state.userEmail,
             vendorcode: state.vendorcode,
-            vendorname: state.vendorDescription, 
+            vendorname: state.vendorname, 
         }
         //CLEAR PAST COOKIE FOR USERDATA
         window.$cookies.remove('carformUserData' + state.userId)
@@ -32,6 +32,7 @@ export default {
         var currentUser = globals.$store.getters['auth/getUserId'];
         //GET CURRENT SESSION BASED ON COOKIE
         var userData = window.$cookies.get('carformUserData' + currentUser)
+        console.log(userData)
         if (userData === null){
             router.push({ name: 'login' });
         } 
@@ -41,8 +42,8 @@ export default {
             state.userDep = userData.userDep
             state.plant = userData.plant
             state.userEmail = userData.userEmail
-            state.vendorcode= userData.vendor
-            state.vendorname= userData.vendorDescription
+            state.vendorcode= userData.vendorcode
+            state.vendorname= userData.vendorname
         }
         
     },
