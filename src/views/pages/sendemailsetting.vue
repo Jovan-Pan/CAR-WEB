@@ -32,108 +32,113 @@
                                 <div v-if="activeTab === 'list'">
                                 <Toolbar class="toolbar-custom">
                                     <template #start>
-                                        <InputText placeholder="Search in Database" v-model="SearchValue" class="small-input-DBsearch" @keydown.enter="handleSearch" />
-                                        <Button icon="pi pi-search" severity="info" label="Search" class="small-button" @click="handleSearch"/>
-                                        <Button icon="pi pi-filter-fill" severity="secondary" label="Advanced Search" class="small-button ml-2" @click="showSearchADVDialog" />
+                                        <InputText :placeholder="$t('Masterdata.searchindatabase')" v-model="SearchValue" class="small-input-DBsearch" @keydown.enter="handleSearch" />
+                                        <Button icon="pi pi-search" severity="info" :label="$t('Masterdata.search')" class="small-button" @click="handleSearch"/>
+                                        <Button icon="pi pi-filter-fill" severity="secondary" :label="$t('Masterdata.advancedsearch')" class="small-button ml-2" @click="showSearchADVDialog" />
                                         <label class="ml-2">
                                             <input type="checkbox" v-model="includeDeleted">
-                                            Include Deleted Data
+                                            {{ $t('Masterdata.includedeleteddata') }}
                                         </label>
                                     </template>
                                     <template #end>
-                                        <Button label="Add" icon="pi pi-plus" severity="info" @click="addNewRecord" class="small-button"  /> 
-                                        <Button label="Export" icon="pi pi-file-import" @click="exportXLSX"class="small-button ml-2"   />
-                                        <Button label="Upload" icon="pi pi-upload" severity="info"  @click="triggerFileUpload" class="small-button ml-2" />
-                                        <Button label="Download Template" icon="pi pi-info" severity="warning" @click="Template" class="small-button ml-2" />
+                                        <Button :label="$t('Masterdata.add')" icon="pi pi-plus" severity="info" @click="addNewRecord" class="small-button"  /> 
+                                        <Button :label="$t('Masterdata.export')" icon="pi pi-file-import" @click="exportXLSX"class="small-button ml-2"   />
+                                        <Button :label="$t('Masterdata.upload')" icon="pi pi-upload" severity="info"  @click="triggerFileUpload" class="small-button ml-2" />
+                                        <Button :label="$t('Masterdata.downloadtemplate')" icon="pi pi-info" severity="warning" @click="Template" class="small-button ml-2" />
                                         <input type="file" ref="fileInput" style="display: none" @change="handleFileUpload" />
                                     </template>
                                 </Toolbar>
                                 <div v-if="searchTriggered && (SearchValue.trim() || ATSearchADVValue.trim() || ATDSearchADVValue.trim())" id="divResult" style="margin-left :20px;">
-                                    <label style="margin-top:0;">Search Result For: </label>
+                                    <label style="margin-top:0;">{{ $t('Masterdata.Searchresultfor') }} </label>
                                     <a>
                                         <!-- Show SearchValue if it's not empty -->
                                         <b v-if="SearchValue.trim()">[{{ SearchValue }}]</b>
 
                                         <!-- Show Action Type if ATSearchADVValue is not empty -->
-                                        <b v-if="ATSearchADVValue.trim()">Action Type [{{ ATSearchADVValue }}];</b>
+                                        <b v-if="ATSearchADVValue.trim()">{{ $t('sendemailsetting.ActionType') }}  [{{ ATSearchADVValue }}];</b>
 
                                         <!-- Show Action Type Desc if ATDSearchADVValue is not empty -->
-                                        <b v-if="ATDSearchADVValue.trim()">Action Type Desc [{{ ATDSearchADVValue }}];</b>
+                                        <b v-if="ATDSearchADVValue.trim()">{{ $t('sendemailsetting.ActionTypeDesc') }} [{{ ATDSearchADVValue }}];</b>
                                     </a>
                                 </div>
                                 <Toolbar class="toolbar-custom">
                                     <template #start>
-                                        <label class="mr-2">Show <input class="form-control form-control-sm " v-model="rowsPerPage" @input="updateRowsPerPage" value="100" style="width:80px; display:unset;" type="number" min="1"> entries</label>
-                                        <InputText v-model="filters['global'].value" placeholder="Filter All Columns"  />
+                                        <label class="mr-2">{{ $t('Masterdata.show') }} <input class="form-control form-control-sm " v-model="rowsPerPage" @input="updateRowsPerPage" value="100" style="width:80px; display:unset;" type="number" min="1"> {{ $t('Masterdata.entries') }}</label>
+                                        <InputText v-model="filters['global'].value" :placeholder="$t('Masterdata.filterallcolumns')"  />
                                         <label class="ml-2">
                                             <input type="checkbox" v-model="ShowAllColumns" @change="handleCheckboxChange">
-                                            Show All Columns
+                                            {{ $t('Masterdata.showallcolumns') }}
                                         </label>
                                     </template>
-                                </Toolbar>
+                                </Toolbar>  
                                 <DataTable :value="tableData" ref="dt" v-model:filters="filters" filterDisplay="row" paginator :rows="rowsPerPage" 
                                             :paginatorTemplate="customPaginatorTemplate" class="small-input" dataKey="id"
-                                            currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries" 
+                                            :currentPageReportTemplate="
+                                             $t('showing') + ' {first} ' +
+                                             $t('to') + ' {last} ' +
+                                             $t('of') + ' {totalRecords} ' +
+                                             $t('Masterdata.entries')
+                                           "
                                             tableStyle="min-width: 100%" :rowClass="rowClass" >
-                                            <Column field="NO" header="NO." sortable style="min-width: 5rem" />
-                                            <Column field="Plant" header="Plant" sortable  >
+                                            <Column field="NO" :header="$t('sendemailsetting.no')"  sortable style="min-width: 5rem" />
+                                            <Column field="Plant" :header="$t('sendemailsetting.plant')" sortable  >
                                                 <template #filter>
-                                                    <InputText v-model="filters['Plant'].value" placeholder="Filter Plant" class="small-input"/>
+                                                    <InputText v-model="filters['Plant'].value" :placeholder="$t('sendemailsetting.filterplant')" class="small-input"/>
                                                 </template> 
                                             </Column>
-                                            <Column field="actionType" header="actionType" sortable >
+                                            <Column field="actionType" :header="$t('sendemailsetting.ActionType')" sortable >
                                                 <template #filter>
-                                                    <InputText v-model="filters['actionType'].value" placeholder="Filter actionType" class="small-input"  />
+                                                    <InputText v-model="filters['actionType'].value" :placeholder="$t('sendemailsetting.filterActionType')" class="small-input"  />
                                                 </template> 
                                             </Column>
-                                            <Column field="actionTypeDesc" header="actionTypeDesc" sortable >
+                                            <Column field="actionTypeDesc" :header="$t('sendemailsetting.ActionTypeDesc')" sortable >
                                                 <template #filter>
-                                                    <InputText v-model="filters['actionTypeDesc'].value"  placeholder="Filter actionTypeDesc" class="small-input"/>
+                                                    <InputText v-model="filters['actionTypeDesc'].value" :placeholder="$t('sendemailsetting.filterActionTypeDesc')" class="small-input"/>
                                                 </template>
                                             </Column>
-                                            <Column field="isSendEmail" header="isSendEmail" sortable >
+                                            <Column field="isSendEmail" :header="$t('sendemailsetting.issendemail')" sortable >
                                                 <template #body="slotProps">
                                                     <div class="text-center">
                                                         <input type="checkbox" v-model="slotProps.data.isSendEmail" :true-value="true" :false-value="false"  disabled />
                                                     </div>
                                                 </template>
                                             </Column>
-                                            <Column field="CreatedBy" header="CreatedBy" sortable  v-if="ShowAllColumns">
+                                            <Column field="CreatedBy" :header="$t('sendemailsetting.createdBy')" sortable  v-if="ShowAllColumns">
                                                 <template #filter>
-                                                    <InputText v-model="filters['CreatedBy'].value"  placeholder="Filter Created By" class="small-input"/>
+                                                    <InputText v-model="filters['CreatedBy'].value" :placeholder="$t('sendemailsetting.filtercreatedBy')" class="small-input"/>
                                                 </template>
                                             </Column>
-                                            <Column field="CreatedByName" header="CreatedByName" sortable  v-if="ShowAllColumns">
+                                            <Column field="CreatedByName" :header="$t('sendemailsetting.CreatedByName')" sortable  v-if="ShowAllColumns">
                                                 <template #filter>
-                                                    <InputText v-model="filters['CreatedByName'].value"  placeholder="Filter Created By Name" class="small-input"/>
+                                                    <InputText v-model="filters['CreatedByName'].value"  :placeholder="$t('sendemailsetting.filterCreatedByName')" class="small-input"/>
                                                 </template>
                                             </Column>
-                                            <Column field="CreatedDate" header="CreatedDate" sortable  v-if="ShowAllColumns">
+                                            <Column field="CreatedDate" :header="$t('sendemailsetting.createdDate')" sortable  v-if="ShowAllColumns">
                                                 <template #filter>
-                                                    <InputText v-model="filters['CreatedDate'].value"  placeholder="Filter Created Date" class="small-input"/>
+                                                    <InputText v-model="filters['CreatedDate'].value"  :placeholder="$t('sendemailsetting.filtercreatedDate')" class="small-input"/>
                                                 </template>
                                             </Column>
-                                            <Column field="UpdatedBy" header="UpdatedBy" sortable  v-if="ShowAllColumns">
+                                            <Column field="UpdatedBy" :header="$t('sendemailsetting.UpdatedBy')" sortable  v-if="ShowAllColumns">
                                                 <template #filter>
-                                                    <InputText v-model="filters['UpdatedBy'].value"  placeholder="Filter Updated By" class="small-input"/>
+                                                    <InputText v-model="filters['UpdatedBy'].value" :placeholder="$t('sendemailsetting.FilterUpdatedBy')" class="small-input"/>
                                                 </template>
                                             </Column>
-                                            <Column field="updatedByName" header="updatedByName" sortable  v-if="ShowAllColumns">
+                                            <Column field="updatedByName"  :header="$t('sendemailsetting.updatedByName')" sortable  v-if="ShowAllColumns">
                                                 <template #filter>
-                                                    <InputText v-model="filters['updatedByName'].value"  placeholder="Filter updated By Name" class="small-input"/>
+                                                    <InputText v-model="filters['updatedByName'].value"  :placeholder="$t('sendemailsetting.filterupdatedByName')" class="small-input"/>
                                                 </template>
                                             </Column>
-                                            <Column field="UpdatedDate" header="UpdatedDate" sortable  v-if="ShowAllColumns">
+                                            <Column field="UpdatedDate"  :header="$t('sendemailsetting.UpdatedDate')" sortable  v-if="ShowAllColumns">
                                                 <template #filter>
-                                                    <InputText v-model="filters['UpdatedDate'].value"  placeholder="Filter Updated Date" class="small-input"/>
+                                                    <InputText v-model="filters['UpdatedDate'].value"  :placeholder="$t('sendemailsetting.FilterUpdatedDate')" class="small-input"/>
                                                 </template>
                                             </Column>
-                                            <Column field="Action" header="Action" style="width:16rem" class="action-center">
+                                            <Column field="Action" :header="$t('Masterdata.Action')" style="width:16rem" class="action-center">
                                                 <template #body="slotProps">
                                                     <div class="button-container">
                                                     <Button
                                                         v-if="!slotProps.data.isDeleted" 
-                                                        label="Edit" 
+                                                        :label="$t('Masterdata.Edit')" 
                                                         icon="pi pi-pencil"  
                                                         @click="editRecord(slotProps.data)" 
                                                         raised 
@@ -141,7 +146,7 @@
                                                     />  
                                                     <Button
                                                         v-if="!slotProps.data.isDeleted" 
-                                                        label="Delete" 
+                                                        :label="$t('Masterdata.Delete')"
                                                         icon="pi pi-trash" 
                                                         severity="danger"
                                                         @click="showDeleteDialog(slotProps.data)" 
@@ -150,7 +155,7 @@
                                                     />
                                                     <Button 
                                                         v-if="slotProps.data.isDeleted && includeDeleted"
-                                                        label="Recover"
+                                                        :label="$t('Masterdata.Recover')"
                                                         icon="pi pi-replay"
                                                         severity="success"
                                                         @click="showRecoverDialog(slotProps.data)"
@@ -159,7 +164,7 @@
                                                     />
                                                     <Button 
                                                         v-if="slotProps.data.isDeleted && includeDeleted"
-                                                        label="Del. Perm."
+                                                        :label="$t('Masterdata.deletepermanent')"
                                                         icon="pi pi-trash"
                                                         severity="danger"
                                                         @click="showDelPermanentDialog(slotProps.data)"
@@ -173,17 +178,17 @@
                                 </div>
                                 <div v-if="activeTab === 'edit'">
                                     <div class="edit-form">
-                                        <label for="ActionType">Action Type</label>
+                                        <label for="ActionType">{{ $t('sendemailsetting.ActionType') }}</label>
                                         <InputText id="ActionType" type="text" v-model="editForm.ActionType "  :disabled="isEditMode"/>
-                                        <label for="ActionTypeDesc">Action Type Desc</label>
+                                        <label for="ActionTypeDesc">{{ $t('sendemailsetting.ActionTypeDesc') }}</label>
                                         <InputText id="ActionTypeDesc" type="text" v-model="editForm.ActionTypeDesc " />
                                         <label class="ml-2">
                                             <input type="checkbox" v-model="editForm.issendemail"  :true-value="true" :false-value="false" >
-                                            Is Send Email
+                                            {{ $t('sendemailsetting.issendemail') }}
                                         </label>
                                     <div class="button-container">
-                                        <Button label="Cancel" class="p-button-danger mr-2" @click="cancelEdit" />
-                                        <Button label="Save" class="p-button-success" @click="saveEdit" />
+                                        <Button :label="$t('Masterdata.cancel')" class="p-button-danger mr-2" @click="cancelEdit" />
+                                        <Button :label="$t('Masterdata.save')" class="p-button-success" @click="saveEdit" />
                                     </div>
                                 </div>
                             </div>
@@ -196,24 +201,24 @@
                                 
                                 <template #header>
                                     <div class="dialog-header">
-                                        <span>Confirmation</span>
+                                        <span>{{ $t('Masterdata.Confirmation') }}</span>
                                         <Button icon="pi pi-times" class="p-button-text p-dialog-close" @click="hideDeleteDialog" />
                                     </div>
                                 </template>
                                 
                                 <div class="dialog-content">
-                                    <p>Are you sure you want to delete this Data?</p>
+                                    <p>{{ $t('Masterdata.deletedata') }}</p>
                                 </div>
 
                                 <div class="dialog-footer">
                                     <Button 
-                                        label="No" 
+                                        :label="$t('Masterdata.not')" 
                                         icon="pi pi-times" 
                                         class="p-button-text p-button-outlined p-button-danger" 
                                         @click="hideDeleteDialog" 
                                     />
                                     <Button 
-                                        label="Yes" 
+                                        :label="$t('Masterdata.Yes')"  
                                         icon="pi pi-check" 
                                         class="p-button-text p-button-outlined p-button-success" 
                                         @click="DataDelete" 
@@ -229,18 +234,18 @@
 
                                 <template #header>
                                     <div class="dialog-header">
-                                        <span>Recover Data</span>
+                                        <span>{{ $t('Masterdata.RecoverData') }}</span>
                                         <Button icon="pi pi-times" class="p-button-text p-dialog-close" @click="hideRecoverDialog" />
                                     </div>
                                 </template>
                                 
                                 <div class="dialog-content">
-                                    <p>Are you sure want to recover this data?</p>
+                                    <p>{{ $t('Masterdata.recoverDataDialog') }}</p>
                                 </div>
 
                                 <div class="dialog-footer">
-                                    <Button label="No" icon="pi pi-times" class="p-button-text" @click="hideRecoverDialog" />
-                                    <Button label="Yes" icon="pi pi-check" class="p-button-text" @click="DataRecover" />
+                                    <Button :label="$t('Masterdata.not')" icon="pi pi-times"  class="p-button-text p-button-outlined p-button-danger" @click="hideRecoverDialog" />
+                                    <Button :label="$t('Masterdata.Yes')" icon="pi pi-check" class="p-button-text" @click="DataRecover" />
                                 </div>
                             </Dialog>
                             <Dialog 
@@ -252,17 +257,17 @@
 
                                 <template #header>
                                     <div class="dialog-header">
-                                        <span>Delete Permanent Data</span>
+                                        <span>{{ $t('Masterdata.DeletePermanentData') }}</span>
                                         <Button icon="pi pi-times" class="p-button-text p-dialog-close" @click="hideDelPermanentDialog" />
                                     </div>
                                 </template>
                                 
                                 <div class="dialog-content">
-                                    <p>Are you sure to permanently delete this data?</p>
+                                    <p>{{ $t('Masterdata.delpermDialog') }}</p>
                                 </div>
                                 <div class="dialog-footer">
-                                    <Button label="No" icon="pi pi-times" class="p-button-text" @click="hideDelPermanentDialog" />
-                                    <Button label="Yes" icon="pi pi-check" class="p-button-text" @click="DataPermDelete" />
+                                    <Button :label="$t('Masterdata.not')" icon="pi pi-times"  class="p-button-text p-button-outlined p-button-danger" @click="hideDelPermanentDialog" />
+                                    <Button :label="$t('Masterdata.Yes')" icon="pi pi-check" class="p-button-text" @click="DataPermDelete" />
                                 </div>
                             </Dialog>
                             <Dialog 
@@ -274,24 +279,24 @@
 
                                 <template #header>
                                     <div class="dialog-header">
-                                        <span>Advanced Search</span>
+                                        <span>{{ $t('Masterdata.advancedsearch') }}</span>
                                         <Button icon="pi pi-times" class="p-button-text p-dialog-close" @click="hideSearchADVDialog" />
                                     </div>
                                 </template>
                                 
                                 <div class="dialog-content-row">
                                     <div class="field">
-                                        <label>Action Type</label>
+                                        <label>{{ $t('sendemailsetting.ActionType') }}</label>
                                         <InputText class="dialog-input mr-2" type="text" v-model="ATSearchADVValue" />
                                     </div>
                                     <div class="field">
-                                        <label>Action Type Desc</label>
+                                        <label>{{ $t('sendemailsetting.ActionTypeDesc') }}</label>
                                         <InputText class="dialog-input mr-2" type="text" v-model="ATDSearchADVValue" />
                                     </div>
                                 </div>
                                 <div class="dialog-footer">
-                                    <Button label="Close" icon="pi pi-times" class="p-button-text" @click="hideSearchADVDialog" />
-                                    <Button label="Search" icon="pi pi-search" class="p-button-text" @click="SearchADVValueclick" />
+                                    <Button :label="$t('Masterdata.close')" icon="pi pi-times"  class="p-button-text p-button-outlined p-button-danger" @click="hideSearchADVDialog" />
+                                    <Button :label="$t('Masterdata.search')" icon="pi pi-search" class="p-button-text" @click="SearchADVValueclick" />
                                 </div>
                             </Dialog>
                         </div>        
@@ -309,7 +314,7 @@
 <script setup>
     import { useMeta } from '@/utils/use-meta';
     import { useStore } from 'vuex';
-    import { useRoute } from 'vue-router'; 
+    import { useRouter } from 'vue-router'; 
     import { useToast } from 'vue-toastification';
     import { useI18n } from 'vue-i18n';
     import * as XLSX from 'xlsx';
@@ -328,10 +333,11 @@
     import { format } from 'date-fns';
     import { useConfirm } from 'primevue/useconfirm';
     import {exportToExcel} from '@/utils/excelUtils.js';
+    
 
     const store = useStore();
     const toast = useToast();
-    const route = useRoute();
+    const router = useRouter();
     const confirm = useConfirm();
 
     const tableData = ref([]);
@@ -356,6 +362,7 @@
     ActionTypeDesc:'',
     issendemail:false
     });
+    const isviewOnly = ref(true);
     const SearchValue = ref('');
     const ATSearchADVValue = ref('');
     const ATDSearchADVValue = ref('');
@@ -523,65 +530,9 @@
     const selectItem = async (item) => {
             selectedID.value = item.ID;
     }
-//     const exportXLSX = function() {
-//     const dataTable = dt.value;
 
-//     // Check if the DataTable reference is properly assigned
-//     if (!dataTable) {
-//         console.error('DataTable reference not found.');
-//         return;
-//     }
-
-//     // Get the filtered and paginated data from tableData manually
-//     const filters = dataTable.filters|| tableData.value;
-//     let filteredData = tableData.value;
-
-//     // Apply filters manually if applicable
-//     if (filters) {
-//         // Implement filter logic here
-//         // Example: Assuming filters is an object with key-value pairs
-//         for (const key in filters) {
-//             if (filters.hasOwnProperty(key)) {
-//                 const filter = filters[key];
-//                 if (filter && filter.value) {
-//                     filteredData = filteredData.filter(row => row[key].toString().includes(filter.value));
-//                 }
-//             }
-//         }
-//     }
-
-//     // Get data for the current page
-//     const startIndex = dataTable.first;
-//     const endIndex = startIndex + dataTable.rows;
-//     const pageData = filteredData.slice(startIndex, endIndex);
-
-//     // Define headers based on your data structure
-//     const headers = Object.keys(pageData[0] || {}).map(key => key);
-
-//     // Convert data to an array of arrays format with headers
-//     const aoaData = [headers, ...pageData.map(row => Object.values(row))]; // Add headers as the first row
-
-//     // Create the worksheet and export file
-//     const worksheet = XLSX.utils.aoa_to_sheet(aoaData);
-//     const workbook = XLSX.utils.book_new();
-//     XLSX.utils.book_append_sheet(workbook, worksheet, "SendEmailSetting");
-//     const fileName = "SendEmailSetting.xlsx";
-//     XLSX.writeFile(workbook, fileName);
-// };
-
-const getUserStatusAuthorize = async () => {
+    const exportXLSX = () => {
     debugger
-    if(store.getters['auth/getUserPlant']){
-        const data = {
-            plant: store.getters['auth/getUserPlant'],
-            Userid: store.getters['auth/getUserId']
-        }
-
-        return await store.dispatch('sms/getUserStatusAuthorize', data);   
-    }
-}
-
-const exportXLSX = () => {
     const fileName = "SendEmailSetting.xlsx";
 
     // Check if tableData is empty
@@ -590,40 +541,58 @@ const exportXLSX = () => {
         return;
     }
 
-    // Retrieve filter values
-    const globalfilter = filters.value.global.value || "";
-    const Plant = filters.value.Plant.value || "";
-    const actionType = filters.value.actionType.value || "";
-    const actionTypeDesc = filters.value.actionTypeDesc.value || "";
-    const CreatedBy = filters.value.CreatedBy.value || "";
-    const CreatedByName = filters.value.CreatedByName.value || "";
-    const CreatedDate = filters.value.CreatedDate.value || "";
-    const UpdatedBy = filters.value.UpdatedBy.value || "";
-    const updatedByName = filters.value.updatedByName.value || "";
-    const UpdatedDate = filters.value.UpdatedDate.value || "";
-    const search = SearchValue.value || "";
-    const ATsearchADV = ATSearchADVValue.value || "";
-    const ATDsearchADV = ATDSearchADVValue.value || "";
+    // Retrieve and convert filter values
+    const getFilterValue = (filter) => (filter.value ?? '').toString();
+    const global = getFilterValue(filters.value.global);
+    const Plant = getFilterValue(filters.value.Plant);
+    const actionType = getFilterValue(filters.value.actionType);
+    const actionTypeDesc = getFilterValue(filters.value.actionTypeDesc);
+    const CreatedBy = getFilterValue(filters.value.CreatedBy);
+    const CreatedByName = getFilterValue(filters.value.CreatedByName);
+    const CreatedDate = getFilterValue(filters.value.CreatedDate);
+    const UpdatedBy = getFilterValue(filters.value.UpdatedBy);
+    const updatedByName = getFilterValue(filters.value.updatedByName);
+    const UpdatedDate = getFilterValue(filters.value.UpdatedDate);
+    const search = (SearchValue.value ?? '').toString();
+    const ATsearchADV = (ATSearchADVValue.value ?? '').toString();
+    const ATDsearchADV = (ATDSearchADVValue.value ?? '').toString();
+
+    // Helper function for filtering
+    function includesFilter(dataValue, filterValue) {
+        if (!filterValue) return true;
+        const lowerDataValue = (dataValue ?? '').toString().toLowerCase();
+        const lowerFilterValue = filterValue.toLowerCase();
+        return lowerDataValue.includes(lowerFilterValue);
+    }
 
     // Filter data based on active filters
     var filteredData = tableData.value.filter(val => {
         return (
-            (!CreatedBy || val.CreatedBy.includes(CreatedBy)) &&
-            (!Plant || val.Plant.includes(Plant)) &&
-            (!actionType || val.actionType.includes(actionType)) &&
-            (!actionTypeDesc || val.actionTypeDesc.includes(actionTypeDesc)) &&
-            (!CreatedByName || val.CreatedByName.includes(CreatedByName)) &&
-            (!CreatedDate || val.CreatedDate.includes(CreatedDate)) &&
-            (!UpdatedBy || val.UpdatedBy.includes(UpdatedBy)) &&
-            (!updatedByName || val.updatedByName.includes(updatedByName)) &&
-            (!UpdatedDate || val.UpdatedDate.includes(UpdatedDate)) &&
-            (!search || val.search.includes(search)) &&
-            (!ATsearchADV || val.ATsearchADV.includes(ATsearchADV)) &&
-            (!ATDsearchADV || val.ATDsearchADV.includes(ATDsearchADV)) &&
-            (!globalfilter || val.globalfilter.includes(globalfilter))
+            includesFilter(val.CreatedBy, CreatedBy) &&
+            includesFilter(val.Plant, Plant) &&
+            includesFilter(val.actionType, actionType) &&
+            includesFilter(val.actionTypeDesc, actionTypeDesc) &&
+            includesFilter(val.CreatedByName, CreatedByName) &&
+            includesFilter(val.CreatedDate, CreatedDate) &&
+            includesFilter(val.UpdatedBy, UpdatedBy) &&
+            includesFilter(val.updatedByName, updatedByName) &&
+            includesFilter(val.UpdatedDate, UpdatedDate) &&
+            (includesFilter(val.actionType, search) ||
+             includesFilter(val.actionTypeDesc, search)
+            ) &&
+            includesFilter(val.actionType, ATsearchADV) &&
+            includesFilter(val.actionTypeDesc, ATDsearchADV) &&
+            (includesFilter(val.CreatedBy, global) || 
+                includesFilter(val.Plant, global) || 
+                includesFilter(val.actionType, global) || 
+                includesFilter(val.actionTypeDesc, global) ||
+                includesFilter(val.CreatedByName, global) ||
+                includesFilter(val.CreatedDate, global) ||
+                includesFilter(val.UpdatedBy, global) ||
+                includesFilter(val.updatedByName, global) ||
+                includesFilter(val.UpdatedDate, global))
         );
     });
-
     // Define custom headers
     const headers = [
         { key: 'NO', label: 'NO' },
@@ -655,9 +624,6 @@ const exportXLSX = () => {
 
     const GetSendMailSetting = async () => {
         debugger
-        const usrSttsAuth= await getUserStatusAuthorize();
-        if(usrSttsAuth){
-          
         const search = SearchValue.value;
         const ATsearchADV = ATSearchADVValue.value;
         const ATDsearchADV =ATDSearchADVValue.value;
@@ -698,7 +664,7 @@ const exportXLSX = () => {
                 ...item,
                 NO: index + 1 +'.' 
             }));
-    }}
+        }
     };
 
     const InsertNewSendMailSetting = async () => {
@@ -708,6 +674,7 @@ const exportXLSX = () => {
         const issendemail = editForm.value.isSendEmail;
         const data = {
             plant: store.getters['auth/getUserPlant'],
+            userid: store.getters['auth/getUserId'],
             actionType: ActionType,
             actionTypeDesc:ActionTypeDesc,
             issendemail:issendemail
@@ -726,7 +693,8 @@ const exportXLSX = () => {
     const data = {
         actionType: ActionType,
         actionTypeDesc:ActionTypeDesc,
-        issendemail:issendemail
+        issendemail:issendemail,
+        userid: store.getters['auth/getUserId']
     }
     const response  = await store.dispatch('sms/UpdateSendMailSetting', data);
     if (response && response.success) {
@@ -736,7 +704,10 @@ const exportXLSX = () => {
 
     const DataDelete = async () => {
         if (selectedRecord) {
-            const data = { actionType: selectedRecord.actionType };
+            const data = {
+                 actionType: selectedRecord.actionType,
+                 userid: store.getters['auth/getUserId']
+                 };
             const response = await store.dispatch('sms/DataDelete', data);
                 hideDeleteDialog();
                 await GetSendMailSetting(); 
@@ -745,7 +716,10 @@ const exportXLSX = () => {
 
     const DataRecover = async () => {
         if (selectedRecord) {
-            const data = { actionType: selectedRecord.actionType };
+            const data = {
+                 actionType: selectedRecord.actionType,
+                 userid: store.getters['auth/getUserId']
+                 };
             const response = await store.dispatch('sms/DataRecover', data);
                 hideRecoverDialog();
                 await GetSendMailSetting(); 
@@ -826,9 +800,39 @@ const exportXLSX = () => {
         const response = await store.dispatch('sms/Export', data);
     };
 
-    onMounted(async () => {
-      await GetSendMailSetting();
+    const GetFormAuthorize = async () => {
+    if(store.getters['auth/getUserPlant']){
+        const data = {
+            plant: store.getters['auth/getUserPlant'],
+            userId:store.getters['auth/getUserId'],
+            FormId: ['sendemailsetting'],
+        }
 
+        const result = await store.dispatch('common/GetFormAuthorize', data);
+        if(result === null){
+            router.push({ name: 'unauthorized' }); 
+        } 
+        else{
+            isviewOnly.value = result.isuserAuViewOnly;
+        }
+    }
+}
+
+onBeforeMount(async () => {
+    try {
+        //prevent calling api for menu before login
+        if (!store.getters['auth/isLoggedIn']) return;
+        await GetFormAuthorize();
+    }
+    catch (e) {
+        toast.error(e.message)
+    }
+});
+
+    onMounted(async () => {
+        if(store.getters['auth/getUserPlant']){
+        await GetSendMailSetting();
+        }
     });
 
     watch(includeDeleted, async (newVal) => {
