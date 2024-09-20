@@ -474,27 +474,6 @@
     const selectItem = async (item) => {
             selectedID.value = item.ID;
     }
-    // const exportXLSX = () => {
-    // // Use filtered data if available, otherwise use the full tableData
-    // const exportData = tableData.value;
-
-    // const dataToExport = exportData.map(row => ({
-    //     NO: row.NO,
-    //     plant: row.plant,
-    //     ImmidateName: row.ImmidateName,
-    //     CreatedBy: row.CreatedBy,
-    //     CreatedDate: row.CreatedDate,
-    //     UpdatedBy: row.UpdatedBy,
-    //     UpdatedDate: row.UpdatedDate,
-    // }));
-
-    // // Create the worksheet and export file
-    // const worksheet = XLSX.utils.json_to_sheet(dataToExport);
-    // const workbook = XLSX.utils.book_new();
-    // XLSX.utils.book_append_sheet(workbook, worksheet, "RootCauseData");
-    // const fileName = "RootCauseCategory.xlsx";
-    // XLSX.writeFile(workbook, fileName);
-    // };
 
     const exportXLSX = () => {
         debugger
@@ -504,14 +483,6 @@
         toast.warning(t('No data available'));
         return;
     }
-
-    // const globalfilter = filters.value.global.value || "";
-    // const plant = filters.value.plant.value || "";
-    // const ImmidateName = filters.value.ImmidateName.value || "";
-    // const CreatedBy = filters.value.CreatedBy.value || "";
-    // const CreatedDate = filters.value.CreatedDate.value || "";
-    // const UpdatedBy = filters.value.UpdatedBy.value || "";
-    // const UpdatedDate = filters.value.UpdatedDate.value || "";
 
     const getFilterValue = (filter) => (filter.value ?? '').toString();
     const global = getFilterValue(filters.value.global);
@@ -709,7 +680,7 @@ const GetImmidateAction = async () => {
         const data = {
             plant: store.getters['auth/getUserPlant'],
             userId:store.getters['auth/getUserId'],
-            FormId: ['ImmidateAction'],
+            FormId: ['immedieteActionCategory'],
         }
 
         const result = await store.dispatch('common/GetFormAuthorize', data);
