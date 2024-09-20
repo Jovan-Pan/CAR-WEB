@@ -709,7 +709,7 @@ const GetImmidateAction = async () => {
         const data = {
             plant: store.getters['auth/getUserPlant'],
             userId:store.getters['auth/getUserId'],
-            FormId: ['ImmidateAction'],
+            FormId: ['immedieteActionCategory'],
         }
 
         const result = await store.dispatch('common/GetFormAuthorize', data);
