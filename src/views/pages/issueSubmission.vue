@@ -3703,10 +3703,13 @@ watch(
                     if (newMatCode?.product !== (selectedProduct.value?.id)) {
                         selectedProduct.value = Productoptions.value.find(p => p.id === newMatCode?.product) || '';
                         await getModel();
+                        
+                        
                         selectedModel.value = Modeloptions.value.find(p => p.id === newMatCode?.matgrp) || '';
-                        selectedMatType.value = MatTypeoptions.value.find(p => p.id === newMatCode?.materialType) || '';
+                        
                         
                     }
+                    selectedMatType.value = MatTypeoptions.value.find(p => p.id === newMatCode?.materialType) || '';
                     MatCodeDesc.value = newMatCode?.desc;
                 }
             }
