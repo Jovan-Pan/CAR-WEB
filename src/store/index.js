@@ -146,7 +146,7 @@ export default new createStore({
     },
     plugins: [
         createPersistedState({
-          paths: ['auth'],
+          paths: ['auth', 'issueData'],
         }),
       ],
 });

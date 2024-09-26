@@ -73,6 +73,7 @@
         "PageTitleNCR":"NCR Single Parts Feedback Report",
         "PageTitleQFR":"QFR Single Parts Feedback Report",
         "sectionA":"SECTION A",
+        "issueto":"Issue To",
         "ncPicture":"NC Picture",
         "ncFile":"NC File",
         "minChar":"Please enter Min 3 char",
@@ -107,6 +108,8 @@
         "QFRStatus":"QFR Status",
         "actionBy":"Action By",
         "actionOn":"Action On",
+        "actionRejBy":"Action PIC Reject By",
+        "actionRejOn":"Action PIC Reject On",
         "actionApprovedBy":"Action Approved By",
         "actionApprovedOn":"Action Approved On",
         "actionApprToRejBy":"Action Reject By",
@@ -133,13 +136,17 @@
         "issuerReviewComent":"Review Coment",
         "issuerReviewBy":"Review By",
         "issuerReviewDate":"Review Date",
-        "sectionE":"SECTION E : Issuer Review And Approval"
+        "sectionE":"SECTION E : Issuer Review And Approval",
+
+        "rejectBy":"Reject By",
+        "rejecton":"Reject On",
+        "rejectReason":"Reject Reason"
     },
 
     "menu":{
         "menu_about":"About",
         "menu_home":"HOME",
-        "menu_issueSubmission":"Create Issue",
+        "menu_issueSubmission":"Raise CAR",
         "menu_Report":"Report",
         "menu_issueFeedBackRpt":"Issue Feed Back Report",
         "menu_masterData":"Master Data",
@@ -159,7 +166,7 @@
         "pdaDecisionRemark":"Waiting For PDA Approval",
         "issued":"ISSUED",
         "issuedRemark":"Waiting For Receiver Action",
-        "ActIssued":"ACTION-ISSUED & ISSUED-REJECTED (WA)",
+        "ActIssued":"ACTION-ISSUED",
         "ActIssuedTotLbl":"Act-Issue : ",
         "ActIssuedRejTotLbl":"Issue-Rej : ",
         "ActIssuedRemark":"Waiting Receiver Approval",

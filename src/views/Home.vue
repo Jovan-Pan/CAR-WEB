@@ -80,7 +80,7 @@
                     </div>
 
                     <!-- ACTION-ISSUED	 -->
-                    <div class="col-md-4 row-space" >
+                    <div class="col-md-4 row-space" @click="onClickAction('ACTION-ISSUED')">
                         <div class="card custom-shadow">
                             <div class="card-body cb-home">
                                 <h5 class="card-title text-center">{{ $t('homePage.ActIssued') }}</h5>
@@ -89,7 +89,8 @@
                                     {{ $t('homePage.ActIssuedRemark') }}
                                 </p>
 
-                                <div class="d-flex col-md-12">
+                                <p class="float-end ttlRecord-Sty">{{ttliActIssued}}</p>
+                                <!-- <div class="d-flex col-md-12">
                                     <div class="col-md-6 p-0">
                                         <div class="d-flex">
                                             <label for="ttliActIssued" class="me-3">{{ $t('homePage.ActIssuedTotLbl') }}</label>
@@ -102,7 +103,7 @@
                                             <label id="ttlActIssuedRejecWA" class="ttlRecord-Sty" @click="onClickAction('ISSUED-REJECTED (WA)')">{{ttlActIssuedRejecWA}}</label>
                                         </div>
                                     </div>
-                                </div>
+                                </div> -->
                             </div>
                         </div>
                     </div>
@@ -286,6 +287,7 @@ const ttlActIssuedRejecWA = ref(0);
 const ttlAnalize = ref(0);
 const ttlreview  = ref(0);
 const ttlComplete = ref(0);
+const setDefDataShow = ref(0);
 
 const GetSystemDeptVsUser = async () => {
     if(store.getters['auth/getUserPlant']){
@@ -321,7 +323,8 @@ const GetTotalRecordForEachStts = async () => {
             plant: store.getters['auth/getUserPlant'],
             vendorcode: store.getters['auth/getVendorcode'],
             DeptList: SuppOrDeptoptions.value,
-            ProductList : Productoptions.value
+            ProductList : Productoptions.value,
+            defDataShow:setDefDataShow.value,
         }
 
         const result = await store.dispatch('ifbr/GetTotalRecordForEachStts', data);
@@ -359,6 +362,16 @@ const GetFormAuthorize = async () => {
     }
 }
 
+const getGlobalsetting = async (settingid) => {
+    const data = {
+        plant: store.getters['auth/getUserPlant'],
+        settingID: settingid,
+        system: "CAR",
+    }
+    return await store.dispatch('common/GetGlobalsetting', data);
+    
+}
+
 onBeforeMount(async () => {
     if (!store.getters['auth/isLoggedIn']) return;
     
@@ -380,6 +393,11 @@ onMounted(async () => {
             await getProduct();
         }
 
+        const DefDataShow = await getGlobalsetting('DefDataShow'); 
+        if(DefDataShow != null){
+            setDefDataShow.value = DefDataShow[0].settingValue;
+        }
+        
         if(SuppOrDeptoptions.value && Productoptions.value){
             await GetTotalRecordForEachStts();
         }

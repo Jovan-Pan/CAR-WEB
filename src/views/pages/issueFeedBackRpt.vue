@@ -68,6 +68,7 @@
                                                 @row-collapse="onRowCollapse"
                                                 :sortField="'formNo'"
                                                 :sortOrder="-1" 
+                                                :rowClass="rowClassMethod"
                                                 >
                                             <template #header>
                                                 <div>{{$t('issueFeedbckRpt.show')}} <input type="number" class="form-control-sm showentrieInput" id="txtShowentries" 
@@ -538,6 +539,11 @@ const isDarkMode = computed(() => store.getters['isDarkMode']);
 const ReportParam = computed(() => store.getters.paramStatus);
 const activeTab = ref('tab2');
 const isviewOnly = ref(true);
+const setDefDataShow = ref(0);
+
+const rowClassMethod = (data) => {
+    return (data.isPDAActionReject || data.isReceiveMngReject || data.isReceiverPICReject) ? 'row-rejected' : '';
+};
 
 const isUserVendor = computed(() => {
     if(store.getters['auth/getUserDept'] === "VEND"){
@@ -780,13 +786,13 @@ const isbtnActionAuthorize = (status, useraction) => {
     else if(isviewOnly.value === false && status === 'SUBMITED' && UserStatusAuth.value.includes(status) && useraction === "ACKNOWLEDGE"){
         return true;
     }
-    else if( (isviewOnly.value === false && status === 'OPEN' || status === 'PDA-DECISION') && UserStatusAuth.value.includes("OPEN-EDIT") && useraction === "PDA-DECISION"){
+    else if( (isviewOnly.value === false && status === 'OPEN') && UserStatusAuth.value.includes("OPEN-EDIT") && useraction === "PDA-DECISION"){
         return true;
     }
     else if(isviewOnly.value === false && status === 'PDA-DECISION' && UserStatusAuth.value.includes(status) && useraction === "PDA-APPROVAL"){
         return true;
     }
-    else if( isviewOnly.value === false && (status === 'ISSUED' || status === 'ISSUED-REJECTED (WA)' || status === 'ACTION-ISSUED') 
+    else if( isviewOnly.value === false && (status === 'ISSUED' || status === 'ISSUED-REJECTED (WA)') 
     && UserStatusAuth.value.includes("ISSUED-EDIT") && useraction === "RECEIVER-ACT"){
         return true;
     }
@@ -912,6 +918,16 @@ const getDefToShow = async () => {
     }
 }
 
+const getGlobalsetting = async (settingid) => {
+    const data = {
+        plant: store.getters['auth/getUserPlant'],
+        settingID: settingid,
+        system: "CAR",
+    }
+    return await store.dispatch('common/GetGlobalsetting', data);
+    
+}
+
 const GetFormAuthorize = async () => {
     if(store.getters['auth/getUserPlant']){
         const data = {
@@ -1006,9 +1022,9 @@ const pageinit = async () => {
     { id: 'SUBMITED', text: 'SUBMITED' },
     { id: 'OPEN', text: 'OPEN' },
     { id: 'PDA-DECISION', text: 'PDA-DECISION' },
-    { id: 'ISSUED-REJECTED (WA)', text: 'ISSUED-REJECTED (WA)' },
+    // { id: 'ISSUED-REJECTED (WA)', text: 'ISSUED-REJECTED (WA)' },
     { id: 'ACTION-ISSUED', text: 'ACTION-ISSUED' },
-    { id: 'ISSUED-REJECTED', text: 'ISSUED-REJECTED' },
+    // { id: 'ISSUED-REJECTED', text: 'ISSUED-REJECTED' },
     { id: 'ANALYZE', text: 'ANALYZE' },
     { id: 'VOID', text: 'VOID' },
     { id: 'REJECT', text: 'REJECT' },
@@ -1021,8 +1037,18 @@ const pageinit = async () => {
     { id: 'DetectionDate', text: t('issueFeedbckRpt.detectionDate') },
     { id: 'EffectiveDate', text: t('issueFeedbckRpt.effectivedate') },
     ];
-
+    selectedDateType.value ={ id: 'DetectionDate', text: t('issueFeedbckRpt.detectionDate') };
     await getDefToShow();
+
+    const DefDataShow = await getGlobalsetting('DefDataShow'); 
+    if(DefDataShow != null){
+        setDefDataShow.value = DefDataShow[0].settingValue;
+        const todaydt = new Date();
+        todaydt.setMonth(todaydt.getMonth() - setDefDataShow.value); 
+        selectedFromDate.value = todaydt;
+
+        selectedToDate.value = new Date();
+    }
 
     if(ReportParam.value){
         const sttsID = ReportParam.value?.paramStatus;
