@@ -6,7 +6,7 @@
 
             <perfect-scrollbar class="list-unstyled menu-categories" tag="ul"
                 :options="{ wheelSpeed: 0.5, swipeEasing: !0, minScrollbarLength: 40, maxScrollbarLength: 300, suppressScrollX: true }">
-                <li class="menu" v-for="item in navItems" :key="item.menuId" @click="onMenuClick(item.menuId)">
+                <li class="menu" v-for="item in navItems" :key="item.menuId" @click.stop="onMenuClick(item.menuId, item.controllerName)">
                     <sidebarItem v-if="item.visible == true" :menuName="item.menuName" :controllerName="item.controllerName"
                         :nature="item.nature" :icon="item.icon" :subMenus="item.subMenus" :menuId="item.menuId">
                     </sidebarItem>
@@ -20,6 +20,7 @@
 <script>
 import sidebarItem from '../nav/sidebar/sidebarNavList.vue';
 import { useStore } from 'vuex';
+import { useRouter } from 'vue-router';
 
 export default {
     props: ['_navItems'],
@@ -28,9 +29,19 @@ export default {
     },
     setup() {
         const store = useStore();
+        const router = useRouter();
 
-        const onMenuClick = (menuId) => {
-            store.dispatch('updateIssueData', { FormNumber: null, userAction: null }); 
+        const onMenuClick = (menuId,controllerName) => {
+            if (menuId && controllerName) {
+                store.dispatch('updateIssueData', { FormNumber: null, userAction: null });
+
+                if (controllerName === 'issueSubmission') {
+                    router.push({
+                        name: controllerName,
+                        query: { forceReload: new Date().getTime() } // Add a unique timestamp
+                    });
+                }
+            }
         };
 
         return {
@@ -42,6 +53,6 @@ export default {
         navItems() {
             return this._navItems
         }
-    }
+    },
 }
 </script>

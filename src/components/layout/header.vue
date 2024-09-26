@@ -97,7 +97,7 @@
                 <ul class="list-unstyled menu-categories" id="topAccordion">
                     <li class="menu single-menu" v-for="item in navItems" :key="item.menuId">
                         <headerItem v-if="item.visible == true" :menuName="item.menuName"
-                            :controllerName="item.controllerName" :nature="item.nature" :icon="item.icon"
+                            :controllerName="item.controllerName" :nature="item.nature" :icon="item.icon" @click="() => onMenuClick(item.menuId, item.controllerName)"
                             :subMenus="item.subMenus" :menuId="item.menuId">
                         </headerItem>
                     </li>
@@ -139,7 +139,7 @@ export default {
     methods: {
         logout() {
             this.$store.dispatch('logout')
-        }
+        },
     }
 }
 </script>
@@ -148,8 +148,14 @@ export default {
 import { onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
+import { useStore } from 'vuex';
+import { useRouter } from 'vue-router';
+
 const i18n = useI18n();
 const selectedLang = ref(null);
+
+const store = useStore();
+const router = useRouter();
 
 const showLanguageToggle = process.env.VUE_APP_SHOW_LANGUAGE_TOGGLE == 'true';
 
@@ -169,5 +175,15 @@ const changeLanguage = (item) => {
     window.$appSetting.toggleLanguage(item);
 
     i18n.locale.value = item.code;
+};
+
+const onMenuClick = (menuId,controllerName) => {
+    if(controllerName === 'issueSubmission'){
+        store.dispatch('updateIssueData', { FormNumber: null, userAction: null }); 
+        router.push({
+            name: controllerName,
+            query: { forceReload: new Date().getTime() } // Add a unique timestamp
+        });
+    }
 };
 </script>

@@ -1,3 +1,7 @@
+body, p, h1, h2, h3, h4, h5, h6, label,  div {
+color: rgb(0, 0, 0); 
+}
+
 .layout-px-spacing {
     min-height: calc(100vh - 170px) !important;
 }
@@ -386,3 +390,9 @@ right: 10px; /* Distance from the right edge of the modal */
     padding: 0.25rem; /* Adjust padding to make the input smaller */
         font-size: 0.75rem; /* Smaller font size */
 }
+
+
+.row-rejected {
+background-color: rgba(250, 25, 25, 0.377);
+}
+

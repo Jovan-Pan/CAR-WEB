@@ -240,7 +240,7 @@
                                             </div>
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="ddlSuppOrDept">{{$t('issueFeedbckRpt.dept')}} <span class="text-danger">*</span> </label>
+                                                    <label for="ddlSuppOrDept">{{$t('issuesubmission.issueto')}} {{$t('issueFeedbckRpt.dept')}} <span class="text-danger">*</span> </label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <Multiselect id="ddlSuppOrDept"
@@ -267,7 +267,7 @@
                                             </div>
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="ddlVendor">{{$t('issueFeedbckRpt.vendor')}}</label>
+                                                    <label for="ddlVendor">{{$t('issuesubmission.issueto')}} {{$t('issueFeedbckRpt.vendor')}}</label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <Multiselect id="ddlVendor"
@@ -383,7 +383,7 @@
                                         </div>
                                         <div class="col-md-12 row-space">
                                             <fieldset class="custom-fieldset">
-                                                <legend><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }">{{$t('issuesubmission.attachment')}} <span class="text-danger">*</span></label> </legend>
+                                                <legend><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }">{{$t('issuesubmission.attachment')}} </label> </legend>
                                                 <div class="row">
                                                     <div class="col-md-6">
                                                     <div class="row row-space">
@@ -394,7 +394,7 @@
                                                             <input type="file" class="file-wrapper" id="FlissuerFileInput" ref="issuerFileInput" 
                                                             multiple @change="(event) => handleFilePctrChange('issuer', event)" accept="image/*" 
                                                             :disabled="!isFlissuerFileInputEnb"/>
-                                                            <p v-if="!isHaveIssuerFileNCSelected" class="error-message">
+                                                            <p v-if="false && !isHaveIssuerFileNCSelected" class="error-message">
                                                                 {{$t('issuesubmission.Slectattachment')}}
                                                             </p>
                                                         </div>
@@ -422,7 +422,7 @@
                                                                 <input type="file" class="file-wrapper" id="FlIssuerNCFile" ref="IssuerNCFile" 
                                                                 multiple @change="(event) => handleFileNCChange('issuer', event)" accept="*/*" 
                                                                 :disabled="!isFlIssuerNCFileEnb" />
-                                                                <p v-if="!isHaveIssuerFileNCSelected" class="error-message">
+                                                                <p v-if="false && !isHaveIssuerFileNCSelected" class="error-message">
                                                                     {{$t('issuesubmission.Slectattachment')}}
                                                                 </p>
                                                             </div>
@@ -545,12 +545,17 @@
                                             </div>
                                         </div>
                                         <div class="col-md-12">
-                                            <label for="txtPDADecionAckBy">{{$t('issuesubmission.acknowledgeBy')}}</label>
+                                            <label for="txtPDADecionAckBy">{{PDADecionAckText}}</label>
                                             <input class="form-control form-control-sm text-black" v-model="PDADecionAckBy" id="txtPDADecionAckBy" autocomplete="off" readonly/>
                                         </div>
                                         <div class="col-md-12">
-                                            <label for="txtPDADecionAckOn">{{$t('issuesubmission.acknowledgeOn')}}</label>
+                                            <label for="txtPDADecionAckOn">{{PDADecionAckOnText}}</label>
                                             <input class="form-control form-control-sm text-black" v-model="PDADecionAckOn" id="txtPDADecionAckOn" autocomplete="off" readonly/>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <label for="txtPDADecionAckComment">{{PDADecionAckComentText}}</label>
+                                            <textarea class="form-control form-control-sm text-black" 
+                                            v-model="PDAAprovalComment" id="txtPDADecionAckComment" rows="2" :disabled="!isPDADecionAckCommentEnabled"></textarea>
                                         </div>
                                     </div>
                                 </fieldset>
@@ -645,7 +650,7 @@
                                         <div class="col-md-6">
                                             <div class="col-md-12">
                                                 <fieldset class="custom-fieldset">
-                                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }">{{$t('issuesubmission.attachment')}} <span class="text-danger">*</span></label></legend>
+                                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }">{{$t('issuesubmission.attachment')}} </label></legend>
                                                     <div class="row">
                                                         <div class="col-md-12">
                                                             <div class="row row-space">
@@ -696,7 +701,7 @@
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        <p v-if="!isHaveImmActAtch" class="error-message">
+                                                        <p v-if="false && !isHaveImmActAtch" class="error-message">
                                                             {{$t('issuesubmission.Slectattachment')}}
                                                         </p>
                                                     </div>
@@ -782,7 +787,7 @@
                                         <div class="col-md-6">
                                             <div class="col-md-12" >
                                                 <fieldset class="custom-fieldset">
-                                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }">{{$t('issuesubmission.attachment')}} <span class="text-danger">*</span></label> </legend>
+                                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }">{{$t('issuesubmission.attachment')}} </label> </legend>
                                                     <div class="row">
                                                         <div class="col-md-12">
                                                             <div class="row row-space">
@@ -831,7 +836,7 @@
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        <p v-if="!isHaveRootCauseAtch" class="error-message">
+                                                        <p v-if="false && !isHaveRootCauseAtch" class="error-message">
                                                             {{$t('issuesubmission.Slectattachment')}}
                                                         </p>
                                                     </div>
@@ -850,7 +855,7 @@
                                         <div class="col-md-6">
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="txtCorrectiveAct">{{$t('issuesubmission.Slectattachment')}}<span class="text-danger">*</span></label>
+                                                    <label for="txtCorrectiveAct">{{$t('issuesubmission.correctiveActionDetail')}}</label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <textarea class="form-control form-control-sm text-black" v-model="CorrectiveAct" id="txtCorrectiveAct" rows="1" :disabled="!isTxtCorrectvActEnb"></textarea>
@@ -864,7 +869,7 @@
                                         <div class="col-md-6">
                                             <div class="col-md-12 row-space">
                                                 <fieldset class="custom-fieldset">
-                                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }">{{$t('issuesubmission.attachment')}} <span class="text-danger">*</span></label> </legend>
+                                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }">{{$t('issuesubmission.attachment')}} </label> </legend>
                                                     <div class="row">
                                                         <div class="col-md-12">
                                                             <div class="row row-space">
@@ -913,7 +918,7 @@
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        <p v-if="!isHaveCorrectiveActAtch" class="error-message">
+                                                        <p v-if="false && !isHaveCorrectiveActAtch" class="error-message">
                                                             {{$t('issuesubmission.Slectattachment')}}
                                                         </p>
                                                     </div>
@@ -973,7 +978,7 @@
                                             </div>
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="txtActionComment">{{$t('issuesubmission.Comment')}}</label>
+                                                    <label for="txtActionComment">{{ActionComentText}}</label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <textarea class="form-control form-control-sm text-black" v-model="ActionComment" id="txtIssueerComment" rows="1" :disabled="!isActionCommentEnabled"></textarea>
@@ -983,7 +988,7 @@
                                         <div class="col-md-4">
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="txtActionBy">{{$t('issuesubmission.actionBy')}}</label>
+                                                    <label for="txtActionBy">{{ActionByText}}</label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <input class="form-control form-control-sm text-black" v-model="ActionBy" id="txtActionBy" autocomplete="off" readonly/>
@@ -991,7 +996,7 @@
                                             </div>
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="txtActionOn">{{$t('issuesubmission.actionOn')}}</label>
+                                                    <label for="txtActionOn">{{ActionOnText}}</label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <input class="form-control form-control-sm text-black" v-model="ActionOn" id="txtActionOn" autocomplete="off" readonly/>
@@ -1021,6 +1026,15 @@
                                                 </div>
                                                 <div class="col-md-7">
                                                     <input class="form-control form-control-sm text-black" v-model="ActionApprOn" id="txtActionApprOn" autocomplete="off" readonly/>
+                                                </div>
+                                            </div>
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="txtActionApprComment">{{ActionApprComentText}}</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <textarea class="form-control form-control-sm text-black" 
+                                                    v-model="ActionApprComment" id="txtActionApprComment" rows="2" :disabled="!isActionApprCommentEnabled"></textarea>
                                                 </div>
                                             </div>
                                         </div>
@@ -1112,7 +1126,7 @@
                                         <div class="col-md-6">
                                             <div class="col-md-12">
                                                 <fieldset class="custom-fieldset">
-                                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }">{{$t('issuesubmission.attachment')}} <span class="text-danger">*</span></label></legend>
+                                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }">{{$t('issuesubmission.attachment')}} </label></legend>
                                                     <div class="row">
                                                         <div class="col-md-12">
                                                             <div class="row row-space">
@@ -1161,7 +1175,7 @@
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        <p v-if="!isHaveReviewAtch" class="error-message">
+                                                        <p v-if="false && !isHaveReviewAtch" class="error-message">
                                                             {{$t('issuesubmission.Slectattachment')}}
                                                         </p>
                                                     </div>
@@ -1365,6 +1379,9 @@ const isShowSectionC = computed(() => {
     || IssueStatus.value === 'PDA-DECISION' ) {
         isShow = false;
     }
+    if(isReceiverPICReject.value === true){
+        isShow = true; 
+    }
     return isShow;
 });
 
@@ -1426,9 +1443,12 @@ const isUserStatusAuthReject = computed(() => {
     return UserStatusAuth.value.includes(IssueStatus.value) 
     && 
     (
-       (userAction.value === 'RECEIVER-ACT' && (IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED' || IssueStatus.value === 'ISSUED-REJECTED (WA)') ) 
+       (userAction.value === 'PDA-APPROVAL')
+    || (userAction.value === 'RECEIVER-ACT' && (IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED' || IssueStatus.value === 'ISSUED-REJECTED (WA)') ) 
+    || (userAction.value === 'RECEIVER-APPROVAL' && IssueStatus.value === 'ACTION-ISSUED' )
     || (userAction.value === 'PDA-REVIEW' && isUserStatusAuth.value && IssueStatus.value === 'ANALYZE') 
     || (userAction.value === 'REVIEWER-ACTION' && isUserStatusAuth.value && IssueStatus.value === 'REVIEW') 
+    
     );
 });
 const isUserStatusAuthVoid = computed(() => {
@@ -1649,6 +1669,8 @@ const isPDADecCommentEnabled = computed(() => {
     && isUserStatusAuth.value;
 });
 
+
+const PDAAprovalComment = ref('');
 const PDADecionAckBy = computed(() => {
     if(IssueFeedbackdata.value){
         if(IssueFeedbackdata.value.pdaAprovalBy){
@@ -1665,6 +1687,45 @@ const PDADecionAckOn = computed(() => {
         }
     }
 });
+const isPDADecionAckCommentEnabled = computed(() => {
+  return (IssueStatus.value === 'PDA-DECISION' && userAction.value === "PDA-APPROVAL" && isUserStatusAuth.value);
+});
+const isPDAActionReject = computed(() => {
+    if(IssueFeedbackdata.value){
+        return IssueFeedbackdata.value.isPDAActionReject;
+    }
+});
+const PDADecionAckText = computed(() => {
+    let text = '';
+    if (isPDAActionReject.value == true) {
+        text = t('issuesubmission.rejectBy');
+    } 
+    else{
+        text = t('issuesubmission.acknowledgeBy');
+    }
+    return text;
+});
+const PDADecionAckOnText = computed(() => {
+    let text = '';
+    if (isPDAActionReject.value == true) {
+        text = t('issuesubmission.rejecton');
+    } 
+    else{
+        text = t('issuesubmission.acknowledgeOn');
+    }
+    return text;
+});
+const PDADecionAckComentText = computed(() => {
+    let text = '';
+    if (isPDAActionReject.value == true && IssueStatus.value === 'OPEN') {
+        text = t('issuesubmission.rejectReason');
+    } 
+    else{
+        text = t('issuesubmission.Comment');
+    }
+    return text;
+});
+
 
 const SelectedImmedieteActReceiver = ref('');
 const ImmedieteActReceiveroptions = ref([]);
@@ -1729,6 +1790,11 @@ const isFlrecieverFlCorrectiveActEnabled = computed(() => {
   return (IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED' || IssueStatus.value === 'ISSUED-REJECTED (WA)') && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
 });
 
+const isReceiverPICReject = computed(() => {
+    if(IssueFeedbackdata.value){
+        return IssueFeedbackdata.value?.isReceiverPICReject;
+    }
+});
 const ActionBy = computed(() => {
     if(IssueFeedbackdata.value){
         if(IssueFeedbackdata.value.receiveActionBy){
@@ -1739,7 +1805,7 @@ const ActionBy = computed(() => {
 const ActionOn = computed(() => {
     if(IssueFeedbackdata.value){
         if(IssueFeedbackdata.value.receiveActionBy){
-            return moment(IssueFeedbackdata.value.receiveActionDate).format('YYYY-MM-DD');
+            return moment(IssueFeedbackdata.value.receiveActionDate).format('YYYY-MM-DD HH:mm:ss');
         }
     }
 });
@@ -1751,10 +1817,41 @@ const isActionCommentEnabled = computed(() => {
 const istxtEffectiveDateEnb = computed(() => {
     return (IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED' || IssueStatus.value === 'ISSUED-REJECTED (WA)') && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
 });
+const ActionByText = computed(() => {
+    let text = '';
+    if (isReceiverPICReject.value === true) {
+        text = t('issuesubmission.actionRejBy');
+    }
+    else{
+        text = t('issuesubmission.actionBy');
+    }
+    return text;
+});
+const ActionOnText = computed(() => {
+    let text = '';
+    if (isReceiverPICReject.value === true) {
+        text = t('issuesubmission.actionRejOn');
+    } 
+    else{
+        text = t('issuesubmission.actionOn');
+    }
+    return text;
+});
+const ActionComentText = computed(() => {
+    let text = '';
+    if (isReceiverPICReject.value === true) {
+        text = t('issuesubmission.rejectReason');
+    } 
+    else{
+        text = t('issuesubmission.Comment');
+    }
+    return text;
+});
+
 
 const ActionApprByText = computed(() => {
     let text = '';
-    if (IssueStatus.value === 'ISSUED-REJECTED') {
+    if (IssueFeedbackdata.value?.isReceiveMngReject) {
         text = t('issuesubmission.actionApprToRejBy');
     }
     else{
@@ -1764,11 +1861,21 @@ const ActionApprByText = computed(() => {
 });
 const ActionApprOnText = computed(() => {
     let text = '';
-    if (IssueStatus.value === 'ISSUED-REJECTED') {
+    if (IssueFeedbackdata.value?.isReceiveMngReject) {
         text = t('issuesubmission.actionApprToRejOn');
     } 
     else{
-        text = t('issuesubmission.actionApprToRejOn');
+        text = t('issuesubmission.actionApprovedOn');
+    }
+    return text;
+});
+const ActionApprComentText = computed(() => {
+    let text = '';
+    if (IssueFeedbackdata.value?.isReceiveMngReject) {
+        text = t('issuesubmission.rejectReason');
+    } 
+    else{
+        text = t('issuesubmission.Comment');
     }
     return text;
 });
@@ -1785,6 +1892,10 @@ const ActionApprOn = computed(() => {
             return moment(IssueFeedbackdata.value.receiveAprovalDate).format('DD-MM-YYYY HH:mm:ss');
         }
     }
+});
+const ActionApprComment  = ref('');
+const isActionApprCommentEnabled = computed(() => {
+  return (IssueStatus.value === 'ACTION-ISSUED' && userAction.value === "RECEIVER-APPROVAL" && isUserStatusAuth.value);
 });
 
 const ReviewDateRange = ref(0);
@@ -2063,8 +2174,10 @@ const buttonText = computed(() => {
         text = 'Update';
     }else if (userAction.value === 'PDA-APPROVAL' && IssueStatus.value === 'PDA-DECISION') {
         text = 'Approve';
-    }else if (userAction.value === 'RECEIVER-ACT' && IssueStatus.value === 'ISSUED') {
+    }else if (userAction.value === 'RECEIVER-ACT' && IssueStatus.value === 'ISSUED' && !IssueFeedbackdata.value?.receiveActionBy) {
         text = 'Submit';
+    }else if (userAction.value === 'RECEIVER-ACT' && IssueStatus.value === 'ISSUED' && IssueFeedbackdata.value?.receiveActionBy) {
+        text = 'Update';
     }else if (userAction.value === 'RECEIVER-ACT' && IssueStatus.value === 'ACTION-ISSUED') {
         text = 'Update';
     }else if (userAction.value === 'RECEIVER-ACT' && IssueStatus.value === 'ISSUED-REJECTED (WA)') {
@@ -2682,7 +2795,8 @@ const submitValidation = async () => {
     let valid= true;
     if((userAction.value == "NEW" && IssueStatus.value == "NEW")  || (userAction.value == "EDIT" && IssueStatus.value == 'SUBMITED') ){
         if(!isFormTypeSelected.value || !isDetectionDateSelected.value || !isProductSelected.value|| !isModelSelected.value|| !isMatTypeSelected.value|| !isMatCodeSelected.value
-        || !isSuppOrDeptSelected.value|| !isVendorSelected.value|| !isTotQtySelected.value|| !isNCCategorySelected.value|| !isHaveIssuerFileNCSelected.value
+        || !isSuppOrDeptSelected.value|| !isVendorSelected.value|| !isTotQtySelected.value|| !isNCCategorySelected.value
+        //|| !isHaveIssuerFileNCSelected.value
         ){
             valid= false;
         }
@@ -2701,7 +2815,13 @@ const submitValidation = async () => {
     }
     else if(userAction.value === 'RECEIVER-APPROVAL' && IssueStatus.value === 'ACTION-ISSUED' && buttonText.value == 'Approve')
     {
-        if(!isHaveImmActRecDetail.value || !isHaveCostPerPc.value|| !isHaveActionResult.value|| !isHaveImmActAtch.value|| !isRootCauseSelected.value|| !isHaveRootCauseDet.value|| !isProcessGroupSelected.value|| !isHaveRootCauseAtch.value|| !isHaveCorrectiveAct.value|| !isHaveCorrectiveActAtch.value|| !isEffectiveDateSelected.value){
+        if(!isHaveImmActRecDetail.value || !isHaveCostPerPc.value|| !isHaveActionResult.value
+        //|| !isHaveImmActAtch.value
+        || !isRootCauseSelected.value|| !isHaveRootCauseDet.value|| !isProcessGroupSelected.value
+        //|| !isHaveRootCauseAtch.value
+        || !isHaveCorrectiveAct.value
+        //|| !isHaveCorrectiveActAtch.value
+        || !isEffectiveDateSelected.value){
             valid= false;
         }
     }
@@ -2712,7 +2832,9 @@ const submitValidation = async () => {
         }
     }else if((userAction.value == "REVIEWER-ACTION" && IssueStatus.value == "REVIEW"))
     {
-        if(!isHaveReviewMethod.value|| !isHaveReviewAtch.value){
+        if(!isHaveReviewMethod.value
+        //|| !isHaveReviewAtch.value
+        ){
             valid= false;
         }
     }
@@ -2725,14 +2847,14 @@ const submitValidation = async () => {
 const ProcessSubmit = async () => {
     var data = new FormData();
     let url= '';
-
+    let issendemail = true;
     data.append('FormType', FormType.value?.id);
     data.append('FormNumber', FormNumber.value !== undefined ? FormNumber.value : null);
     data.append('UserId', store.getters['auth/getUserId']);
     data.append('UserName', store.getters['auth/getUserName']);
     data.append('UserPlant', store.getters['auth/getUserPlant']);
     const formattedDetectionDate = DetectionDate.value.toISOString();
-    data.append('IssueStatus', 'SUBMITED');
+    
     data.append('DetectionDate', formattedDetectionDate);
     data.append('Product', selectedProduct.value?.id);
     data.append('Model', selectedModel.value?.id);
@@ -2763,6 +2885,8 @@ const ProcessSubmit = async () => {
         });
         data.append('IssueStatus', 'SUBMITTED');
         data.append('Comment', IssueerComment.value !== undefined && IssueerComment.value !== null ? IssueerComment.value : '');
+
+        data.append('mailWStatus', "SUBMITED");
         data.append('mailactionType', "ProcessSubmit");
         data.append('sendmailUserAction', "Submitted");
     }
@@ -2778,6 +2902,8 @@ const ProcessSubmit = async () => {
         
         data.append('IssueStatus', 'SUBMITTED');
         data.append('Comment', IssueerComment.value !== undefined && IssueerComment.value !== null ? IssueerComment.value : '');
+
+        data.append('mailWStatus', "SUBMITED");
         data.append('mailactionType', "issuerUpdate");
         data.append('sendmailUserAction', "Updated");
     }
@@ -2786,6 +2912,8 @@ const ProcessSubmit = async () => {
         
         data.append('IssueStatus', 'SUBMITTED');
         data.append('Comment', AcknowledgeComment.value !== undefined && AcknowledgeComment.value !== null ? AcknowledgeComment.value : '');
+
+        data.append('mailWStatus', "OPEN");
         data.append('mailactionType', "issuerMngUpdate");
         data.append('sendmailUserAction', "Updated");
     }
@@ -2796,6 +2924,7 @@ const ProcessSubmit = async () => {
         data.append('PDAImmediteAct', selectedImmediteActCatPDA.value !== undefined ? (selectedImmediteActCatPDA.value?.id?.toString() || '') : null);
         data.append('Comment', PDADecComment.value !== undefined && PDADecComment.value !== null ? PDADecComment.value : '');
 
+        data.append('mailWStatus', "PDA-DECISION");
         data.append('mailactionType', "pdaDecision");
         data.append('sendmailUserAction', "Submit The PDA Decision ");
     }
@@ -2806,6 +2935,7 @@ const ProcessSubmit = async () => {
         data.append('PDAImmediteAct', selectedImmediteActCatPDA.value !== undefined ? (selectedImmediteActCatPDA.value?.id?.toString() || '') : null);
         data.append('Comment', PDADecComment.value !== undefined && PDADecComment.value !== null ? PDADecComment.value : '');
 
+        data.append('mailWStatus', "PDA-DECISION");
         data.append('mailactionType', "pdaDecisionUpdate");
         data.append('sendmailUserAction', "PDA Decision Update");
     }
@@ -2813,25 +2943,49 @@ const ProcessSubmit = async () => {
         url= 'ism/pdaApproval';
         
         data.append('IssueStatus', 'ISSUED');
+        data.append('Comment', PDAAprovalComment.value !== undefined && PDAAprovalComment.value !== null ? PDAAprovalComment.value : '');
+
+        data.append('mailWStatus', "ISSUED");
         data.append('mailactionType', "pdaDecisionUpdate");
         data.append('sendmailUserAction', "PDA Decision Approved");
     }
     else if (userAction.value === 'RECEIVER-ACT' && (IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED'|| IssueStatus.value === 'ISSUED-REJECTED (WA)') 
     && (buttonText.value == 'Submit' || buttonText.value == 'Update' || buttonText.value == 'Cancel Reject & Submit')){
+        
+        let issuestts = "";
+        if(!isHaveImmActRecDetail.value || !isHaveCostPerPc.value|| !isHaveActionResult.value
+        //|| !isHaveImmActAtch.value
+        || !isRootCauseSelected.value|| !isHaveRootCauseDet.value|| !isProcessGroupSelected.value
+        //|| !isHaveRootCauseAtch.value
+        || !isHaveCorrectiveAct.value
+        //|| !isHaveCorrectiveActAtch.value
+        || !isEffectiveDateSelected.value){
+            issendemail = false;
+            issuestts =  'ISSUED';
+        }
+        else{
+            issuestts =  'ACTION-ISSUED';
+        }
+
         if(buttonText.value == 'Submit' && IssueStatus.value === 'ISSUED'){
             url= 'ism/ReceiverAction';
+            data.append('mailWStatus', "ACTION-ISSUED");
             data.append('sendmailUserAction', "Supllier Submited");
             data.append('mailactionType', "ReceiverAction");
-        } else if(buttonText.value == 'Update' && IssueStatus.value === 'ACTION-ISSUED'){
+        } 
+        else if(buttonText.value == 'Update' && (IssueStatus.value === 'ACTION-ISSUED' || IssueStatus.value === 'ISSUED')){
             url= 'ism/ReceiverActionUpdate';
+            data.append('mailWStatus', "ISSUED");
             data.append('sendmailUserAction', "Supllier Action Update");
             data.append('mailactionType', "ReceiverActionUpdate");
         }else if(buttonText.value == 'Cancel Reject & Submit' && IssueStatus.value === 'ISSUED-REJECTED (WA)'){
             url= 'ism/ReceiverAction';
+            data.append('mailWStatus', "ACTION-ISSUED");
             data.append('sendmailUserAction', "Supllier Action Update");
             data.append('mailactionType', "ReceiverAction");
         }
-        data.append('IssueStatus', 'ACTION-ISSUED');
+
+        data.append('IssueStatus', issuestts);
         data.append('ImmActRecDetail', ImmActRecDetail.value !== undefined && ImmActRecDetail.value !== null ? ImmActRecDetail.value : '');
         data.append('CostPC', CostPC.value !== undefined ? (CostPC.value?.toString() || '') :null );
         data.append('Curency', CurencySelected.value !== undefined ? (CurencySelected.value?.id?.toString() || '') : null);
@@ -2872,15 +3026,17 @@ const ProcessSubmit = async () => {
     }
     else if (userAction.value === 'RECEIVER-APPROVAL' && IssueStatus.value === 'ACTION-ISSUED' && buttonText.value == 'Approve'){
         url= 'ism/ReceiverApproval';
-        
         data.append('IssueStatus', 'ANALYZE');
+
+        data.append('mailWStatus', "ANALYZE");
         data.append('sendmailUserAction', "Supllier Action Approved");
         data.append('mailactionType', "ReceiverApproval");
     }
     else if (userAction.value === 'RECEIVER-APPROVAL' && IssueStatus.value === 'ISSUED-REJECTED (WA)' && buttonText.value == 'Approve To Reject'){
         url= 'ism/ReceiverApprovalToReject';
-        
         data.append('IssueStatus', 'ISSUED-REJECTED');
+
+        data.append('mailWStatus', "ANALYZE");
         data.append('sendmailUserAction', "Supllier Approve To Rejec");
         data.append('mailactionType', "ReceiverApprovalToReject");
     }
@@ -2896,6 +3052,7 @@ const ProcessSubmit = async () => {
         data.append('ReviewDate', date.toISOString());
         data.append('Comment', PDAReviewComment.value !== undefined && PDAReviewComment.value !== null ? PDAReviewComment.value : '');
 
+        data.append('mailWStatus', "REVIEW");
         data.append('sendmailUserAction', "PDA Review & Approved");
         data.append('mailactionType', "PDAReviewerAprove");
     }
@@ -2913,6 +3070,7 @@ const ProcessSubmit = async () => {
             data.append('reviewerFiles', files.file);
         });
 
+        data.append('mailWStatus', "COMPLETE");
         data.append('sendmailUserAction', "Issue Approve To Complete");
         data.append('mailactionType', "ReviewerSubmit");
     }
@@ -2922,19 +3080,21 @@ const ProcessSubmit = async () => {
         if(result){
             if(result.success ==true){
                 
-                let urlsendemail= 'sms/sendemail';
-                var sendmailresult = await store.dispatch(urlsendemail, data);
-                if(sendmailresult){
-                    if(sendmailresult.success ==true){
-                        if(!sendmailresult.message){
-                            toast.success("Mail notif Sended");
+                if(issendemail == true){
+                    let urlsendemail= 'sms/sendemail';
+                    var sendmailresult = await store.dispatch(urlsendemail, data);
+                    if(sendmailresult){
+                        if(sendmailresult.success ==true){
+                            if(!sendmailresult.message){
+                                toast.success("Mail notif Sended");
+                            }
+                            else{
+                                toast.warning(sendmailresult.message);
+                            }
                         }
                         else{
                             toast.warning(sendmailresult.message);
                         }
-                    }
-                    else{
-                        toast.warning(sendmailresult.message);
                     }
                 }
 
@@ -2966,7 +3126,6 @@ const SubmitRejectOrVoid = async () => {
     data.append('UserName', store.getters['auth/getUserName']);
     data.append('UserPlant', store.getters['auth/getUserPlant']);
     const formattedDetectionDate = DetectionDate.value.toISOString();
-    data.append('IssueStatus', 'SUBMITED');
     data.append('DetectionDate', formattedDetectionDate);
     data.append('Product', selectedProduct.value?.id);
     data.append('Model', selectedModel.value?.id);
@@ -2985,17 +3144,35 @@ const SubmitRejectOrVoid = async () => {
     data.append('NCCategory', selectedNCCategory.value?.ncCategory);
     data.append('NCReason', selectedNCCategory.value?.ncReason);
     data.append('NCDescription', NCDescription.value !== undefined && NCDescription.value !== null ? NCDescription.value : '');
-    
-    if((IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED' || IssueStatus.value === 'ISSUED-REJECTED (WA)') && userAction.value =="RECEIVER-ACT" && RejectOrVoid.value == "REJECT"){
+    if(IssueStatus.value === 'PDA-DECISION' && userAction.value =="PDA-APPROVAL" && RejectOrVoid.value == "REJECT"){
+        url = 'ism/pdaActionReject';
+        data.append('IssueStatus', 'OPEN');
+
+        data.append('mailWStatus', "PDA-REJECT");
+        data.append('mailactionType', "pdaIssueReject");
+        data.append('sendmailUserAction', "Reject (PDA)");
+    }
+    else if(IssueStatus.value === 'ISSUED' && userAction.value =="RECEIVER-ACT" && RejectOrVoid.value == "REJECT"){
         url = 'ism/ReceiverActionReject';
-        data.append('IssueStatus', 'ISSUED-REJECTED (WA)');
+        data.append('IssueStatus', 'OPEN');
+
+        data.append('mailWStatus', "RECEIVER-PIC-REJECT");
         data.append('mailactionType', "ReceiverIssueReject");
+        data.append('sendmailUserAction', "Reject (Supplier)");
+    }
+    else if(IssueStatus.value === 'ACTION-ISSUED' && userAction.value =="RECEIVER-APPROVAL" && RejectOrVoid.value == "REJECT"){
+        url = 'ism/ReceiverMngReject';
+        data.append('IssueStatus', 'ISSUED');
+
+        data.append('mailWStatus', "RECEIVER-MNG-REJECT");
+        data.append('mailactionType', "ReceiverMngReject");
         data.append('sendmailUserAction', "Reject (Supplier)");
     }
     else if( IssueStatus.value === 'ANALYZE' && userAction.value =="PDA-REVIEW" && RejectOrVoid.value == "REJECT"){
         url = 'ism/PDAReviewerReject';
         data.append('IssueStatus', 'REJECT');
 
+        data.append('mailWStatus', "PDA-REVIEW-REJECT");
         data.append('mailactionType', "PDAReviewerReject");
         data.append('sendmailUserAction', "Reject (PDA Review)");
     } 
@@ -3003,6 +3180,7 @@ const SubmitRejectOrVoid = async () => {
         url = 'ism/PDAReviewerVoid';
         data.append('IssueStatus', 'VOID');
 
+        data.append('mailWStatus', "PDA-REVIEW-REJECT");
         data.append('mailactionType', "PDAReviewerVoid");
         data.append('sendmailUserAction', "VOID (PDA Review)");
     } 
@@ -3010,6 +3188,7 @@ const SubmitRejectOrVoid = async () => {
         url = 'ism/ReviewerReject';
         data.append('IssueStatus', 'NOT EFFECTIVE');
 
+        data.append('mailWStatus', "ISSUER-REVIEW-REJECT");
         data.append('mailactionType', "ReviewerReject");
         data.append('sendmailUserAction', "REJECT (Issue Reviewer)");
     } 
@@ -3251,7 +3430,11 @@ const GetData = async () => {
                     }
                 }
                 PDADecComment.value = result.maindata[0].pdaActionComment;
-                
+                PDAAprovalComment.value = result.maindata[0].pdaAprovalComment;
+                if(IssueStatus.value === 'PDA-DECISION' && userAction.value === "PDA-APPROVAL"){
+                    PDAAprovalComment.value = '';
+                }
+
                 ImmActRecDetail.value = result.maindata[0].immActRecDetail;
                 CostPC.value = result.maindata[0].costPC;
                 const curencyid = result.maindata[0].curency;
@@ -3298,7 +3481,10 @@ const GetData = async () => {
                 
                 ActionComment.value = result.maindata[0].receiveActionComment;
                 RejectReasonResult.value = result.maindata[0].ReceiveActionRejectReason;
-
+                ActionApprComment.value = result.maindata[0].receiveAprovalComment;
+                if(IssueStatus.value === 'ACTION-ISSUED' && userAction.value === "RECEIVER-APPROVAL"){
+                    ActionApprComment.value = '';
+                }
                 PDAReviewComment.value = result.maindata[0].pdaReviewComment;
 
                 ReviewComment.value = result.maindata[0].reviewComment;
@@ -3643,7 +3829,6 @@ onBeforeMount(async () => {
 });
 
 onMounted(async () => {
-    
     if(store.getters['auth/getUserPlant']){
         document.addEventListener('keydown', handleKeydown);
         const ImgAtchExt = await getGlobalsetting('ImgAtchExtension');
@@ -3703,10 +3888,13 @@ watch(
                     if (newMatCode?.product !== (selectedProduct.value?.id)) {
                         selectedProduct.value = Productoptions.value.find(p => p.id === newMatCode?.product) || '';
                         await getModel();
+                        
+                        
                         selectedModel.value = Modeloptions.value.find(p => p.id === newMatCode?.matgrp) || '';
-                        selectedMatType.value = MatTypeoptions.value.find(p => p.id === newMatCode?.materialType) || '';
+                        
                         
                     }
+                    selectedMatType.value = MatTypeoptions.value.find(p => p.id === newMatCode?.materialType) || '';
                     MatCodeDesc.value = newMatCode?.desc;
                 }
             }
@@ -3784,17 +3972,7 @@ const fetchData = async () => {
     }
     else{
         if(userAction.value === "NEW" && !UserStatusAuth.value?.includes("NEW")){
-            Swal.fire({
-                title: `${t('global.pageUnauthorize')}`,
-                text: `${t('global.contactAdmin')}`,
-                icon: 'warning',
-                confirmButtonText: 'OK',
-                allowOutsideClick: false 
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    navigateHome();
-                }
-            });
+            navigateHome();
         }
         else{
             const detdate = await getGlobalsetting('DetectionDateLimit'); 
