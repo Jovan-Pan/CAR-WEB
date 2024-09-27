@@ -197,7 +197,7 @@
     };
 
     const exportXLSX = () => {
-        debugger
+
     const fileName = "ErrorLog";
 
     if (tableData.value.length === 0) {
@@ -231,8 +231,6 @@
         );
     });
 
-
-
     const headers = [
         { key: 'NO', label: 'NO' },
         { key: 'Description', label: 'Description' },
@@ -241,11 +239,13 @@
     ];
 
     const formatDataForExport = (data, headers) => {
-        const headerRow = headers.map(header => header.label);
-        
-        const dataRows = data.map(row => headers.map(header => row[header.key]));
-
-        return [headerRow, ...dataRows];
+        return data.map(rowData => {
+            const rowObject = {};
+            headers.forEach(header => {
+                rowObject[header.label] = rowData[header.key];
+            });
+            return rowObject;
+        });
     };
     const formattedData = formatDataForExport(filteredData, headers);
 
@@ -255,7 +255,6 @@
     const getFormattedDate = (date) => date ? format(date, 'yyyy-MM-dd') : '';
 
     const getdata = async () => {
-        debugger
         try {
           
             const fromDateFormatted = getFormattedDate(selectedFromDate.value);
@@ -284,10 +283,10 @@
                         : null,
                 }));
             } else {
-                console.error('Expected an array in result.content but got:', result);
+                Toast.error('Expected an array in result.content but got:', result);
             }
         } catch (error) {
-            console.error('Error fetching data:', error);
+            Toast.error('Error fetching data:', error);
         }
     };
 

@@ -275,7 +275,6 @@
     import { useRouter } from 'vue-router'; 
     import { useToast } from 'vue-toastification';
     import { useI18n } from 'vue-i18n';
-    import * as XLSX from 'xlsx';
 
     const { t } = useI18n();
     useMeta({ title: t('rootCauseCategory') });
@@ -300,7 +299,6 @@
     const rowsPerPage = ref(100);
     const activeTab = ref('list');
     const dt = ref();
-    const filteredTableData = ref(null);
     let selectedRecord = ref(null);
     const isDeleteDialogVisible = ref(false);
     const isRecoverDialogVisible = ref(false);
@@ -420,7 +418,6 @@
     };
 
     const editRecord = (record) =>{
-        debugger
         editForm.value.RootCauseName = record.RootCauseName;
         selectedID.value = record.ID;
         isEditMode.value = true; 
@@ -474,7 +471,6 @@
     }
     
     const exportXLSX = () => {
-    debugger
     const fileName = "Root Cause Category";
 
     if (tableData.value.length === 0) {
@@ -531,11 +527,13 @@
     ];
 
     const formatDataForExport = (data, headers) => {
-        const headerRow = headers.map(header => header.label);
-        
-        const dataRows = data.map(row => headers.map(header => row[header.key]));
-
-        return [headerRow, ...dataRows];
+        return data.map(rowData => {
+            const rowObject = {};
+            headers.forEach(header => {
+                rowObject[header.label] = rowData[header.key];
+            });
+            return rowObject;
+        });
     };
     const formattedData = formatDataForExport(filteredData, headers);
 
@@ -544,7 +542,7 @@
 
 
     const GetRootCauseCategory = async () => {
-        debugger
+
         const search = SearchValue.value;
         const searchADV = SearchADVValue.value;
     const data = {
