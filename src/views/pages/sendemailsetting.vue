@@ -185,7 +185,7 @@
                                         <label for="ActionTypeDesc">{{ $t('sendemailsetting.ActionTypeDesc') }}</label>
                                         <InputText id="ActionTypeDesc" type="text" v-model="editForm.ActionTypeDesc " />
                                         <label class="ml-2">
-                                            <input type="checkbox" v-model="editForm.issendemail"  :true-value="true" :false-value="false" >
+                                            <input type="checkbox" v-model="editForm.isSendEmail"  :true-value="true" :false-value="false" >
                                             {{ $t('sendemailsetting.issendemail') }}
                                         </label>
                                         <div class="button-container">
@@ -358,7 +358,7 @@
     const editForm = ref({
     ActionType: '',
     ActionTypeDesc:'',
-    issendemail:false
+    isSendEmail:null
     });
     const isviewOnly = ref(true);
     const SearchValue = ref('');
@@ -397,7 +397,7 @@
         activeTab.value = 'list';
         editForm.value = {  ActionType: '',
                             ActionTypeDesc:'',
-                            issendemail:''
+                            isSendEmail:null
                         };
     };
 
@@ -467,7 +467,7 @@
     const addNewRecord = () => {
         editForm.value = {  ActionType: '',
                             ActionTypeDesc:'',
-                            issendemail:''
+                            isSendEmail:null
                          }; 
         isEditMode.value = false; 
         activeTab.value = 'edit'; 
@@ -476,7 +476,7 @@
     const editRecord = (record) =>{
         editForm.value.ActionType = record.actionType;
         editForm.value.ActionTypeDesc = record.actionTypeDesc;
-        editForm.value.issendemail = record.isSendEmail;
+        editForm.value.isSendEmail = record.isSendEmail;
 
         isEditMode.value = true; 
         activeTab.value = 'edit'; 
@@ -685,6 +685,7 @@
     }
 
     const UpdateSendMailSetting = async () => {
+        debugger
         const ActionType =  editForm.value.ActionType;
         const ActionTypeDesc = editForm.value.ActionTypeDesc;
         const issendemail = editForm.value.isSendEmail;
