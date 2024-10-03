@@ -847,7 +847,7 @@ const columns = computed(() =>[
     { field: 'ncDescription', header: t('issueFeedbckRpt.nCDescription'), sortable: true },
     // { field: 'status', header: t('issueFeedbckRpt.status'), sortable: true },
     { field: 'issueBy', header: t('issueFeedbckRpt.issueBy'), sortable: true },
-    { field: 'isssueByName', header: t('issueFeedbckRpt.issueByName'), sortable: true },
+    { field: 'issueByName', header: t('issueFeedbckRpt.issueByName'), sortable: true },
     { field: 'issueDate', header: t('issueFeedbckRpt.issueDate'), format: 'formatDatefull', sortable: true },
     { field: 'issueByComment', header: t('issueFeedbckRpt.issueByComment'), sortable: true },
     { field: 'issueUpdatedBy', header: t('issueFeedbckRpt.issueUpdatedBy'), sortable: true },
