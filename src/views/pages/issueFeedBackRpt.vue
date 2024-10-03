@@ -99,14 +99,14 @@
                                                 <template #body="slotProps">
                                                     <div class="btn-group" role="group" aria-label="Basic example">
                                                     <button type="button" class="btn btn-outline-primary btn-sm" @click="onClickAction(slotProps.data.formNo, 'PREVIEW')" ><i class="bi bi-eye" style="color: blue;"></i> {{$t('issueFeedbckRpt.preview')}}</button>
-                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data.status, 'EDIT')" @click="onClickAction(slotProps.data.formNo, 'EDIT')"><i class="bi bi-pencil-square" style="color: orangered;"></i> {{ $t('issueFeedbckRpt.edit') }}</button>
-                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data.status, 'ACKNOWLEDGE')" @click="onClickAction(slotProps.data.formNo, 'ACKNOWLEDGE')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.acknowledge') }}</button>
-                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data.status, 'PDA-DECISION')" @click="onClickAction(slotProps.data.formNo, 'PDA-DECISION')"><i class="bi bi-pencil-square" style="color: orangered;"></i> {{ $t('issueFeedbckRpt.pdaDecision') }}</button>
-                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data.status, 'PDA-APPROVAL')" @click="onClickAction(slotProps.data.formNo, 'PDA-APPROVAL')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.pdaApproval') }}</button>
-                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data.status, 'RECEIVER-ACT')" @click="onClickAction(slotProps.data.formNo, 'RECEIVER-ACT')"><i class="bi bi-pencil-square" style="color: orangered;"></i> {{ $t('issueFeedbckRpt.recAction') }}</button>
-                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data.status, 'RECEIVER-APPROVAL')" @click="onClickAction(slotProps.data.formNo, 'RECEIVER-APPROVAL')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.recApproval') }}</button>
-                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data.status, 'PDA-REVIEW')" @click="onClickAction(slotProps.data.formNo, 'PDA-REVIEW')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.pdaReview') }}</button>
-                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data.status, 'REVIEWER-ACTION')" @click="onClickAction(slotProps.data.formNo, 'REVIEWER-ACTION')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.revAction') }}</button>
+                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'EDIT',)" @click="onClickAction(slotProps.data.formNo, 'EDIT')"><i class="bi bi-pencil-square" style="color: orangered;"></i> {{ $t('issueFeedbckRpt.edit') }}</button>
+                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'ACKNOWLEDGE')" @click="onClickAction(slotProps.data.formNo, 'ACKNOWLEDGE')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.acknowledge') }}</button>
+                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'PDA-DECISION')" @click="onClickAction(slotProps.data.formNo, 'PDA-DECISION')"><i class="bi bi-pencil-square" style="color: orangered;"></i> {{ $t('issueFeedbckRpt.pdaDecision') }}</button>
+                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'PDA-APPROVAL')" @click="onClickAction(slotProps.data.formNo, 'PDA-APPROVAL')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.pdaApproval') }}</button>
+                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'RECEIVER-ACT')" @click="onClickAction(slotProps.data.formNo, 'RECEIVER-ACT')"><i class="bi bi-pencil-square" style="color: orangered;"></i> {{ $t('issueFeedbckRpt.recAction') }}</button>
+                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'RECEIVER-APPROVAL')" @click="onClickAction(slotProps.data.formNo, 'RECEIVER-APPROVAL')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.recApproval') }}</button>
+                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'PDA-REVIEW')" @click="onClickAction(slotProps.data.formNo, 'PDA-REVIEW')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.pdaReview') }}</button>
+                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'REVIEWER-ACTION')" @click="onClickAction(slotProps.data.formNo, 'REVIEWER-ACTION')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.revAction') }}</button>
                                                     </div>
                                                 </template>
                                             </Column>
@@ -542,7 +542,7 @@ const isviewOnly = ref(true);
 const setDefDataShow = ref(0);
 
 const rowClassMethod = (data) => {
-    return (data.isPDAActionReject || data.isReceiveMngReject || data.isReceiverPICReject) ? 'row-rejected' : '';
+    return (data.status === "SUBMITED-REJECT" || data.status === "RE-SUBMIT" || data.status === "OPEN-REJECT" || data.status === "ISSUED-REJECT" ) ? 'row-rejected' : '';
 };
 
 const isUserVendor = computed(() => {
@@ -779,31 +779,30 @@ const getUserStatusAuthorize = async () => {
     }
 }
 
-const isbtnActionAuthorize = (status, useraction) => {
-    if(isviewOnly.value === false && status === 'SUBMITED' && UserStatusAuth.value.includes("SUBMITED-EDIT") && useraction === "EDIT"){
+const isbtnActionAuthorize = (data, useraction) => {
+    if(isviewOnly.value === false && data.status === 'SUBMITED-REJECT' && UserStatusAuth.value.includes("NEW") && useraction === "EDIT"){
         return true;
     }
-    else if(isviewOnly.value === false && status === 'SUBMITED' && UserStatusAuth.value.includes(status) && useraction === "ACKNOWLEDGE"){
+    else if(isviewOnly.value === false && ['SUBMITED', 'RE-SUBMIT'].includes(data.status) && UserStatusAuth.value.includes('SUBMITED') && useraction === "ACKNOWLEDGE" ){
         return true;
     }
-    else if( (isviewOnly.value === false && status === 'OPEN') && UserStatusAuth.value.includes("OPEN-EDIT") && useraction === "PDA-DECISION"){
+    else if( (isviewOnly.value === false && ['OPEN', 'OPEN-REJECT'].includes(data.status)) && UserStatusAuth.value.includes("OPEN") && useraction === "PDA-DECISION"){
         return true;
     }
-    else if(isviewOnly.value === false && status === 'PDA-DECISION' && UserStatusAuth.value.includes(status) && useraction === "PDA-APPROVAL"){
+    else if(isviewOnly.value === false && data.status === 'PDA-DECISION' && UserStatusAuth.value.includes(data.status) && useraction === "PDA-APPROVAL"){
         return true;
     }
-    else if( isviewOnly.value === false && (status === 'ISSUED' || status === 'ISSUED-REJECTED (WA)') 
-    && UserStatusAuth.value.includes("ISSUED-EDIT") && useraction === "RECEIVER-ACT"){
+    else if( isviewOnly.value === false && (data.status === 'ISSUED' || data.status === 'ISSUED-REJECT') && UserStatusAuth.value.includes("ISSUED") && useraction === "RECEIVER-ACT"){
         return true;
     }
-    else if( isviewOnly.value === false &&  (status === 'ISSUED-REJECTED (WA)' || status === 'ACTION-ISSUED') 
-    && UserStatusAuth.value.includes(status) && useraction === "RECEIVER-APPROVAL"){
+    else if( isviewOnly.value === false &&  (data.status === 'ISSUED-REJECTED (WA)' || data.status === 'ACTION-ISSUED') 
+    && UserStatusAuth.value.includes(data.status) && useraction === "RECEIVER-APPROVAL"){
         return true;
     }
-    else if(isviewOnly.value === false &&  status === 'ANALYZE' && UserStatusAuth.value.includes(status) && useraction === "PDA-REVIEW"){
+    else if(isviewOnly.value === false &&  data.status === 'ANALYZE' && UserStatusAuth.value.includes(data.status) && useraction === "PDA-REVIEW"){
         return true;
     }
-    else if(isviewOnly.value === false && status === 'REVIEW' && UserStatusAuth.value.includes(status) && useraction === "REVIEWER-ACTION"){
+    else if(isviewOnly.value === false && data.status === 'REVIEW' && UserStatusAuth.value.includes(data.status) && useraction === "REVIEWER-ACTION"){
         return true;
     }
     else{
@@ -982,6 +981,9 @@ const pageinit = async () => {
         if (usrSttsAuth.includes('ACTION-ISSUED')) {
             usrSttsAuth.push('ISSUED-REJECTED (WA)');
         }
+        if (usrSttsAuth.includes('SUBMITED')) {
+            usrSttsAuth.push('SUBMITED-REJECT');
+        }
         UserStatusAuth.value = usrSttsAuth;
     }
 
@@ -1020,11 +1022,14 @@ const pageinit = async () => {
     selectedStatus.value = [];
     statusOption.value = [
     { id: 'SUBMITED', text: 'SUBMITED' },
+    { id: 'SUBMITED-REJECT', text: 'SUBMITED-REJECT' },
+    { id: 'RE-SUBMIT', text: 'RE-SUBMIT' },
     { id: 'OPEN', text: 'OPEN' },
+    { id: 'OPEN-REJECT', text: 'OPEN-REJECT' },
     { id: 'PDA-DECISION', text: 'PDA-DECISION' },
-    // { id: 'ISSUED-REJECTED (WA)', text: 'ISSUED-REJECTED (WA)' },
     { id: 'ACTION-ISSUED', text: 'ACTION-ISSUED' },
-    // { id: 'ISSUED-REJECTED', text: 'ISSUED-REJECTED' },
+    { id: 'ISSUED', text: 'ISSUED' },
+    { id: 'ISSUED-REJECT', text: 'ISSUED-REJECT' },
     { id: 'ANALYZE', text: 'ANALYZE' },
     { id: 'VOID', text: 'VOID' },
     { id: 'REJECT', text: 'REJECT' },
@@ -1051,15 +1056,25 @@ const pageinit = async () => {
     }
 
     if(ReportParam.value){
+        
         const sttsID = ReportParam.value?.paramStatus;
-        const sttsOpt = statusOption.value.find(option => option.id === sttsID);
         if(sttsID){
-            if (!sttsOpt) {
-                const newOpt = { id: sttsID, text: `${sttsID}` };
-                statusOption.value.push(newOpt);
-                selectedStatus.value = [newOpt];
-            } else {
-                selectedStatus.value = [sttsOpt];
+            if(sttsID === 'SUBMITED' || sttsID === 'SUBMITED-REJECT' || sttsID === 'RE-SUBMIT'){
+                const opt = statusOption.value.filter(option => option.id === 'SUBMITED' || option.id === 'SUBMITED-REJECT'|| option.id === 'RE-SUBMIT');
+                selectedStatus.value = opt;
+            }
+            else if(sttsID === 'OPEN' || sttsID === 'OPEN-REJECT'){
+                const opt = statusOption.value.filter(option => option.id === 'OPEN' || option.id === 'OPEN-REJECT');
+                selectedStatus.value = opt;
+            }
+            else if(sttsID === 'ISSUED-REJECT' || sttsID === 'ISSUED'){
+                const opt = statusOption.value.filter(option => option.id === 'ISSUED' || option.id === 'ISSUED-REJECT');
+                console.log(JSON.stringify(opt))
+                selectedStatus.value = opt;
+            }
+            else{
+                const opt = statusOption.value.find(option => option.id === sttsID);
+                selectedStatus.value = [opt];
             }
             await GetData();
         }
