@@ -3006,7 +3006,7 @@ const ProcessSubmit = async () => {
         data.append('Comment', PDAAprovalComment.value !== undefined && PDAAprovalComment.value !== null ? PDAAprovalComment.value : '');
 
         data.append('mailWStatus', "ISSUED");
-        data.append('mailactionType', "pdaDecisionUpdate");
+        data.append('mailactionType', "pdaDecisionApprove");
         data.append('sendmailUserAction', "PDA Decision Approved");
     }
     else if (userAction.value === 'RECEIVER-ACT' && ['ISSUED', 'ISSUED-REJECT'].includes(IssueStatus.value) 
