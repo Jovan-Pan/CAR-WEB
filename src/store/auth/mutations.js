@@ -8,6 +8,8 @@ export default {
         state.userDep = payload.userDep;
         state.plant = payload.plant;
         state.userEmail = payload.userEmail;
+        state.vendorcode = payload.vendor;
+        state.vendorname = payload.vendorDescription;
 
         const userData = {
             userId: state.userId,
@@ -15,6 +17,8 @@ export default {
             userDep: state.userDep,
             plant: state.plant,
             userEmail: state.userEmail,
+            vendorcode: state.vendorcode,
+            vendorname: state.vendorname, 
         }
         //CLEAR PAST COOKIE FOR USERDATA
         window.$cookies.remove('carformUserData' + state.userId)
@@ -28,13 +32,19 @@ export default {
         var currentUser = globals.$store.getters['auth/getUserId'];
         //GET CURRENT SESSION BASED ON COOKIE
         var userData = window.$cookies.get('carformUserData' + currentUser)
-        if (userData === null) router.push({ name: 'login' });
-
-        state.userId = userData.userId
-        state.userName = userData.userName
-        state.userDep = userData.userDep
-        state.plant = userData.plant
-        state.userEmail = userData.userEmail
+        if (userData === null){
+            router.push({ name: 'login' });
+        } 
+        else{
+            state.userId = userData.userId
+            state.userName = userData.userName
+            state.userDep = userData.userDep
+            state.plant = userData.plant
+            state.userEmail = userData.userEmail
+            state.vendorcode= userData.vendorcode
+            state.vendorname= userData.vendorname
+        }
+        
     },
     clearUserSession(state) {
         //CLEAR COOKIE
@@ -47,6 +57,8 @@ export default {
         state.userDep = null
         state.plant = null
         state.userEmail = null
+        state.vendorcode = null
+        state.vendorname = null
         // //REDIRECT TO LOGIN
         router.push({ name: 'login' })
     },

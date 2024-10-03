@@ -10,7 +10,7 @@
             <div class="menu-item">
                 <!-- <vue-feather :type="this.icon" size="18" tag="svg"></vue-feather> -->
                 <i :class="'bi bi-' + this.icon "></i>
-                <span>{{ this.$t('menu_' + this.menuName) }}</span>
+                <span>{{ this.$t('menu.menu_' + this.menuName) }}</span>
             </div>
 
         </div>

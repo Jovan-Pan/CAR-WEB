@@ -3,7 +3,7 @@
         <div class="menu-item">
             <!-- <vue-feather :type="this.icon" size="18" tag="svg"></vue-feather> -->
             <i :class="'bi bi-' + this.icon "></i>
-            <span>{{ this.$t('menu_' + this.menuName) }}</span>
+            <span>{{ this.$t('menu.menu_' + this.menuName) }}</span>
         </div>
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -15,7 +15,7 @@
         <div v-for="item in subMenus" :key="item.menuId">
             <li v-if="item.nature === 'Dropdown'" class="sub-sub-submenu-list">
                 <a href="javascript:;" class="dropdown-toggle">
-                    {{ this.$t('menu_' + item.menuName) }}
+                    {{ this.$t('menu.menu_' + item.menuName) }}
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                         class="feather feather-chevron-right">
@@ -24,7 +24,7 @@
                 </a>
                 <ul class="collapse list-unstyled sub-submenu">
                     <li v-for="menu in item.subMenus" v-if="item.visible"><router-link :to="{ name: menu.controllerName }"
-                            :key="menu.menuId">{{ this.$t('menu_' + item.menuName) }}</router-link></li>
+                            :key="menu.menuId">{{ this.$t('menu.menu_' + item.menuName) }}</router-link></li>
                 </ul>
             </li>
             <li v-else v-if="item.visible">
@@ -33,7 +33,7 @@
                     :class="item.controllerName == 'powerbi' ? 'powerbi-link' : ''"
                     :target="item.nature === 'ExternalLink' ? '_blank' : '' " 
                     :to="{ name: item.controllerName }" 
-                    :key="item.menuId">{{ this.$t('menu_' + item.menuName) }}</router-link>
+                    :key="item.menuId">{{ this.$t('menu.menu_' + item.menuName) }}</router-link>
             </li>
         </div>
     </ul>

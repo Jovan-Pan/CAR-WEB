@@ -34,13 +34,14 @@ function handleResponse(context, payload, responseData) {
         userName: responseData.useNam,
         userDep: responseData.useDep,
         plant: payload.plant,
-        userEmail: responseData.useEmail
+        userEmail: responseData.useEmail,
+        vendor: responseData.vendor,
+        vendorDescription: responseData.vendorDescription
     });
 }
 
 export default {
     async login(context, payload) {
-        console.log(payload);
         const url = store.getters['config/getTransactionApiUrl'] + '/api/Account/Login';
         const data = {
             'UseID': payload.userId,
