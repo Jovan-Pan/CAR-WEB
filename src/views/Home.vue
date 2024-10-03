@@ -14,138 +14,207 @@
             </ul>
         </teleport>
 
-        <div class="row" v-show="!isUserVendor">
-            <div class="col-md-12">
-                <h6 class="float-end" style="color:orangered;font-weight:bolder;">{{ $t('homePage.homeRemark') }}</h6>
-            </div>
-        </div>
-
         <div class="row">
             <div class="container my-5">
                 <div class="row">
-                    <!-- SUBMITED -->
-                    <div class="col-md-4 row-space" @click="onClickAction('SUBMITED')">
-                        <div class="card custom-shadow">
-                            <div class="card-body cb-home">
-                                <h5 class="card-title text-center">{{ $t('homePage.submitted') }}</h5>
-                                <hr class="glowing-hr"/>
-                                <p class="card-text">
-                                    {{ $t('homePage.submittedRemark') }}
-                                </p>
-                                <p class="float-end ttlRecord-Sty">{{ttlSubmitted}}</p>
+                    <div class="col-md-12">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="row row-space-section">
+                                    <Multiselect id="ddlFormType" v-model="selectedFormType" 
+                                        :options="formTypeOption" 
+                                        :multiple="true"
+                                        :close-on-select="true"
+                                        :preserve-selection="true"
+                                        :noOptionsText="$t('global.nooptions')"
+                                        :placeholder="$t('homePage.selectFormTypePlaceHolder')"
+                                        v-tooltip="{ content: $t('homePage.selectFormTypePlaceHolder'), placement: 'top', delay: { show: 100, hide: 2000 }, html: true }"
+                                        selectLabel="Select"
+                                        deselectLabel="remove"
+                                        :showLabels="true"
+                                        label="text"
+                                        track-by="id"
+                                        :allow-clear="false"
+                                        :limit="2"
+                                        class="custom-multiselect" 
+                                        openDirection="below"
+                                         @update:modelValue="(newValue) => { handleInputFormtype(newValue); }"
+                                        >
+                                        <template #noResult>
+                                            {{$t('global.nomatchingData')}}
+                                        </template>
+                                    </Multiselect>
+                                </div>
+                            </div>
+                            <div class="col-md-9">
+                                <div class="row justify-content-end">
+                                    <div class="col-auto" style="color: orangered; font-weight: bolder;padding-right:3px;">
+                                        {{ $t('homePage.infoMainText') }}
+                                    </div>
+                                    <div class="col-auto" style="color: orangered; font-weight: bolder;padding:0px;">
+                                        {{ $t('homePage.homeRemark0') }} {{ setDefDataShow }}
+                                    </div>
+                                    <div class="col-auto" style="color: orangered; font-weight: bolder;padding-left:3px;padding-right:3px;">
+                                        {{ $t('homePage.homeRemark1') }}
+                                    </div>
+                                    <div v-show="!isUserVendor" class="col-auto" style="color: orangered; font-weight: bolder;padding:0px;">
+                                        {{ $t('homePage.homeRemark') }}
+                                    </div>
+                                </div>
+
                             </div>
                         </div>
                     </div>
-
-                    <!-- OPEN -->
-                    <div class="col-md-4 row-space" @click="onClickAction('OPEN')">
-                        <div class="card custom-shadow">
-                            <div class="card-body cb-home">
-                                <h5 class="card-title text-center">{{ $t('homePage.open') }}</h5>
-                                <hr class="glowing-hr"/>
-                                <p class="card-text">
-                                    {{ $t('homePage.openRemark') }}
-                                </p>
-                                <p class="float-end ttlRecord-Sty">{{ttlOpen}}</p>
+                    <div class="col-md-12">
+                        <div class="row">
+                            <div class="col-md-1 d-flex justify-content-center align-items-center">
+                                <img src="@/assets/images/issue.png" class="navbar-logo shimano-logo" alt="logo" />
                             </div>
-                        </div>
-                    </div>
-
-                    <!-- PDA-DECISION -->
-                    <div class="col-md-4 row-space" @click="onClickAction('PDA-DECISION')">
-                        <div class="card custom-shadow">
-                            <div class="card-body cb-home">
-                                <h5 class="card-title text-center">{{ $t('issueFeedbckRpt.pdaDecision') }}</h5>
-                                <hr class="glowing-hr"/>
-                                <p class="card-text">
-                                    {{ $t('homePage.pdaDecisionRemark') }}
-                                </p>
-                                <p class="float-end ttlRecord-Sty">{{ttlPdaDecision}}</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- ISSUED -->
-                    <div class="col-md-4 row-space" @click="onClickAction('ISSUED')">
-                        <div class="card custom-shadow">
-                            <div class="card-body cb-home">
-                                <h5 class="card-title text-center">{{ $t('homePage.issued') }}</h5>
-                                <hr class="glowing-hr"/>
-                                <p class="card-text">
-                                    {{ $t('homePage.issuedRemark') }}
-                                </p>
-                                <p class="float-end ttlRecord-Sty">{{ttlissued}}</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- ACTION-ISSUED	 -->
-                    <div class="col-md-4 row-space" @click="onClickAction('ACTION-ISSUED')">
-                        <div class="card custom-shadow">
-                            <div class="card-body cb-home">
-                                <h5 class="card-title text-center">{{ $t('homePage.ActIssued') }}</h5>
-                                <hr class="glowing-hr"/>
-                                <p class="card-text">
-                                    {{ $t('homePage.ActIssuedRemark') }}
-                                </p>
-
-                                <p class="float-end ttlRecord-Sty">{{ttliActIssued}}</p>
-                                <!-- <div class="d-flex col-md-12">
-                                    <div class="col-md-6 p-0">
-                                        <div class="d-flex">
-                                            <label for="ttliActIssued" class="me-3">{{ $t('homePage.ActIssuedTotLbl') }}</label>
-                                            <label id="ttliActIssued" class="ttlRecord-Sty" @click="onClickAction('ACTION-ISSUED')">{{ttliActIssued}}</label>
+                            <div class="col-md-11">
+                                <div class="row">
+                                    <!-- SUBMITED -->
+                                    <div class="col-md-4 row-space" @click="onClickAction('SUBMITED')">
+                                        <div class="card custom-shadow">
+                                            <div class="card-body cb-home">
+                                                <h5 class="card-title text-center">{{ $t('homePage.boxSubmittedTitle') }}</h5>
+                                                <hr class="glowing-hr"/>
+                                                <p class="card-text text-center">
+                                                    {{ $t('homePage.boxSubmittedRemark') }}
+                                                </p>
+                                                <p class="float-end ttlRecord-Sty">{{ttlSubmitted}}</p>
+                                            </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-6 p-0">
-                                        <div class="d-flex justify-content-end">
-                                            <label for="ttlActIssuedRejecWA" class="me-3">{{ $t('homePage.ActIssuedRejTotLbl') }}</label>
-                                            <label id="ttlActIssuedRejecWA" class="ttlRecord-Sty" @click="onClickAction('ISSUED-REJECTED (WA)')">{{ttlActIssuedRejecWA}}</label>
+
+                                    <!-- OPEN -->
+                                    <div class="col-md-4 row-space" @click="onClickAction('OPEN')">
+                                        <div class="card custom-shadow">
+                                            <div class="card-body cb-home">
+                                                <h5 class="card-title text-center">{{ $t('homePage.boxOpenTitle') }}</h5>
+                                                <hr class="glowing-hr"/>
+                                                <p class="card-text  text-center">
+                                                    {{ $t('homePage.boxOpenRemark') }}
+                                                </p>
+                                                <p class="float-end ttlRecord-Sty">{{ttlOpen}}</p>
+                                            </div>
                                         </div>
                                     </div>
-                                </div> -->
+
+                                    <!-- PDA-DECISION -->
+                                    <div class="col-md-4 row-space" @click="onClickAction('PDA-DECISION')">
+                                        <div class="card custom-shadow">
+                                            <div class="card-body cb-home">
+                                                <h5 class="card-title text-center">{{ $t('homePage.boxPdaDecisionTitle') }}</h5>
+                                                <hr class="glowing-hr"/>
+                                                <p class="card-text  text-center">
+                                                    {{ $t('homePage.boxPdaDecisionRemark') }}
+                                                </p>
+                                                <p class="float-end ttlRecord-Sty">{{ttlPdaDecision}}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                    </div>
+                        <div class="row">
+                            <div class="col-md-1 d-flex justify-content-center align-items-center">
+                                <img src="@/assets/images/replay.png" class="navbar-logo shimano-logo" alt="logo" />
+                            </div>
+                            <div class="col-md-11">
+                                <div class="row">
+                                    <!-- ISSUED -->
+                                    <div class="col-md-4 row-space" @click="onClickAction('ISSUED')">
+                                        <div class="card custom-shadow">
+                                            <div class="card-body cb-home">
+                                                <h5 class="card-title text-center">{{ $t('homePage.boxissuedTitle') }}</h5>
+                                                <hr class="glowing-hr"/>
+                                                <p class="card-text text-center">
+                                                    {{ $t('homePage.boxissuedRemark') }}
+                                                </p>
+                                                <p class="float-end ttlRecord-Sty">{{ttlissued}}</p>
+                                            </div>
+                                        </div>
+                                    </div>
 
-                    <!-- ANALYZE	 -->
-                    <div class="col-md-4 row-space" @click="onClickAction('ANALYZE')">
-                        <div class="card custom-shadow">
-                            <div class="card-body cb-home">
-                                <h5 class="card-title text-center">{{ $t('homePage.analize') }}</h5>
-                                <hr class="glowing-hr"/>
-                                <p class="card-text">
-                                    {{ $t('homePage.analizeRemark') }}
-                                </p>
-                                <p class="float-end ttlRecord-Sty">{{ttlAnalize}}</p>
+                                    <!-- ACTION-ISSUED	 -->
+                                    <div class="col-md-4 row-space" @click="onClickAction('ACTION-ISSUED')">
+                                        <div class="card custom-shadow">
+                                            <div class="card-body cb-home">
+                                                <h5 class="card-title text-center">{{ $t('homePage.boxActIssuedTitle') }}</h5>
+                                                <hr class="glowing-hr"/>
+                                                <p class="card-text  text-center">
+                                                    {{ $t('homePage.boxActIssuedRemark') }}
+                                                </p>
+
+                                                <p class="float-end ttlRecord-Sty">{{ttliActIssued}}</p>
+                                                <!-- <div class="d-flex col-md-12">
+                                                    <div class="col-md-6 p-0">
+                                                        <div class="d-flex">
+                                                            <label for="ttliActIssued" class="me-3">{{ $t('homePage.ActIssuedTotLbl') }}</label>
+                                                            <label id="ttliActIssued" class="ttlRecord-Sty" @click="onClickAction('ACTION-ISSUED')">{{ttliActIssued}}</label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6 p-0">
+                                                        <div class="d-flex justify-content-end">
+                                                            <label for="ttlActIssuedRejecWA" class="me-3">{{ $t('homePage.ActIssuedRejTotLbl') }}</label>
+                                                            <label id="ttlActIssuedRejecWA" class="ttlRecord-Sty" @click="onClickAction('ISSUED-REJECTED (WA)')">{{ttlActIssuedRejecWA}}</label>
+                                                        </div>
+                                                    </div>
+                                                </div> -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                    </div>
-
-                    <!-- REVIEW	 -->
-                    <div class="col-md-4 row-space" @click="onClickAction('REVIEW')">
-                        <div class="card custom-shadow">
-                            <div class="card-body cb-home">
-                                <h5 class="card-title text-center">{{ $t('homePage.review') }}</h5>
-                                <hr class="glowing-hr"/>
-                                <p class="card-text">
-                                    {{ $t('homePage.reviewRemark') }}
-                                </p>
-                                <p class="float-end ttlRecord-Sty">{{ttlreview}}</p>
+                        <div class="row">
+                            <div class="col-md-1 d-flex justify-content-center align-items-center">
+                                <img src="@/assets/images/approve.png" class="navbar-logo shimano-logo" alt="logo" />
                             </div>
-                        </div>
-                    </div>
+                            <div class="col-md-11">
+                                <div class="row">
+                                    <!-- ANALYZE	 -->
+                                    <div class="col-md-4 row-space" @click="onClickAction('ANALYZE')">
+                                        <div class="card custom-shadow">
+                                            <div class="card-body cb-home">
+                                                <h5 class="card-title text-center">{{ $t('homePage.boxanalizeTitle') }}</h5>
+                                                <hr class="glowing-hr"/>
+                                                <p class="card-text  text-center">
+                                                    {{ $t('homePage.boxanalizeRemark') }}
+                                                </p>
+                                                <p class="float-end ttlRecord-Sty">{{ttlAnalize}}</p>
+                                            </div>
+                                        </div>
+                                    </div>
 
-                    <!-- COMPLETE	 -->
-                    <div class="col-md-4 row-space" @click="onClickAction('COMPLETE')">
-                        <div class="card custom-shadow">
-                            <div class="card-body cb-home">
-                                <h5 class="card-title text-center">{{ $t('homePage.complete') }}</h5>
-                                <hr class="glowing-hr"/>
-                                <p class="card-text">
-                                    {{ $t('homePage.reviewRemark') }}
-                                </p>
-                                <p class="float-end ttlRecord-Sty">{{ttlComplete}}</p>
+                                    <!-- REVIEW	 -->
+                                    <div class="col-md-4 row-space" @click="onClickAction('REVIEW')">
+                                        <div class="card custom-shadow">
+                                            <div class="card-body cb-home">
+                                                <h5 class="card-title text-center">{{ $t('homePage.boxreviewTitle') }}</h5>
+                                                <hr class="glowing-hr"/>
+                                                <p class="card-text  text-center">
+                                                    {{ $t('homePage.boxreviewRemark') }}
+                                                </p>
+                                                <p class="float-end ttlRecord-Sty">{{ttlreview}}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- COMPLETE	 -->
+                                    <div class="col-md-4 row-space" @click="onClickAction('COMPLETE')">
+                                        <div class="card custom-shadow">
+                                            <div class="card-body cb-home">
+                                                <h5 class="card-title text-center">{{ $t('homePage.boxcompleteTitle') }}</h5>
+                                                <hr class="glowing-hr"/>
+                                                <p class="card-text  text-center">
+                                                    {{ $t('homePage.boxcompleteRemark') }}
+                                                </p>
+                                                <p class="float-end ttlRecord-Sty">{{ttlComplete}}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -157,6 +226,7 @@
 
 </template>
 <style scoped>
+
     .container{
         margin-top: 0rem;
     }
@@ -245,8 +315,11 @@ import { useToast } from 'vue-toastification';
 import { useStore } from 'vuex';
 import { useRouter } from 'vue-router'; // Correct import
 
+import Multiselect from '@suadelabs/vue3-multiselect';
+import '@suadelabs/vue3-multiselect/dist/vue3-multiselect.css';
+
 const components = {
-    
+    Multiselect,
 };
 
 const store = useStore()
@@ -287,7 +360,17 @@ const ttlActIssuedRejecWA = ref(0);
 const ttlAnalize = ref(0);
 const ttlreview  = ref(0);
 const ttlComplete = ref(0);
-const setDefDataShow = ref(0);
+const setDefDataShow = ref(1);
+
+const selectedFormType = ref(null);
+const formTypeOption = ref([
+{ id: 'NCR', text: 'NCR' },
+{ id: 'QFR', text: 'QFR' },
+]);
+const handleInputFormtype = async (newValue) => {
+    selectedFormType.value = newValue;
+    await GetTotalRecordForEachStts();
+};
 
 const GetSystemDeptVsUser = async () => {
     if(store.getters['auth/getUserPlant']){
@@ -325,6 +408,7 @@ const GetTotalRecordForEachStts = async () => {
             DeptList: SuppOrDeptoptions.value,
             ProductList : Productoptions.value,
             defDataShow:setDefDataShow.value,
+            formtype:selectedFormType.value?.map(item => item.id),
         }
 
         const result = await store.dispatch('ifbr/GetTotalRecordForEachStts', data);
@@ -385,6 +469,13 @@ onMounted(async () => {
             if (usrSttsAuth.includes('ACTION-ISSUED')) {
                 usrSttsAuth.push('ISSUED-REJECTED (WA)');
             }
+            if (usrSttsAuth.includes('SUBMITED-EDIT')) {
+                usrSttsAuth.push('SUBMITED-REJECT');
+            }
+            if (usrSttsAuth.includes('SUBMITED')) {
+                usrSttsAuth.push('RE-SUBMIT');
+            }
+            
             UserStatusAuth.value = usrSttsAuth;
         }
 
