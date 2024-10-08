@@ -2622,11 +2622,11 @@ const getGlobalsetting = async (settingid) => {
 }
 
 const getFormType = async () => {
+    FormTypeoptions.value = [];
     const OptNCR ={ id: 'NCR', text: 'NCR' };
     const OptQFR = { id: 'QFR', text: 'QFR' };
     FormTypeoptions.value.push(OptNCR);
     FormTypeoptions.value.push(OptQFR);
-    FormType.value = OptNCR;
 }
 
 const getProduct = async () => {
@@ -3895,6 +3895,7 @@ onBeforeMount(async () => {
 
 onMounted(async () => {
     if(store.getters['auth/getUserPlant']){
+        await getFormType();
         document.addEventListener('keydown', handleKeydown);
         const ImgAtchExt = await getGlobalsetting('ImgAtchExtension');
         if(ImgAtchExt != null){
@@ -3927,9 +3928,8 @@ onMounted(async () => {
                 usrSttsAuth.push('ISSUED-REJECT');
             }
         }
-        if(IssueStatus.value === 'NEW'){
-            await getFormType();
-        }
+        
+        
         UserStatusAuth.value = usrSttsAuth;
         await fetchData();
         
