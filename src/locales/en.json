@@ -218,6 +218,7 @@
         "fromDate":"From Date",
         "toDate":"To Date",
         "loadData":"View",
+        "ResetData":"Reset",
         "advancefilter":"Advance Filter",
         "data":"Data",
         "show":"show",

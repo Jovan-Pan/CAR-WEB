@@ -444,9 +444,13 @@
                                             </VueDatePicker>
                                         </div>
 
-                                        <div class="col-md-3">
+                                        <div class="col-md-1">
                                             <label style="color: transparent;"> - </label>
                                             <button type="button" class="btn btn-primary w-100" @click="GetData" v-text="$t('issueFeedbckRpt.loadData')"></button>
+                                        </div>
+                                        <div class="col-md-1">
+                                            <label style="color: transparent;"> - </label>
+                                            <button type="button" class="btn btn-primary w-100" @click="ResetData" v-text="$t('issueFeedbckRpt.ResetData')"></button>
                                         </div>
                                     </div>
                                 </div>
@@ -918,6 +922,7 @@ const getDefToShow = async () => {
 }
 
 const getGlobalsetting = async (settingid) => {
+
     const data = {
         plant: store.getters['auth/getUserPlant'],
         settingID: settingid,
@@ -1046,7 +1051,7 @@ const pageinit = async () => {
     await getDefToShow();
 
     const DefDataShow = await getGlobalsetting('DefDataShow'); 
-    if(DefDataShow != null){
+    if(DefDataShow != null ){
         setDefDataShow.value = DefDataShow[0].settingValue;
         const todaydt = new Date();
         todaydt.setMonth(todaydt.getMonth() - setDefDataShow.value); 
@@ -1077,6 +1082,7 @@ const pageinit = async () => {
                 selectedStatus.value = [opt];
             }
             await GetData();
+            store.dispatch('sendParamDashboardToReport', { paramStatus: null });
         }
     }
 }
@@ -1172,6 +1178,33 @@ const GetData = async () => {
             toast.success(result.message);
         }
     }
+}
+
+const ResetData = async () => {
+
+const DefDataShow = await getGlobalsetting('DefDataShow'); 
+if (DefDataShow != null) {
+    setDefDataShow.value = DefDataShow[0].settingValue;
+
+    const defaultFromDate = new Date();
+    defaultFromDate.setMonth(defaultFromDate.getMonth() - setDefDataShow.value);
+
+    selectedFromDate.value = defaultFromDate;
+    selectedToDate.value = new Date(); 
+}
+
+// Reset semua field lainnya
+selectedFormType.value = '',
+selectedFormNumber.value = '',
+selectedStatus.value = '',
+selectedDept.value = '',
+selectedProcGrp.value = '',
+selectedProduct.value = '',
+selectedModel.value = '',
+selectedMatType.value = '',
+selectedMatCode.value = '',
+selectedVendor.value = '',
+selectedDateType.value = '';
 }
 
 const isPreviewable = (fileExt) => {
