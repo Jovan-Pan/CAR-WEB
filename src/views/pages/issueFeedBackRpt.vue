@@ -71,8 +71,19 @@
                                                 :rowClass="rowClassMethod"
                                                 >
                                             <template #header>
-                                                <div>{{$t('issueFeedbckRpt.show')}} <input type="number" class="form-control-sm showentrieInput" id="txtShowentries" 
-                                                    v-model="tablerowsPerPage" @change="showentriesChange"/> {{$t('issueFeedbckRpt.entries')}}</div>
+                                                <div class="d-flex justify-content-between">
+                                                    <div>
+                                                        {{$t('issueFeedbckRpt.show')}} 
+                                                        <input type="number" class="form-control-sm showentrieInput" id="txtShowentries" 
+                                                            v-model="tablerowsPerPage" @change="showentriesChange"/> 
+                                                        {{$t('issueFeedbckRpt.entries')}}
+                                                    </div>
+                                                    <div>
+                                                        <button @click="fetchDataAndExport" class="btn btn-success btn-sm">
+                                                            Export to Excel
+                                                        </button>
+                                                    </div>
+                                                </div>
                                             </template>
                                             <Column expander style="width: 2rem" />
                                             <Column header="No.">
@@ -444,13 +455,14 @@
                                             </VueDatePicker>
                                         </div>
 
-                                        <div class="col-md-1">
-                                            <label style="color: transparent;"> - </label>
-                                            <button type="button" class="btn btn-primary w-100" @click="GetData" v-text="$t('issueFeedbckRpt.loadData')"></button>
-                                        </div>
-                                        <div class="col-md-1">
-                                            <label style="color: transparent;"> - </label>
-                                            <button type="button" class="btn btn-primary w-100" @click="ResetData" v-text="$t('issueFeedbckRpt.ResetData')"></button>
+                                        <div class="col-md-3 d-flex justify-content-end align-items-end">
+                                            <div class="col-md-6" style="padding: 5px">
+                                                <button type="button" class="btn btn-warning w-100" @click="ResetData" v-text="$t('issueFeedbckRpt.ResetData')"></button>
+                                            </div>
+                                            <div class="col-md-6" style="padding: 5px">
+                                                <button type="button" class="btn btn-primary w-100" @click="GetData" v-text="$t('issueFeedbckRpt.loadData')"></button>    
+                                            </div>
+                                            
                                         </div>
                                     </div>
                                 </div>
@@ -526,6 +538,8 @@ import Multiselect from '@suadelabs/vue3-multiselect';
 import '@suadelabs/vue3-multiselect/dist/vue3-multiselect.css';
 import Cookies from 'js-cookie';
 import Column from 'primevue/column';
+
+import * as XLSX from 'xlsx';
 
 const components = {
     VueDatePicker,
@@ -838,7 +852,9 @@ const columns = computed(() =>[
     { field: 'model', header: t('issueFeedbckRpt.model'), sortable: true },
     { field: 'materialType', header: t('issueFeedbckRpt.materialType'), sortable: true },
     { field: 'materialCode', header: t('issueFeedbckRpt.materialCode'), sortable: true },
+    { field: 'ncQty', header: t('issueFeedbckRpt.ncQty'), sortable: true },
     { field: 'samplingCheck', header: t('issueFeedbckRpt.samplingCheck'), sortable: true },
+    { field: 'ncRatio', header: t('issueFeedbckRpt.ncRatio'), sortable: true },
     { field: 'dept', header: t('issueFeedbckRpt.dept'), sortable: true },
     { field: 'vendorCode', header: t('issueFeedbckRpt.vendorCode'), sortable: true },
     { field: 'vendorDesc', header: t('issueFeedbckRpt.vendorDesc'), sortable: true },
@@ -1233,4 +1249,27 @@ const FileDownload = async (flpath,flname,flext) => {
 
     return await store.dispatch('ifbr/FileDownload', data);
 }
+
+const fetchDataAndExport = () => {
+    const wb = XLSX.utils.book_new();
+    const wsData = issuFeedbackContent.value.map((row) => {
+        let dynamicRow = {
+            "Form Type": row.formType,
+            "Form No": row.formNo,
+        };
+
+        filteredColumns.value.forEach((col) => {
+            const field = col.field;  
+            const header = col.header;  
+            dynamicRow[header] = row[field];
+        });
+        return dynamicRow; 
+    });
+
+    const ws = XLSX.utils.json_to_sheet(wsData);
+    XLSX.utils.book_append_sheet(wb, ws, "Issue Feedback Report");
+    XLSX.writeFile(wb, `IssueFeedbackReport_${new Date().toISOString().split('T')[0]}.xlsx`);
+};
+
+
 </script>

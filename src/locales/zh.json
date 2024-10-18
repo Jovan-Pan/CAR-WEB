@@ -234,6 +234,8 @@
         "materialCode": "材料代码",
         "materialDesc": "材料描述",
         "material": "材料",
+        "ncQty":"数控数量",
+        "ncRatio":"NC 比率",
         "samplingCheck": "抽样检查",
         "dept": "部门",
         "vendor": "供应商",

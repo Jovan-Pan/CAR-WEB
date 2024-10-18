@@ -151,7 +151,7 @@
         "rejecton":"Reject On",
         "rejectReason":"Reject Reason",
 
-        "validateTotQtyMsg" :"TotQty cannot be greater than SamplingCheck.",
+        "validateTotQtyMsg" :"总数量不能大于抽样检查数量。",
         "maxInputComment" :"Enter your Reason /Comment here... (maximum 150 Char)",
         "commitMessage" :"I commit this NC will not repeat"
     },
@@ -234,7 +234,9 @@
         "materialCode":"Material Code",
         "materialDesc":"Material Description",
         "material":"Material",
-        "samplingCheck":"Sampling Check",
+        "ncQty":"NC Qty",
+        "ncRatio":"NC Ratio",
+        "samplingCheck":"Sampling Size",
         "dept":"Dept",
         "vendor":"Vendor",
         "vendorCode":"Vendor Code",
