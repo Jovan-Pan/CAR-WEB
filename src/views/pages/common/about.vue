@@ -30,8 +30,45 @@
                                 <div class="changelogs">
                                     <div class="log-item pb-2 mb-3">
                                         <div class="d-sm-flex justify-content-between mb-2">
-                                            <p class="log-version text-primary mb-0">Version 1.0.0 — <span
-                                                    class="log-relese-date">17 Sept, 2024</span></p>
+                                            <p class="log-version text-primary mb-0">Version 1.0.0</p>
+                                        </div>
+
+                                        <div class="d-sm-flex justify-content-between mb-2">
+                                            <span class="log-relese-date">18 10, 2024</span>
+                                        </div>
+                                        <div class="log mb-2">
+                                            <div class="log-change d-flex align-items-start mb-2">
+                                                <span class="badge badge-pills outline-badge-primary me-3">New</span>
+                                                <p class="change d-inline-block">Add NC Qty, And NC Ratio For Section A- Raise CAR</p>
+                                            </div>
+                                        </div>
+                                        <div class="log mb-2">
+                                            <div class="log-change d-flex align-items-start mb-2">
+                                                <span class="badge badge-pills outline-badge-info me-3">Update</span>
+                                                <p class="change d-inline-block">I commit this NC will not repeat Notes Show in Section C Only</p>
+                                            </div>
+                                        </div>
+                                        <div class="log mb-2">
+                                            <div class="log-change d-flex align-items-start mb-2">
+                                                <span class="badge badge-pills outline-badge-info me-3">Update</span>
+                                                <p class="change d-inline-block">Take Out Cost / PC and Action Result (NC Qty) From Section C</p>
+                                            </div>
+                                        </div>
+                                        <div class="log mb-2">
+                                            <div class="log-change d-flex align-items-start mb-2">
+                                                <span class="badge badge-pills outline-badge-primary me-3">New</span>
+                                                <p class="change d-inline-block">Add Export To Excel To Report Issue Submission</p>
+                                            </div>
+                                        </div>
+                                        <div class="log mb-2">
+                                            <div class="log-change d-flex align-items-start mb-2">
+                                                <span class="badge badge-pills outline-badge-info me-3">Update</span>
+                                                <p class="change d-inline-block">Take Out Icon Dashboard</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="d-sm-flex justify-content-between mb-2">
+                                            <span class="log-relese-date">17 Sept, 2024</span>
                                         </div>
                                         <div class="log mb-2">
                                             <div class="log-change d-flex align-items-start mb-2">

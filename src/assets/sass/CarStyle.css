@@ -88,7 +88,9 @@ font-size: 14px;
 
 .custom-multiselect .multiselect__placeholder {
 font-size: 14px; 
-white-space: nowrap;
+/* white-space: nowrap; */
+overflow: hidden;
+text-overflow: ellipsis;
 }
 
 .custom-multiselect .multiselect__option {

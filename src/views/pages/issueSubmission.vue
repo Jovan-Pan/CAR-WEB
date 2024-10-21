@@ -232,11 +232,29 @@
                                         <div class="col-md-6">
                                             <div class="row row-space">
                                                 <div class="col-md-5">
+                                                    <label for="txtNCQty">{{$t('issueFeedbckRpt.ncQty')}}</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <input class="form-control form-control-sm text-black" type="number" v-model="NcQty" id="txtNCQty" autocomplete="off"
+                                                    :disabled="!isNcQtyEnabled" min="0" @input="validateInput($event, 'NcQty')" @keydown="restrictNegativeInput"/>
+                                                </div>
+                                            </div>
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
                                                     <label for="txtSamplingCheck">{{$t('issueFeedbckRpt.samplingCheck')}}</label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <input class="form-control form-control-sm text-black" type="number" v-model="SamplingCheck" id="txtSamplingCheck" autocomplete="off"
                                                     :disabled="!istxtSamplingCheckEnabled" min="0" @input="validateInput($event, 'SamplingCheck')" @keydown="restrictNegativeInput"/>
+                                                </div>
+                                            </div>
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="txtNCRatio">{{$t('issueFeedbckRpt.ncRatio')}}</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <input class="form-control form-control-sm text-black" type="number" v-model="NcRatio" id="txtNCRatio" autocomplete="off"
+                                                    :disabled="true" min="0" @input="validateInput($event, 'NcRatio')" @keydown="restrictNegativeInput"/>
                                                 </div>
                                             </div>
                                             <div class="row row-space">
@@ -612,7 +630,8 @@
                                                     </p>
                                                 </div>
                                             </div>
-                                            <div class="row row-space">
+                                             <!-- Request to take out
+                                            <div class="row row-space" style="display:none">
                                                 <div class="col-md-5">
                                                     <label for="txtCostPC">{{$t('issuesubmission.costPC')}}<span class="text-danger">*</span></label>
                                                 </div>
@@ -644,7 +663,8 @@
                                                     </p>
                                                 </div>
                                             </div>
-                                            <div class="row row-space">
+                                            
+                                            <div class="row row-space" style="display:none">
                                                 <div class="col-md-5">
                                                     <label for="txtActionResult">{{$t('issuesubmission.actionResultNCQty')}}<span class="text-danger">*</span></label>
                                                 </div>
@@ -656,6 +676,7 @@
                                                     </p>
                                                 </div>
                                             </div>
+                                            -->
                                         </div>
                                         <div class="col-md-6">
                                             <div class="col-md-12">
@@ -738,7 +759,7 @@
                                                         :multiple="false"
                                                         :close-on-select="true"
                                                         :preserve-selection="true"
-                                                        :placeholder="$t('global.selectoptions')"
+                                                        :placeholder="$t('issuesubmission.rootCauseCategoryPlaceHolder')"
                                                         v-tooltip="{ content: $t('issuesubmission.rootCauseCategoryPlaceHolder'), placement: 'top', delay: { show: 100, hide: 2000 }, trigger: 'hover click' }"
                                                         label="text"
                                                         track-by="id"
@@ -1061,6 +1082,12 @@
                                             </div>
                                         </div>
                                     </div>
+
+                                    <div class="row row-space-section">
+                                        <div class="col-md-12">
+                                            <b><label class="float-end" style="color: darkblue">{{$t('issuesubmission.commitMessage')}}</label></b>
+                                        </div>
+                                    </div>
                                 </fieldset>
                             </div>
                         </div>
@@ -1242,9 +1269,6 @@
                         </div>
 
                         <div class="row">
-                            <div class="col-md-12">
-                                <b><label class="float-end" style="color: darkblue">{{$t('issuesubmission.commitMessage')}}</label></b>
-                            </div>
                             <div class="col-md-12">
                                 <button type="button" v-if="isUserStatusAuth" class="btn btn-primary float-end" @click="onClickSubmit">{{ buttonText }}</button>
                                 <button type="button" v-if="isUserStatusAuthReject" class="btn btn-danger float-end me-3" @click="openModalreject('Reject')">Reject</button>
@@ -1494,11 +1518,17 @@ const onUserInteraction = () => {
 
 const validateInput = (event, inputName) => {
     const value = event.target.value;
-    if (value < 0) {
+    if (value <= 0) {
         if (inputName === 'AffectedCavity') {
             AffectedCavity.value = 0;
-        } else if (inputName === 'SamplingCheck') {
+        } 
+        else if (inputName === 'NcQty') {
+            NcQty.value = 0;
+            CalculateNcRatio();
+        }
+        else if (inputName === 'SamplingCheck') {
             SamplingCheck.value = 0;
+            CalculateNcRatio();
         }
         else if (inputName === 'TotQty') {
             TotQty.value = 0;
@@ -1512,7 +1542,7 @@ const validateInput = (event, inputName) => {
     } 
     else if (value > 0){
         if (inputName === 'TotQty') {
-            if (value > SamplingCheck.value ) {
+            if (SamplingCheck.value && value > SamplingCheck.value) {
                 toast.warning(t('issuesubmission.validateTotQtyMsg'));
                 TotQty.value = SamplingCheck.value;
             }
@@ -1522,9 +1552,24 @@ const validateInput = (event, inputName) => {
                 toast.warning(t('issuesubmission.validateTotQtyMsg'));
                 TotQty.value = SamplingCheck.value;
             }
+            CalculateNcRatio();
+        }
+        else if (inputName === 'NcQty') {
+            CalculateNcRatio();
         }
     }
 };
+
+const CalculateNcRatio = () => {
+    if (NcQty.value > 0 && SamplingCheck.value > 0) {
+        let NcRat = NcQty.value / SamplingCheck.value;
+        NcRatio.value = parseFloat(NcRat.toFixed(5)); // Ensures 5 digits after the decimal
+    } else {
+        console.log(NcQty.value,SamplingCheck.value)
+        NcRatio.value = null;
+    }
+};
+
 
 const restrictNegativeInput = (event) => {
     if (event.key === '-' || event.key === 'e' || event.key === '+' || event.key === 'E') {
@@ -1602,10 +1647,17 @@ const isShowclearMatSelection = computed(() => {
 });
 const MatCodeDesc  = ref('');
 
+const NcQty = ref(null);
+const isNcQtyEnabled = computed(() => {
+    return IssueStatus.value === 'NEW' || (userAction.value === "EDIT" && ['SUBMITED', 'SUBMITED-REJECT'].includes(IssueStatus.value) && isUserStatusAuth.value);
+});
+
 const SamplingCheck = ref(null);
 const istxtSamplingCheckEnabled = computed(() => {
     return IssueStatus.value === 'NEW' || (userAction.value === "EDIT" && ['SUBMITED', 'SUBMITED-REJECT'].includes(IssueStatus.value) && isUserStatusAuth.value);
 });
+
+const NcRatio = ref(null);
 
 const DeptAuth = ref([]);
 const selectedSuppOrDept = ref('');
@@ -2191,10 +2243,12 @@ const isHaveImmActRecDetail = computed(() => {
     return ImmActRecDetail.value || (!ImmActRecDetail.value && isImmedieteActReceiverEnabled.value === false)
 } );
 const isHaveCostPerPc = computed(() => {
-    return (CostPC.value && CurencySelected.value) || ((!CostPC.value || !CurencySelected.value?.id) && istxtCostPCEnb.value === false)
+    return true;
+    //return (CostPC.value && CurencySelected.value) || ((!CostPC.value || !CurencySelected.value?.id) && istxtCostPCEnb.value === false)
 });
 const isHaveActionResult = computed(() => {
-    return ActionResult.value || (!ActionResult.value && istxtActionResultEnb.value === false)
+    return true;
+    //return ActionResult.value || (!ActionResult.value && istxtActionResultEnb.value === false)
 });
 const isHaveImmActAtch = computed(() => {
     return (ReceveiverImmediteActimages.value.length > 0 || ReceiverFileImmedieteAct.value.length > 0) 
@@ -2921,7 +2975,9 @@ const ProcessSubmit = async () => {
     data.append('MaterialType', selectedMatType.value?.id);
     data.append('MaterialCode', selectedMatCode.value?.id);
     data.append('MaterialDesc', selectedMatCode.value?.desc);
+    data.append('NcQty', NcQty.value !== undefined ? (NcQty.value?.toString() || '') : null);
     data.append('SamplingCheck', SamplingCheck.value !== undefined ? (SamplingCheck.value?.toString() || '') : null);
+    data.append('NcRatio', NcRatio.value !== undefined ? (NcRatio.value?.toString() || '') : null);
     data.append('Dept', selectedSuppOrDept.value?.id);
     data.append('VendorCode', selectedVendor.value !== undefined ? (selectedVendor.value?.id?.toString() || '') : null);
     data.append('VendorDesc', selectedVendor.value !== undefined ? (selectedVendor.value?.vendDesc?.toString() || '') : null);
@@ -3137,7 +3193,9 @@ const ProcessSubmit = async () => {
         var result = await store.dispatch(url, data);
         if(result){
             if(result.success ==true){
-                
+                if(!FormNumber.value){
+                    data.set('FormNumber', result.content);
+                }
                 if(issendemail == true){
                     let urlsendemail= 'sms/sendemail';
                     var sendmailresult = await store.dispatch(urlsendemail, data);
@@ -3190,7 +3248,9 @@ const SubmitRejectOrVoid = async () => {
     data.append('MaterialType', selectedMatType.value?.id);
     data.append('MaterialCode', selectedMatCode.value?.id);
     data.append('MaterialDesc', selectedMatCode.value?.desc);
+    data.append('NcQty', NcQty.value !== undefined ? (NcQty.value?.toString() || '') : null);
     data.append('SamplingCheck', SamplingCheck.value !== undefined ? (SamplingCheck.value?.toString() || '') : null);
+    data.append('NcRatio', NcRatio.value !== undefined ? (NcRatio.value?.toString() || '') : null);
     data.append('Dept', selectedSuppOrDept.value?.id);
     data.append('VendorCode', selectedVendor.value !== undefined ? (selectedVendor.value?.id?.toString() || '') : null);
     data.append('VendorDesc', selectedVendor.value !== undefined ? (selectedVendor.value?.vendDesc?.toString() || '') : null);
@@ -3418,8 +3478,10 @@ const GetData = async () => {
                 }
                 MatCodeDesc.value = materialdesc;
 
+                NcQty.value = result.maindata[0].ncQty;
                 SamplingCheck.value = result.maindata[0].samplingCheck;
-                
+                NcRatio.value = result.maindata[0].ncRatio;
+
                 const deptId = result.maindata[0].dept;
                 const deptdesc = result.maindata[0].deptName;
                 const deptOpt = SuppOrDeptoptions.value.find(option => option.id === deptId);
@@ -3954,13 +4016,13 @@ watch(
                 if (newMatCode !== oldMatCode) {
                     if (newMatCode?.product !== (selectedProduct.value?.id)) {
                         selectedProduct.value = Productoptions.value.find(p => p.id === newMatCode?.product) || '';
-                        await getModel();
-                        
-                        
-                        selectedModel.value = Modeloptions.value.find(p => p.id === newMatCode?.matgrp) || '';
-                        
-                        
                     }
+
+                    await getModel();
+                    if (newMatCode?.matgrp !== (selectedModel.value?.id)) {
+                        selectedModel.value = Modeloptions.value.find(p => p.id === newMatCode?.matgrp) || '';
+                    }
+
                     selectedMatType.value = MatTypeoptions.value.find(p => p.id === newMatCode?.materialType) || '';
                     MatCodeDesc.value = newMatCode?.desc;
                 }

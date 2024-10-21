@@ -67,49 +67,51 @@
                     </div>
                     <div class="col-md-12">
                         <div class="row">
+                            <!-- request to take out
                             <div class="col-md-1 d-flex justify-content-center align-items-center">
                                 <img src="@/assets/images/issue.png" class="navbar-logo shimano-logo" alt="logo" />
                             </div>
-                            <div class="col-md-11">
+                            -->
+                            <div class="col-md-12">
                                 <div class="row">
                                     <!-- SUBMITED -->
-                                    <div class="col-md-4 row-space" @click="onClickAction('SUBMITED')">
+                                    <div class="col-md-3 row-space" @click="onClickAction('SUBMITED')">
                                         <div class="card custom-shadow">
-                                            <div class="card-body cb-home">
+                                            <div class="d-flex flex-column cb-home1">
                                                 <h5 class="card-title text-center">{{ $t('homePage.boxSubmittedTitle') }}</h5>
                                                 <hr class="glowing-hr"/>
                                                 <p class="card-text text-center">
                                                     {{ $t('homePage.boxSubmittedRemark') }}
                                                 </p>
-                                                <p class="float-end ttlRecord-Sty">{{ttlSubmitted}}</p>
+                                                <p class="d-flex justify-content-end ttlRecord-Sty mt-auto">{{ttlSubmitted}}</p>
                                             </div>
                                         </div>
                                     </div>
 
                                     <!-- OPEN -->
-                                    <div class="col-md-4 row-space" @click="onClickAction('OPEN')">
+                                    <div class="col-md-3 row-space" @click="onClickAction('OPEN')">
                                         <div class="card custom-shadow">
-                                            <div class="card-body cb-home">
+                                            <div class="d-flex flex-column cb-home1">
                                                 <h5 class="card-title text-center">{{ $t('homePage.boxOpenTitle') }}</h5>
                                                 <hr class="glowing-hr"/>
                                                 <p class="card-text  text-center">
                                                     {{ $t('homePage.boxOpenRemark') }}
                                                 </p>
-                                                <p class="float-end ttlRecord-Sty">{{ttlOpen}}</p>
+                                                <p class="d-flex justify-content-end ttlRecord-Sty mt-auto">{{ttlOpen}}</p>
                                             </div>
                                         </div>
                                     </div>
 
                                     <!-- PDA-DECISION -->
-                                    <div class="col-md-4 row-space" @click="onClickAction('PDA-DECISION')">
+                                    <div class="col-md-3 row-space" @click="onClickAction('PDA-DECISION')">
                                         <div class="card custom-shadow">
-                                            <div class="card-body cb-home">
+                                            <div class="d-flex flex-column cb-home1">
                                                 <h5 class="card-title text-center">{{ $t('homePage.boxPdaDecisionTitle') }}</h5>
                                                 <hr class="glowing-hr"/>
                                                 <p class="card-text  text-center">
                                                     {{ $t('homePage.boxPdaDecisionRemark') }}
                                                 </p>
-                                                <p class="float-end ttlRecord-Sty">{{ttlPdaDecision}}</p>
+                                                <p class="d-flex justify-content-end ttlRecord-Sty mt-auto">{{ttlPdaDecision}}</p>
                                             </div>
                                         </div>
                                     </div>
@@ -117,36 +119,38 @@
                             </div>
                         </div>
                         <div class="row">
+                            <!-- request to take out
                             <div class="col-md-1 d-flex justify-content-center align-items-center">
                                 <img src="@/assets/images/replay.png" class="navbar-logo shimano-logo" alt="logo" />
                             </div>
-                            <div class="col-md-11">
+                            -->
+                            <div class="col-md-12">
                                 <div class="row">
                                     <!-- ISSUED -->
-                                    <div class="col-md-4 row-space" @click="onClickAction('ISSUED')">
+                                    <div class="col-md-3 row-space" @click="onClickAction('ISSUED')">
                                         <div class="card custom-shadow">
-                                            <div class="card-body cb-home">
+                                            <div class="d-flex flex-column cb-home2">
                                                 <h5 class="card-title text-center">{{ $t('homePage.boxissuedTitle') }}</h5>
                                                 <hr class="glowing-hr"/>
                                                 <p class="card-text text-center">
                                                     {{ $t('homePage.boxissuedRemark') }}
                                                 </p>
-                                                <p class="float-end ttlRecord-Sty">{{ttlissued}}</p>
+                                                <p class="d-flex justify-content-end ttlRecord-Sty mt-auto">{{ttlissued}}</p>
                                             </div>
                                         </div>
                                     </div>
 
                                     <!-- ACTION-ISSUED	 -->
-                                    <div class="col-md-4 row-space" @click="onClickAction('ACTION-ISSUED')">
+                                    <div class="col-md-3 row-space" @click="onClickAction('ACTION-ISSUED')">
                                         <div class="card custom-shadow">
-                                            <div class="card-body cb-home">
+                                            <div class="d-flex flex-column cb-home2">
                                                 <h5 class="card-title text-center">{{ $t('homePage.boxActIssuedTitle') }}</h5>
                                                 <hr class="glowing-hr"/>
                                                 <p class="card-text  text-center">
                                                     {{ $t('homePage.boxActIssuedRemark') }}
                                                 </p>
 
-                                                <p class="float-end ttlRecord-Sty">{{ttliActIssued}}</p>
+                                                <p class="d-flex justify-content-end ttlRecord-Sty mt-auto">{{ttliActIssued}}</p>
                                                 <!-- <div class="d-flex col-md-12">
                                                     <div class="col-md-6 p-0">
                                                         <div class="d-flex">
@@ -168,49 +172,51 @@
                             </div>
                         </div>
                         <div class="row">
+                            <!-- request to take out
                             <div class="col-md-1 d-flex justify-content-center align-items-center">
                                 <img src="@/assets/images/approve.png" class="navbar-logo shimano-logo" alt="logo" />
                             </div>
-                            <div class="col-md-11">
+                            -->
+                            <div class="col-md-12">
                                 <div class="row">
                                     <!-- ANALYZE	 -->
-                                    <div class="col-md-4 row-space" @click="onClickAction('ANALYZE')">
+                                    <div class="col-md-3 row-space" @click="onClickAction('ANALYZE')">
                                         <div class="card custom-shadow">
-                                            <div class="card-body cb-home">
+                                            <div class="d-flex flex-column cb-home3">
                                                 <h5 class="card-title text-center">{{ $t('homePage.boxanalizeTitle') }}</h5>
                                                 <hr class="glowing-hr"/>
                                                 <p class="card-text  text-center">
                                                     {{ $t('homePage.boxanalizeRemark') }}
                                                 </p>
-                                                <p class="float-end ttlRecord-Sty">{{ttlAnalize}}</p>
+                                                <p class="d-flex justify-content-end ttlRecord-Sty mt-auto">{{ttlAnalize}}</p>
                                             </div>
                                         </div>
                                     </div>
 
                                     <!-- REVIEW	 -->
-                                    <div class="col-md-4 row-space" @click="onClickAction('REVIEW')">
+                                    <div class="col-md-3 row-space" @click="onClickAction('REVIEW')">
                                         <div class="card custom-shadow">
-                                            <div class="card-body cb-home">
+                                            <div class="d-flex flex-column cb-home3">
                                                 <h5 class="card-title text-center">{{ $t('homePage.boxreviewTitle') }}</h5>
                                                 <hr class="glowing-hr"/>
                                                 <p class="card-text  text-center">
                                                     {{ $t('homePage.boxreviewRemark') }}
                                                 </p>
-                                                <p class="float-end ttlRecord-Sty">{{ttlreview}}</p>
+                                                <p class="d-flex justify-content-end ttlRecord-Sty mt-auto">{{ttlreview}}</p>
                                             </div>
                                         </div>
                                     </div>
 
                                     <!-- COMPLETE	 -->
-                                    <div class="col-md-4 row-space" @click="onClickAction('COMPLETE')">
+                                    <div class="col-md-3 row-space" @click="onClickAction('COMPLETE')">
                                         <div class="card custom-shadow">
-                                            <div class="card-body cb-home">
+                                            <div class="d-flex flex-column cb-home3">
                                                 <h5 class="card-title text-center">{{ $t('homePage.boxcompleteTitle') }}</h5>
                                                 <hr class="glowing-hr"/>
                                                 <p class="card-text  text-center">
                                                     {{ $t('homePage.boxcompleteRemark') }}
                                                 </p>
-                                                <p class="float-end ttlRecord-Sty">{{ttlComplete}}</p>
+                                                <p class="d-flex justify-content-end ttlRecord-Sty mt-auto">{{ttlComplete}}</p>
                                             </div>
                                         </div>
                                     </div>
@@ -230,9 +236,6 @@
     .container{
         margin-top: 0rem;
     }
-    .card-body{
-        padding-bottom: 5px;
-    }
     /* .card-text{
         min-height: 20px;
     } */
@@ -244,12 +247,26 @@
         margin: 0px;
         font-size: 14px;
     }
-    .cb-home{
+    .cb-home1{
         /* background: linear-gradient(to bottom, #1c71f1 20%, rgba(255, 255, 255, 0) 50%); */
         cursor: pointer;
         border: 1px solid #009EDD;
         border-radius: 5px;
-        min-height: 165px;
+        min-height: 150px;
+    }
+    .cb-home2{
+        /* background: linear-gradient(to bottom, #1c71f1 20%, rgba(255, 255, 255, 0) 50%); */
+        cursor: pointer;
+        border: 1px solid #009EDD;
+        border-radius: 5px;
+        min-height: 150px;
+    }
+    .cb-home3{
+        /* background: linear-gradient(to bottom, #1c71f1 20%, rgba(255, 255, 255, 0) 50%); */
+        cursor: pointer;
+        border: 1px solid #009EDD;
+        border-radius: 5px;
+        min-height: 195px;
     }
     .custom-shadow {
         box-shadow: 0 4px 8px rgba(167, 123, 2, 0.219); /* Example shadow */
@@ -260,6 +277,7 @@
         font-weight: bolder;
         cursor: pointer;
         margin-bottom: 0px;
+        margin-right: 10px;
     }
     .glowing-hr {
         border: none;
