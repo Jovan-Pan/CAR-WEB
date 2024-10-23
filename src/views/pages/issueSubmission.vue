@@ -125,7 +125,7 @@
                                                     </p>
                                                 </div>
                                             </div>
-                                            <div class="row row-space">
+                                            <div class="row row-space" v-if="isModelVisible">
                                                 <div class="col-md-5">
                                                     <label for="ddlModel">{{$t('issueFeedbckRpt.model')}} <span class="text-danger">*</span></label>
                                                 </div>
@@ -1411,6 +1411,8 @@ const FileAtchExtension = ref(false);
 
 const modalReject = ref(null);
 
+const isModelVisible = false;
+
 const FormNumber  = ref('');
 const IssueStatus = computed(() => {
     if(IssueFeedbackdata.value){
@@ -1562,7 +1564,7 @@ const validateInput = (event, inputName) => {
 
 const CalculateNcRatio = () => {
     if (NcQty.value > 0 && SamplingCheck.value > 0) {
-        let NcRat = NcQty.value / SamplingCheck.value;
+        let NcRat = (NcQty.value / SamplingCheck.value) * 100;   
         NcRatio.value = parseFloat(NcRat.toFixed(5)); // Ensures 5 digits after the decimal
     } else {
         console.log(NcQty.value,SamplingCheck.value)

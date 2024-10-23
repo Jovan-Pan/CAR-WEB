@@ -235,7 +235,7 @@
         "materialDesc":"Material Description",
         "material":"Material",
         "ncQty":"NC Qty",
-        "ncRatio":"NC Ratio",
+        "ncRatio":"NC %",
         "samplingCheck":"Sampling Size",
         "dept":"Dept",
         "vendor":"Vendor",
