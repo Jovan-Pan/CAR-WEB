@@ -125,7 +125,7 @@
                                                     </p>
                                                 </div>
                                             </div>
-                                            <div class="row row-space" v-if="isModelVisible">
+                                            <div class="row row-space" v-if="iShowModel">
                                                 <div class="col-md-5">
                                                     <label for="ddlModel">{{$t('issueFeedbckRpt.model')}} <span class="text-danger">*</span></label>
                                                 </div>
@@ -622,8 +622,8 @@
                                                     </Multiselect>
                                                     <textarea class="form-control form-control-sm text-black" v-model="ImmActRecDetail" id="txtImmActRecDetail" 
                                                     rows="2" :disabled="!istxtImmActRecDetailEnb"
-                                                    :placeholder="$t('issuesubmission.immedieteActionDetailPlaceHolder')"
-                                                    v-tooltip="{ content: $t('issuesubmission.immedieteActionDetailPlaceHolder'), placement: 'right', delay: { show: 100, hide: 2000 }, html: true }"
+                                                    :placeholder="$t('global.selectoptions')"
+                                                    v-tooltip="{ content: $t('global.selectoptions'), placement: 'right', delay: { show: 100, hide: 2000 }, html: true }"
                                                     ></textarea>
                                                     <p v-if="!isHaveImmActRecDetail" class="error-message">
                                                         Please Enter Immediate Action Category.
@@ -1084,7 +1084,7 @@
                                     </div>
 
                                     <div class="row row-space-section">
-                                        <div class="col-md-12">
+                                        <div class="col-md-12" v-if =isShowcommitMessage>
                                             <b><label class="float-end" style="color: darkblue">{{$t('issuesubmission.commitMessage')}}</label></b>
                                         </div>
                                     </div>
@@ -1411,7 +1411,8 @@ const FileAtchExtension = ref(false);
 
 const modalReject = ref(null);
 
-const isModelVisible = false;
+const iShowModel = false;
+const isShowcommitMessage =false
 
 const FormNumber  = ref('');
 const IssueStatus = computed(() => {
@@ -1565,7 +1566,7 @@ const validateInput = (event, inputName) => {
 const CalculateNcRatio = () => {
     if (NcQty.value > 0 && SamplingCheck.value > 0) {
         let NcRat = (NcQty.value / SamplingCheck.value) * 100;   
-        NcRatio.value = parseFloat(NcRat.toFixed(5)); // Ensures 5 digits after the decimal
+        NcRatio.value = parseFloat(NcRat.toFixed(2)); // Ensures 5 digits after the decimal
     } else {
         console.log(NcQty.value,SamplingCheck.value)
         NcRatio.value = null;
