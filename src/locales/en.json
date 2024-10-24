@@ -80,6 +80,7 @@
         "attachment":"Attachment",
         "Slectattachment":"Please select Attachment",
         "SlectDetectionDate":"Please select Detection Date.",
+        "SelectStatusOfFinding":"Please select Status Of Finding option from the list",
         "SlectProduct":"Please select Product option from the list.",
         "SlectModel":"Please select Model option from the list",
         "Slectmaterial":"Please select Material Code  option from the list.",
@@ -151,9 +152,10 @@
         "rejecton":"Reject On",
         "rejectReason":"Reject Reason",
 
-        "validateTotQtyMsg" :"总数量不能大于抽样检查数量。",
+        "validateTotQtyMsg" :"The total quantity cannot be greater than the sampling inspection quantity.",
         "maxInputComment" :"Enter your Reason /Comment here... (maximum 150 Char)",
-        "commitMessage" :"I commit this NC will not repeat"
+        "commitMessage" :"I commit this NC will not repeat",
+        "rejectDueOn":"Previously Reject Due On : "
     },
 
     "menu":{
@@ -228,6 +230,7 @@
         "formType":"Form Type",
         "formNo":"Form Number",
         "detectionDate":"Detection Date",
+        "statusOfFinding":"Status Of Finding",
         "product":"Product",
         "model":"Model",
         "materialType":"Material Type",
@@ -235,7 +238,7 @@
         "materialDesc":"Material Description",
         "material":"Material",
         "ncQty":"NC Qty",
-        "ncRatio":"NC Ratio",
+        "ncRatio":"NC %",
         "samplingCheck":"Sampling Size",
         "dept":"Dept",
         "vendor":"Vendor",
