@@ -125,7 +125,7 @@
                                                     </p>
                                                 </div>
                                             </div>
-                                            <div class="row row-space">
+                                            <div class="row row-space" v-if="iShowModel">
                                                 <div class="col-md-5">
                                                     <label for="ddlModel">{{$t('issueFeedbckRpt.model')}} <span class="text-danger">*</span></label>
                                                 </div>
@@ -227,6 +227,70 @@
                                                     readonly maxlength="150"></textarea>
                                                 </div>
                                             </div>
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="ddlStatusOfFinding">{{$t('issueFeedbckRpt.statusOfFinding')}} <span class="text-danger">*</span></label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <Multiselect id="ddlStatusOfFinding"
+                                                        v-model="selectedStatusOfFinding"
+                                                        :options="StatusOfFindingoptions"
+                                                        :multiple="false"
+                                                        :close-on-select="true"
+                                                        :preserve-selection="true"
+                                                        :placeholder="$t('global.selectoptions')"
+                                                        label="text"
+                                                        track-by="id"
+                                                        :disabled="!isddlStatusOfFindingEnabled"
+                                                        class="custom-multiselect"
+                                                        @open="onUserInteraction"
+                                                        >
+                                                        <template #noResult>
+                                                            {{$t('global.nomatchingData')}}
+                                                        </template>
+                                                    </Multiselect>
+                                                    <p v-if="!isStatusOfFindingSelected" class="error-message">
+                                                        {{$t('issuesubmission.SelectStatusOfFinding')}}
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="ddlNCCategory">{{$t('issueFeedbckRpt.nCCategory')}} <span class="text-danger">*</span></label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <Multiselect id="ddlNCCategory"
+                                                        v-model="selectedNCCategory"
+                                                        :options="NCCategoryoptions"
+                                                        :multiple="false"
+                                                        :close-on-select="true"
+                                                        :preserve-selection="true"
+                                                        :placeholder="$t('global.selectoptions')"
+                                                        label="text"
+                                                        track-by="id"
+                                                        :disabled="!isddlNCCategoryEnb"
+                                                        class="custom-multiselect"
+                                                        @open="onUserInteraction"
+                                                        >
+                                                        <template #noResult>
+                                                            {{$t('global.nomatchingData')}}
+                                                        </template>
+                                                    </Multiselect>
+                                                    <p v-if="!isNCCategorySelected" class="error-message">
+                                                        {{$t('issuesubmission.SlectNCCategory')}}
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="txtNCDescription">{{$t('issueFeedbckRpt.nCDescription')}}</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <textarea class="form-control form-control-sm text-black" v-model="NCDescription" id="txtNCDescription" rows="3" 
+                                                    :disabled="!istxtNCDescriptionEnb"
+                                                    maxlength="150" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
+                                                </div>
+                                            </div>
                                         </div>
 
                                         <div class="col-md-6">
@@ -255,6 +319,42 @@
                                                 <div class="col-md-7">
                                                     <input class="form-control form-control-sm text-black" type="number" v-model="NcRatio" id="txtNCRatio" autocomplete="off"
                                                     :disabled="true" min="0" @input="validateInput($event, 'NcRatio')" @keydown="restrictNegativeInput"/>
+                                                </div>
+                                            </div>
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="txtTotQty">{{$t('issueFeedbckRpt.tttlQty')}} <span class="text-danger">*</span> </label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <div class="row">
+                                                        <div class="col-md-7">
+                                                            <input class="form-control form-control-sm text-black" type="number" v-model="TotQty" id="txtTotQty" autocomplete="off"
+                                                            :disabled="!istxtTotQtyEnb" min="0" @input="validateInput($event, 'TotQty')" @keydown="restrictNegativeInput"/>
+                                                        </div>
+                                                        <div class="col-md-5">
+                                                            <Multiselect id="ddlTtlQtyUOM"
+                                                                v-model="selectedTtlQtyUOM"
+                                                                :options="TtlQtyUOMoptions"
+                                                                :multiple="false"
+                                                                :close-on-select="true"
+                                                                :preserve-selection="true"
+                                                                :showLabels ="false"
+                                                                placeholder="UOM"
+                                                                label="text"
+                                                                track-by="id"
+                                                                :disabled="!istxtTotQtyEnb"
+                                                                class="custom-multiselect"
+                                                                @open="onUserInteraction"
+                                                                >
+                                                                <template #noResult>
+                                                                    {{$t('global.nomatchingData')}}
+                                                                </template>
+                                                            </Multiselect>
+                                                        </div>
+                                                        <p v-if="!isTotQtySelected" class="error-message">
+                                                            {{$t('issuesubmission.SlectTtlQty')}}
+                                                        </p>
+                                                    </div>
                                                 </div>
                                             </div>
                                             <div class="row row-space">
@@ -311,42 +411,7 @@
                                                     </p>
                                                 </div>
                                             </div>
-                                            <div class="row row-space">
-                                                <div class="col-md-5">
-                                                    <label for="txtTotQty">{{$t('issueFeedbckRpt.tttlQty')}} <span class="text-danger">*</span> </label>
-                                                </div>
-                                                <div class="col-md-7">
-                                                    <div class="row">
-                                                        <div class="col-md-7">
-                                                            <input class="form-control form-control-sm text-black" type="number" v-model="TotQty" id="txtTotQty" autocomplete="off"
-                                                            :disabled="!istxtTotQtyEnb" min="0" @input="validateInput($event, 'TotQty')" @keydown="restrictNegativeInput"/>
-                                                        </div>
-                                                        <div class="col-md-5">
-                                                            <Multiselect id="ddlTtlQtyUOM"
-                                                                v-model="selectedTtlQtyUOM"
-                                                                :options="TtlQtyUOMoptions"
-                                                                :multiple="false"
-                                                                :close-on-select="true"
-                                                                :preserve-selection="true"
-                                                                :showLabels ="false"
-                                                                placeholder="UOM"
-                                                                label="text"
-                                                                track-by="id"
-                                                                :disabled="!istxtTotQtyEnb"
-                                                                class="custom-multiselect"
-                                                                @open="onUserInteraction"
-                                                                >
-                                                                <template #noResult>
-                                                                    {{$t('global.nomatchingData')}}
-                                                                </template>
-                                                            </Multiselect>
-                                                        </div>
-                                                        <p v-if="!isTotQtySelected" class="error-message">
-                                                            {{$t('issuesubmission.SlectTtlQty')}}
-                                                        </p>
-                                                    </div>
-                                                </div>
-                                            </div>
+                                            
                                             <div class="row row-space">
                                                 <div class="col-md-5">
                                                     <label for="txtAffectedCavity">{{$t('issueFeedbckRpt.affectedCavity')}}</label>
@@ -360,47 +425,6 @@
                                     </div>
 
                                     <div class="row">
-                                        <div class="col-md-6">
-                                            <div class="row row-space">
-                                                <div class="col-md-5">
-                                                    <label for="ddlNCCategory">{{$t('issueFeedbckRpt.nCCategory')}} <span class="text-danger">*</span></label>
-                                                </div>
-                                                <div class="col-md-7">
-                                                    <Multiselect id="ddlNCCategory"
-                                                        v-model="selectedNCCategory"
-                                                        :options="NCCategoryoptions"
-                                                        :multiple="false"
-                                                        :close-on-select="true"
-                                                        :preserve-selection="true"
-                                                        :placeholder="$t('global.selectoptions')"
-                                                        label="text"
-                                                        track-by="id"
-                                                        :disabled="!isddlNCCategoryEnb"
-                                                        class="custom-multiselect"
-                                                        @open="onUserInteraction"
-                                                        >
-                                                        <template #noResult>
-                                                            {{$t('global.nomatchingData')}}
-                                                        </template>
-                                                    </Multiselect>
-                                                    <p v-if="!isNCCategorySelected" class="error-message">
-                                                        {{$t('issuesubmission.SlectNCCategory')}}
-                                                    </p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="row row-space">
-                                                <div class="col-md-5">
-                                                    <label for="txtNCDescription">{{$t('issueFeedbckRpt.nCDescription')}}</label>
-                                                </div>
-                                                <div class="col-md-7">
-                                                    <textarea class="form-control form-control-sm text-black" v-model="NCDescription" id="txtNCDescription" rows="3" 
-                                                    :disabled="!istxtNCDescriptionEnb"
-                                                    maxlength="150" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
-                                                </div>
-                                            </div>
-                                        </div>
                                         <div class="col-md-12 row-space">
                                             <fieldset class="custom-fieldset">
                                                 <legend><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }">{{$t('issuesubmission.attachment')}} </label> </legend>
@@ -518,6 +542,7 @@
                                     </div>
                                 </fieldset>
                             </div>
+
                             <div class="col-md-3" v-if="isShowSectionB">
                                 <fieldset class="custom-fieldset">
                                     <legend><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }"><h5> {{$t('issuesubmission.sectionB')}}</h5> </label></legend>
@@ -622,8 +647,8 @@
                                                     </Multiselect>
                                                     <textarea class="form-control form-control-sm text-black" v-model="ImmActRecDetail" id="txtImmActRecDetail" 
                                                     rows="2" :disabled="!istxtImmActRecDetailEnb"
-                                                    :placeholder="$t('issuesubmission.immedieteActionDetailPlaceHolder')"
-                                                    v-tooltip="{ content: $t('issuesubmission.immedieteActionDetailPlaceHolder'), placement: 'right', delay: { show: 100, hide: 2000 }, html: true }"
+                                                    :placeholder="$t('issuesubmission.maxInputComment')"
+                                                    v-tooltip="{ content: $t('issuesubmission.immedieteActionDetailInfo'), placement: 'right', delay: { show: 100, hide: 2000 }, html: true }"
                                                     ></textarea>
                                                     <p v-if="!isHaveImmActRecDetail" class="error-message">
                                                         Please Enter Immediate Action Category.
@@ -1084,7 +1109,7 @@
                                     </div>
 
                                     <div class="row row-space-section">
-                                        <div class="col-md-12">
+                                        <div class="col-md-12" v-if =isShowcommitMessage>
                                             <b><label class="float-end" style="color: darkblue">{{$t('issuesubmission.commitMessage')}}</label></b>
                                         </div>
                                     </div>
@@ -1116,7 +1141,7 @@
                                                 </div>
                                                 <div class="col-md-7">
                                                     <textarea class="form-control form-control-sm text-black" v-model="PDAReviewComment" id="txtReviewComment" rows="2" 
-                                                    :disabled="!isPDAReviewCommentEnabled" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
+                                                    :disabled="!isPDAReviewCommentEnabled" :placeholder="PDAReviewCommentPlaceHolder"></textarea>
                                                 </div>
                                             </div>
                                         </div>
@@ -1411,6 +1436,9 @@ const FileAtchExtension = ref(false);
 
 const modalReject = ref(null);
 
+const iShowModel =  ref(false);
+const isShowcommitMessage = ref(false);
+
 const FormNumber  = ref('');
 const IssueStatus = computed(() => {
     if(IssueFeedbackdata.value){
@@ -1444,9 +1472,14 @@ const isShowSectionC = computed(() => {
 
 const isShowSectionD = computed(() => {
     let isShow = true; 
-    if (['NEW', 'SUBMITED', 'SUBMITED-REJECT', 'RE-SUBMIT','OPEN','OPEN-REJECT','PDA-DECISION','ISSUED','ISSUED-REJECT','ACTION-ISSUED','ISSUED-REJECTED (WA)','ISSUED-REJECT'].includes(IssueStatus.value))
+    if (['NEW', 'SUBMITED', 'SUBMITED-REJECT', 'RE-SUBMIT','OPEN','OPEN-REJECT','PDA-DECISION','ISSUED','ACTION-ISSUED','ISSUED-REJECTED (WA)'].includes(IssueStatus.value))
     {
-        isShow = false;
+        if(PDAReviewBy.value && (IssueStatus.value === 'ACTION-ISSUED' || IssueStatus.value === 'ANALYZE') ){
+            isShow = true;
+        }
+        else{
+            isShow = false;
+        }
     }
     return isShow;
 });
@@ -1500,7 +1533,7 @@ const isUserStatusAuthReject = computed(() => {
         //request to take out reject from receiver action
     // || (userAction.value === 'RECEIVER-ACT' && (IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED' || IssueStatus.value === 'ISSUED-REJECTED (WA)') ) 
     || (userAction.value === 'RECEIVER-APPROVAL' && IssueStatus.value === 'ACTION-ISSUED' )
-    //|| (userAction.value === 'PDA-REVIEW' && isUserStatusAuth.value && IssueStatus.value === 'ANALYZE') 
+    || (userAction.value === 'PDA-REVIEW' && isUserStatusAuth.value && IssueStatus.value === 'ANALYZE') 
     || (userAction.value === 'REVIEWER-ACTION' && isUserStatusAuth.value && IssueStatus.value === 'REVIEW') 
     
     );
@@ -1542,15 +1575,15 @@ const validateInput = (event, inputName) => {
     } 
     else if (value > 0){
         if (inputName === 'TotQty') {
-            if (SamplingCheck.value && value > SamplingCheck.value) {
-                toast.warning(t('issuesubmission.validateTotQtyMsg'));
-                TotQty.value = SamplingCheck.value;
-            }
+            // if (SamplingCheck.value && value > SamplingCheck.value) {
+            //     toast.warning(t('issuesubmission.validateTotQtyMsg'));
+            //     TotQty.value = SamplingCheck.value;
+            // }
         }
         else if (inputName === 'SamplingCheck') {
             if (value < TotQty.value ) {
-                toast.warning(t('issuesubmission.validateTotQtyMsg'));
-                TotQty.value = SamplingCheck.value;
+                // toast.warning(t('issuesubmission.validateTotQtyMsg'));
+                // TotQty.value = SamplingCheck.value;
             }
             CalculateNcRatio();
         }
@@ -1562,10 +1595,9 @@ const validateInput = (event, inputName) => {
 
 const CalculateNcRatio = () => {
     if (NcQty.value > 0 && SamplingCheck.value > 0) {
-        let NcRat = NcQty.value / SamplingCheck.value;
-        NcRatio.value = parseFloat(NcRat.toFixed(5)); // Ensures 5 digits after the decimal
+        let NcRat = (NcQty.value / SamplingCheck.value) * 100;   
+        NcRatio.value = parseFloat(NcRat.toFixed(2)); // Ensures 5 digits after the decimal
     } else {
-        console.log(NcQty.value,SamplingCheck.value)
         NcRatio.value = null;
     }
 };
@@ -1609,6 +1641,13 @@ const Productoptions = ref([]);
 const isddlProducEnabled = computed(() => {
   return IssueStatus.value === 'NEW';
 });
+
+const selectedStatusOfFinding = ref('');
+const StatusOfFindingoptions = ref([]);
+const isddlStatusOfFindingEnabled = computed(() => {
+    return IssueStatus.value === 'NEW';
+});
+
 const ddlProduc_onChange = async () => {
     selectedModel.value = "";
     await getModel();
@@ -2050,6 +2089,21 @@ const ReviewDate = computed(() => {
 });
 
 const PDAReviewComment  = ref('');
+const PDAReviewCommentPlaceHolder = computed(() => {
+    let text = '';
+    if (IssueStatus.value === 'ANALYZE' && userAction.value === 'PDA-REVIEW') {
+        if(IssueFeedbackdata.value){
+            if(IssueFeedbackdata.value.pdaReviewComment){
+                text = t('issuesubmission.rejectDueOn') + IssueFeedbackdata.value.pdaReviewComment; 
+            }
+        }
+    } 
+    else{
+        text = t('issuesubmission.maxInputComment');
+    }
+    return text;
+});
+
 const PDAReviewComentText = computed(() => {
     let text = '';
     if (IssueStatus.value === 'VOID') {
@@ -2058,6 +2112,12 @@ const PDAReviewComentText = computed(() => {
     else if (IssueStatus.value === 'NOT EFFECTIVE') {
         text = t('issuesubmission.reviewReviewRejectReason');
     } 
+    else if (
+        (IssueStatus.value === 'ACTION-ISSUED' && PDAReviewBy.value) 
+        || (IssueStatus.value === 'ISSUED-REJECT') 
+        || (IssueStatus.value === 'ANALYZE' && userAction.value === "PREVIEW" && PDAReviewBy.value) ) {
+        text = t('issuesubmission.reviewReviewRejectReason');
+    }
     else{
         text = t('issuesubmission.reviewComent');
     }
@@ -2087,6 +2147,12 @@ const PDAReviewOnText = computed(() => {
     else if (IssueStatus.value === 'NOT EFFECTIVE') {
         text = t('issuesubmission.reviewRejectDate');
     } 
+    else if (
+        (IssueStatus.value === 'ACTION-ISSUED' && PDAReviewBy.value) 
+        || (IssueStatus.value === 'ISSUED-REJECT') 
+        || (IssueStatus.value === 'ANALYZE' && userAction.value === "PREVIEW" && PDAReviewBy.value) ) {
+        text = t('issuesubmission.reviewRejectDate');
+    }
     else if (IssueStatus.value === 'REVIEW') {
         text = t('issuesubmission.approveDate');
     } 
@@ -2209,7 +2275,11 @@ const isProductSelected = computed(() => {
     return selectedProduct.value || (!selectedProduct.value && isddlProducEnabled.value === false)
 });
 const isModelSelected = computed(() => {
-    return selectedModel.value || (!selectedModel.value && isddlModelEnabled.value === false)
+    return true;
+    // return selectedModel.value || (!selectedModel.value && isddlModelEnabled.value === false)
+});
+const isStatusOfFindingSelected = computed(() => {
+    return selectedStatusOfFinding.value || (!selectedStatusOfFinding.value && isddlStatusOfFindingEnabled.value === false)
 });
 const isMatTypeSelected = computed(() => {
     return selectedMatType.value || (!selectedMatType.value && isddlMatTypeEnabled.value === false)
@@ -2676,11 +2746,17 @@ const getGlobalsetting = async (settingid) => {
 }
 
 const getFormType = async () => {
-    FormTypeoptions.value = [];
-    const OptNCR ={ id: 'NCR', text: 'NCR' };
-    const OptQFR = { id: 'QFR', text: 'QFR' };
-    FormTypeoptions.value.push(OptNCR);
-    FormTypeoptions.value.push(OptQFR);
+    FormTypeoptions.value = [
+    { id: 'NCR', text: 'NCR' },
+    { id: 'QFR', text: 'QFR' },
+    { id: 'SSN', text: 'SSN' , $isDisabled: true},
+    { id: 'Warranty', text: 'Warranty' , $isDisabled: true},
+    { id: 'Audits', text: 'Audits' , $isDisabled: true},
+    { id: '5S', text: '5S' , $isDisabled: true},
+    { id: 'Safety', text: 'Safety' , $isDisabled: true},
+    { id: 'IFMS', text: 'IFMS' , $isDisabled: true},
+    { id: 'General', text: 'General' , $isDisabled: true}
+    ];
 }
 
 const getProduct = async () => {
@@ -2908,7 +2984,7 @@ const onClickSubmit = async () => {
 const submitValidation = async () => {
     let valid= true;
     if((userAction.value == "NEW" && IssueStatus.value == "NEW")  || (userAction.value == "EDIT" && IssueStatus.value == 'SUBMITED') ){
-        if(!isFormTypeSelected.value || !isDetectionDateSelected.value || !isProductSelected.value|| !isModelSelected.value|| !isMatTypeSelected.value|| !isMatCodeSelected.value
+        if(!isFormTypeSelected.value || !isDetectionDateSelected.value || !isProductSelected.value ||!isStatusOfFindingSelected.value || !isModelSelected.value|| !isMatTypeSelected.value|| !isMatCodeSelected.value
         || !isSuppOrDeptSelected.value|| !isVendorSelected.value|| !isTotQtySelected.value|| !isNCCategorySelected.value
         //|| !isHaveIssuerFileNCSelected.value
         ){
@@ -2971,6 +3047,7 @@ const ProcessSubmit = async () => {
     
     data.append('DetectionDate', formattedDetectionDate);
     data.append('Product', selectedProduct.value?.id);
+    data.append('StatusOfFinding', selectedStatusOfFinding.value?.id);
     data.append('Model', selectedModel.value?.id);
     data.append('MaterialType', selectedMatType.value?.id);
     data.append('MaterialCode', selectedMatCode.value?.id);
@@ -3445,6 +3522,23 @@ const GetData = async () => {
                     selectedProduct.value = product;
                 }
 
+                const cartypeid = result.maindata[0].statusOfFinding;
+                if(cartypeid){
+                    const cartype = StatusOfFindingoptions.value.find(option => option.id === cartypeid);
+                    if (!cartype) {
+                        const opt = { id: cartypeid, text: `${cartypeid}` };
+                        StatusOfFindingoptions.value.push(opt);
+                        selectedStatusOfFinding.value = opt;
+                    } else {
+                        selectedStatusOfFinding.value = cartype;
+                    }
+                }
+                else{
+                    const opt = { id: "", text: "" };
+                    StatusOfFindingoptions.value.push(opt);
+                    selectedStatusOfFinding.value = opt;
+                }
+
                 const modelId = result.maindata[0].model;
                 const model = Modeloptions.value.find(option => option.id === modelId);
                 if (!model) {
@@ -3612,7 +3706,13 @@ const GetData = async () => {
                 if(IssueStatus.value === 'ACTION-ISSUED' && userAction.value === "RECEIVER-APPROVAL"){
                     ActionApprComment.value = '';
                 }
-                PDAReviewComment.value = result.maindata[0].pdaReviewComment;
+
+                if(IssueStatus.value === 'ANALYZE' && userAction.value === "PDA-REVIEW"){
+                    PDAReviewComment.value = '';
+                }
+                else{
+                    PDAReviewComment.value = result.maindata[0].pdaReviewComment;
+                }
 
                 ReviewComment.value = result.maindata[0].reviewComment;
                 ReviewMethod.value = result.maindata[0].reviewMethod;
@@ -3990,7 +4090,13 @@ onMounted(async () => {
                 usrSttsAuth.push('ISSUED-REJECT');
             }
         }
-        
+        const StatusOfFindingOption = await getGlobalsetting('StatusOfFindingOption');
+        if(StatusOfFindingOption != null){
+            StatusOfFindingoptions.value = StatusOfFindingOption.map((item) => {
+                return { id: item.settingValue, text: item.settingValue };
+            });
+
+        }
         
         UserStatusAuth.value = usrSttsAuth;
         await fetchData();

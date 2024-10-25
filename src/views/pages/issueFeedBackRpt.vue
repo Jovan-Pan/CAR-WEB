@@ -560,7 +560,13 @@ const isviewOnly = ref(true);
 const setDefDataShow = ref(0);
 
 const rowClassMethod = (data) => {
-    return (data.status === "SUBMITED-REJECT" || data.status === "RE-SUBMIT" || data.status === "OPEN-REJECT" || data.status === "ISSUED-REJECT" ) ? 'row-rejected' : '';
+    if(data.status === "SUBMITED-REJECT" || (data.status === "ACTION-ISSUED" && data.pdaReviewBy) || (data.status === "ANALYZE" && data.pdaReviewBy)
+    || data.status === "RE-SUBMIT" || data.status === "OPEN-REJECT" || data.status === "ISSUED-REJECT"){
+        return 'row-rejected';
+    }
+    else{
+        return '';
+    }
 };
 
 const isUserVendor = computed(() => {
@@ -574,8 +580,15 @@ const isUserVendor = computed(() => {
 
 const UserStatusAuth = ref([]);
 const formTypeOption = ref([
-{ id: 'NCR', text: 'NCR' },
-{ id: 'QFR', text: 'QFR' },
+    { id: 'NCR', text: 'NCR' },
+    { id: 'QFR', text: 'QFR' },
+    { id: 'SSN', text: 'SSN' , $isDisabled: true},
+    { id: 'Warranty', text: 'Warranty', $isDisabled: true },
+    { id: 'Audits', text: 'Audits', $isDisabled: true },
+    { id: '5S', text: '5S' , $isDisabled: true},
+    { id: 'Safety', text: 'Safety' , $isDisabled: true},
+    { id: 'IFMS', text: 'IFMS' , $isDisabled: true},
+    { id: 'General', text: 'General', $isDisabled: true }
 ]);
 const selectedFormType = ref(null);
 
@@ -848,6 +861,7 @@ const columns = computed(() =>[
     //{ field: 'formNo', header: t('issueFeedbckRpt.formNo'), sortable: true },
     { field: 'status', header: t('issueFeedbckRpt.status'), sortable: true },
     { field: 'detectionDate', header: t('issueFeedbckRpt.detectionDate'), format: 'formatDate', sortable: true },
+    { field: 'statusOfFinding', header: t('issueFeedbckRpt.statusOfFinding'), sortable: true },
     { field: 'product', header: t('issueFeedbckRpt.product'), sortable: true },
     { field: 'model', header: t('issueFeedbckRpt.model'), sortable: true },
     { field: 'materialType', header: t('issueFeedbckRpt.materialType'), sortable: true },
@@ -1090,7 +1104,6 @@ const pageinit = async () => {
             }
             else if(sttsID === 'ISSUED-REJECT' || sttsID === 'ISSUED'){
                 const opt = statusOption.value.filter(option => option.id === 'ISSUED' || option.id === 'ISSUED-REJECT');
-                console.log(JSON.stringify(opt))
                 selectedStatus.value = opt;
             }
             else{

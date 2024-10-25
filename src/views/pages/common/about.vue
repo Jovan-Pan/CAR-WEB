@@ -34,6 +34,59 @@
                                         </div>
 
                                         <div class="d-sm-flex justify-content-between mb-2">
+                                            <span class="log-relese-date">24 10, 2024</span>
+                                        </div>
+                                        <div class="log mb-2">
+                                            <div class="log-change d-flex align-items-start mb-2">
+                                                <span class="badge badge-pills outline-badge-info me-3">Update</span>
+                                                <p class="change d-inline-block">Raise CAR Take Out Model</p>
+                                            </div>
+                                        </div>
+                                        <div class="log mb-2">
+                                            <div class="log-change d-flex align-items-start mb-2">
+                                                <span class="badge badge-pills outline-badge-info me-3">Update</span>
+                                                <p class="change d-inline-block">Raise CAR NC Ratio In Section A in (%) </p>
+                                            </div>
+                                        </div>
+                                        <div class="log mb-2">
+                                            <div class="log-change d-flex align-items-start mb-2">
+                                                <span class="badge badge-pills outline-badge-danger me-3">Bug</span>
+                                                <p class="change d-inline-block">Raise CAR Section C Duplicate Attachment Everytime Update CAR by Reciver(Supllier/Vend) </p>
+                                            </div>
+                                        </div>
+                                        <div class="log mb-2">
+                                            <div class="log-change d-flex align-items-start mb-2">
+                                                <span class="badge badge-pills outline-badge-info me-3">Update</span>
+                                                <p class="change d-inline-block">Raise CAR NC Ratio In Section C Remove Place Holde In Immedite Action Detail </p>
+                                            </div>
+                                        </div>
+                                        <div class="log mb-2">
+                                            <div class="log-change d-flex align-items-start mb-2">
+                                                <span class="badge badge-pills outline-badge-primary me-3">New</span>
+                                                <p class="change d-inline-block">Raise CAR Section D, Add Reject Function and Issue Back To Receiver </p>
+                                            </div>
+                                        </div>
+                                        <div class="log mb-2">
+                                            <div class="log-change d-flex align-items-start mb-2">
+                                                <span class="badge badge-pills outline-badge-primary me-3">New</span>
+                                                <p class="change d-inline-block">Raise CAR Section A, Add New Field Status Of Finding</p>
+                                            </div>
+                                        </div>
+                                        <div class="log mb-2">
+                                            <div class="log-change d-flex align-items-start mb-2">
+                                                <span class="badge badge-pills outline-badge-info me-3">Update</span>
+                                                <p class="change d-inline-block">Raise CAR Repostition NC Category, NC Description, Total Qty</p>
+                                            </div>
+                                        </div>
+                                        <div class="log mb-2">
+                                            <div class="log-change d-flex align-items-start mb-2">
+                                                <span class="badge badge-pills outline-badge-info me-3">Update</span>
+                                                <p class="change d-inline-block">Raise CAR Take out Validation total quantity cannot be greater than the sampling inspection quantity </p>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="d-sm-flex justify-content-between mb-2">
                                             <span class="log-relese-date">18 10, 2024</span>
                                         </div>
                                         <div class="log mb-2">

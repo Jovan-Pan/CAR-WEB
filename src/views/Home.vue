@@ -23,6 +23,7 @@
                                 <div class="row row-space-section">
                                     <Multiselect id="ddlFormType" v-model="selectedFormType" 
                                         :options="formTypeOption" 
+                                        :hideDisabled="false"
                                         :multiple="true"
                                         :close-on-select="true"
                                         :preserve-selection="true"
@@ -382,9 +383,18 @@ const setDefDataShow = ref(1);
 
 const selectedFormType = ref(null);
 const formTypeOption = ref([
-{ id: 'NCR', text: 'NCR' },
-{ id: 'QFR', text: 'QFR' },
+    { id: 'NCR', text: 'NCR' },
+    { id: 'QFR', text: 'QFR' },
+    { id: 'SSN', text: 'SSN', $isDisabled: true },
+    { id: 'Warranty', text: 'Warranty' , $isDisabled: true},
+    { id: 'Audits', text: 'Audits' , $isDisabled: true},
+    { id: '5S', text: '5S' , $isDisabled: true},
+    { id: 'Safety', text: 'Safety' , $isDisabled: true},
+    { id: 'IFMS', text: 'IFMS' , $isDisabled: true},
+    { id: 'General', text: 'General' , $isDisabled: true}
 ]);
+
+
 const handleInputFormtype = async (newValue) => {
     selectedFormType.value = newValue;
     await GetTotalRecordForEachStts();

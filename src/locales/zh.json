@@ -80,6 +80,7 @@
         "attachment": "附件",
         "Slectattachment": "请选择附件",
         "SlectDetectionDate": "请选择检测日期。",
+        "SelectStatusOfFinding":"请从列表中选择“查找状态”选项",
         "SlectProduct": "请选择列表中的产品选项。",
         "SlectModel": "请选择列表中的型号选项",
         "Slectmaterial": "请选择列表中的材料代码选项。",
@@ -153,7 +154,8 @@
 
         "validateTotQtyMsg": "总数量不能大于抽样检查数量。",
         "maxInputComment": "在此输入您的原因/评论...(最多150字符)",
-        "commitMessage": "我承诺不会重复此NC"
+        "commitMessage": "我承诺不会重复此NC",
+        "rejectDueOn":"先前拒绝到期日： "
     },
 
     "menu": {
@@ -228,6 +230,7 @@
         "formType": "表单类型",
         "formNo": "表单号",
         "detectionDate": "检测日期",
+        "statusOfFinding":"发现状态",
         "product": "产品",
         "model": "型号",
         "materialType": "材料类型",
@@ -235,7 +238,7 @@
         "materialDesc": "材料描述",
         "material": "材料",
         "ncQty":"数控数量",
-        "ncRatio":"NC 比率",
+        "ncRatio":"NC %",
         "samplingCheck": "抽样检查",
         "dept": "部门",
         "vendor": "供应商",
