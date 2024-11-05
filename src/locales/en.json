@@ -169,7 +169,8 @@
         "menu_immedieteActionCategory": "Immediate Action Category",
         "menu_Setting":"Setting",
         "menu_sendemailsetting":"Send Email Setting",
-        "menu_errorLog":"Error Log"
+        "menu_errorLog":"Error Log",
+        "menu_NcTextSentence":"NcTextSentence"
     },
 
     "homePage":{
@@ -395,7 +396,7 @@
         "createdBy" : "CreatedBy",
         "filtercreatedBy" : "Filter Created By",
         "CreatedByName" : "CreatedByName",
-        "filterCreatedByName" : "Filter Created By",
+        "filterCreatedByName" : "Filter CreatedByName",
         "createdDate" : "CreatedDate",
         "filtercreatedDate" : "Filter CreatedDate",
         "UpdatedBy" : "UpdatedBy",
@@ -414,6 +415,26 @@
         "FilterUserID" : "Filter User ID",
         "DateOccured" : "DateOccured",
         "FilterDateOccured" : "Filter Date Occured"
+    },
+    "NcTextSentence":{
+        "no" : "No",
+        "NcTextSentence" : "NcTextSentence",
+        "TextSentence" : "TextSentence",
+        "isFirstSentence" : "isFirstSentence",
+        "isLastSentence" : "isLastSentence",
+        "createdBy" : "CreatedBy",
+        "CreatedByName" : "CreatedByName",
+        "createdDate" : "CreatedDate",
+        "UpdatedBy" : "UpdatedBy",
+        "updatedByName" : "updatedByName",
+        "UpdatedDate" : "UpdatedDate",
+        "filtercreatedBy" : "Filter Created By",
+        "filterCreatedByName" : "Filter CreatedByName",
+        "filtercreatedDate" : "Filter CreatedDate",
+        "FilterUpdatedBy" :"Filter Updated By",
+        "filterupdatedByName" : "Filter updatedByName",
+        "FilterUpdatedDate" : "Filter Updated Date",
+        "filterTextSentence": "Filter TextSentence"
     }
 
 

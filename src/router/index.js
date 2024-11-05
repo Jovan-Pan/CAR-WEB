@@ -8,6 +8,7 @@ import immedieteActionCategory from '../views/pages/immedieteActionCategory';
 
 import sendemailsetting from '../views/pages/sendemailsetting.vue';
 import errorLog from '../views/pages/errorLog.vue';
+import NcTextSentence from '../views/pages/NCTextSentence';
 import store from '../store';
 import NotFound from '../views/pages/error/notfound';
 import Unauthorized from '../views/pages/error/unauthorized';
@@ -75,6 +76,14 @@ const routes = [
     {
         path: '/pages/errorLog', name: 'ErrorLog',
         component: errorLog,
+        meta: {
+            requiresAuth: true
+        }
+    },
+    //NcTextSentence
+    {
+        path: '/pages/NcTextSentence', name: 'NcTextSentence',
+        component: NcTextSentence,
         meta: {
             requiresAuth: true
         }

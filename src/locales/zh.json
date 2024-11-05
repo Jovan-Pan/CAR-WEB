@@ -169,7 +169,8 @@
         "menu_immedieteActionCategory": "即时行动类别",
         "menu_Setting": "设置",
         "menu_sendemailsetting": "发送邮件设置",
-        "menu_errorLog": "错误日志"
+        "menu_errorLog": "错误日志",
+        "menu_NcTextSentence":"文本句子"
     },
 
     "homePage": {
@@ -414,5 +415,26 @@
         "FilterUserID": "筛选用户ID",
         "DateOccured": "发生日期",
         "FilterDateOccured": "筛选发生日期"
+    },
+    "NcTextSentence":{
+        "no" : "编号",
+        "NcTextSentence" : "文本句子",
+        "TextSentence" : "正文句子",
+        "isFirstSentence" : "是第一句",
+        "isLastSentence" : "是最后一句",
+        "createdBy" : "创建人",
+        "CreatedByName" : "创建人姓名",
+        "createdDate" : "创建日期",
+        "UpdatedBy" : "更新人",
+        "updatedByName" : "更新人姓名",
+        "UpdatedDate" : "更新日期",
+        "filtercreatedBy": "筛选创建人",
+        "filterCreatedByName": "筛选创建人姓名",
+        "filtercreatedDate": "筛选创建日期",
+        "FilterUpdatedBy": "筛选更新人",
+        "filterupdatedByName": "筛选更新人姓名",
+        "FilterUpdatedDate": "筛选更新日期",
+        "filterTextSentence": "筛选文本句子"
     }
+
 }

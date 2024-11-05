@@ -11,6 +11,7 @@ import sendemailsettingModule from './sendemailsetting/index'
 import MasterDataModule from './MasterData/index'
 import errorLogModule from './errorLog/index'
 import immediateActionModule from './ImmediateActionCategory/index'
+import NCTextSentenceModule from './MasterData/./NCTextSentence'
 
 import createPersistedState from "vuex-persistedstate";
 import packageInfo from "../../package.json";
@@ -25,7 +26,8 @@ export default new createStore({
         sms:sendemailsettingModule,
         msd:MasterDataModule,
         el:errorLogModule,
-        iac:immediateActionModule
+        iac:immediateActionModule,
+        ncts:NCTextSentenceModule
     },
     state: {
         packageVersion: packageInfo.version,
