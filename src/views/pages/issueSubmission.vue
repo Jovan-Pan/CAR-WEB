@@ -2956,6 +2956,7 @@ const ddlProcessGrponChange = async () => {
         plant: store.getters['auth/getUserPlant'],
         // material: selectedMatCode.value?.id,
         nccategory: selectedNCCategory.value?.ncCategory,
+        formType: FormType.value?.id,
         ncreason: selectedNCCategory.value?.ncReason,
         dept: selectedSuppOrDept.value?.id,
         vendor: (selectedVendor.value !== undefined ? (selectedVendor.value?.id?.toString() || '') : null),
