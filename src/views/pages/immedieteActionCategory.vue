@@ -173,7 +173,10 @@
                                 </template>
                                 
                                 <div class="dialog-content">
-                                    <p>{{ $t('Masterdata.deletedata') }}</p>
+                                    <div class="message-container">
+                                        <i class="pi pi-question-circle" style="font-size: 4rem;"></i> <!-- Icon using PrimeIcons -->
+                                        <p>{{ $t('Masterdata.deletedata') }}</p>
+                                    </div>
                                 </div>
 
                                 <div class="dialog-footer">
@@ -206,11 +209,14 @@
                                 </template>
                                 
                                 <div class="dialog-content">
-                                    <p>{{ $t('Masterdata.recoverDataDialog') }}</p>
+                                    <div class="message-container">
+                                        <i class="pi pi-question-circle" style="font-size: 4rem;"></i> <!-- Icon using PrimeIcons -->
+                                        <p>{{ $t('Masterdata.recoverDataDialog') }}</p>
+                                    </div>
                                 </div>
 
                                 <div class="dialog-footer">
-                                    <Button :label="$t('Masterdata.not')"  icon="pi pi-times" class="p-button-text" @click="hideRecoverDialog" />
+                                    <Button :label="$t('Masterdata.not')"  icon="pi pi-times" class="p-button-text p-button-outlined p-button-danger" @click="hideRecoverDialog" />
                                     <Button :label="$t('Masterdata.Yes')"  icon="pi pi-check" class="p-button-text" @click="DataRecover" />
                                 </div>
                             </Dialog>
@@ -229,10 +235,14 @@
                                 </template>
                                 
                                 <div class="dialog-content">
-                                    <p>{{ $t('Masterdata.delpermDialog') }}</p>
+                                    <div class="message-container">
+                                        <i class="pi pi-question-circle" style="font-size: 4rem;"></i> <!-- Icon using PrimeIcons -->
+                                        <p>{{ $t('Masterdata.delpermDialog') }}</p>
+                                    </div>
                                 </div>
+
                                 <div class="dialog-footer">
-                                    <Button :label="$t('Masterdata.not')" icon="pi pi-times" class="p-button-text" @click="hideDelPermanentDialog" />
+                                    <Button :label="$t('Masterdata.not')" icon="pi pi-times" class="p-button-text p-button-outlined p-button-danger" @click="hideDelPermanentDialog" />
                                     <Button :label="$t('Masterdata.Yes')" icon="pi pi-check" class="p-button-text" @click="DataPermDelete" />
                                 </div>
                             </Dialog>
@@ -255,7 +265,7 @@
                                     <InputText type="text" v-model="SearchADVValue" />
                                 </div>
                                 <div class="dialog-footer">
-                                    <Button :label="$t('Masterdata.close')" icon="pi pi-times" class="p-button-text" @click="hideSearchADVDialog" />
+                                    <Button :label="$t('Masterdata.close')" icon="pi pi-times" class="p-button-text p-button-outlined p-button-danger" @click="hideSearchADVDialog" />
                                     <Button :label="$t('Masterdata.search')" icon="pi pi-search" class="p-button-text" @click="SearchADVValueclick" />
                                 </div>
                             </Dialog>

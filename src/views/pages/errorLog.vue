@@ -106,14 +106,21 @@
                                                 </template>
                                             </Column>
                         </DataTable>
-                        <Dialog v-model:visible="isDialogVisible" header="Full Description" :modal="true" :closable="false">
+                        <Dialog v-model:visible="isDialogVisible"  class="medium-dialog" header="Full Description" :modal="true" :closable="false">
                             <template #header>
                                     <div class="dialog-header">
                                         <span>{{ $t('errorlog.FullDescription') }}</span>
                                         <Button icon="pi pi-times" class="p-button-text p-dialog-close" @click="hideDialog" />
                                     </div>
                             </template>
-                        <p>{{ fullDescription }}</p>
+                            <div class="dialog-content">
+                                <div class="message-container">
+                                    <p>{{ fullDescription }}</p>
+                                </div>
+                            </div>
+                            <div class="dialog-footer">
+                                <Button :label="$t('Masterdata.close')" icon="pi pi-times" class="p-button-text p-button-outlined p-button-danger"  @click="hideDialog" />
+                            </div>   
                         </Dialog>
                     </div>
                 </div>

@@ -209,7 +209,10 @@
                                 </template>
                                 
                                 <div class="dialog-content">
-                                    <p>{{ $t('Masterdata.deletedata') }}</p>
+                                    <div class="message-container">
+                                        <i class="pi pi-question-circle" style="font-size: 4rem;"></i> <!-- Icon using PrimeIcons -->
+                                        <p>{{ $t('Masterdata.deletedata') }}</p>
+                                    </div>
                                 </div>
 
                                 <div class="dialog-footer">
@@ -242,7 +245,10 @@
                                 </template>
                                 
                                 <div class="dialog-content">
-                                    <p>{{ $t('Masterdata.recoverDataDialog') }}</p>
+                                    <div class="message-container">
+                                        <i class="pi pi-question-circle" style="font-size: 4rem;"></i> <!-- Icon using PrimeIcons -->
+                                        <p>{{ $t('Masterdata.recoverDataDialog') }}</p>
+                                    </div>
                                 </div>
 
                                 <div class="dialog-footer">
@@ -265,7 +271,10 @@
                                 </template>
                                 
                                 <div class="dialog-content">
-                                    <p>{{ $t('Masterdata.delpermDialog') }}</p>
+                                    <div class="message-container">
+                                        <i class="pi pi-question-circle" style="font-size: 4rem;"></i> <!-- Icon using PrimeIcons -->
+                                        <p>{{ $t('Masterdata.delpermDialog') }}</p>
+                                    </div>
                                 </div>
                                 <div class="dialog-footer">
                                     <Button :label="$t('Masterdata.not')" icon="pi pi-times"  class="p-button-text p-button-outlined p-button-danger" @click="hideDelPermanentDialog" />
@@ -275,7 +284,7 @@
                             <Dialog 
                                 v-model:visible="isSearchADVDialogVisible"
                                 modal
-                                class="medium-dialog"
+                                class="small-dialog"
                                 :closable="false" 
                                 :draggable="false">
 
@@ -685,7 +694,6 @@
     }
 
     const UpdateSendMailSetting = async () => {
-        debugger
         const ActionType =  editForm.value.ActionType;
         const ActionTypeDesc = editForm.value.ActionTypeDesc;
         const issendemail = editForm.value.isSendEmail;
