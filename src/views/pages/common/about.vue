@@ -60,6 +60,18 @@
                                                 <p class="change d-inline-block">New Form NC Text Sentence </p>
                                             </div>
                                         </div>
+                                        <div class="log mb-2">
+                                            <div class="log-change d-flex align-items-start mb-2">
+                                                <span class="badge badge-pills outline-badge-primary me-3">new</span>
+                                                <p class="change d-inline-block">Raise CAR Section C- Reply (Correction) : Root Cause Detail Text Can Auto Generate by Whys Text Sentence </p>
+                                            </div>
+                                        </div>
+                                        <div class="log mb-2">
+                                            <div class="log-change d-flex align-items-start mb-2">
+                                                <span class="badge badge-pills outline-badge-primary me-3">update</span>
+                                                <p class="change d-inline-block">Section D Approval allow to VOID </p>
+                                            </div>
+                                        </div>
 
                                         <div class="d-sm-flex justify-content-between mb-2">
                                             <span class="log-relese-date">24 10, 2024</span>

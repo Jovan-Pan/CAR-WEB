@@ -155,7 +155,11 @@
         "validateTotQtyMsg" :"The total quantity cannot be greater than the sampling inspection quantity.",
         "maxInputComment" :"Enter your Reason /Comment here... (maximum 150 Char)",
         "commitMessage" :"I commit this NC will not repeat",
-        "rejectDueOn":"Previously Reject Due On : "
+        "rejectDueOn":"Previously Reject Due On : ",
+        "Whys":" Whys",
+        "whyid":"Why",
+        "whyDesc":"Description",
+        "genRootCauseText":"Generate Text Root Cause Detail Sentence"
     },
 
     "menu":{

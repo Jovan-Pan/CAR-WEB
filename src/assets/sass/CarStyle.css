@@ -294,25 +294,54 @@ right: 10px; /* Distance from the right edge of the modal */
     height: 20px; /* Optional: Set a specific height */
     }
     .dialog-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0.5rem 1rem;
-    border-bottom: 1px solid #dee2e6; /* Optional: Add a bottom border */
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem; /* Increased padding for a more spacious look */
+        background-color: #f8f9fa; /* Light background for contrast */
+        border-bottom: 1px solid #dee2e6; 
     }
-
+    
+    .resized-label {
+        font-size: 20px; /* Adjusted font size for better visibility */
+        font-weight: bold; 
+        margin-bottom: 0.5rem; /* Added margin for spacing below the label */
+    }
+    
     .dialog-content {
-        padding: 1.5rem;
-        text-align: center;
-        font-size: 1.1rem;
-        color: #333;
+        padding: 1.5rem; /* Padding around the dialog content */
+        text-align: left; /* Left-align text */
+        font-size: 1.1rem; /* Base font size */
+        color: #333; /* Text color */
+        display: flex; /* Use flexbox for alignment */
+        flex-direction: column; /* Arrange items in a column */
+    }
+    
+    .message-container {
+        display: flex; /* Use flexbox to align icon and text */
+        align-items: center; /* Center the items vertically */
+    }
+    
+    .message-container i {
+        margin-right: 0.5rem; /* Space between icon and text */
+    }
+    
+    .dialog-footer {
+        display: flex;
+        justify-content: flex-end; /* Align buttons to the right for a cleaner look */
+        gap: 1rem;
+        padding: 1rem;
+        background-color: #f8f9fa; /* Match footer with header for consistency */
+        border-top: 1px solid #dee2e6; /* Add border for separation */
     }
 
-.dialog-footer {
-    display: flex;
-    justify-content: center;
-    gap: 1rem;
-    padding: 1rem;
+.p-button {
+    transition: background-color 0.3s, color 0.3s; /* Smooth transition for button hover */
+}
+
+.p-button:hover {
+    background-color: #5d6865; /* Change color on hover */
+    color: white; /* Change text color for contrast */
 }
 
 .p-dialog-close {
@@ -325,12 +354,15 @@ right: 10px; /* Distance from the right edge of the modal */
 }
 .small-dialog
 {
-    width: 30vw; 
+    width: auto; 
     border-radius: 8px;
+    overflow-y: auto;
 }
 .medium-dialog
 {
-    width: 70vw; 
+    width: 80VW;
+    max-height: 50vw; 
+    overflow-y: auto;
     border-radius: 8px;
 }
 .dialog-content-row {
