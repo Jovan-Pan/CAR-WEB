@@ -169,7 +169,8 @@
         "menu_immedieteActionCategory": "Immediate Action Category",
         "menu_Setting":"Setting",
         "menu_sendemailsetting":"Send Email Setting",
-        "menu_errorLog":"Error Log"
+        "menu_errorLog":"Error Log",
+        "menu_NcTextSentence":"NcTextSentence"
     },
 
     "homePage":{
@@ -182,8 +183,8 @@
         "boxSubmittedRemark":"Raise Car",
         "submitted":"SUBMITED",
         "submittedRemark":"Waiting For Acknowledge",
-        "boxOpenTitle":"ISSUER",
-        "boxOpenRemark":"NC Informartion Report Category",
+        "boxOpenTitle":"DISPOSITION",
+        "boxOpenRemark":"Disposition",
         "open":"OPEN",
         "openRemark":"Waiting For PDA Action",
         "boxPdaDecisionTitle":"CAR ISSUED",
@@ -199,18 +200,24 @@
         "boxActIssuedTitle":"RECEIVER APPROVAL",
         "boxActIssuedRemark":"Approval To Reply",
         "ActIssuedRemark":"Waiting Receiver Approval",
-        "boxanalizeTitle":"ISSUER REVIEW",
-        "boxanalizeRemark":"Review Replied Content And Verification",
+        "boxanalizeTitle":"ISSUER APPROVAL",
+        "boxanalizeRemark":"Approval Decision",
         "analize":"ANALYZE",
         "analizeRemark":"Waiting For PDA Review For Approval",
-        "boxreviewTitle":"CAR APPROVAL",
-        "boxreviewRemark":"Approval Of CAR",
+        "boxreviewTitle":"VERIFICATION",
+        "boxreviewRemark":"Re-verify CAR",
         "review":"REVIEW",
         "reviewRemark":"Waiting For Issuer Review ",
         "boxcompleteTitle":"VERIFICATION",
         "boxcompleteRemark":"Revisit CAR Corrective Action for effectiveness 1 Month After Effective Date CAR Closed ",
         "complete":"COMPLETE",
-        "completeRemark":"Issuer Review Complete"
+        "completeRemark":"Issuer Review Complete",
+        "boxaRowGrpIssueCar":"ISSUER",
+        "boxaRowGrpIssueCarDet":"(Issue CAR)",
+        "boxaRowGrpReceiver":"RECEIVER",
+        "boxaRowGrpReceiverDet":"(Reply)",
+        "boxaRowGrpIssueApprove":"ISSUER",
+        "boxaRowGrpIssueApproveDet":"(Approval)"
     },
 
     "issueFeedbckRpt":{
@@ -251,7 +258,8 @@
         "nCCategory":"NC Category",
         "nCReason":"NC Reason",
         "nCDescription":"NC Description",
-        "status":"Status",
+        "status":"Status Detail",
+        "mainstatus":"Status",
         "issueBy":"Issue By",
         "issueByName":"Issue By Name",
         "issueDate":"Issue Date",
@@ -395,7 +403,7 @@
         "createdBy" : "CreatedBy",
         "filtercreatedBy" : "Filter Created By",
         "CreatedByName" : "CreatedByName",
-        "filterCreatedByName" : "Filter Created By",
+        "filterCreatedByName" : "Filter CreatedByName",
         "createdDate" : "CreatedDate",
         "filtercreatedDate" : "Filter CreatedDate",
         "UpdatedBy" : "UpdatedBy",
@@ -414,6 +422,26 @@
         "FilterUserID" : "Filter User ID",
         "DateOccured" : "DateOccured",
         "FilterDateOccured" : "Filter Date Occured"
+    },
+    "NcTextSentence":{
+        "no" : "No",
+        "NcTextSentence" : "NcTextSentence",
+        "TextSentence" : "TextSentence",
+        "isFirstSentence" : "isFirstSentence",
+        "isLastSentence" : "isLastSentence",
+        "createdBy" : "CreatedBy",
+        "CreatedByName" : "CreatedByName",
+        "createdDate" : "CreatedDate",
+        "UpdatedBy" : "UpdatedBy",
+        "updatedByName" : "updatedByName",
+        "UpdatedDate" : "UpdatedDate",
+        "filtercreatedBy" : "Filter Created By",
+        "filterCreatedByName" : "Filter CreatedByName",
+        "filtercreatedDate" : "Filter CreatedDate",
+        "FilterUpdatedBy" :"Filter Updated By",
+        "filterupdatedByName" : "Filter updatedByName",
+        "FilterUpdatedDate" : "Filter Updated Date",
+        "filterTextSentence": "Filter TextSentence"
     }
 
 

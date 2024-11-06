@@ -68,18 +68,20 @@
                     </div>
                     <div class="col-md-12">
                         <div class="row">
-                            <!-- request to take out
                             <div class="col-md-1 d-flex justify-content-center align-items-center">
-                                <img src="@/assets/images/issue.png" class="navbar-logo shimano-logo" alt="logo" />
+                                <h5 class="text-center" v-html="$t('homePage.boxaRowGrpIssueCar') + '<br />' + $t('homePage.boxaRowGrpIssueCarDet')"></h5>
                             </div>
-                            -->
-                            <div class="col-md-12">
+                            <div class="col-md-11">
                                 <div class="row">
                                     <!-- SUBMITED -->
                                     <div class="col-md-3 row-space" @click="onClickAction('SUBMITED')">
                                         <div class="card custom-shadow">
                                             <div class="d-flex flex-column cb-home1">
-                                                <h5 class="card-title text-center">{{ $t('homePage.boxSubmittedTitle') }}</h5>
+                                                <div class="card-title d-flex align-items-center justify-content-between w-100">
+                                                    <h5 class="card-title-font mb-0 me-2">1</h5>
+                                                    <h5 class="card-title-font mb-0 flex-grow-1 text-center">{{ $t('homePage.boxSubmittedTitle') }}</h5>
+                                                </div>
+
                                                 <hr class="glowing-hr"/>
                                                 <p class="card-text text-center">
                                                     {{ $t('homePage.boxSubmittedRemark') }}
@@ -93,7 +95,10 @@
                                     <div class="col-md-3 row-space" @click="onClickAction('OPEN')">
                                         <div class="card custom-shadow">
                                             <div class="d-flex flex-column cb-home1">
-                                                <h5 class="card-title text-center">{{ $t('homePage.boxOpenTitle') }}</h5>
+                                                <div class="card-title d-flex align-items-center justify-content-between w-100">
+                                                    <h5 class="card-title-font mb-0 me-2">2</h5>
+                                                    <h5 class="card-title-font mb-0 flex-grow-1 text-center">{{ $t('homePage.boxOpenTitle') }}</h5>
+                                                </div>
                                                 <hr class="glowing-hr"/>
                                                 <p class="card-text  text-center">
                                                     {{ $t('homePage.boxOpenRemark') }}
@@ -107,7 +112,10 @@
                                     <div class="col-md-3 row-space" @click="onClickAction('PDA-DECISION')">
                                         <div class="card custom-shadow">
                                             <div class="d-flex flex-column cb-home1">
-                                                <h5 class="card-title text-center">{{ $t('homePage.boxPdaDecisionTitle') }}</h5>
+                                                <div class="card-title d-flex align-items-center justify-content-between w-100">
+                                                    <h5 class="card-title-font mb-0 me-2">3</h5>
+                                                    <h5 class="card-title-font mb-0 flex-grow-1 text-center">{{ $t('homePage.boxPdaDecisionTitle') }}</h5>
+                                                </div>
                                                 <hr class="glowing-hr"/>
                                                 <p class="card-text  text-center">
                                                     {{ $t('homePage.boxPdaDecisionRemark') }}
@@ -120,18 +128,19 @@
                             </div>
                         </div>
                         <div class="row">
-                            <!-- request to take out
                             <div class="col-md-1 d-flex justify-content-center align-items-center">
-                                <img src="@/assets/images/replay.png" class="navbar-logo shimano-logo" alt="logo" />
+                                <h5 class="text-center" v-html="$t('homePage.boxaRowGrpReceiver') + '<br />' + $t('homePage.boxaRowGrpReceiverDet')"></h5>
                             </div>
-                            -->
-                            <div class="col-md-12">
+                            <div class="col-md-11">
                                 <div class="row">
                                     <!-- ISSUED -->
                                     <div class="col-md-3 row-space" @click="onClickAction('ISSUED')">
                                         <div class="card custom-shadow">
                                             <div class="d-flex flex-column cb-home2">
-                                                <h5 class="card-title text-center">{{ $t('homePage.boxissuedTitle') }}</h5>
+                                                <div class="card-title d-flex align-items-center justify-content-between w-100">
+                                                    <h5 class="card-title-font mb-0 me-2">4</h5>
+                                                    <h5 class="card-title-font mb-0 flex-grow-1 text-center">{{ $t('homePage.boxissuedTitle') }}</h5>
+                                                </div>
                                                 <hr class="glowing-hr"/>
                                                 <p class="card-text text-center">
                                                     {{ $t('homePage.boxissuedRemark') }}
@@ -145,7 +154,10 @@
                                     <div class="col-md-3 row-space" @click="onClickAction('ACTION-ISSUED')">
                                         <div class="card custom-shadow">
                                             <div class="d-flex flex-column cb-home2">
-                                                <h5 class="card-title text-center">{{ $t('homePage.boxActIssuedTitle') }}</h5>
+                                                <div class="card-title d-flex align-items-center justify-content-between w-100">
+                                                    <h5 class="card-title-font mb-0 me-2">5</h5>
+                                                    <h5 class="card-title-font mb-0 flex-grow-1 text-center">{{ $t('homePage.boxActIssuedTitle') }}</h5>
+                                                </div>
                                                 <hr class="glowing-hr"/>
                                                 <p class="card-text  text-center">
                                                     {{ $t('homePage.boxActIssuedRemark') }}
@@ -173,18 +185,21 @@
                             </div>
                         </div>
                         <div class="row">
-                            <!-- request to take out
+                            
                             <div class="col-md-1 d-flex justify-content-center align-items-center">
-                                <img src="@/assets/images/approve.png" class="navbar-logo shimano-logo" alt="logo" />
+                                <h5 class="text-center" v-html="$t('homePage.boxaRowGrpIssueApprove') + '<br />' + $t('homePage.boxaRowGrpIssueApproveDet')"></h5>
                             </div>
-                            -->
-                            <div class="col-md-12">
+                            
+                            <div class="col-md-11">
                                 <div class="row">
                                     <!-- ANALYZE	 -->
                                     <div class="col-md-3 row-space" @click="onClickAction('ANALYZE')">
                                         <div class="card custom-shadow">
                                             <div class="d-flex flex-column cb-home3">
-                                                <h5 class="card-title text-center">{{ $t('homePage.boxanalizeTitle') }}</h5>
+                                                <div class="card-title d-flex align-items-center justify-content-between w-100">
+                                                    <h5 class="card-title-font mb-0 me-2">6</h5>
+                                                    <h5 class="card-title-font mb-0 flex-grow-1 text-center">{{ $t('homePage.boxanalizeTitle') }}</h5>
+                                                </div>
                                                 <hr class="glowing-hr"/>
                                                 <p class="card-text  text-center">
                                                     {{ $t('homePage.boxanalizeRemark') }}
@@ -198,7 +213,10 @@
                                     <div class="col-md-3 row-space" @click="onClickAction('REVIEW')">
                                         <div class="card custom-shadow">
                                             <div class="d-flex flex-column cb-home3">
-                                                <h5 class="card-title text-center">{{ $t('homePage.boxreviewTitle') }}</h5>
+                                                <div class="card-title d-flex align-items-center justify-content-between w-100">
+                                                    <h5 class="card-title-font mb-0 me-2">7</h5>
+                                                    <h5 class="card-title-font mb-0 flex-grow-1 text-center">{{ $t('homePage.boxreviewTitle') }}</h5>
+                                                </div>
                                                 <hr class="glowing-hr"/>
                                                 <p class="card-text  text-center">
                                                     {{ $t('homePage.boxreviewRemark') }}
@@ -209,10 +227,13 @@
                                     </div>
 
                                     <!-- COMPLETE	 -->
-                                    <div class="col-md-3 row-space" @click="onClickAction('COMPLETE')">
+                                    <div class="col-md-3 row-space" @click="onClickAction('COMPLETE')" style="display: none;">
                                         <div class="card custom-shadow">
                                             <div class="d-flex flex-column cb-home3">
-                                                <h5 class="card-title text-center">{{ $t('homePage.boxcompleteTitle') }}</h5>
+                                                <div class="card-title d-flex align-items-center justify-content-between w-100">
+                                                    <h5 class="card-title-font mb-0 me-2">8</h5>
+                                                    <h5 class="card-title-font mb-0 flex-grow-1 text-center">{{ $t('homePage.boxcompleteTitle') }}</h5>
+                                                </div>
                                                 <hr class="glowing-hr"/>
                                                 <p class="card-text  text-center">
                                                     {{ $t('homePage.boxcompleteRemark') }}
@@ -247,6 +268,10 @@
         border-top-right-radius: 5px;
         margin: 0px;
         font-size: 14px;
+        color:white;
+    }
+    .card-title-font{
+        color:white;
     }
     .cb-home1{
         /* background: linear-gradient(to bottom, #1c71f1 20%, rgba(255, 255, 255, 0) 50%); */

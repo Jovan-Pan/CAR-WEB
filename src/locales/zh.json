@@ -169,7 +169,8 @@
         "menu_immedieteActionCategory": "即时行动类别",
         "menu_Setting": "设置",
         "menu_sendemailsetting": "发送邮件设置",
-        "menu_errorLog": "错误日志"
+        "menu_errorLog": "错误日志",
+        "menu_NcTextSentence":"文本句子"
     },
 
     "homePage": {
@@ -182,8 +183,8 @@
         "boxSubmittedRemark": "提出CAR",
         "submitted": "已提交",
         "submittedRemark": "等待确认",
-        "boxOpenTitle": "发布者",
-        "boxOpenRemark": "NC信息报告类别",
+        "boxOpenTitle": "处置",
+        "boxOpenRemark": "处置",
         "open": "打开",
         "openRemark": "等待PDA行动",
         "boxPdaDecisionTitle": "已发布CAR",
@@ -199,18 +200,24 @@
         "boxActIssuedTitle": "接收者批准",
         "boxActIssuedRemark": "回复的批准",
         "ActIssuedRemark": "等待接收者批准",
-        "boxanalizeTitle": "发布者复审",
-        "boxanalizeRemark": "复审回复内容和验证",
+        "boxanalizeTitle": "发行人批准",
+        "boxanalizeRemark": "批准决定",
         "analize": "分析",
         "analizeRemark": "等待PDA复审批准",
-        "boxreviewTitle": "CAR批准",
-        "boxreviewRemark": "CAR批准",
+        "boxreviewTitle":"确认",
+        "boxreviewRemark":"重新验证CAR",
         "review": "复审",
         "reviewRemark": "等待发布者复审",
         "boxcompleteTitle": "验证",
         "boxcompleteRemark": "在CAR生效日期后一个月重新审查CAR纠正行动的有效性",
         "complete": "完成",
-        "completeRemark": "发布者复审完成"
+        "completeRemark":"发行人审核完成",
+        "boxaRowGrpIssueCar":"发行人",
+        "boxaRowGrpIssueCarDet":"（发行CAR）",
+        "boxaRowGrpReceiver":"接收者",
+        "boxaRowGrpReceiverDet":"（回复）",
+        "boxaRowGrpIssueApprove":"发行人",
+        "boxaRowGrpIssueApproveDet":"（赞同）"
     },
 
     "issueFeedbckRpt": {
@@ -251,7 +258,8 @@
         "nCCategory": "NC类别",
         "nCReason": "NC原因",
         "nCDescription": "NC描述",
-        "status": "状态",
+        "status":"状态详情",
+        "mainstatus":"地位",
         "issueBy": "发布者",
         "issueByName": "发布者姓名",
         "issueDate": "发布日期",
@@ -414,5 +422,26 @@
         "FilterUserID": "筛选用户ID",
         "DateOccured": "发生日期",
         "FilterDateOccured": "筛选发生日期"
+    },
+    "NcTextSentence":{
+        "no" : "编号",
+        "NcTextSentence" : "文本句子",
+        "TextSentence" : "正文句子",
+        "isFirstSentence" : "是第一句",
+        "isLastSentence" : "是最后一句",
+        "createdBy" : "创建人",
+        "CreatedByName" : "创建人姓名",
+        "createdDate" : "创建日期",
+        "UpdatedBy" : "更新人",
+        "updatedByName" : "更新人姓名",
+        "UpdatedDate" : "更新日期",
+        "filtercreatedBy": "筛选创建人",
+        "filterCreatedByName": "筛选创建人姓名",
+        "filtercreatedDate": "筛选创建日期",
+        "FilterUpdatedBy": "筛选更新人",
+        "filterupdatedByName": "筛选更新人姓名",
+        "FilterUpdatedDate": "筛选更新日期",
+        "filterTextSentence": "筛选文本句子"
     }
+
 }

@@ -1,0 +1,840 @@
+<template>
+    <div class="layout-px-spacing">
+        <teleport to="#breadcrumb">
+            <ul class="navbar-nav flex-row">
+                <li>
+                    <div class="page-header">
+                        <nav class="breadcrumb-one" aria-label="breadcrumb">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item active" aria-current="page"><span>NcTextSentence</span></li>
+                            </ol>
+                        </nav>
+                    </div>
+                </li>
+            </ul>
+        </teleport>
+        <div class="row layout-top-spacing">
+            <div class="col-xl-12 col-lg-12 col-md-12 col-12 layout-spacing">
+                <div class="panel br-4">
+                    <div class="panel-body">
+                            <div class="tab-buttons">
+                                <Button :class="{ 'active-tab': activeTab === 'list' }" 
+                                        icon="pi pi-server" 
+                                        @click="activeTab = 'list'"
+                                        severity="secondary" />
+                                <Button :class="{ 'active-tab': activeTab === 'edit' }" 
+                                        icon="pi pi-wrench" 
+                                        @click="activeTab = 'edit'"
+                                        style="margin-left: 0.5rem;" 
+                                        severity="secondary" />
+                            </div>
+                                <div v-if="activeTab === 'list'">
+                                <Toolbar class="toolbar-custom">
+                                    <template #start>
+                                        <InputText :placeholder="$t('Masterdata.searchindatabase')" v-model="SearchValue" class="small-input-DBsearch" @keydown.enter="handleSearch" />
+                                        <Button icon="pi pi-search" severity="info" :label="$t('Masterdata.search')" class="small-button" @click="handleSearch"/>
+                                        <Button icon="pi pi-filter-fill" severity="secondary" :label="$t('Masterdata.advancedsearch')" class="small-button ml-2" @click="showSearchADVDialog" />
+                                        <label class="ml-2">
+                                            <input type="checkbox" v-model="includeDeleted">
+                                            {{ $t('Masterdata.includedeleteddata') }}
+                                        </label>
+                                    </template>
+                                    <template #end>
+                                        <Button :label="$t('Masterdata.add')" icon="pi pi-plus" severity="info" @click="addNewRecord" class="small-button"  /> 
+                                        <Button :label="$t('Masterdata.export')" icon="pi pi-file-import" @click="exportXLSX"class="small-button ml-2"   />
+                                        <Button :label="$t('Masterdata.upload')" icon="pi pi-upload" severity="info"  @click="triggerFileUpload" class="small-button ml-2" />
+                                        <Button :label="$t('Masterdata.downloadtemplate')" icon="pi pi-info" severity="warning" @click="Template" class="small-button ml-2" />
+                                        <input type="file" ref="fileInput" style="display: none" @change="handleFileUpload" />
+                                    </template>
+                                </Toolbar>
+                                <div v-if="searchTriggered" id="divResult" style="margin-left :20px;">
+                                            <label style="margin-top:0;">{{ $t('Masterdata.Searchresultfor') }} </label>
+                                            <a>
+                                                <b v-if="SearchValue.trim()">[{{ SearchValue }}]</b>
+                                                <b v-if="SearchADVValue.trim()">{{ $t('NcTextSentence.TextSentence') }} [{{ SearchADVValue }}]</b>
+                                            </a>
+                                        </div>
+                                <Toolbar class="toolbar-custom">
+                                    <template #start>
+                                        <label class="mr-2">{{ $t('Masterdata.show') }} <input class="form-control form-control-sm " v-model="rowsPerPage" @input="updateRowsPerPage" value="100" style="width:80px; display:unset;" type="number" min="1"> {{ $t('Masterdata.entries') }}</label>
+                                        <InputText v-model="filters['global'].value" :placeholder="$t('Masterdata.filterallcolumns')"  />
+                                        <label class="ml-2">
+                                            <input type="checkbox" v-model="ShowAllColumns" @change="handleCheckboxChange">
+                                            {{ $t('Masterdata.showallcolumns') }}
+                                        </label>
+                                    </template>
+                                </Toolbar>
+                                <DataTable ref=dt :value="tableData" :filters="filters" filterDisplay="row" paginator :rows="rowsPerPage" 
+                                            :paginatorTemplate="customPaginatorTemplate" class="small-input" dataKey="id"
+                                            :currentPageReportTemplate="
+                                             $t('showing') + ' {first} ' +
+                                             $t('to') + ' {last} ' +
+                                             $t('of') + ' {totalRecords} ' +
+                                             $t('Masterdata.entries')
+                                           "
+                                            tableStyle="min-width: 100%" :rowClass="rowClass" >
+                                            <Column field="NO" :header="$t('NcTextSentence.no')" sortable style="min-width: 5rem" />
+                                            <Column field="TextSentence" :header="$t('NcTextSentence.TextSentence')" sortable  >
+                                                <template #filter>
+                                                    <InputText v-model="filters['TextSentence'].value" :placeholder="$t('NcTextSentence.filterTextSentence')" class="small-input"/>
+                                                </template> 
+                                            </Column>
+                                            <Column field="isFirstSentence" :header="$t('NcTextSentence.isFirstSentence')" sortable >
+                                                <template #body="slotProps">
+                                                <div class="text-center">
+                                                    <input type="checkbox" v-model="slotProps.data.isFirstSentence" :true-value="true" :false-value="false"  disabled />
+                                                </div>
+                                            </template>
+                                            </Column>
+                                            <Column field="isLastSentence" :header="$t('NcTextSentence.isLastSentence')" sortable >
+                                                <template #body="slotProps">
+                                                <div class="text-center">
+                                                    <input type="checkbox" v-model="slotProps.data.isLastSentence" :true-value="true" :false-value="false"  disabled />
+                                                </div>
+                                            </template>
+                                            </Column>
+                                            <Column field="CreatedBy" :header="$t('NcTextSentence.createdBy')" sortable  v-if="ShowAllColumns">
+                                                <template #filter>
+                                                    <InputText v-model="filters['CreatedBy'].value"  :placeholder="$t('NcTextSentence.filtercreatedBy')" class="small-input"/>
+                                                </template>
+                                            </Column>
+                                            <Column field="CreatedByName" :header="$t('NcTextSentence.CreatedByName')" sortable  v-if="ShowAllColumns">
+                                                <template #filter>
+                                                    <InputText v-model="filters['CreatedByName'].value"   :placeholder="$t('NcTextSentence.filterCreatedByName')" class="small-input" />
+                                                </template>
+                                            </Column>
+                                            <Column field="CreatedDate" :header="$t('NcTextSentence.createdDate')" sortable  v-if="ShowAllColumns">
+                                                <template #filter>
+                                                    <InputText v-model="filters['CreatedDate'].value"   :placeholder="$t('NcTextSentence.filtercreatedDate')" class="small-input" />
+                                                </template>
+                                            </Column>
+                                            <Column field="UpdatedBy" :header="$t('NcTextSentence.UpdatedBy')" sortable  v-if="ShowAllColumns">
+                                                <template #filter>
+                                                    <InputText v-model="filters['UpdatedBy'].value"  :placeholder="$t('NcTextSentence.FilterUpdatedBy')" class="small-input"/>
+                                                </template>
+                                            </Column>
+                                            <Column field="updatedByName" :header="$t('NcTextSentence.updatedByName')" sortable  v-if="ShowAllColumns">
+                                                <template #filter>
+                                                    <InputText v-model="filters['updatedByName'].value"  :placeholder="$t('NcTextSentence.filterupdatedByName')" class="small-input"/>
+                                                </template>
+                                            </Column>
+                                            <Column field="UpdatedDate" :header="$t('NcTextSentence.UpdatedDate')" sortable  v-if="ShowAllColumns">
+                                                <template #filter>
+                                                    <InputText v-model="filters['UpdatedDate'].value"  :placeholder="$t('NcTextSentence.FilterUpdatedDate')" class="small-input"/>
+                                                </template>
+                                            </Column>
+                                            <Column field="Action" :header="$t('Masterdata.Action')" style="width:16rem" class="action-center">
+                                                <template #body="slotProps">
+                                                    <div class="button-container">
+                                                    <Button
+                                                        v-if="!slotProps.data.delFlag" 
+                                                        :label="$t('Masterdata.Edit')"
+                                                        icon="pi pi-pencil"  
+                                                        @click="editRecord(slotProps.data)" 
+                                                        raised 
+                                                        class="small-button mr-2" 
+                                                    />  
+                                                    <Button
+                                                        v-if="!slotProps.data.delFlag" 
+                                                        :label="$t('Masterdata.Delete')" 
+                                                        icon="pi pi-trash" 
+                                                        severity="danger"
+                                                        @click="showDeleteDialog(slotProps.data)" 
+                                                        raised 
+                                                        class="small-button" 
+                                                    />
+                                                    <Button 
+                                                        v-if="slotProps.data.delFlag && includeDeleted"
+                                                        :label="$t('Masterdata.Recover')"
+                                                        icon="pi pi-replay"
+                                                        severity="success"
+                                                        @click="showRecoverDialog(slotProps.data)"
+                                                        raised
+                                                        class="small-button mr-2"
+                                                    />
+                                                    <Button 
+                                                        v-if="slotProps.data.delFlag && includeDeleted"
+                                                        :label="$t('Masterdata.deletepermanent')"
+                                                        icon="pi pi-trash"
+                                                        severity="danger"
+                                                        @click="showDelPermanentDialog(slotProps.data)"
+                                                        raised
+                                                        class="small-button"
+                                                    />
+                                                    </div>
+                                                </template>
+                                            </Column>
+                                </DataTable>
+                                </div>
+                                <div v-if="activeTab === 'edit'">
+                                    <div class="edit-form">
+                                        <label for="TextSentence">{{ $t('NcTextSentence.TextSentence') }}</label>
+                                        <InputText id="TextSentence" type="text" v-model="editForm.TextSentence" />
+                                        <label for="isFirstSentence" class="ml-2">
+                                            <input id="isFirstSentence" type="checkbox" v-model="editForm.isFirstSentence"  :true-value="true" :false-value="false" >
+                                            {{ $t('NcTextSentence.isFirstSentence') }}
+                                        </label>
+                                        <label for="isFirstSentence" class="ml-2">
+                                            <input id="isLastSentence" type="checkbox" v-model="editForm.isLastSentence"  :true-value="true" :false-value="false" >
+                                            {{ $t('NcTextSentence.isLastSentence') }}
+                                        </label>
+                                    <div class="button-container">
+                                        <Button :label="$t('Masterdata.cancel')" class="p-button-danger mr-2" @click="cancelEdit" />
+                                        <Button :label="$t('Masterdata.save')" class="p-button-success" @click="saveEdit" />
+                                    </div>
+                                </div>
+                            </div>
+                            <Dialog 
+                                v-model:visible="isDeleteDialogVisible"
+                                modal
+                                class="small-dialog"
+                                :closable="false" 
+                                :draggable="false">
+                                
+                                <template #header>
+                                    <div class="dialog-header">
+                                        <span>{{ $t('Masterdata.Confirmation') }}</span>
+                                        <Button icon="pi pi-times" class="p-button-text p-dialog-close" @click="hideDeleteDialog" />
+                                    </div>
+                                </template>
+                                
+                                <div class="dialog-content">
+                                    <p>{{ $t('Masterdata.deletedata') }}</p>
+                                </div>
+
+                                <div class="dialog-footer">
+                                    <Button 
+                                        :label="$t('Masterdata.not')"  
+                                        icon="pi pi-times" 
+                                        class="p-button-text p-button-outlined p-button-danger" 
+                                        @click="hideDeleteDialog" 
+                                    />
+                                    <Button 
+                                        :label="$t('Masterdata.Yes')" 
+                                        icon="pi pi-check" 
+                                        class="p-button-text p-button-outlined p-button-success" 
+                                        @click="confirmDelete" 
+                                    />
+                                </div>
+                            </Dialog>
+                            <Dialog 
+                                v-model:visible="isRecoverDialogVisible"
+                                modal
+                                class="small-dialog"
+                                :closable="false" 
+                                :draggable="false">
+
+                                <template #header>
+                                    <div class="dialog-header">
+                                        <span>{{ $t('Masterdata.RecoverData') }}</span>
+                                        <Button icon="pi pi-times" class="p-button-text p-dialog-close" @click="hideRecoverDialog" />
+                                    </div>
+                                </template>
+                                
+                                <div class="dialog-content">
+                                    <p>{{ $t('Masterdata.recoverDataDialog') }}</p>
+                                </div>
+
+                                <div class="dialog-footer">
+                                    <Button :label="$t('Masterdata.not')" icon="pi pi-times" class="p-button-text" @click="hideRecoverDialog" />
+                                    <Button :label="$t('Masterdata.Yes')" icon="pi pi-check" class="p-button-text" @click="DataRecover" />
+                                </div>
+                            </Dialog>
+                            <Dialog 
+                                v-model:visible="isDelPermanentDialogVisible"
+                                modal
+                                class="small-dialog"
+                                :closable="false" 
+                                :draggable="false">
+
+                                <template #header>
+                                    <div class="dialog-header">
+                                        <span>{{ $t('Masterdata.DeletePermanentData') }}</span>
+                                        <Button icon="pi pi-times" class="p-button-text p-dialog-close" @click="hideDelPermanentDialog" />
+                                    </div>
+                                </template>
+                                
+                                <div class="dialog-content">
+                                    <p>{{ $t('Masterdata.delpermDialog') }}</p>
+                                </div>
+                                <div class="dialog-footer">
+                                    <Button :label="$t('Masterdata.not')" icon="pi pi-times" class="p-button-text" @click="hideDelPermanentDialog" />
+                                    <Button :label="$t('Masterdata.Yes')" icon="pi pi-check"  class="p-button-text p-button-outlined p-button-danger" @click="DataPermDelete" />
+                                </div>
+                            </Dialog>
+                            <Dialog 
+                                v-model:visible="isSearchADVDialogVisible"
+                                modal
+                                class="small-dialog"
+                                :closable="false" 
+                                :draggable="false">
+
+                                <template #header>
+                                    <div class="dialog-header">
+                                        <span>{{ $t('Masterdata.advancedsearch') }}</span>
+                                        <Button icon="pi pi-times" class="p-button-text p-dialog-close" @click="hideSearchADVDialog" />
+                                    </div>
+                                </template>
+                                
+                                <div class="dialog-content">
+                                    <label for="RootCauseName">{{ $t('NcTextSentence.NcTextSentence') }}</label>
+                                    <InputText type="text" v-model="SearchADVValue" @keydown.enter="SearchADVValueclick"/>
+                                </div>
+                                <div class="dialog-footer">
+                                    <Button :label="$t('Masterdata.close')" icon="pi pi-times" class="p-button-text" @click="hideSearchADVDialog" />
+                                    <Button :label="$t('Masterdata.search')" icon="pi pi-search" class="p-button-text" @click="SearchADVValueclick" />
+                                </div>
+                            </Dialog>
+                            <Dialog 
+                                v-model:visible="isInvalidDataDialogVisible"
+                                modal
+                                class="medium-dialog"
+                                :closable="false" 
+                                :draggable="false">
+                                
+                                <template #header>
+                                    <div class="dialog-header">
+                                        <span>{{ $t('Masterdata.ImportSummary') }}</span>
+                                        <Button icon="pi pi-times" class="p-button-text p-dialog-close" @click="hideDeleteDialog" />
+                                    </div>
+                                </template>
+                                
+                                <div class="dialog-content-Invalid">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <label id="totalSuccessImport">Total Success Import : [ ]</label>
+                                            <label id="totalInvalidImport">Total Invalid Import : [ ]</label>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-10">
+                                            <label class="mr-2">{{ $t('Masterdata.show') }} <input class="form-control form-control-sm " v-model="rowsPerPage" @input="updateRowsPerPage" value="100" style="width:80px; display:unset;" type="number" min="1"> {{ $t('Masterdata.entries') }}</label>
+                                            <InputText v-model="filters['global'].value" :placeholder="$t('Masterdata.filterallcolumns')"  />
+                                        </div>
+                                        <div class="col-md-2">
+                                            <Button :label="$t('Masterdata.export')" icon="pi pi-file-import" @click="exportXLSX"class="small-button-invalid "/>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12 nopadding tablediv">
+                                            <DataTable ref=dt :value="tableData" :filters="filters" filterDisplay="row" paginator :rows="rowsPerPageInvaliddata" 
+                                                            :paginatorTemplate="customPaginatorTemplate" class="small-input" dataKey="id"
+                                                            :currentPageReportTemplate="
+                                                            $t('showing') + ' {first} ' +
+                                                            $t('to') + ' {last} ' +
+                                                            $t('of') + ' {totalRecords} ' +
+                                                            $t('Masterdata.entries')
+                                                        "
+                                                            tableStyle="min-width: 100%" :rowClass="rowClass" >
+                                                            <Column field="Plant" :header="$t('rootcausecategory.plant')" sortable  >
+                                                                <template #filter>
+                                                                    <InputText v-model="filters['Plant'].value" :placeholder="$t('rootcausecategory.filterplant')" class="small-input"/>
+                                                                </template> 
+                                                            </Column>
+                                                            <Column field="RootCauseName" :header="$t('rootcausecategory.rootcausename')" sortable >
+                                                                <template #filter>
+                                                                    <InputText v-model="filters['RootCauseName'].value" :placeholder="$t('rootcausecategory.filterRootcausename')" class="small-input"  />
+                                                                </template> 
+                                                            </Column>
+                                                            <Column field="IssueRemark" :header="$t('Masterdata.IssueRemark')" sortable >
+                                                                <template #filter>
+                                                                    <InputText v-model="filters['CreatedBy'].value"  :placeholder="$t('rootcausecategory.filtercreatedBy')" class="small-input"/>
+                                                                </template>
+                                                            </Column>
+                                            </DataTable>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="dialog-footer-invalid">
+                                    <Button 
+                                        :label="$t('Masterdata.close')"  
+                                        icon="pi pi-times" 
+                                        severity="danger"
+                                        
+                                        @click="hideDeleteDialog" 
+                                    />
+                                </div>
+                            </Dialog>
+                        </div>        
+                    </div>
+                </div>
+            </div>
+        </div>
+</template>
+<style scoped>
+    .layout-px-spacing {
+        min-height: calc(100vh - 170px) !important;
+    }
+</style>
+<script setup>
+    import { useMeta } from '@/utils/use-meta';
+    import { useStore } from 'vuex';
+    import { useRouter } from 'vue-router'; 
+    import { useToast } from 'vue-toastification';
+    import { useI18n } from 'vue-i18n';
+
+    const { t } = useI18n();
+    useMeta({ title: t('rootCauseCategory') });
+
+    import { ref,onBeforeMount,onMounted,onUnmounted,computed,watch } from 'vue';
+    import DataTable from 'primevue/datatable';
+    import Column from 'primevue/column';
+    import Toolbar from 'primevue/toolbar';
+    import Button from 'primevue/button';
+    import InputText from 'primevue/inputtext';
+    import { FilterMatchMode } from 'primevue/api';
+    import { format } from 'date-fns';
+    import { useConfirm } from 'primevue/useconfirm';
+    import {exportToExcel} from '@/utils/excelUtils.js';
+
+    const store = useStore();
+    const toast = useToast();
+    const router = useRouter();
+    const confirm = useConfirm();
+
+    const tableData = ref([]);
+    const rowsPerPage = ref(100);
+    const rowsPerPageInvaliddata = ref(10);
+    const activeTab = ref('list');
+    const dt = ref();
+    let selectedRecord = ref(null);
+    const isDeleteDialogVisible = ref(false);
+    const isRecoverDialogVisible = ref(false);
+    const isDelPermanentDialogVisible = ref(false);
+    const isSearchADVDialogVisible = ref(false);
+    const isInvalidDataDialogVisible = ref(false);
+    const selectedID =ref(null);
+    const isEditMode = ref(false);
+    const ShowAllColumns =ref(false);
+    const includeDeleted = ref(false); 
+    const fileInput = ref(null); 
+    const file = ref(null);
+    const searchTriggered = ref(false);
+    const editForm = ref({
+    TextSentence : '',
+    isFirstSentence : null,
+    isLastSentence : null ,
+
+    });
+    const isviewOnly = ref(true);
+    const SearchValue = ref('');
+    const SearchADVValue = ref('');
+
+    const triggerFileUpload = () => {
+        fileInput.value.click();  
+    };
+
+    const handleFileUpload = async (event) => {
+        file.value = event.target.files[0];  
+
+      if (file) {
+         await Import();  
+         await GetDataNcTextSentence();
+      }
+    };
+
+    const filters = ref({
+        global: { value: null, matchMode: FilterMatchMode.CONTAINS },
+        NO: { value: null, matchMode: FilterMatchMode.CONTAINS },
+        TextSentence: { value: null, matchMode: FilterMatchMode.CONTAINS },
+        CreatedBy: { value: null, matchMode: FilterMatchMode.CONTAINS },
+        CreatedByName: { value: null, matchMode: FilterMatchMode.CONTAINS },
+        CreatedDate: { value: null, matchMode: FilterMatchMode.CONTAINS },
+        UpdatedBy: { value: null, matchMode: FilterMatchMode.CONTAINS },
+        updatedByName: { value: null, matchMode: FilterMatchMode.CONTAINS },
+        UpdatedDate: { value: null, matchMode: FilterMatchMode.CONTAINS }
+    });
+    
+    const cancelEdit = () => {
+        activeTab.value = 'list';
+        editForm.value = {  TextSentence : '',
+                            isFirstSentence : null,
+                            isLastSentence : null , };
+    };
+
+    const showDeleteDialog = (record) => {
+    selectedRecord = record;
+    isDeleteDialogVisible.value = true;
+    };
+
+    const showRecoverDialog = (record) => {
+    selectedRecord = record;
+    isRecoverDialogVisible.value = true;
+    };
+
+    const showDelPermanentDialog = (record) => {
+    selectedRecord = record;
+    isDelPermanentDialogVisible.value = true;
+    };
+
+    const showSearchADVDialog = (record) => {
+    selectedRecord = record;
+    isSearchADVDialogVisible.value = true;
+    };
+
+    const hideDeleteDialog = () => {
+    isDeleteDialogVisible.value = false;
+    };
+
+    const hideRecoverDialog = () => {
+    isRecoverDialogVisible.value = false;
+    };
+
+    const hideDelPermanentDialog = () => {
+    isDelPermanentDialogVisible.value = false;
+    };
+
+    const hideSearchADVDialog = () => {
+    isSearchADVDialogVisible.value = false;
+    };
+    const handleCheckboxChange = () => {
+      if (ShowAllColumns.value) {
+        store.commit('triggerLoading', true);
+
+        setTimeout(() => {
+        store.commit('triggerLoading', false);
+        }, 500); 
+      } else {
+        store.commit('triggerLoading', true);
+
+        setTimeout(() => {
+        store.commit('triggerLoading', false);
+            }, 500);
+        }
+    };
+
+    const SearchADVValueclick = () => {
+        SearchValue.value='';
+        GetDataNcTextSentence();
+        if (SearchADVValue.value.trim() !== '') {
+         searchTriggered.value = true;
+        }
+        else
+        {
+            searchTriggered.value = false;
+        }
+        hideSearchADVDialog();
+    }
+
+    const addNewRecord = () => {
+        editForm.value = {  TextSentence : '',
+                            isFirstSentence : null,
+                            isLastSentence : null , }; 
+        isEditMode.value = false; 
+        activeTab.value = 'edit'; 
+    };
+
+    const editRecord = (record) =>{
+        editForm.value.TextSentence = record.TextSentence;
+        editForm.value.isFirstSentence = record.isFirstSentence;
+        editForm.value.isLastSentence = record.isLastSentence;
+        // selectedID.value = record.ID;
+        isEditMode.value = true; 
+        activeTab.value = 'edit'; 
+    };
+
+    const rowClass = (data) => {
+        if (data.delFlag === true && includeDeleted.value) {
+            return 'red-background';
+        }
+            return '';  
+    };
+    const saveEdit = async () => {
+        if (isEditMode.value) {
+            await UpdateDataNcTextSentence();
+            await GetDataNcTextSentence();
+        } else {
+            await InsertDataNcTextSentence();
+            await GetDataNcTextSentence();
+        }
+        activeTab.value = 'list';
+    };
+
+    const handleSearch = () => {
+        if (SearchValue.value.trim() !== '') {
+            searchTriggered.value = true;  
+            SearchADVValue.value ='';
+            GetDataNcTextSentence(); 
+        } else {
+            searchTriggered.value = false; 
+            GetDataNcTextSentence();
+        }
+    };
+
+    const updateRowsPerPage = (event) => {
+    const value = parseInt(event.target.value, 100);
+    if (value > 0) {
+        rowsPerPage.value = value;
+    }
+    };
+
+
+    const customPaginatorTemplate = ref(`
+        FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink 
+        <span class="p-mx-3">Rows per page: </span>
+        <InputText v-model="rowsPerPage" @input="updateRowsPerPage" class="p-ml-2" style="width: 50px;" />
+        CurrentPageReport
+    `);
+    const selectItem = async (item) => {
+        selectedID.value = item.ID;
+    }
+    
+    const exportXLSX = () => {
+    const fileName = "NcTextSentence";
+
+    if (tableData.value.length === 0) {
+        toast.warning(t('No data available'));
+        return;
+    }
+
+    const getFilterValue = (filter) => (filter.value ?? '').toString();
+    const global = getFilterValue(filters.value.global);
+    const TextSentence = getFilterValue(filters.value.TextSentence);
+    const CreatedBy = getFilterValue(filters.value.CreatedBy);
+    const CreatedByName = getFilterValue(filters.value.CreatedByName);
+    const CreatedDate = getFilterValue(filters.value.CreatedDate);
+    const UpdatedBy = getFilterValue(filters.value.UpdatedBy);
+    const updatedByName = getFilterValue(filters.value.updatedByName);
+    const UpdatedDate = getFilterValue(filters.value.UpdatedDate);
+    const search = (SearchValue.value ?? '').toString();
+    const SearchADV = (SearchADVValue.value ?? '').toString();
+
+    // Helper function for filtering
+    function includesFilter(dataValue, filterValue) {
+        if (!filterValue) return true;
+        const lowerDataValue = (dataValue ?? '').toString().toLowerCase();
+        const lowerFilterValue = filterValue.toLowerCase();
+        return lowerDataValue.includes(lowerFilterValue);
+    }
+
+    var filteredData = tableData.value.filter(val => {
+        return (
+            includesFilter(val.TextSentence, TextSentence) &&
+            includesFilter(val.CreatedBy, CreatedBy) &&
+            includesFilter(val.CreatedByName, CreatedByName) &&
+            includesFilter(val.CreatedDate, CreatedDate) &&
+            includesFilter(val.UpdatedBy, UpdatedBy) &&
+            includesFilter(val.updatedByName, updatedByName) &&
+            includesFilter(val.UpdatedDate, UpdatedDate) &&
+            includesFilter(val.TextSentence, search) &&
+            includesFilter(val.TextSentence, SearchADV) &&
+            (includesFilter(val.TextSentence, global) || 
+                includesFilter(val.CreatedBy, global) || 
+                includesFilter(val.CreatedByName, global) ||
+                includesFilter(val.CreatedDate, global) ||
+                includesFilter(val.UpdatedBy, global) ||
+                includesFilter(val.updatedByName, global) ||
+                includesFilter(val.UpdatedDate, global))
+        );
+    });
+
+    const headers = [
+        { key: 'NO', label: 'NO' },
+        { key: 'TextSentence', label: 'TextSentence' },
+        { key: 'isFirstSentence', label: 'isFirstSentence' },
+        { key: 'isLastSentence', label: 'isLastSentence' },
+        { key: 'CreatedBy', label: 'Created By' },
+        { key: 'CreatedByName', label: 'CreatedByName' },
+        { key: 'CreatedDate', label: 'Created Date' },
+        { key: 'UpdatedBy', label: 'Updated By' },
+        { key: 'updatedByName', label: 'updatedByName' },
+        { key: 'UpdatedDate', label: 'Updated Date' },
+    ];
+
+    const formatDataForExport = (data, headers) => {
+        return data.map(rowData => {
+            const rowObject = {};
+            headers.forEach(header => {
+                rowObject[header.label] = rowData[header.key];
+            });
+            return rowObject;
+        });
+    };
+    const formattedData = formatDataForExport(filteredData, headers);
+
+    exportToExcel(formattedData, fileName);
+};
+
+
+    const GetDataNcTextSentence = async () => {
+        const search = SearchValue.value;
+        const searchADV = SearchADVValue.value;
+    const data = {
+        search: search,
+        searchADV:searchADV
+    }
+    const result = await store.dispatch('ncts/GetDataNcTextSentence', data);
+    if (result != null) {
+        tableData.value = result
+        .filter(item => includeDeleted.value || !item.delFlag)
+        .map((item) => ({
+                ID: item.id,
+                TextSentence: item.textSentence,
+                isFirstSentence: item.isFirstSentence,
+                isLastSentence: item.isLastSentence,
+                CreatedBy: item.createdBy,
+                CreatedByName:item.createdByName,
+                CreatedDate: item.createdDate
+                    ? format(new Date(item.createdDate), 'dd-MM-yyyy HH:mm:ss.SSS')
+                    : null,
+                UpdatedBy: item.updatedBy,
+                updatedByName: item.updatedByName,
+                UpdatedDate: item.updatedDate
+                    ? format(new Date(item.updatedDate), 'dd-MM-yyyy HH:mm:ss.SSS')
+                    : null,
+                delFlag: item.delFlag
+            }))
+            .sort((a, b) => {
+                if (includeDeleted.value) {
+                    return b.delFlag - a.delFlag;
+                }
+                return 0; 
+            })
+            .map((item, index) => ({
+                ...item,
+                NO: index + 1 +'.' 
+            }));
+        }
+    };
+
+    const InsertDataNcTextSentence = async () => {
+        const TextSentence = editForm.value.TextSentence ;
+        const isFirstSentence = editForm.value.isFirstSentence ;
+        const isLastSentence = editForm.value.isLastSentence ;
+        const data = {
+            textSentence: TextSentence,
+            isFirstSentence: isFirstSentence,
+            isLastSentence: isLastSentence,
+            userid: store.getters['auth/getUserId']
+        }
+        const response  = await store.dispatch('ncts/InsertDataNcTextSentence', data);
+        if (response && response.success) {
+                toast.success('NcTextSentence saved successfully');
+                
+            }
+    }
+
+    const UpdateDataNcTextSentence = async () => {
+        const TextSentence = editForm.value.TextSentence ;
+        const isFirstSentence = editForm.value.isFirstSentence ;
+        const isLastSentence = editForm.value.isLastSentence ;
+    const data = {
+        textSentence: TextSentence,
+        isFirstSentence: isFirstSentence,
+        isLastSentence: isLastSentence,
+        id: selectedRecord.ID,
+        userid: store.getters['auth/getUserId']
+    }
+    const response  = await store.dispatch('ncts/UpdateDataNcTextSentence', data);
+    if (response && response.success) {
+            toast.success('NcTextSentence Update successfully');
+        }
+    }
+
+    const confirmDelete = async () => {
+        // const TextSentence = editForm.value.TextSentence ;
+        // const ID = selectedID.value
+        if (selectedRecord) {
+            const data = { 
+                userid: store.getters['auth/getUserId'],
+                // textSentence: TextSentence,
+                id: selectedRecord.ID
+            };
+            const response = await store.dispatch('ncts/DataDelete', data);
+                hideDeleteDialog();
+                await GetDataNcTextSentence(); 
+        }
+    };
+
+    const DataRecover = async () => {
+        const TextSentence = editForm.value.TextSentence ;
+        if (selectedRecord) {
+            const data = {
+                 userid: store.getters['auth/getUserId'],
+                 textSentence: TextSentence,
+                 id: selectedRecord.ID 
+                };
+            const response = await store.dispatch('ncts/DataRecover', data);
+                hideRecoverDialog();
+                await GetDataNcTextSentence(); 
+        }
+    };
+
+    const DataPermDelete = async () => {
+        const TextSentence = editForm.value.TextSentence ;
+        if (selectedRecord) {
+            const data = { textSentence: TextSentence };
+            const response = await store.dispatch('ncts/DataPermDelete', data);
+                hideDelPermanentDialog();
+                await GetDataNcTextSentence(); 
+        }
+    };
+  
+    const Template = async () => {
+        const response = await store.dispatch('ncts/Template');
+        if (response && response.success) {
+            toast.success('NcTextSentence saved successfully');
+            
+        }
+    };
+
+    const Import = async () => {
+        const formData = new FormData();
+        formData.append('file', file.value);
+        
+        if (!file.value) {
+            toast.error('Please select a file to import');
+            return;
+        }
+        
+        const fileType = file.value.type;
+        if (fileType !== 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet') {
+            toast.error('Please Select Only Excel file');
+            return;
+        }
+
+        const data = {
+            file:file.value,
+            Userid: store.getters['auth/getUserId']
+        }
+        const response = await store.dispatch('ncts/Import', data);
+
+    };
+
+    const GetFormAuthorize = async () => {
+    if(store.getters['auth/getUserPlant']){
+        const data = {
+            plant: store.getters['auth/getUserPlant'],
+            userId:store.getters['auth/getUserId'],
+            FormId: ['NcTextSentence'],
+        }
+
+        const result = await store.dispatch('common/GetFormAuthorize', data);
+        if(result === null){
+            router.push({ name: 'unauthorized' }); 
+        } 
+        else{
+            isviewOnly.value = result.isuserAuViewOnly;
+        }
+    }
+}
+
+onBeforeMount(async () => {
+    try {
+        //prevent calling api for menu before login
+        if (!store.getters['auth/isLoggedIn']) return;
+        await GetFormAuthorize();
+    }
+    catch (e) {
+        toast.error(e.message)
+    }
+});
+
+    onMounted(async () => {
+        await GetDataNcTextSentence();
+    });
+
+    watch(includeDeleted, async (newVal) => {
+    await GetDataNcTextSentence();
+    });
+</script>
