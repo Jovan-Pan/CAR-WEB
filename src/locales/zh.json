@@ -155,7 +155,11 @@
         "validateTotQtyMsg": "总数量不能大于抽样检查数量。",
         "maxInputComment": "在此输入您的原因/评论...(最多150字符)",
         "commitMessage": "我承诺不会重复此NC",
-        "rejectDueOn":"先前拒绝到期日： "
+        "rejectDueOn":"先前拒绝到期日： ",
+        "Whys":" 为什么",
+        "whyid":"为什么",
+        "whyDesc":"描述",
+        "genRootCauseText":"生成文本根本原因详细句子"
     },
 
     "menu": {
