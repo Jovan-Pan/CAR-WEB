@@ -174,7 +174,7 @@
                                             <input id="isFirstSentence" type="checkbox" v-model="editForm.isFirstSentence"  :true-value="true" :false-value="false" >
                                             {{ $t('NcTextSentence.isFirstSentence') }}
                                         </label>
-                                        <label for="isFirstSentence" class="ml-2">
+                                        <label for="isLastSentence" class="ml-2">
                                             <input id="isLastSentence" type="checkbox" v-model="editForm.isLastSentence"  :true-value="true" :false-value="false" >
                                             {{ $t('NcTextSentence.isLastSentence') }}
                                         </label>
@@ -199,7 +199,10 @@
                                 </template>
                                 
                                 <div class="dialog-content">
-                                    <p>{{ $t('Masterdata.deletedata') }}</p>
+                                    <div class="message-container">
+                                        <i class="pi pi-question-circle" style="font-size: 4rem;"></i> <!-- Icon using PrimeIcons -->
+                                        <p>{{ $t('Masterdata.deletedata') }}</p> <!-- Message text -->
+                                    </div>
                                 </div>
 
                                 <div class="dialog-footer">
@@ -232,11 +235,14 @@
                                 </template>
                                 
                                 <div class="dialog-content">
-                                    <p>{{ $t('Masterdata.recoverDataDialog') }}</p>
+                                    <div class="message-container">
+                                        <i class="pi pi-question-circle" style="font-size: 4rem;"></i> <!-- Icon using PrimeIcons -->
+                                        <p>{{ $t('Masterdata.recoverDataDialog') }}</p>
+                                    </div>
                                 </div>
 
                                 <div class="dialog-footer">
-                                    <Button :label="$t('Masterdata.not')" icon="pi pi-times" class="p-button-text" @click="hideRecoverDialog" />
+                                    <Button :label="$t('Masterdata.not')" icon="pi pi-times" class="p-button-text p-button-outlined p-button-danger" @click="hideRecoverDialog" />
                                     <Button :label="$t('Masterdata.Yes')" icon="pi pi-check" class="p-button-text" @click="DataRecover" />
                                 </div>
                             </Dialog>
@@ -255,11 +261,14 @@
                                 </template>
                                 
                                 <div class="dialog-content">
-                                    <p>{{ $t('Masterdata.delpermDialog') }}</p>
+                                    <div class="message-container">
+                                        <i class="pi pi-question-circle" style="font-size: 4rem;"></i> <!-- Icon using PrimeIcons -->
+                                        <p>{{ $t('Masterdata.delpermDialog') }}</p>
+                                    </div>
                                 </div>
                                 <div class="dialog-footer">
-                                    <Button :label="$t('Masterdata.not')" icon="pi pi-times" class="p-button-text" @click="hideDelPermanentDialog" />
-                                    <Button :label="$t('Masterdata.Yes')" icon="pi pi-check"  class="p-button-text p-button-outlined p-button-danger" @click="DataPermDelete" />
+                                    <Button :label="$t('Masterdata.not')" icon="pi pi-times" class="p-button-text p-button-outlined p-button-danger" @click="hideDelPermanentDialog" />
+                                    <Button :label="$t('Masterdata.Yes')" icon="pi pi-check"  class="p-button-text" @click="DataPermDelete" />
                                 </div>
                             </Dialog>
                             <Dialog 
@@ -277,11 +286,11 @@
                                 </template>
                                 
                                 <div class="dialog-content">
-                                    <label for="RootCauseName">{{ $t('NcTextSentence.NcTextSentence') }}</label>
-                                    <InputText type="text" v-model="SearchADVValue" @keydown.enter="SearchADVValueclick"/>
+                                    <label for="TextSentenceADV" class="resized-label">{{ $t('NcTextSentence.TextSentence') }}</label>
+                                    <InputText id="TextSentenceADV" type="text" v-model="SearchADVValue" @keydown.enter="SearchADVValueclick"/>
                                 </div>
                                 <div class="dialog-footer">
-                                    <Button :label="$t('Masterdata.close')" icon="pi pi-times" class="p-button-text" @click="hideSearchADVDialog" />
+                                    <Button :label="$t('Masterdata.close')" icon="pi pi-times" class="p-button-text p-button-outlined p-button-danger"  @click="hideSearchADVDialog" />
                                     <Button :label="$t('Masterdata.search')" icon="pi pi-search" class="p-button-text" @click="SearchADVValueclick" />
                                 </div>
                             </Dialog>
@@ -386,6 +395,7 @@
     import { format } from 'date-fns';
     import { useConfirm } from 'primevue/useconfirm';
     import {exportToExcel} from '@/utils/excelUtils.js';
+    import 'primeicons/primeicons.css'
 
     const store = useStore();
     const toast = useToast();
@@ -410,6 +420,7 @@
     const fileInput = ref(null); 
     const file = ref(null);
     const searchTriggered = ref(false);
+    const IsSuccess = ref(true);
     const editForm = ref({
     TextSentence : '',
     isFirstSentence : null,
@@ -520,6 +531,7 @@
         editForm.value = {  TextSentence : '',
                             isFirstSentence : null,
                             isLastSentence : null , }; 
+                            selectedRecord = null;
         isEditMode.value = false; 
         activeTab.value = 'edit'; 
     };
@@ -529,6 +541,7 @@
         editForm.value.isFirstSentence = record.isFirstSentence;
         editForm.value.isLastSentence = record.isLastSentence;
         // selectedID.value = record.ID;
+        selectedRecord = record;
         isEditMode.value = true; 
         activeTab.value = 'edit'; 
     };
@@ -539,15 +552,26 @@
         }
             return '';  
     };
+
     const saveEdit = async () => {
-        if (isEditMode.value) {
-            await UpdateDataNcTextSentence();
-            await GetDataNcTextSentence();
-        } else {
-            await InsertDataNcTextSentence();
-            await GetDataNcTextSentence();
+        if (await validateBeforeCRUD())
+        {
+            if (isEditMode.value) {
+                // await validateBeforeCRUD();
+                await UpdateDataNcTextSentence();
+                await GetDataNcTextSentence();
+                activeTab.value = 'list';
+            } else {
+                // await validateBeforeCRUD();
+                await InsertDataNcTextSentence();
+                if(IsSuccess)
+                {
+                    await GetDataNcTextSentence();
+                    activeTab.value = 'list';
+                }
+            }
+            // activeTab.value = 'list';
         }
-        activeTab.value = 'list';
     };
 
     const handleSearch = () => {
@@ -696,11 +720,19 @@
             }));
         }
     };
+    
+    const IsNullOrEmpty = (value)  => {
+      return !value || value.trim() === '';
+    };
 
     const InsertDataNcTextSentence = async () => {
         const TextSentence = editForm.value.TextSentence ;
         const isFirstSentence = editForm.value.isFirstSentence ;
         const isLastSentence = editForm.value.isLastSentence ;
+        if (IsNullOrEmpty(TextSentence)) {
+            toast.warning('Please Input Value TextSentence First');
+            return IsSuccess.value = false ;
+        }
         const data = {
             textSentence: TextSentence,
             isFirstSentence: isFirstSentence,
@@ -761,9 +793,8 @@
     };
 
     const DataPermDelete = async () => {
-        const TextSentence = editForm.value.TextSentence ;
         if (selectedRecord) {
-            const data = { textSentence: TextSentence };
+            const data = { id: selectedRecord.ID };
             const response = await store.dispatch('ncts/DataPermDelete', data);
                 hideDelPermanentDialog();
                 await GetDataNcTextSentence(); 
@@ -800,41 +831,75 @@
         const response = await store.dispatch('ncts/Import', data);
 
     };
+    
+    const validateBeforeCRUD = async () => {
+        const isFirstSentence = editForm.value.isFirstSentence;
+        const isLastSentence = editForm.value.isLastSentence;
+
+        const recordID = isEditMode.value && selectedRecord ? selectedRecord.ID : null;
+
+        let error = false;
+
+        if (isFirstSentence) {
+            // Check if there's any other record with isFirstSentence == true
+            const otherRecordsWithFirstSentence = tableData.value.filter(
+                row => row.isFirstSentence && row.ID !== recordID && !row.delFlag
+            );
+            if (otherRecordsWithFirstSentence.length > 0) {
+                toast.warning('Only one item can be marked as the first sentence.');
+                error = true;
+            }
+        }
+
+        if (isLastSentence) {
+            // Check if there's any other record with isLastSentence == true
+            const otherRecordsWithLastSentence = tableData.value.filter(
+                row => row.isLastSentence && row.ID !== recordID && !row.delFlag
+            );
+            if (otherRecordsWithLastSentence.length > 0) {
+                toast.warning('Only one item can be marked as the last sentence.');
+                error = true;
+            }
+        }
+        return !error;
+    };
 
     const GetFormAuthorize = async () => {
-    if(store.getters['auth/getUserPlant']){
-        const data = {
-            plant: store.getters['auth/getUserPlant'],
-            userId:store.getters['auth/getUserId'],
-            FormId: ['NcTextSentence'],
-        }
+        if(store.getters['auth/getUserPlant']){
+            const data = {
+                plant: store.getters['auth/getUserPlant'],
+                userId:store.getters['auth/getUserId'],
+                FormId: ['NcTextSentence'],
+            }
 
-        const result = await store.dispatch('common/GetFormAuthorize', data);
-        if(result === null){
-            router.push({ name: 'unauthorized' }); 
-        } 
-        else{
-            isviewOnly.value = result.isuserAuViewOnly;
+            const result = await store.dispatch('common/GetFormAuthorize', data);
+            if(result === null){
+                router.push({ name: 'unauthorized' }); 
+            } 
+            else{
+                isviewOnly.value = result.isuserAuViewOnly;
+            }
         }
     }
-}
 
-onBeforeMount(async () => {
-    try {
-        //prevent calling api for menu before login
-        if (!store.getters['auth/isLoggedIn']) return;
-        await GetFormAuthorize();
-    }
-    catch (e) {
-        toast.error(e.message)
-    }
-});
+    onBeforeMount(async () => {
+        try {
+            //prevent calling api for menu before login
+            if (!store.getters['auth/isLoggedIn']) return;
+            await GetFormAuthorize();
+        }
+        catch (e) {
+            toast.error(e.message)
+        }
+    });
 
     onMounted(async () => {
-        await GetDataNcTextSentence();
+    await GetDataNcTextSentence();
+
     });
 
     watch(includeDeleted, async (newVal) => {
     await GetDataNcTextSentence();
+
     });
 </script>
