@@ -903,6 +903,45 @@
                                                     </div>
                                                 </fieldset>
                                             </div>
+                                            <div class="col-md-12" style="padding-top:20px" v-if="isShowWhysReason">
+                                                <fieldset class="custom-fieldset">
+                                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }"> {{ NumberOfNCWhyReason }} {{$t('issuesubmission.Whys')}} </label> </legend>
+                                                    <div class="datatable-container">
+                                                        <DataTable dataKey="whyid" :value="NcWhyContent" showGridlines stripedRows style="font-size:12px;"
+                                                        paginator :rows="tablerowsPerPage" :rowsPerPageOptions="tablerowsPerPageOption"
+                                                        paginatorTemplate="RowsPerPageDropdown FirstPageLink PrevPageLink CurrentPageReport NextPageLink LastPageLink"
+                                                        currentPageReportTemplate="{first} to {last} of {totalRecords}"
+                                                        tableStyle="width: 100%" >
+                                                        <template #header>
+                                                            <div class="d-flex justify-content-between">
+                                                                <div>
+                                                                    {{$t('issueFeedbckRpt.show')}} 
+                                                                    <input type="number" class="form-control-sm showentrieInput" id="txtShowentries" 
+                                                                        v-model="tablerowsPerPage" @change="showentriesChange"/> 
+                                                                    {{$t('issueFeedbckRpt.entries')}}
+                                                                </div>
+                                                                <div>
+                                                                    <button @click="generateNcTextSentence" class="btn btn-success btn-sm">
+                                                                        {{$t('issuesubmission.genRootCauseText')}}
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+                                                        </template>
+                                                            <Column style="width: 2rem;" field="whyid" :header="$t('issuesubmission.whyid')" :sortable= "false"></Column>
+                                                            <Column field="whyDesc" :header="$t('issuesubmission.whyDesc')" :sortable= "false">
+                                                                <template #body="slotProps">
+                                                                    <input
+                                                                        type="text"
+                                                                        class="form-control form-control-sm"
+                                                                        v-model="slotProps.data.whyDesc"
+                                                                        placeholder="Enter description"
+                                                                    />
+                                                                </template>
+                                                            </Column>
+                                                        </DataTable>
+                                                    </div>
+                                                </fieldset>
+                                            </div>
                                         </div>
                                     </div>
                                     
@@ -1387,6 +1426,7 @@
     }
 </style>
 
+
 <script setup>
 import { useMeta } from '@/utils/use-meta';
 
@@ -1539,9 +1579,8 @@ const isUserStatusAuthReject = computed(() => {
     );
 });
 const isUserStatusAuthVoid = computed(() => {
-    return false;
-    // return UserStatusAuth.value.includes(IssueStatus.value) 
-    // && (userAction.value === 'PDA-REVIEW' && isUserStatusAuth.value && IssueStatus.value === 'ANALYZE');
+    return UserStatusAuth.value.includes(IssueStatus.value) 
+    && (userAction.value === 'PDA-REVIEW' && isUserStatusAuth.value && IssueStatus.value === 'ANALYZE');
 });
 
 let userInteraction = ref(false);
@@ -1956,6 +1995,91 @@ const isFlrecieverImgRootCauseEnabled = computed(() => {
 const isFlrecieverFlRootCauseEnabled = computed(() => {
   return ['ISSUED', 'ISSUED-REJECT'].includes(IssueStatus.value) && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
 });
+
+const tablerowsPerPage = ref(5);
+const tablerowsPerPageOption = ref([5]);
+const showentriesChange = async () => {
+    tablerowsPerPageOption.value = [tablerowsPerPage];
+}
+const NumberOfNCWhyReason = ref(1);
+const isShowWhysReason = computed(() => {
+    let isShow = false; 
+    if (isShowSectionC.value === true && userAction.value === "RECEIVER-ACT") {
+        isShow = true;
+    }
+    return isShow;
+});
+
+const NcWhyContent = ref([]);
+const DataNcTextSentence = ref([]);
+const generateNcTextSentence = () => {
+    if(NcWhyContent.value && NcWhyContent.value.length >0){
+        if(DataNcTextSentence.value.length > 0){
+            var texts = '';
+            var nctextfilter1 = DataNcTextSentence.value.filter(item => item.isFirstSentence === true);
+            var FirstSentence = nctextfilter1[0].textSentence; 
+
+            var nctextfilter2 = DataNcTextSentence.value.filter(item => item.isLastSentence === true);
+            var lastSentence = nctextfilter2[0].textSentence;
+            var sentenceTaken = [];
+
+            var ncWhycontentFilter = NcWhyContent.value.filter(item => (item.whyDesc == null ? '' :item.whyDesc) !== ''); 
+            var filtercount = ncWhycontentFilter.length;
+            if(filtercount > 0){
+                texts += FirstSentence + " " + (ncWhycontentFilter[0].whyDesc == null ? '' : ncWhycontentFilter[0].whyDesc) ;
+                for(var i = 1 ; i < filtercount; i++)
+                {
+                    var whyd = ncWhycontentFilter[i].whyDesc == null ? '' : ncWhycontentFilter[i].whyDesc;
+                    if(i === (filtercount - 1) ){
+                        texts += " " + lastSentence + " " + whyd;
+                    }
+                    else{
+                        const filteredSentences = DataNcTextSentence.value.filter(sentence => !sentence.isFirstSentence && !sentence.isLastSentence && !sentenceTaken.includes(sentence.textSentence));
+                        const randomSentence = filteredSentences[Math.floor(Math.random() * filteredSentences.length)];
+                        sentenceTaken.push(randomSentence.textSentence);
+
+                        texts += " " + randomSentence.textSentence + " " + whyd;
+                    }
+                }
+                RootCauseDet.value = texts;
+            }
+        }
+        else{
+            Swal.fire({
+                title: '',
+                text: 'Data NC Text Sentence Not Available, please contact Administrator',
+                icon: 'warning',
+                confirmButtonText: 'OK',
+                allowOutsideClick: false 
+            }).then((result) => {
+                if (result.isConfirmed) {
+                }
+            });
+        }
+    }
+    else{
+        Swal.fire({
+            title: '',
+            text: 'Data Whys Content Not Setup, please contact Administrator',
+            icon: 'warning',
+            confirmButtonText: 'OK',
+            allowOutsideClick: false 
+        }).then((result) => {
+            if (result.isConfirmed) {
+            }
+        });
+    }
+};
+const GetDataNcTextSentence = async () => {
+    const data = {
+        search: "",
+        searchADV:""
+    }
+    const result = await store.dispatch('ncts/GetDataNcTextSentence', data);
+    if (result != null) {
+        DataNcTextSentence.value =result;
+    }
+};
 
 const CorrectiveAct = ref('');
 const isTxtCorrectvActEnb = computed(() => {
@@ -2956,6 +3080,7 @@ const ddlProcessGrponChange = async () => {
         plant: store.getters['auth/getUserPlant'],
         // material: selectedMatCode.value?.id,
         nccategory: selectedNCCategory.value?.ncCategory,
+        formType: FormType.value?.id,
         ncreason: selectedNCCategory.value?.ncReason,
         dept: selectedSuppOrDept.value?.id,
         vendor: (selectedVendor.value !== undefined ? (selectedVendor.value?.id?.toString() || '') : null),
@@ -3499,6 +3624,10 @@ const GetData = async () => {
             if(result.maindata.length > 0){
                 
                 IssueFeedbackdata.value = { ...result.maindata[0] };
+                if(NcWhyContent.value && NcWhyContent.value[0]){
+                    NcWhyContent.value[0].whyDesc = IssueFeedbackdata.value?.ncReason;
+                }
+
                 const formTypeId = result.maindata[0].formType;
                 const FTOption = FormTypeoptions.value.find(option => option.id === formTypeId);
                 if (!FTOption) {
@@ -4098,6 +4227,20 @@ onMounted(async () => {
 
         }
         
+        const numberOfNCWhyReason= await getGlobalsetting('NumberOfNCWhyReason');
+        if(numberOfNCWhyReason){
+            NumberOfNCWhyReason.value = numberOfNCWhyReason[0].settingValue;
+        }
+        if(NumberOfNCWhyReason.value && NumberOfNCWhyReason.value > 0 ){
+            for(var i = 1 ; i<=NumberOfNCWhyReason.value; i++){
+                NcWhyContent.value.push(
+                    { whyid: i, whyDesc: '' }
+                )
+            }
+        }
+
+        await GetDataNcTextSentence();
+
         UserStatusAuth.value = usrSttsAuth;
         await fetchData();
         

@@ -196,6 +196,28 @@
                                         </div>
 
                                         <div class="col-md-3">
+                                            <label for="ddlmainStatus" v-text="$t('issueFeedbckRpt.mainstatus')"></label>
+                                            <Multiselect id="ddlmainStatus" v-model="selectedmainStatus" :options="mainstatusOption"
+                                            :multiple="true"
+                                            :close-on-select="true"
+                                            :preserve-selection="true"
+                                            :noOptionsText="$t('global.nooptions')"
+                                            :placeholder="$t('global.selectoptions')"
+                                            selectLabel="Select"
+                                            deselectLabel="remove"
+                                            :showLabels="true"
+                                            label="text"
+                                            track-by="id"
+                                            :allow-clear="true"
+                                            class="custom-multiselect" 
+                                            openDirection="below">
+                                            <template #noResult>
+                                                {{$t('global.nomatchingData')}}
+                                            </template>
+                                            </Multiselect>    
+                                        </div>
+
+                                        <div class="col-md-3">
                                             <label for="ddlStatus" v-text="$t('issueFeedbckRpt.status')"></label>
                                             <Multiselect id="ddlStatus" v-model="selectedStatus" :options="statusOption"
                                             :multiple="true"
@@ -613,6 +635,9 @@ const getFormNumber = async () => {
 const statusOption = ref([]);
 const selectedStatus = ref(null);
 
+const mainstatusOption = ref([]);
+const selectedmainStatus = ref(null);
+
 const SuppOrDeptoptions = ref([]);
 const selectedDept = ref('');
 const deptOption = ref([]);
@@ -859,6 +884,7 @@ const columns = computed(() =>[
     { field: 'plant', header: t('issueFeedbckRpt.plant'),sortable: true },
     //{ field: 'formType', header: t('issueFeedbckRpt.formType'), sortable: true },
     //{ field: 'formNo', header: t('issueFeedbckRpt.formNo'), sortable: true },
+    { field: 'mainStatus', header: t('issueFeedbckRpt.mainstatus'), sortable: true },
     { field: 'status', header: t('issueFeedbckRpt.status'), sortable: true },
     { field: 'detectionDate', header: t('issueFeedbckRpt.detectionDate'), format: 'formatDate', sortable: true },
     { field: 'statusOfFinding', header: t('issueFeedbckRpt.statusOfFinding'), sortable: true },
@@ -866,6 +892,7 @@ const columns = computed(() =>[
     { field: 'model', header: t('issueFeedbckRpt.model'), sortable: true },
     { field: 'materialType', header: t('issueFeedbckRpt.materialType'), sortable: true },
     { field: 'materialCode', header: t('issueFeedbckRpt.materialCode'), sortable: true },
+    { field: 'materialDesc', header: t('issueFeedbckRpt.materialDesc'), sortable: true },
     { field: 'ncQty', header: t('issueFeedbckRpt.ncQty'), sortable: true },
     { field: 'samplingCheck', header: t('issueFeedbckRpt.samplingCheck'), sortable: true },
     { field: 'ncRatio', header: t('issueFeedbckRpt.ncRatio'), sortable: true },
@@ -875,11 +902,10 @@ const columns = computed(() =>[
     { field: 'tttlQty', header: t('issueFeedbckRpt.tttlQty'), sortable: true },
     { field: 'tttlQtyUOM', header: t('issueFeedbckRpt.tttlQtyUOM'), sortable: true },
     { field: 'affectedCavity', header: t('issueFeedbckRpt.affectedCavity'), sortable: true },
-    { field: 'issueType', header: t('issueFeedbckRpt.issueType'), sortable: true },
+    { field: 'issueType', header: t('issuesubmission.QFRStatus'), sortable: true },
     { field: 'ncCategory', header: t('issueFeedbckRpt.nCCategory'), sortable: true },
     { field: 'ncReason', header: t('issueFeedbckRpt.nCReason'), sortable: true },
     { field: 'ncDescription', header: t('issueFeedbckRpt.nCDescription'), sortable: true },
-    // { field: 'status', header: t('issueFeedbckRpt.status'), sortable: true },
     { field: 'issueBy', header: t('issueFeedbckRpt.issueBy'), sortable: true },
     { field: 'issueByName', header: t('issueFeedbckRpt.issueByName'), sortable: true },
     { field: 'issueDate', header: t('issueFeedbckRpt.issueDate'), format: 'formatDatefull', sortable: true },
@@ -1073,6 +1099,14 @@ const pageinit = async () => {
     { id: 'COMPLETE', text: 'COMPLETE' },
     ];
 
+    selectedmainStatus.value = [];
+    mainstatusOption.value = [
+    { id: 'CAR RAISE', text: 'CAR RAISE' },
+    { id: 'OPEN', text: 'OPEN' },
+    { id: 'PENDING APPROVAL', text: 'PENDING APPROVAL' },
+    { id: 'CLOSED', text: 'CLOSED' },
+    ];
+
     DateTypeOption.value = [
     { id: 'DetectionDate', text: t('issueFeedbckRpt.detectionDate') },
     { id: 'EffectiveDate', text: t('issueFeedbckRpt.effectivedate') },
@@ -1110,6 +1144,24 @@ const pageinit = async () => {
                 const opt = statusOption.value.find(option => option.id === sttsID);
                 selectedStatus.value = [opt];
             }
+            
+            if(sttsID.includes('SUBMITED','SUBMITED-REJECT','RE-SUBMITED','OPEN','OPEN-REJECT','PDA-DECISION','ISSUED','ISSUED-REJECT')){
+                const mainsttsopt = mainstatusOption.value.filter(option => option.id === 'CAR RAISE');
+                selectedmainStatus.value = mainsttsopt;
+            }
+            else if(sttsID.includes('ACTION-ISSUED','ANALYZE')){
+                const mainsttsopt = mainstatusOption.value.filter(option => option.id === 'OPEN');
+                selectedmainStatus.value = mainsttsopt;
+            }
+            else if(sttsID.includes('REVIEW')){
+                const mainsttsopt = mainstatusOption.value.filter(option => option.id === 'PENDING APPROVAL');
+                selectedmainStatus.value = mainsttsopt;
+            }
+            else if(sttsID.includes('COMPLETE','NOT EFFECTIVE')){
+                const mainsttsopt = mainstatusOption.value.filter(option => option.id === 'CLOSED');
+                selectedmainStatus.value = mainsttsopt;
+            }
+
             await GetData();
             store.dispatch('sendParamDashboardToReport', { paramStatus: null });
         }
@@ -1132,7 +1184,7 @@ const GetData = async () => {
         dir: 'asc',
     }];
 
-    let _formType,_formNumber,_status,_dept,_processGrp,_product,_model,_mattype,_material,_vendor,_datetype,_fromdate,_todate;
+    let _formType,_formNumber,_status,_mainstatus,_dept,_processGrp,_product,_model,_mattype,_material,_vendor,_datetype,_fromdate,_todate;
     if(selectedFormType.value){
         _formType = selectedFormType.value.map(option => option.id);
     }
@@ -1141,6 +1193,9 @@ const GetData = async () => {
     }
     if(selectedStatus.value){
         _status = selectedStatus.value.map(option => option.id);
+    }
+    if(selectedmainStatus.value){
+        _mainstatus = selectedmainStatus.value.map(option => option.id);
     }
     if(selectedDept.value){
         _dept = selectedDept.value.map(option => option.id);
@@ -1179,6 +1234,7 @@ const GetData = async () => {
         formType: _formType,
         formNumber: _formNumber,
         status: _status,
+        mainstatus: _mainstatus,
         dept: _dept,
         processGrp: _processGrp,
         product: _product,
