@@ -10,6 +10,9 @@
                                 class="navbar-logo shimano-logo shimano-logo-white" alt="logo" />
                         </router-link>
                     </li>
+                    <li class="nav-item theme-logo">
+                        <h4 style="color: white;font-weight: bolder;padding-top: 9px;">&nbsp;&nbsp; UNIFIED CAR SYSTEM</h4>
+                    </li>
                 </ul>
                 <div class="d-none horizontal-menu">
                     <a href="javascript:void(0);" class="sidebarCollapse" data-placement="bottom"
