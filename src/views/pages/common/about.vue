@@ -38,6 +38,12 @@
                                         </div>
                                         <div class="log mb-2">
                                             <div class="log-change d-flex align-items-start mb-2">
+                                                <span class="badge badge-pills outline-badge-primary me-3">new</span>
+                                                <p class="change d-inline-block">Add System Name in The Header</p>
+                                            </div>
+                                        </div>
+                                        <div class="log mb-2">
+                                            <div class="log-change d-flex align-items-start mb-2">
                                                 <span class="badge badge-pills outline-badge-info me-3">Update</span>
                                                 <p class="change d-inline-block">Re Design Home Page And Rename Title Card</p>
                                             </div>
