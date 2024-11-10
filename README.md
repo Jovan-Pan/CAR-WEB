@@ -7,7 +7,7 @@ https://nodejs.org/en/download/package-manager
 
 ## Project Structures
 ```
-CRCU Web
+CAR Web
 |
 |-- public
 |   |-- app-config.json             #for storing config (ex: api url)

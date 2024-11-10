@@ -53,35 +53,8 @@ onMounted(async () => {
     //CHECK THE FUNCTION
     if (!store.getters['auth/isLoggedIn']) return;
     await new Promise(resolve => setTimeout(resolve, 500));
-    await getPowerBIReportLink();
 });
 
-const getPowerBIReportLink = async () => {
-    try {
-        const link = await store.dispatch('setting/getPowerBIReportLink');
-
-        const elements = document.querySelectorAll(".powerbi-link");
-
-        if (!elements) {
-            throw "retry";
-        }
-
-        elements.forEach(element => {
-            if (link.data.content.id) {
-                element.setAttribute("href", link.data.content.idValue);
-            }
-        });
-    }
-    catch (e) {
-        //RETRY IF ERROR IS FAIL TO SET ATTRIBUTE,
-        //IF ERROR IS FAIL TO SET ATTRIBUTE, THEN ITS BECAUSE THE DOCUMENT.GETELEMNTBYID CANNOT FIND POWERBI YET
-        if (e.toString().indexOf('setAttribute') === -1)
-            return;
-
-        await new Promise(resolve => setTimeout(resolve, 500));
-        await getPowerBIReportLink();
-    }
-}
 
 </script>
 

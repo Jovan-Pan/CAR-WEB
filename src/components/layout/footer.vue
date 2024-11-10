@@ -2,10 +2,10 @@
     <!-- BEGIN FOOTER -->
     <div class="footer-wrapper">
         <div class="footer-section f-section-1">
-            <p class="">Copyright © 2023 Shimano PTE LTD, All rights reserved.</p>
+            <p class="">Copyright © 2024 Shimano PTE LTD, All rights reserved.</p>
         </div>
         <div class="footer-section f-section-2">
-            <p class="">CRCU System | Version {{ appVersion }}</p>
+            <p class="">CAR System | Version {{ appVersion }}</p>
         </div>
     </div>
     <!-- END FOOTER -->

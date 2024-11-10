@@ -1,17 +1,89 @@
 import { createRouter, createWebHistory } from 'vue-router';
-
+import Login from '../views/auth/login.vue';
 import Home from '../views/Home.vue';
+import issueSubmission from '../views/pages/issueSubmission.vue';
+import issueFeedBackRpt from '../views/pages/issueFeedBackRpt.vue';
+import rootCauseCategory from '../views/pages/rootCauseCategory';
+import immedieteActionCategory from '../views/pages/immedieteActionCategory';
+
+import sendemailsetting from '../views/pages/sendemailsetting.vue';
+import errorLog from '../views/pages/errorLog.vue';
+import NcTextSentence from '../views/pages/NCTextSentence';
 import store from '../store';
-import NotFound from '../views/pages/error/notfound'
-import Unauthorized from '../views/pages/error/unauthorized'
+import NotFound from '../views/pages/error/notfound';
+import Unauthorized from '../views/pages/error/unauthorized';
 import About from '../views/pages/common/about';
 import Personalization from '../views/pages/common/personalization';
 
 const routes = [
+    //Login
+    {
+        path: '/auth/login', name: 'login',
+        component: Login,
+        meta: {
+            requiresAuth: true
+        }
+    },
     //dashboard
     {
         path: '/', name: 'home',
         component: Home,
+        meta: {
+            requiresAuth: true
+        }
+    },
+    //CreateCARIssue
+    {
+        path: '/pages/issueSubmission', name: 'issueSubmission',
+        component: issueSubmission,
+        meta: {
+            requiresAuth: true
+        }
+    },
+    //Report issue feedback
+    {
+        path: '/pages/issueFeedBackRpt', name: 'issueFeedBackRpt',
+        component: issueFeedBackRpt,
+        meta: {
+            requiresAuth: true
+        }
+    },
+    //rootCauseCategory
+    {
+        path: '/pages/rootCauseCategory', name: 'rootCauseCategory',
+        component: rootCauseCategory,
+        meta: {
+            requiresAuth: true
+        }
+    },
+    //immedieteActionCategory
+    {
+        path: '/pages/immedieteActionCategory', name: 'immedieteActionCategory',
+        component: immedieteActionCategory,
+        meta: {
+            requiresAuth: true
+        }
+    },
+    //sendemailsetting
+    {
+        path: '/pages/sendemailsetting', name: 'sendemailsetting',
+        component: sendemailsetting,
+        meta: {
+            requiresAuth: true
+        }
+    },
+    //errorLog
+    {
+        path: '/pages/errorLog', name: 'ErrorLog',
+        component: errorLog,
+        meta: {
+            requiresAuth: true
+        }
+    },
+    //NcTextSentence
+    {
+        path: '/pages/NcTextSentence', name: 'NcTextSentence',
+        component: NcTextSentence,
         meta: {
             requiresAuth: true
         }
@@ -46,7 +118,7 @@ const routes = [
             requiresAuth: true
         },
     },
-    //about
+    //personalization
     {
         name: 'personalization',
         path: '/personalization',
@@ -73,6 +145,7 @@ const router = new createRouter({
 });
 
 router.beforeEach((to, from, next) => {
+    
     if (to.meta && to.meta.layout && to.meta.layout == 'auth') {
         store.commit('setLayout', 'auth');
     } else {

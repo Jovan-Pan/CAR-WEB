@@ -3,7 +3,7 @@
         aria-expanded="false">
         <div class="menu-item">
             <i :class="'bi bi-' + this.icon "></i>
-            <span>{{ this.$t('menu_' + this.menuName) }}</span>
+            <span>{{ this.$t('menu.menu_' + this.menuName) }}</span>
         </div>
         <div>
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
@@ -17,7 +17,7 @@
         <li v-for="item in subMenus" :key="item.menuId">
             <a v-if="item.nature === 'Dropdown'" class="dropdown-toggle"  rel="noopener noreferrer"
                 :data-bs-parent="dropdownIdHashTag" data-bs-toggle="collapse" role="button" aria-expanded="false">
-                {{ this.$t('menu_' + item.menuName) }}
+                {{ this.$t('menu.menu_' + item.menuName) }}
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                     class="feather feather-chevron-right">
@@ -27,7 +27,7 @@
             <ul v-if="item.nature === 'Dropdown'" :id="'pages-' + item.menuId"
                 class="collapse list-unstyled sub-submenu">
                 <li v-for="menu in item.subMenus"><router-link :to="{ name: menu.controllerName }"
-                        @click="toggleMobileMenu" :key="menu.menuId"> {{ this.$t('menu_' + menu.menuName) }}</router-link></li>
+                        @click="toggleMobileMenu" :key="menu.menuId"> {{ this.$t('menu.menu_' + menu.menuName) }}</router-link></li>
             </ul>
 
             <router-link v-else-if="item.visible" 
@@ -37,7 +37,7 @@
             :key="item.menuId"
             :class="item.controllerName == 'powerbi' ? 'powerbi-link' : ''"
             >
-                {{ this.$t('menu_' + item.menuName) }}
+                {{ this.$t('menu.menu_' + item.menuName) }}
             </router-link>
         </li>
     </ul>

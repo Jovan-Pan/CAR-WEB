@@ -8,7 +8,7 @@
     :id="this.controllerName" >
         <div class="menu-item">
             <i :class="'bi bi-' + this.icon "></i>
-            <span>{{ this.$t('menu_' + this.menuName) }}</span>
+            <span>{{ this.$t('menu.menu_' + this.menuName) }}</span>
         </div>
     </router-link>
 </template>
