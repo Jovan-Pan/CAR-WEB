@@ -87,6 +87,7 @@
                                                         :clearable="true"
                                                         :format="dateFormat"
                                                         :min-date="minPastMonthFormatted"
+                                                        :max-date="todayFormatted"
                                                         :disabled="!istxtDetectionDateEnabled"
                                                         :class="{ 'input-dark-mode': isDarkMode }"
                                                     >
@@ -1665,6 +1666,9 @@ const DetectionDate = ref('');
 const minPastMonth = ref(new Date());
 const minPastMonthFormatted = computed(() => {
   return moment(minPastMonth.value).format('YYYY-MM-DD');
+});
+const todayFormatted = computed(() => {
+    return moment().format('YYYY-MM-DD');
 });
 const minEffectivedate = computed(() => {
     return moment(new Date()).format('YYYY-MM-DD');

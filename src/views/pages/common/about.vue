@@ -32,6 +32,15 @@
                                         <div class="d-sm-flex justify-content-between mb-2">
                                             <p class="log-version text-primary mb-0">Version 1.0.0</p>
                                         </div>
+                                        <div class="d-sm-flex justify-content-between mb-2">
+                                            <span class="log-relese-date">12 11, 2024</span>
+                                        </div>
+                                        <div class="log mb-2">
+                                            <div class="log-change d-flex align-items-start mb-2">
+                                                <span class="badge badge-pills outline-badge-info me-3">update</span>
+                                                <p class="change d-inline-block">Detection Date Max Date is Today Date</p>
+                                            </div>
+                                        </div>
 
                                         <div class="d-sm-flex justify-content-between mb-2">
                                             <span class="log-relese-date">06 11, 2024</span>
