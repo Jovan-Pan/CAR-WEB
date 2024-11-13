@@ -310,6 +310,87 @@
                                     <Button :label="$t('Masterdata.search')" icon="pi pi-search" class="p-button-text" @click="SearchADVValueclick" />
                                 </div>
                             </Dialog>
+                            <Dialog 
+                            v-model:visible="isInvalidDataDialogVisible"
+                            modal
+                            class="medium-dialog"
+                            :closable="false" 
+                            :draggable="false">
+                            
+                            <template #header>
+                                <div class="dialog-header">
+                                    <span>{{ $t('Masterdata.ImportSummary') }}</span>
+                                    <Button icon="pi pi-times" class="p-button-text p-dialog-close" @click="hideInvalidDataDialog" />
+                                </div>
+                            </template>
+                            
+                            <div class="dialog-content-Invalid">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <label id="totalSuccessImport">Total Success Import : [{{ dataValidCount }}]</label>
+                                        <label id="totalInvalidImport">Total Invalid Import : [{{ dataInvalidCount }}]</label>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-10">
+                                        <label class="mr-2">{{ $t('Masterdata.show') }} <input class="form-control form-control-sm " v-model="rowsPerPageInvaliddata" @input="updateRowsPerPageInvalidData" value="10" style="width:80px; display:unset;" type="number" min="1"> {{ $t('Masterdata.entries') }}</label>
+                                        <InputText v-model="invalidDataFilters['global'].value" :placeholder="$t('Masterdata.filterallcolumns')"  />
+                                    </div>
+                                    <div class="col-md-2">
+                                        <Button :label="$t('Masterdata.export')" icon="pi pi-file-import" @click="exportInvalidDataXLSX" class="small-button-invalid "/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12 nopadding tablediv">
+                                        <DataTable ref="dtInvalidData" :value="invalidDataTable" :filters="invalidDataFilters" filterDisplay="row" paginator :rows="rowsPerPageInvaliddata" 
+                                                    :paginatorTemplate="customPaginatorTemplate" class="small-input" dataKey="idf"
+                                                    :currentPageReportTemplate="
+                                                    $t('showing') + ' {first} ' +
+                                                    $t('to') + ' {last} ' +
+                                                    $t('of') + ' {totalRecords} ' +
+                                                    $t('Masterdata.entries')
+                                                "
+                                                    tableStyle="min-width: 100%" :rowClass="rowClass" >
+                                            <Column field="Plant" :header="$t('sendemailsetting.plant')" sortable  >
+                                                <template #filter>
+                                                    <InputText v-model="invalidDataFilters['Plant'].value" :placeholder="$t('sendemailsetting.filterplant')" class="small-input"/>
+                                                </template> 
+                                            </Column>
+                                            <Column field="Action Type" :header="$t('sendemailsetting.ActionType')" sortable >
+                                                <template #filter>
+                                                    <InputText v-model="invalidDataFilters['actionType'].value" :placeholder="$t('sendemailsetting.filterActionType')" class="small-input"  />
+                                                </template> 
+                                            </Column>
+                                            <Column field="Action Type Desc" :header="$t('sendemailsetting.ActionTypeDesc')" sortable >
+                                                <template #filter>
+                                                    <InputText v-model="invalidDataFilters['actionTypeDesc'].value" :placeholder="$t('sendemailsetting.filterActionTypeDesc')" class="small-input"/>
+                                                </template>
+                                            </Column>
+                                            <Column field="IsSendEmail" :header="$t('sendemailsetting.issendemail')" sortable >
+                                                <template #body="slotProps">
+                                                    <div class="text-center">
+                                                        <input type="checkbox" v-model="slotProps.data.IsSendEmail" :true-value="'Y'" :false-value="'F'"  disabled />
+                                                    </div>
+                                                </template>
+                                            </Column>
+                                            <Column field="Issue Remark" :header="$t('Masterdata.IssueRemark')" sortable >
+                                                <template #filter>
+                                                    <InputText v-model="invalidDataFilters['IssueRemark'].value" :placeholder="$t('Masterdata.filterIssueRemark')" class="small-input"/>
+                                                </template>
+                                            </Column>
+                                        </DataTable>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="dialog-footer-invalid">
+                                <Button 
+                                    :label="$t('Masterdata.close')"  
+                                    icon="pi pi-times" 
+                                    severity="danger"
+                                    @click="hideInvalidDataDialog" 
+                                />
+                            </div>
+                        </Dialog>
                         </div>        
                     </div>
                 </div>
@@ -342,6 +423,7 @@
     import { format } from 'date-fns';
     import { useConfirm } from 'primevue/useconfirm';
     import {exportToExcel} from '@/utils/excelUtils.js';
+    import * as XLSX from 'xlsx';
     
     const store = useStore();
     const toast = useToast();
@@ -377,6 +459,12 @@
         fileInput.value.click();  
     };
 
+    const invalidDataTable = ref([]);
+    const dataValidCount = ref(0);
+    const dataInvalidCount = ref(0);
+    const rowsPerPageInvaliddata = ref(10);
+    const isInvalidDataDialogVisible = ref(false);
+    
     const handleFileUpload = async (event) => {
         file.value = event.target.files[0];  
 
@@ -384,6 +472,20 @@
          await Import();  
          await GetSendMailSetting();
       }
+    };
+
+    const hideInvalidDataDialog = () => {
+        isInvalidDataDialogVisible.value = false;
+        invalidDataTable.value = [];
+        dataValidCount.value = 0;
+        dataInvalidCount.value = 0;
+    };
+
+    const updateRowsPerPageInvalidData = (event) => {
+        const value = parseInt(event.target.value, 10);
+        if (value > 0) {
+            rowsPerPageInvaliddata.value = value;
+        }
     };
 
     const filters = ref({
@@ -400,6 +502,14 @@
         updatedByName: { value: null, matchMode: FilterMatchMode.CONTAINS },
         UpdatedDate: { value: null, matchMode: FilterMatchMode.CONTAINS }
         
+    });
+
+    const invalidDataFilters = ref({
+        global: { value: null, matchMode: FilterMatchMode.CONTAINS },
+        Plant: { value: null, matchMode: FilterMatchMode.CONTAINS },
+        actionType: { value: null, matchMode: FilterMatchMode.CONTAINS },
+        actionTypeDesc: { value: null, matchMode: FilterMatchMode.CONTAINS },
+        IssueRemark: { value: null, matchMode: FilterMatchMode.CONTAINS }
     });
     
     const cancelEdit = () => {
@@ -462,6 +572,7 @@
     };
 
     const SearchADVValueclick = () => {
+        SearchValue.value='';
         GetSendMailSetting();
         if (ATSearchADVValue.value.trim() !== '' || ATDSearchADVValue.value.trim() !== '' ) {
          searchTriggered.value = true;
@@ -538,6 +649,129 @@
             selectedID.value = item.ID;
     }
 
+    const exportInvalidDataXLSX = async () => {
+        const ExcelJS = require('exceljs');
+    const workbook = new ExcelJS.Workbook();
+    const worksheet = workbook.addWorksheet('Sheet1');
+
+
+    const fileName = "SendEmailSetting.xlsx";
+
+    const getFilterValue = (filter) => (filter?.value ?? '').toString();
+    const global = getFilterValue(invalidDataFilters.value.global);
+    const Plant = getFilterValue(invalidDataFilters.value.Plant);
+    const actionType = getFilterValue(invalidDataFilters.value.actionType);
+    const actionTypeDesc = getFilterValue(invalidDataFilters.value.actionTypeDesc);
+    const IssueRemark = getFilterValue(invalidDataFilters.value.IssueRemark);
+
+    const includesFilter = (dataValue, filterValue) => {
+        if (!filterValue) return true;
+        const lowerDataValue = (dataValue ?? '').toString().toLowerCase();
+        const lowerFilterValue = filterValue.toLowerCase();
+        return lowerDataValue.includes(lowerFilterValue);
+    };
+
+    const filteredData = invalidDataTable.value.filter(val => {
+        return (
+            includesFilter(val.Plant, Plant) &&
+            includesFilter(val.actionType, actionType) &&
+            includesFilter(val.actionTypeDesc, actionTypeDesc) &&
+            includesFilter(val.IssueRemark, IssueRemark) &&
+            (includesFilter(val.Plant, global) || 
+             includesFilter(val.actionType, global) ||
+             includesFilter(val.actionTypeDesc, global) || 
+             includesFilter(val.IssueRemark, global))
+        );
+    });
+
+    // Persiapkan data untuk Excel dengan header yang benar
+    const worksheetColumns = ['Plant', 'Action Type','Action Type Desc','IsSendEmail', 'Issue Remark'];
+
+    // Buat array dari rows untuk Excel
+    const excelRows = [
+        // Row 1
+        [
+            "(Please Don't Delete Highlighted Row)",
+            "",
+            "",
+            "",
+            ""
+        ],
+        // Row 2
+        [
+            "Mandatory",
+            "Mandatory",
+            "Mandatory",
+            "Mandatory",
+            ""
+        ],
+        // Row 3
+        [
+            "int",
+            "nvarchar(50)",
+            "nvarchar(150)",
+            "Bit(Y/N)",
+            ""
+        ],
+        // Row 4 (Header)
+        worksheetColumns,
+        // Data rows
+        ...filteredData.map(row => [
+            row['Plant'] || '',
+            row['Action Type'] || '',
+            row['Action Type Desc'] || '',
+            row['IsSendEmail'] || '',
+            row['Issue Remark'] || ''
+        ])
+    ];
+
+//     // Add rows to the worksheet
+    excelRows.forEach((row, rowIndex) => {
+        const newRow = worksheet.addRow(row);
+
+        // Apply styles to the first 4 rows
+        if (rowIndex < 4) {
+            newRow.font = { bold: true }; // Make first four rows bold
+        }
+
+        // Apply background color to the first 3 rows
+        if (rowIndex < 3) {
+            newRow.eachCell((cell, colNumber) => {
+                cell.fill = {
+                    type: 'pattern',
+                    pattern: 'solid',
+                    fgColor: { argb: '5CA6D3' } // Blue background
+                };
+            });
+        }
+    });
+
+    // Adjust column widths
+    worksheet.columns.forEach(column => {
+        let maxLength = 0;
+        column.eachCell({ includeEmpty: true }, cell => {
+            const cellLength = cell.value ? cell.value.toString().length : 0;
+            if (cellLength > maxLength) {
+                maxLength = cellLength;
+            }
+        });
+        column.width = maxLength + 2;
+    });
+
+    // Generate buffer and trigger download
+    try {
+        const buffer = await workbook.xlsx.writeBuffer();
+
+        // Create a Blob from the buffer and trigger download
+        const blob = new Blob([buffer], { type: 'application/octet-stream' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = fileName;
+        link.click();
+    } catch (error) {
+        console.error('Error generating Excel file:', error);
+    }
+};
     const exportXLSX = () => {
         
     const fileName = "SendEmailSetting";
@@ -635,15 +869,16 @@
         const search = SearchValue.value;
         const ATsearchADV = ATSearchADVValue.value;
         const ATDsearchADV =ATDSearchADVValue.value;
+        const delflag = includeDeleted.value
     const data = {
         search: search,
         ATsearchADV:ATsearchADV,
-        ATDsearchADV:ATDsearchADV
+        ATDsearchADV:ATDsearchADV,
+        DelFlag : delflag
     }
     const result = await store.dispatch('sms/GetSendMailSetting', data);
     if (result != null) {
         tableData.value = result
-        .filter(item => includeDeleted.value || !item.isDeleted)
         .map((item) => ({
                 ID: item.id,
                 Plant: item.plant,
@@ -753,24 +988,48 @@
     const Import = async () => {
         const formData = new FormData();
         formData.append('file', file.value);
-        
+
         if (!file.value) {
             toast.error('Please select a file to import');
             return;
         }
-        
+
         const fileType = file.value.type;
-        if (fileType !== 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet') {
-            toast.error('Please Select Only Excel file');
+        const allowedTypes = [
+            'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            'application/vnd.ms-excel',
+            'text/plain'
+        ];
+
+        if (!allowedTypes.includes(fileType)) {
+            toast.error('Please select an Excel or TXT file');
             return;
         }
 
         const data = {
-            file:file.value,
+            file: file.value,
             Userid: store.getters['auth/getUserId']
-        }
-        const response = await store.dispatch('sms/Import', data);
+        };
 
+        const importResult = await store.dispatch('sms/Import', data);
+
+        if (importResult && importResult.success) {
+            if (importResult.dataInvalid && importResult.dataInvalid.length > 0)
+            {
+                invalidDataTable.value = importResult.dataInvalid;
+                dataValidCount.value = importResult.dataValidCount;
+                dataInvalidCount.value = importResult.dataInvalidCount;
+                isInvalidDataDialogVisible.value = true;
+                toast.warning(importResult.message);
+            } 
+            else 
+            {
+                toast.success('SendEmailSetting uploaded successfully');
+            }
+        }
+        else {
+            // toast.error(importResult.message || 'An error occurred during import');
+        }
     };
 
     const GetFormAuthorize = async () => {

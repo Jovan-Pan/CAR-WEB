@@ -363,14 +363,17 @@
         "RecoverData": "恢复数据",
         "recoverDataDialog": "您确定要恢复此数据吗？",
         "DeletePermanentData": "永久删除数据",
-        "delpermDialog": "您确定要永久删除此数据吗？"
+        "delpermDialog": "您确定要永久删除此数据吗？",
+        "ImportSummary" : "导入摘要",
+        "IssueRemark" : "问题备注",
+        "filterIssueRemark" : "筛选问题备注"
     },
     "immedieteActionCategory": {
-        "immidatename": "即时名称",
+        "ImmediateName": "即时名称",
         "no": "编号",
         "plant": "工厂",
         "filterplant": "筛选工厂",
-        "filterimmidatename": "筛选即时名称",
+        "filterImmediateName":  "筛选即时名称",
         "createdBy": "创建人",
         "filtercreatedBy": "筛选创建人",
         "createdDate": "创建日期",

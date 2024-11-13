@@ -363,14 +363,18 @@
         "RecoverData" : "Recover Data",
         "recoverDataDialog" : "Are you sure want to recover this data?",
         "DeletePermanentData" : "Delete Permanent Data",
-        "delpermDialog" : "Are you sure to permanently delete this data?"
+        "delpermDialog" : "Are you sure to permanently delete this data?",
+        "IssueRemark" : "IssueRemark",
+        "ImportSummary" : "Import Summary",
+        "filterIssueRemark" : "filter IssueRemark"
+
     },
     "immedieteActionCategory":{
-        "immidatename" : "Immediate Name",
+        "ImmediateName" : "Immediate Name",
         "no" : "NO",
         "plant" : "Plant",
         "filterplant" : "Filter plant",
-        "filterimmidatename" : "Filter ImmediateName",
+        "filterImmediateName" : "Filter ImmediateName",
         "createdBy" : "CreatedBy",
         "filtercreatedBy" : "Filter Created By",
         "createdDate" : "CreatedDate",
