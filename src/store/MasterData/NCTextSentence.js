@@ -22,13 +22,9 @@ export default {
         async GetDataNcTextSentence(_, payload) {
             try {
                 globals.$store.commit('triggerLoading', true);
-                let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/NcTextSentence/GetDataNcTextSentence`;
+                let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/NcTextSentence/GetDataNcTextSentence?search=${payload.search}&searchADV=${payload.searchADV}&delflag=${payload.delflag}`;
     
-                const response = await globals.$axios.post(url,payload, {
-                    headers: {
-                      'Content-Type': 'multipart/form-data'
-                    }
-                  });
+                const response = await globals.$axios.get(url);
                 if (!response.data.success) {
                     toast.error(response.data.message)
                     return;
@@ -254,25 +250,27 @@ export default {
                 globals.$store.commit('triggerLoading', true);
                 let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/NcTextSentence/Import?Userid=${payload.Userid}`;
         
+                // const formData = new FormData();
+                // formData.append('file', payload.file);
+
                 const response = await globals.$axios.post(url,payload, {
                     headers: {
                         'Content-Type': 'multipart/form-data'
                     }
                 });
         
-                if (!response.data.success) {
-                    toast.error(response.data.message)
-                    return;
+                const importResult = response.data && response.data[0];
+
+                if (!importResult.success) {
+                    toast.error(importResult.message);
+                    return importResult;
+                } else if (importResult.dataInvalid && importResult.dataInvalid.length > 0) {
+                    // Return the response to the component to handle invalid data
+                    return importResult;
+                } else {
+                    // toast.success('Root Cause Category uploaded successfully');
+                    return importResult;
                 }
-                else if(response.data.content == null || response.data.content.length == 0){
-                    toast.success('NcTextSentence Upload successfully');
-                }
-                else 
-                {
-                    toast.error( ImportResult.message)
-                    return;
-                }
-                return response.data.content;
             } catch (e) {
                 toast.error(e.message);
             } finally {
