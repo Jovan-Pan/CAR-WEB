@@ -108,7 +108,7 @@
         "rootCauseCategory":"Root Cause Category",
         "rootCauseCategoryPlaceHolder":"Choose a category that can avoids future NC occurrences. (5 Whys concept)",
         "rootCauseDetPlaceHolder":"Indicate:1. Why Root cause happen 2. Why NC leak out",
-        "rootCauseDetPlaceInfo":"Indicate: <br/>1. Why Root cause happen <br/>2. Why NC leak out",
+        "rootCauseDetPlaceInfo":"Indicate: <br/>1. Why Root cause happen <br/>2. Why NC leak out<br/> Max Input 150 Char",
         "rootCauseDetail":"Root Cause Detail",
         "processGroup":"Process Group",
         "correctiveActionDetail":"Corrective Action Detail",

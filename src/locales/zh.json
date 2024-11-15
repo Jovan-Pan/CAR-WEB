@@ -108,7 +108,7 @@
         "rootCauseCategory": "根本原因类别",
         "rootCauseCategoryPlaceHolder": "选择一个类别以避免未来NC发生。（5为什么概念）",
         "rootCauseDetPlaceHolder": "指出：1.根本原因发生的原因 2.NC漏出的原因",
-        "rootCauseDetPlaceInfo": "指出：<br/>1.根本原因发生的原因 <br/>2.NC漏出的原因",
+        "rootCauseDetPlaceInfo": "指出：<br/>1.根本原因发生的原因 <br/>2.NC漏出的原因 <br/> 最多输入 150 个字符",
         "rootCauseDetail": "根本原因详情",
         "processGroup": "工艺组",
         "correctiveActionDetail": "纠正行动详情",
