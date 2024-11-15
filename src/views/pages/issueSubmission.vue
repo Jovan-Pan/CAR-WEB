@@ -2048,7 +2048,22 @@ const generateNcTextSentence = () => {
                         texts += " " + randomSentence.textSentence + " " + whyd;
                     }
                 }
-                RootCauseDet.value = texts;
+                if(texts.length > 150){
+                    Swal.fire({
+                        title: '',
+                        text: 'Root Cause Detail Max 150 Char',
+                        icon: 'warning',
+                        confirmButtonText: 'OK',
+                        allowOutsideClick: false 
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                        }
+                    });
+                    RootCauseDet.value = '';
+                }
+                else{
+                    RootCauseDet.value = texts;
+                }
             }
         }
         else{
