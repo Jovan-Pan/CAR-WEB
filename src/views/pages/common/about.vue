@@ -37,6 +37,12 @@
                                         </div>
                                         <div class="log mb-2">
                                             <div class="log-change d-flex align-items-start mb-2">
+                                                <span class="badge badge-pills outline-badge-info me-3">update</span>
+                                                <p class="change d-inline-block">Root Cause Detail Raise CAR Max 500 Char</p>
+                                            </div>
+                                        </div>
+                                        <div class="log mb-2">
+                                            <div class="log-change d-flex align-items-start mb-2">
                                                 <span class="badge badge-pills outline-badge-danger me-3">bug</span>
                                                 <p class="change d-inline-block">Fix Error Submit when Remark More Than 150 Char</p>
                                             </div>
