@@ -812,7 +812,7 @@
                                                     :placeholder="$t('issuesubmission.rootCauseDetPlaceHolder')"
                                                     v-tooltip="{ content: $t('issuesubmission.rootCauseDetPlaceInfo'), placement: 'right'
                                                     , delay: { show: 100, hide: 2000 }, html: true }"
-                                                    maxlength="150"
+                                                    maxlength="500"
                                                     ></textarea>
                                                     <p v-if="!isHaveRootCauseDet" class="error-message">
                                                         Please Enter Root Cause Detail.
@@ -2048,10 +2048,10 @@ const generateNcTextSentence = () => {
                         texts += " " + randomSentence.textSentence + " " + whyd;
                     }
                 }
-                if(texts.length > 150){
+                if(texts.length > 500){
                     Swal.fire({
                         title: '',
-                        text: 'Root Cause Detail Max 150 Char',
+                        text: 'Root Cause Detail Max 500 Char',
                         icon: 'warning',
                         confirmButtonText: 'OK',
                         allowOutsideClick: false 
