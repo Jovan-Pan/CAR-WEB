@@ -87,6 +87,7 @@
                                                         :clearable="true"
                                                         :format="dateFormat"
                                                         :min-date="minPastMonthFormatted"
+                                                        :max-date="todayFormatted"
                                                         :disabled="!istxtDetectionDateEnabled"
                                                         :class="{ 'input-dark-mode': isDarkMode }"
                                                     >
@@ -645,8 +646,8 @@
                                                             {{$t('global.nomatchingData')}}
                                                         </template>
                                                     </Multiselect>
-                                                    <textarea class="form-control form-control-sm text-black" v-model="ImmActRecDetail" id="txtImmActRecDetail" 
-                                                    rows="2" :disabled="!istxtImmActRecDetailEnb"
+                                                    <textarea class="form-control form-control-sm text-black" v-model="ImmActRecDetail" id="txtImmActRecDetail" maxlength="150"
+                                                    rows="2" :disabled="!istxtImmActRecDetailEnb" 
                                                     :placeholder="$t('issuesubmission.maxInputComment')"
                                                     v-tooltip="{ content: $t('issuesubmission.immedieteActionDetailInfo'), placement: 'right', delay: { show: 100, hide: 2000 }, html: true }"
                                                     ></textarea>
@@ -809,7 +810,9 @@
                                                     <textarea class="form-control form-control-sm text-black" v-model="RootCauseDet" id="txtRootCauseDet" rows="2" 
                                                     :disabled="!istxtRootCauseDetEnb"
                                                     :placeholder="$t('issuesubmission.rootCauseDetPlaceHolder')"
-                                                    v-tooltip="{ content: $t('issuesubmission.rootCauseDetPlaceInfo'), placement: 'right', delay: { show: 100, hide: 2000 }, html: true }"
+                                                    v-tooltip="{ content: $t('issuesubmission.rootCauseDetPlaceInfo'), placement: 'right'
+                                                    , delay: { show: 100, hide: 2000 }, html: true }"
+                                                    maxlength="500"
                                                     ></textarea>
                                                     <p v-if="!isHaveRootCauseDet" class="error-message">
                                                         Please Enter Root Cause Detail.
@@ -962,6 +965,7 @@
                                                     :disabled="!isTxtCorrectvActEnb"
                                                     :placeholder="$t('issuesubmission.correctiveActionDetailPlaceHolder')"
                                                     v-tooltip="{ content: $t('issuesubmission.correctiveActionDetailInfo'), placement: 'right', delay: { show: 100, hide: 2000 }, html: true }"
+                                                    maxlength="150"
                                                     ></textarea>
                                                     <p v-if="!isHaveCorrectiveAct" class="error-message">
                                                         Please Enter Corrective Action Detail.
@@ -1085,7 +1089,7 @@
                                                     <label for="txtActionComment">{{ActionComentText}}</label>
                                                 </div>
                                                 <div class="col-md-7">
-                                                    <textarea class="form-control form-control-sm text-black" v-model="ActionComment" id="txtIssueerComment" 
+                                                    <textarea class="form-control form-control-sm text-black" v-model="ActionComment" id="txtIssueerComment" maxlength="150"
                                                     rows="2" :disabled="!isActionCommentEnabled" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
                                                 </div>
                                             </div>
@@ -1112,7 +1116,7 @@
                                                     <label for="txtActionComment">{{$t('global.rejectReason')}}</label>
                                                 </div>
                                                 <div class="col-md-7">
-                                                    <textarea class="form-control form-control-sm text-black" v-model="RejectReasonResult" id="txtRejectReasonResult" rows="2" 
+                                                    <textarea class="form-control form-control-sm text-black" v-model="RejectReasonResult" id="txtRejectReasonResult" rows="2" maxlength="150"
                                                     readonly :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
                                                 </div>
                                             </div>
@@ -1139,7 +1143,7 @@
                                                     <label for="txtActionApprComment">{{ActionApprComentText}}</label>
                                                 </div>
                                                 <div class="col-md-7">
-                                                    <textarea class="form-control form-control-sm text-black" 
+                                                    <textarea class="form-control form-control-sm text-black" maxlength="150"
                                                     v-model="ActionApprComment" id="txtActionApprComment" rows="2" :disabled="!isActionApprCommentEnabled"
                                                     :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
                                                 </div>
@@ -1180,7 +1184,7 @@
                                                 </div>
                                                 <div class="col-md-7">
                                                     <textarea class="form-control form-control-sm text-black" v-model="PDAReviewComment" id="txtReviewComment" rows="2" 
-                                                    :disabled="!isPDAReviewCommentEnabled" :placeholder="PDAReviewCommentPlaceHolder"></textarea>
+                                                    :disabled="!isPDAReviewCommentEnabled" :placeholder="PDAReviewCommentPlaceHolder" maxlength="150"></textarea>
                                                 </div>
                                             </div>
                                         </div>
@@ -1219,7 +1223,7 @@
                                                     <label for="txtReviewMethod">{{$t('issuesubmission.reviewMethod')}}<span class="text-danger">*</span></label>
                                                 </div>
                                                 <div class="col-md-7">
-                                                    <textarea class="form-control form-control-sm text-black" v-model="ReviewMethod" 
+                                                    <textarea class="form-control form-control-sm text-black" v-model="ReviewMethod" maxlength="150"
                                                     id="txtReviewMethod" rows="2" :disabled="!isReviewMethodEnabled" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
                                                     <p v-if="!isHaveReviewMethod" class="error-message">
                                                         Please Enter Review Method
@@ -1232,7 +1236,7 @@
                                                     <label for="txtReviewComment">{{ReviewComentText}}</label>
                                                 </div>
                                                 <div class="col-md-7">
-                                                    <textarea class="form-control form-control-sm text-black" v-model="ReviewComment" id="txtReviewComment" rows="2" 
+                                                    <textarea class="form-control form-control-sm text-black" v-model="ReviewComment" id="txtReviewComment" rows="2" maxlength="150"
                                                     :disabled="!isReviewCommentEnabled" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
                                                 </div>
                                             </div>
@@ -1666,6 +1670,9 @@ const minPastMonth = ref(new Date());
 const minPastMonthFormatted = computed(() => {
   return moment(minPastMonth.value).format('YYYY-MM-DD');
 });
+const todayFormatted = computed(() => {
+    return moment().format('YYYY-MM-DD');
+});
 const minEffectivedate = computed(() => {
     return moment(new Date()).format('YYYY-MM-DD');
 });
@@ -2041,7 +2048,22 @@ const generateNcTextSentence = () => {
                         texts += " " + randomSentence.textSentence + " " + whyd;
                     }
                 }
-                RootCauseDet.value = texts;
+                if(texts.length > 500){
+                    Swal.fire({
+                        title: '',
+                        text: 'Root Cause Detail Max 500 Char',
+                        icon: 'warning',
+                        confirmButtonText: 'OK',
+                        allowOutsideClick: false 
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                        }
+                    });
+                    RootCauseDet.value = '';
+                }
+                else{
+                    RootCauseDet.value = texts;
+                }
             }
         }
         else{
@@ -2073,7 +2095,8 @@ const generateNcTextSentence = () => {
 const GetDataNcTextSentence = async () => {
     const data = {
         search: "",
-        searchADV:""
+        searchADV:"",
+        delflag : false
     }
     const result = await store.dispatch('ncts/GetDataNcTextSentence', data);
     if (result != null) {

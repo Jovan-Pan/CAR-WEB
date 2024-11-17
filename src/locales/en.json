@@ -108,7 +108,7 @@
         "rootCauseCategory":"Root Cause Category",
         "rootCauseCategoryPlaceHolder":"Choose a category that can avoids future NC occurrences. (5 Whys concept)",
         "rootCauseDetPlaceHolder":"Indicate:1. Why Root cause happen 2. Why NC leak out",
-        "rootCauseDetPlaceInfo":"Indicate: <br/>1. Why Root cause happen <br/>2. Why NC leak out",
+        "rootCauseDetPlaceInfo":"Indicate: <br/>1. Why Root cause happen <br/>2. Why NC leak out<br/> Max Input 150 Char",
         "rootCauseDetail":"Root Cause Detail",
         "processGroup":"Process Group",
         "correctiveActionDetail":"Corrective Action Detail",
@@ -363,14 +363,18 @@
         "RecoverData" : "Recover Data",
         "recoverDataDialog" : "Are you sure want to recover this data?",
         "DeletePermanentData" : "Delete Permanent Data",
-        "delpermDialog" : "Are you sure to permanently delete this data?"
+        "delpermDialog" : "Are you sure to permanently delete this data?",
+        "IssueRemark" : "IssueRemark",
+        "ImportSummary" : "Import Summary",
+        "filterIssueRemark" : "filter IssueRemark"
+
     },
     "immedieteActionCategory":{
-        "immidatename" : "Immediate Name",
+        "ImmediateName" : "Immediate Name",
         "no" : "NO",
         "plant" : "Plant",
         "filterplant" : "Filter plant",
-        "filterimmidatename" : "Filter ImmediateName",
+        "filterImmediateName" : "Filter ImmediateName",
         "createdBy" : "CreatedBy",
         "filtercreatedBy" : "Filter Created By",
         "createdDate" : "CreatedDate",

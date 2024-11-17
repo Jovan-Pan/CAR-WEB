@@ -40,13 +40,9 @@ export default {
         async GetSendMailSetting(_, payload) {
             try {
                 globals.$store.commit('triggerLoading', true);
-                let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/SendMailSetting/GetSendMailSetting`;
+                let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/SendMailSetting/GetSendMailSetting?search=${payload.search}&ATsearchADV=${payload.ATsearchADV}&ATDsearchADV=${payload.ATDsearchADV}&DelFlag=${payload.DelFlag}`;
     
-                const response = await globals.$axios.post(url,payload, {
-                    headers: {
-                      'Content-Type': 'multipart/form-data'
-                    }
-                  });
+                const response = await globals.$axios.get(url);
                 if (!response.data.success) {
                     toast.error(response.data.message)
                     return;
@@ -252,7 +248,7 @@ export default {
                 const downloadUrl = window.URL.createObjectURL(blob);
                 const link = document.createElement('a');
                 link.href = downloadUrl;
-                link.setAttribute('download', 'Send Email Setting.xlsx'); // Filename
+                link.setAttribute('download', 'SendEmailSetting.xlsx'); // Filename
                 document.body.appendChild(link);
                 link.click();
                 link.remove();
@@ -268,25 +264,32 @@ export default {
                 globals.$store.commit('triggerLoading', true);
                 let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/SendMailSetting/Import?Userid=${payload.Userid}`;
         
-                const response = await globals.$axios.post(url,payload, {
+                const formData = new FormData();
+                formData.append('file', payload.file);
+        
+                const response = await globals.$axios.post(url, formData, {
                     headers: {
                         'Content-Type': 'multipart/form-data'
                     }
                 });
         
-                if (!response.data.success) {
-                    toast.error(response.data.message)
-                    return;
-                }
-                else if(response.data.content == null || response.data.content.length == 0){
-                    toast.success('Root Cause Category Upload successfully');
-                }
-                return response.data.content;
-            } catch (e) {
-                toast.error(e.message);
-            } finally {
-                globals.$store.commit('triggerLoading', false);
-            }
-        },
+                const importResult = response.data && response.data[0];
+
+        if (!importResult.success) {
+            toast.error(importResult.message);
+            return importResult;
+        } else if (importResult.dataInvalid && importResult.dataInvalid.length > 0) {
+            // Return the response to the component to handle invalid data
+            return importResult;
+        } else {
+            // toast.success('Root Cause Category uploaded successfully');
+            return importResult;
+        }
+    } catch (e) {
+        toast.error(e.message);
+    } finally {
+        globals.$store.commit('triggerLoading', false);
+    }
+}
     }
 }
