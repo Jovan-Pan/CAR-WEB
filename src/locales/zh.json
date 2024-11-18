@@ -369,11 +369,11 @@
         "filterIssueRemark" : "筛选问题备注"
     },
     "immedieteActionCategory": {
-        "ImmediateName": "即时名称",
+        "immidateName": "即时名称",
         "no": "编号",
         "plant": "工厂",
         "filterplant": "筛选工厂",
-        "filterImmediateName":  "筛选即时名称",
+        "filterimmidateName": "筛选即时名称",
         "createdBy": "创建人",
         "filtercreatedBy": "筛选创建人",
         "createdDate": "创建日期",

@@ -370,11 +370,11 @@
 
     },
     "immedieteActionCategory":{
-        "ImmediateName" : "Immediate Name",
+        "immidateName" : "Immediate Name",
         "no" : "NO",
         "plant" : "Plant",
         "filterplant" : "Filter plant",
-        "filterImmediateName" : "Filter ImmediateName",
+        "filterimmidateName" : "Filter ImmediateName",
         "createdBy" : "CreatedBy",
         "filtercreatedBy" : "Filter Created By",
         "createdDate" : "CreatedDate",

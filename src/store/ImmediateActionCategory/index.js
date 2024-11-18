@@ -231,7 +231,7 @@ export default {
                 const downloadUrl = window.URL.createObjectURL(blob);
                 const link = document.createElement('a');
                 link.href = downloadUrl;
-                link.setAttribute('download', 'Immedate Action.xlsx'); 
+                link.setAttribute('download', 'Immidate Action.xlsx'); 
                 document.body.appendChild(link);
                 link.click();
                 link.remove();

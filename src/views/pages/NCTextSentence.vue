@@ -44,7 +44,7 @@
                                         <Button :label="$t('Masterdata.export')" icon="pi pi-file-import" @click="exportXLSX"class="small-button ml-2"   />
                                         <Button :label="$t('Masterdata.upload')" icon="pi pi-upload" severity="info"  @click="triggerFileUpload" class="small-button ml-2" />
                                         <Button :label="$t('Masterdata.downloadtemplate')" icon="pi pi-info" severity="warning" @click="Template" class="small-button ml-2" />
-                                        <input type="file" ref="fileInput" style="display: none" @change="handleFileUpload" />
+                                        <input type="file" ref="fileInput" style="display: none" @change="handleFileUpload" :key="fileInputKey" />
                                     </template>
                                 </Toolbar>
                                 <div v-if="searchTriggered" id="divResult" style="margin-left :20px;">
@@ -356,7 +356,7 @@
                                             </Column>
                                             <Column field="Issue Remark" :header="$t('Masterdata.IssueRemark')" sortable >
                                                 <template #filter>
-                                                    <InputText v-model="invalidDataFilters['IssueRemark'].value" :placeholder="$t('Masterdata.filterIssueRemark')" class="small-input"/>
+                                                    <InputText v-model="invalidDataFilters['Issue Remark'].value" :placeholder="$t('Masterdata.filterIssueRemark')" class="small-input"/>
                                                 </template>
                                             </Column>
                                         </DataTable>
@@ -466,7 +466,7 @@
     const invalidDataFilters = ref({
         global: { value: null, matchMode: FilterMatchMode.CONTAINS },
         TextSentence: { value: null, matchMode: FilterMatchMode.CONTAINS },
-        IssueRemark: { value: null, matchMode: FilterMatchMode.CONTAINS }
+        ['Issue Remark']: { value: null, matchMode: FilterMatchMode.CONTAINS }
     });
 
     const filters = ref({
@@ -611,10 +611,24 @@
         }
     };
 
+    const updateRowsPerPageInvalidData = (event) => {
+        const value = parseInt(event.target.value, 10);
+        if (value > 0) {
+            rowsPerPageInvaliddata.value = value;
+        }
+        else
+        {
+            rowsPerPageInvaliddata.value = 1;
+        }
+    };
+
     const updateRowsPerPage = (event) => {
-    const value = parseInt(event.target.value, 100);
+    const value = parseInt(event.target.value);
     if (value > 0) {
         rowsPerPage.value = value;
+    }
+    else {
+        rowsPerPage.value = 1; 
     }
     };
 
@@ -639,7 +653,7 @@
     const getFilterValue = (filter) => (filter?.value ?? '').toString();
     const global = getFilterValue(invalidDataFilters.value.global);
     const TextSentence = getFilterValue(invalidDataFilters.value.TextSentence);
-    const IssueRemark = getFilterValue(invalidDataFilters.value.IssueRemark);
+    const IssueRemark = getFilterValue(invalidDataFilters.value['Issue Remark']);
 
     const includesFilter = (dataValue, filterValue) => {
         if (!filterValue) return true;
@@ -651,11 +665,13 @@
     const filteredData = invalidDataTable.value.filter(val => {
         return (
             includesFilter(val.TextSentence, TextSentence) &&
-            includesFilter(val.IssueRemark, IssueRemark) &&
+            includesFilter(val['Issue Remark'], IssueRemark) &&
             (includesFilter(val.TextSentence, global) ||  
-             includesFilter(val.IssueRemark, global))
+             includesFilter(val['Issue Remark'], global))
         );
     });
+
+    const rowsToExport = filteredData.slice(0, rowsPerPageInvaliddata.value);
 
     // Prepare data rows
     const excelRows = [
@@ -663,7 +679,7 @@
         ["Mandatory", "Mandatory", "Mandatory", ""],
         ["nvarchar(100)", "Bit(Y/N)", "Bit(Y/N)", ""],
         ['TextSentence', 'isFirstSentence', 'isLastSentence', 'Issue Remark'],
-        ...filteredData.map(row => [
+        ...rowsToExport.map(row => [
             row['TextSentence'] || '',
             row['isFirstSentence'] || '',
             row['isLastSentence'] || '',
@@ -719,8 +735,12 @@
     }
     };
 
-    const exportXLSX = () => {
-    const fileName = "NcTextSentence";
+    const exportXLSX = async () => {
+    const ExcelJS = require('exceljs');
+    const workbook = new ExcelJS.Workbook();
+    const worksheet = workbook.addWorksheet('Sheet1');
+
+    const fileName = "NcTextSentence.xlsx";
 
     if (tableData.value.length === 0) {
         toast.warning(t('No data available'));
@@ -768,31 +788,59 @@
         );
     });
 
-    const headers = [
-        { key: 'NO', label: 'NO' },
-        { key: 'TextSentence', label: 'TextSentence' },
-        { key: 'isFirstSentence', label: 'isFirstSentence' },
-        { key: 'isLastSentence', label: 'isLastSentence' },
-        { key: 'CreatedBy', label: 'Created By' },
-        { key: 'CreatedByName', label: 'CreatedByName' },
-        { key: 'CreatedDate', label: 'Created Date' },
-        { key: 'UpdatedBy', label: 'Updated By' },
-        { key: 'updatedByName', label: 'updatedByName' },
-        { key: 'UpdatedDate', label: 'Updated Date' },
+  const rowsToExport = filteredData.slice(0, rowsPerPage.value);
+
+    // Prepare data rows
+    const excelRows = [
+        ['NO','TextSentence', 'isFirstSentence', 'isLastSentence', 'CreatedBy','CreatedByName','CreatedDate','UpdatedBy','updatedByName','UpdatedDate' ],
+        ...rowsToExport.map(row => [
+            row['NO'] || '',
+            row['TextSentence'] || '',
+            row['isFirstSentence'] ,
+            row['isLastSentence'] ,
+            row['CreatedBy'] || '',
+            row['CreatedByName'] || '',
+            row['CreatedDate'] || '',
+            row['UpdatedBy'] || '',
+            row['updatedByName'] || '',
+            row['UpdatedDate'] || ''
+        ])
     ];
+   // Add rows to the worksheet
+    excelRows.forEach((row, rowIndex) => {
+        const newRow = worksheet.addRow(row);
 
-    const formatDataForExport = (data, headers) => {
-        return data.map(rowData => {
-            const rowObject = {};
-            headers.forEach(header => {
-                rowObject[header.label] = rowData[header.key];
-            });
-            return rowObject;
+        // Apply styles to the first 4 rows
+        if (rowIndex < 1) {
+            newRow.font = { bold: true }; // Make first four rows bold
+        }
+    });
+
+    // Adjust column widths
+    worksheet.columns.forEach(column => {
+        let maxLength = 0;
+        column.eachCell({ includeEmpty: true }, cell => {
+            const cellLength = cell.value ? cell.value.toString().length : 0;
+            if (cellLength > maxLength) {
+                maxLength = cellLength;
+            }
         });
-    };
-    const formattedData = formatDataForExport(filteredData, headers);
+        column.width = maxLength + 2;
+    });
 
-    exportToExcel(formattedData, fileName);
+    // Generate buffer and trigger download
+    try {
+        const buffer = await workbook.xlsx.writeBuffer();
+
+        // Create a Blob from the buffer and trigger download
+        const blob = new Blob([buffer], { type: 'application/octet-stream' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = fileName;
+        link.click();
+    } catch (error) {
+        console.error('Error generating Excel file:', error);
+    }
     };
 
     const GetDataNcTextSentence = async () => {
@@ -948,6 +996,7 @@
         }
     };
 
+const fileInputKey = ref(0);  
     const Import = async () => {
         const formData = new FormData();
         formData.append('file', file.value);
@@ -991,6 +1040,9 @@
 
         const importResult = await store.dispatch('ncts/Import', data);
 
+        file.value = null; // Reset the file input
+        fileInputKey.value++
+        
         if (importResult && importResult.success) {
             if (importResult.dataInvalid && importResult.dataInvalid.length > 0)
             {

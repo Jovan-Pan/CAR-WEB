@@ -45,19 +45,19 @@
                                         <Button :label="$t('Masterdata.export')" icon="pi pi-file-import" @click="exportXLSX"class="small-button ml-2"   />
                                         <Button :label="$t('Masterdata.upload')" icon="pi pi-upload" severity="info"  @click="triggerFileUpload" class="small-button ml-2" />
                                         <Button :label="$t('Masterdata.downloadtemplate')" icon="pi pi-info" severity="warning" @click="Template" class="small-button ml-2" />
-                                        <input type="file" ref="fileInput" style="display: none" @change="handleFileUpload" />
+                                        <input type="file" ref="fileInput" style="display: none" @change="handleFileUpload" :key="fileInputKey" />
                                     </template>
                                 </Toolbar>
                                 <div v-if="searchTriggered" id="divResult" style="margin-left :20px;">
                                             <label style="margin-top:0;"> {{ $t('Masterdata.Searchresultfor') }}</label>
                                             <a>
                                                 <b v-if="SearchValue.trim()">[{{ SearchValue }}]</b>
-                                                <b v-else>{{ $t('immedieteActionCategory.ImmediateName') }} [{{ SearchADVValue }}]</b>
+                                                <b v-else>{{ $t('immedieteActionCategory.immidateName') }} [{{ SearchADVValue }}]</b>
                                             </a>
                                         </div>
                                 <Toolbar class="toolbar-custom">
                                     <template #start>
-                                        <label class="mr-2">{{ $t('Masterdata.show') }} <input class="form-control form-control-sm " v-model="rowsPerPage" @input="updateRowsPerPage" value="100" style="width:80px; display:unset;" type="number" min="1"> {{ $t('Masterdata.entries') }}</label>
+                                        <label class="mr-2">{{ $t('Masterdata.show') }} <input class="form-control form-control-sm " v-model="rowsPerPage" @input="updateRowsPerPage" style="width:80px; display:unset;" type="number" min="1"> {{ $t('Masterdata.entries') }}</label>
                                         <InputText v-model="filters['global'].value" :placeholder="$t('Masterdata.filterallcolumns')" />
                                         <label class="ml-2">
                                             <input type="checkbox" v-model="ShowAllColumns" @change="handleCheckboxChange">
@@ -80,9 +80,9 @@
                                                     <InputText v-model="filters['plant'].value" :placeholder="$t('immedieteActionCategory.filterplant')" class="small-input"/>
                                                 </template> 
                                             </Column>
-                                            <Column field="immidateName" :header="$t('immedieteActionCategory.ImmediateName')" sortable >
+                                            <Column field="immidateName" :header="$t('immedieteActionCategory.immidateName')" sortable >
                                                 <template #filter>
-                                                    <InputText v-model="filters['ImmediateName'].value" :placeholder="$t('immedieteActionCategory.filterImmediateName')" class="small-input"  />
+                                                    <InputText v-model="filters['immidateName'].value" :placeholder="$t('immedieteActionCategory.filterimmidateName')" class="small-input"  />
                                                 </template> 
                                             </Column>
                                             <Column field="CreatedBy" :header="$t('immedieteActionCategory.createdBy')" sortable  v-if="ShowAllColumns">
@@ -150,8 +150,8 @@
                                 </div>
                                 <div v-if="activeTab === 'edit'">
                                     <div class="edit-form">
-                                        <label for="ImmediateName">{{ $t('immedieteActionCategory.ImmediateName') }}</label>
-                                        <InputText id="ImmediateName" type="text" v-model="editForm.ImmediateName" />
+                                        <label for="immidateName">{{ $t('immedieteActionCategory.immidateName') }}</label>
+                                        <InputText id="immidateName" type="text" v-model="editForm.immidateName" />
                                     <div class="button-container">
                                         <Button :label="$t('Masterdata.cancel')" class="p-button-danger mr-2" @click="cancelEdit" />
                                         <Button :label="$t('Masterdata.save')" class="p-button-success" @click="saveEdit" />
@@ -261,7 +261,7 @@
                                 </template>
                                 
                                 <div class="dialog-content">
-                                    <label for="ImmediateName">{{ $t('immedieteActionCategory.ImmediateName') }}</label>
+                                    <label for="immidateName">{{ $t('immedieteActionCategory.immidateName') }}</label>
                                     <InputText type="text" v-model="SearchADVValue" />
                                 </div>
                                 <div class="dialog-footer">
@@ -315,14 +315,14 @@
                                                         <InputText v-model="invalidDataFilters['Plant'].value" :placeholder="$t('immedieteActionCategory.filterplant')" class="small-input"/> 
                                                     </template>
                                             </Column>
-                                            <Column field="Immidate Name" :header="$t('immedieteActionCategory.ImmediateName')" sortable >
+                                            <Column field="Immidate Name" :header="$t('immedieteActionCategory.immidateName')" sortable >
                                                 <template #filter>
-                                                    <InputText v-model="invalidDataFilters['ImmediateName'].value" :placeholder="$t('immedieteActionCategory.filterImmediateName')" class="small-input"  />
+                                                    <InputText v-model="invalidDataFilters['Immidate Name'].value" :placeholder="$t('immedieteActionCategory.filterimmidateName')" class="small-input"  />
                                                 </template> 
                                             </Column>
                                             <Column field="Issue Remark" :header="$t('Masterdata.IssueRemark')" sortable >
                                                 <template #filter>
-                                                    <InputText v-model="invalidDataFilters['IssueRemark'].value" :placeholder="$t('Masterdata.filterIssueRemark')" class="small-input"/>
+                                                    <InputText v-model="invalidDataFilters['Issue Remark'].value" :placeholder="$t('Masterdata.filterIssueRemark')" class="small-input"/>
                                                 </template>
                                             </Column>
                                         </DataTable>
@@ -404,7 +404,7 @@
     const searchTriggered = ref(false);
     const isviewOnly = ref(true);
     const editForm = ref({
-    ImmediateName: ''
+    immidateName: ''
     });
     const SearchValue = ref('');
     const SearchADVValue = ref('');
@@ -424,16 +424,20 @@
 
      //Default 10 per Page   
      const updateRowsPerPageInvalidData = (event) => {
-        const value = parseInt(event.target.value, 10);
+        const value = parseInt(event.target.value);
         if (value > 0) {
             rowsPerPageInvaliddata.value = value;
+        }
+        else
+        {
+            rowsPerPageInvaliddata.value = 1;
         }
     };
     const filters = ref({
         global: { value: null, matchMode: FilterMatchMode.CONTAINS },
         NO: { value: null, matchMode: FilterMatchMode.CONTAINS },
         plant: { value: null, matchMode: FilterMatchMode.CONTAINS },
-        ImmediateName: { value: null, matchMode: FilterMatchMode.CONTAINS },
+        immidateName: { value: null, matchMode: FilterMatchMode.CONTAINS },
         CreatedBy: { value: null, matchMode: FilterMatchMode.CONTAINS },
         CreatedDate: { value: null, matchMode: FilterMatchMode.CONTAINS },
         UpdatedBy: { value: null, matchMode: FilterMatchMode.CONTAINS },
@@ -443,13 +447,13 @@
     const invalidDataFilters = ref({
         global: { value: null, matchMode: FilterMatchMode.CONTAINS },
         Plant: { value: null, matchMode: FilterMatchMode.CONTAINS },
-        ImmediateName: { value: null, matchMode: FilterMatchMode.CONTAINS },
-        IssueRemark: { value: null, matchMode: FilterMatchMode.CONTAINS }
+        ['Immidate Name']: { value: null, matchMode: FilterMatchMode.CONTAINS },
+        ['Issue Remark']: { value: null, matchMode: FilterMatchMode.CONTAINS }
     });
     
     const cancelEdit = () => {
         activeTab.value = 'list';
-        editForm.value = { ImmediateName: '' };
+        editForm.value = { immidateName: '' };
     };
 
     const showDeleteDialog = (record) => {
@@ -525,13 +529,13 @@
     }
 
     const addNewRecord = () => {
-        editForm.value = { ImmediateName: '' }; 
+        editForm.value = { immidateName: '' }; 
         isEditMode.value = false; 
         activeTab.value = 'edit'; 
     };
 
     const editRecord = (record) =>{
-        editForm.value.ImmediateName = record.ImmediateName;
+        editForm.value.immidateName = record.immidateName;
         selectedID.value = record.ID;
         isEditMode.value = true; 
         activeTab.value = 'edit'; 
@@ -566,9 +570,12 @@
     };
 
     const updateRowsPerPage = (event) => {
-    const value = parseInt(event.target.value, 100);
+    const value = parseInt(event.target.value);
     if (value > 0) {
         rowsPerPage.value = value;
+    }
+    else {
+        rowsPerPage.value = 1; 
     }
     };
 
@@ -594,13 +601,13 @@
     const workbook = new ExcelJS.Workbook();
     const worksheet = workbook.addWorksheet('Sheet1');
 
-    const fileName = "Immedate Action.xlsx";
+    const fileName = "Immidate Action.xlsx";
 
     const getFilterValue = (filter) => (filter?.value ?? '').toString();
     const global = getFilterValue(invalidDataFilters.value.global);
     const Plant = getFilterValue(invalidDataFilters.value.Plant);
-    const ImmediateName = getFilterValue(invalidDataFilters.value.ImmediateName);
-    const IssueRemark = getFilterValue(invalidDataFilters.value.IssueRemark);
+    const immidateName = getFilterValue(invalidDataFilters.value['Immidate Name']);
+    const IssueRemark = getFilterValue(invalidDataFilters.value['Issue Remark']);
 
     const includesFilter = (dataValue, filterValue) => {
         if (!filterValue) return true;
@@ -612,13 +619,15 @@
     const filteredData = invalidDataTable.value.filter(val => {
         return (
             includesFilter(val.Plant, Plant) &&
-            includesFilter(val.ImmediateName, ImmediateName) &&
-            includesFilter(val.IssueRemark, IssueRemark) &&
+            includesFilter(val['Immidate Name'], immidateName) &&
+            includesFilter(val['Issue Remark'], IssueRemark) &&
             (includesFilter(val.Plant, global) || 
-             includesFilter(val.ImmediateName, global) || 
-             includesFilter(val.IssueRemark, global))
+             includesFilter(val['Immidate Name'], global) || 
+             includesFilter(val['Issue Remark'], global))
         );
     });
+
+    const rowsToExport = filteredData.slice(0, rowsPerPageInvaliddata.value);
 
     // Persiapkan data untuk Excel dengan header yang benar
     const worksheetColumns = ['Plant', 'Immidate Name', 'Issue Remark'];
@@ -646,7 +655,7 @@
         // Row 4 (Header)
         worksheetColumns,
         // Data rows
-        ...filteredData.map(row => [
+        ...rowsToExport.map(row => [
             row['Plant'] || '',
             row['Immidate Name'] || '',
             row['Issue Remark'] || ''
@@ -700,9 +709,12 @@
         console.error('Error generating Excel file:', error);
     }
 };
-    const exportXLSX = () => {
+    const exportXLSX = async () => {
+    const ExcelJS = require('exceljs');
+    const workbook = new ExcelJS.Workbook();
+    const worksheet = workbook.addWorksheet('Sheet1');
 
-    const fileName = "Immedate Action";
+    const fileName = "Immidate Action.xlsx";
 
     if (tableData.value.length === 0) {
         toast.warning(t('No data available'));
@@ -712,7 +724,7 @@
     const getFilterValue = (filter) => (filter.value ?? '').toString();
     const global = getFilterValue(filters.value.global);
     const plant = getFilterValue(filters.value.plant);
-    const ImmediateName = getFilterValue(filters.value.ImmediateName);
+    const immidateName = getFilterValue(filters.value.immidateName);
     const CreatedBy = getFilterValue(filters.value.CreatedBy);
     const CreatedDate = getFilterValue(filters.value.CreatedDate);
     const UpdatedBy = getFilterValue(filters.value.UpdatedBy);
@@ -732,44 +744,71 @@
         return (
             includesFilter(val.CreatedBy, CreatedBy) &&
             includesFilter(val.plant, plant) &&
-            includesFilter(val.ImmediateName, ImmediateName) &&
+            includesFilter(val.immidateName, immidateName) &&
             includesFilter(val.CreatedDate, CreatedDate) &&
             includesFilter(val.UpdatedBy, UpdatedBy) &&
             includesFilter(val.UpdatedDate, UpdatedDate) &&
-            includesFilter(val.ImmediateName, search) &&
-            includesFilter(val.ImmediateName, SearchADV) &&
+            includesFilter(val.immidateName, search) &&
+            includesFilter(val.immidateName, SearchADV) &&
             (includesFilter(val.CreatedBy, global) || 
                 includesFilter(val.plant, global) || 
-                includesFilter(val.ImmediateName, global) || 
+                includesFilter(val.immidateName, global) || 
                 includesFilter(val.CreatedDate, global) ||
                 includesFilter(val.UpdatedBy, global) ||
                 includesFilter(val.UpdatedDate, global))
         );
     });
 
-    const headers = [
-        { key: 'NO', label: 'NO' },
-        { key: 'plant', label: 'plant' },
-        { key: 'ImmediateName', label: 'Immediate Name' },
-        { key: 'CreatedBy', label: 'Created By' },
-        { key: 'CreatedDate', label: 'Created Date' },
-        { key: 'UpdatedBy', label: 'Updated By' },
-        { key: 'UpdatedDate', label: 'Updated Date' },
+    const rowsToExport = filteredData.slice(0, rowsPerPage.value);
+
+    const excelRows = [
+        ['NO','plant', 'immidateName','CreatedBy','CreatedDate','UpdatedBy','UpdatedDate' ],
+        ...rowsToExport.map(row => [
+            row['NO'] || '',
+            row['plant'] || '',
+            row['immidateName'] ,
+            row['CreatedBy'] || '',
+            row['CreatedDate'] || '',
+            row['UpdatedBy'] || '',
+            row['UpdatedDate'] || ''
+        ])
     ];
+   // Add rows to the worksheet
+    excelRows.forEach((row, rowIndex) => {
+        const newRow = worksheet.addRow(row);
 
-    const formatDataForExport = (data, headers) => {
-        return data.map(rowData => {
-            const rowObject = {};
-            headers.forEach(header => {
-                rowObject[header.label] = rowData[header.key];
-            });
-            return rowObject;
+        // Apply styles to the first 4 rows
+        if (rowIndex < 1) {
+            newRow.font = { bold: true }; // Make first four rows bold
+        }
+    });
+
+    // Adjust column widths
+    worksheet.columns.forEach(column => {
+        let maxLength = 0;
+        column.eachCell({ includeEmpty: true }, cell => {
+            const cellLength = cell.value ? cell.value.toString().length : 0;
+            if (cellLength > maxLength) {
+                maxLength = cellLength;
+            }
         });
-    };
-    const formattedData = formatDataForExport(filteredData, headers);
+        column.width = maxLength + 2;
+    });
 
-    exportToExcel(formattedData, fileName);
-};
+    // Generate buffer and trigger download
+    try {
+        const buffer = await workbook.xlsx.writeBuffer();
+
+        // Create a Blob from the buffer and trigger download
+        const blob = new Blob([buffer], { type: 'application/octet-stream' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = fileName;
+        link.click();
+    } catch (error) {
+        console.error('Error generating Excel file:', error);
+    }
+    };
 
 const GetImmidateAction = async () => {
         const search = SearchValue.value;
@@ -811,10 +850,10 @@ const GetImmidateAction = async () => {
     };
 
     const SendRootCauseCategory = async () => {
-        const ImmediateName = editForm.value.ImmediateName;
+        const immidateName = editForm.value.immidateName;
         const data = {
             userid: store.getters['auth/getUserId'],
-            ImmediateName: ImmediateName,
+            ImmidateName: immidateName,
             plant: store.getters['auth/getUserPlant'],
         }
         const response  = await store.dispatch('iac/InsertNewImmidateAction', data);
@@ -825,11 +864,11 @@ const GetImmidateAction = async () => {
     }
 
     const UpdateImmidateAction = async () => {
-    const ImmediateName = editForm.value.ImmediateName;
+    const immidateName = editForm.value.immidateName;
     const ID = selectedID.value 
     const data = {
         id: ID, 
-        ImmediateName: ImmediateName,
+        ImmidateName: immidateName,
         userid: store.getters['auth/getUserId']
     }
     const response  = await store.dispatch('iac/UpdateImmidateAction', data);
@@ -879,6 +918,7 @@ const GetImmidateAction = async () => {
         }
     };
 
+    const fileInputKey = ref(0);  
     const Import = async () => {
         const formData = new FormData();
         formData.append('file', file.value);
@@ -906,6 +946,9 @@ const GetImmidateAction = async () => {
         };
 
         const importResult = await store.dispatch('iac/Import', data);
+
+        file.value = null; // Reset the file input
+        fileInputKey.value++
 
         if (importResult && importResult.success) {
             if (importResult.dataInvalid && importResult.dataInvalid.length > 0)
