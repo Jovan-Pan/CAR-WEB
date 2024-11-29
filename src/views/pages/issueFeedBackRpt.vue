@@ -18,9 +18,18 @@
             <div class="col-xl-12 col-lg-12 col-md-12 col-12 layout-spacing">
                 <div class="panel br-4">
                     <div class="panel-body">
-                        <div class="row">
-                            <div class="col-md-12 text-center h2 fw-bold"><label> {{ $t('issueFeedbckRpt.formTitle') }} </label></div>
+                        
+                        <div class="row align-items-center">
+                            <div class="col text-center">
+                                <h2 class="fw-bold mb-0" style="font-size: 13pt;">{{ $t('issueFeedbckRpt.formTitle') }}</h2>
+                            </div>
+                            <div class="col-auto" v-if="isviewOnly">
+                                <span class="bi bi-eye" style="color: red;">View Only</span>
+                            </div>
                         </div>
+
+
+
                         
                         <div class="row  row-space-section">
                             <!-- Tabs Navigation -->
