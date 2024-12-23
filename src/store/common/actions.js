@@ -98,4 +98,27 @@ export default {
             globals.$store.commit('triggerLoading', false)
         }
     },
+    async GetisSpAdmin(_, payload) {
+        try {
+            globals.$store.commit('triggerLoading', true);
+            let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/MasterData/GetisSpAdmin`;
+
+            const response = await globals.$axios.post(url, payload, {
+                headers: {
+                  'Content-Type': 'application/json'
+                }
+              });
+            if (!response.data.success) {
+                toast.error(response.data.message)
+                return;
+            }
+            return response.data.content;
+        }
+        catch (e) {
+            toast.error(e.message)
+        }
+        finally {
+            globals.$store.commit('triggerLoading', false)
+        }
+    },
 }
