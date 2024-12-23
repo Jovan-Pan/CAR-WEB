@@ -524,6 +524,7 @@ onMounted(async () => {
             }
             if (usrSttsAuth.includes('SUBMITED-EDIT')) {
                 usrSttsAuth.push('SUBMITED-REJECT');
+                usrSttsAuth.push('SUBMITED-APPEAL');
             }
             if (usrSttsAuth.includes('SUBMITED')) {
                 usrSttsAuth.push('RE-SUBMIT');
