@@ -471,6 +471,24 @@ export default {
                 globals.$store.commit('triggerLoading', false)
             }
         },
+        async issuerMgrVoid(_, payload) {
+            try {
+                globals.$store.commit('triggerLoading', true);
+                var url = globals.$store.getters['config/getTransactionApiUrl'] + '/api/IssueSubmission/issuerMgrVoid'
+                const response = await globals.$axios.post(url, payload, {
+                headers: {
+                    'Content-Type': 'multipart/form-data'
+                }
+                });
+                return response.data;
+            }
+            catch (e) {
+                toast.error(e.message)
+            }
+            finally {
+                globals.$store.commit('triggerLoading', false)
+            }
+        },
         async issuerMgrReject(_, payload) {
             try {
                 globals.$store.commit('triggerLoading', true);
@@ -493,6 +511,24 @@ export default {
             try {
                 globals.$store.commit('triggerLoading', true);
                 var url = globals.$store.getters['config/getTransactionApiUrl'] + '/api/IssueSubmission/pdaActionReject'
+                const response = await globals.$axios.post(url, payload, {
+                headers: {
+                    'Content-Type': 'multipart/form-data'
+                }
+                });
+                return response.data;
+            }
+            catch (e) {
+                toast.error(e.message)
+            }
+            finally {
+                globals.$store.commit('triggerLoading', false)
+            }
+        },
+        async ReceiverActionAppeal(_, payload) {
+            try {
+                globals.$store.commit('triggerLoading', true);
+                var url = globals.$store.getters['config/getTransactionApiUrl'] + '/api/IssueSubmission/ReceiverActionAppeal'
                 const response = await globals.$axios.post(url, payload, {
                 headers: {
                     'Content-Type': 'multipart/form-data'

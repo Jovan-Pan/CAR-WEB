@@ -127,6 +127,7 @@
                                                     <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'RECEIVER-APPROVAL')" @click="onClickAction(slotProps.data.formNo, 'RECEIVER-APPROVAL')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.recApproval') }}</button>
                                                     <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'PDA-REVIEW')" @click="onClickAction(slotProps.data.formNo, 'PDA-REVIEW')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.pdaReview') }}</button>
                                                     <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'REVIEWER-ACTION')" @click="onClickAction(slotProps.data.formNo, 'REVIEWER-ACTION')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.revAction') }}</button>
+                                                    <button type="button" class="btn btn-outline-warning btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'ADMIN-EDIT')" @click="onClicEditSpAdmin(slotProps.data.formNo, 'ADMIN-EDIT')"><i class="bi bi-pencil-square" style="color: coral;"></i> {{ $t('issueFeedbckRpt.adminEdit') }}</button>
                                                     </div>
                                                 </template>
                                             </Column>
@@ -533,6 +534,51 @@
         </div>
     </div>
 
+<!-- modal Update -->
+<div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h5 class="modal-title" id="editModalLabel">{{ ModalEditTitle }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            
+            <!-- Modal Body -->
+            <div class="modal-body">
+                <div class="row row-space">
+                    <div class="col-md-5">
+                        <label for="ddlStatusOfFinding">{{$t('issueFeedbckRpt.statusOfFinding')}} </label>
+                    </div>
+                    <div class="col-md-7">
+                        <Multiselect id="ddlStatusOfFinding"
+                            v-model="selectedStatusOfFinding"
+                            :options="StatusOfFindingoptions"
+                            :multiple="false"
+                            :close-on-select="true"
+                            :preserve-selection="true"
+                            :placeholder="$t('global.selectoptions')"
+                            label="text"
+                            track-by="id"
+                            class="custom-multiselect"
+                            >
+                            <template #noResult>
+                                {{$t('global.nomatchingData')}}
+                            </template>
+                        </Multiselect>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Modal Footer -->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" @click="ProcessUpdate">Update</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 </template>
 <style scoped>
 
@@ -580,6 +626,16 @@ const components = {
     // Column,
 };
 
+const modalEdit = ref(null);
+const ModalEditTitle = computed(() => {
+    let text = '';
+    text = 'Edit';
+    return text;
+});
+const selectedStatusOfFinding = ref('');
+const selectedFormNo = ref('');
+const StatusOfFindingoptions = ref([]);
+
 const store = useStore()
 const toast = useToast();
 const router = useRouter();
@@ -588,10 +644,11 @@ const isDarkMode = computed(() => store.getters['isDarkMode']);
 const ReportParam = computed(() => store.getters.paramStatus);
 const activeTab = ref('tab2');
 const isviewOnly = ref(true);
+const isSpAdmin = ref(false);
 const setDefDataShow = ref(0);
 
 const rowClassMethod = (data) => {
-    if(data.status === "SUBMITED-REJECT" || (data.status === "ACTION-ISSUED" && data.pdaReviewBy) || (data.status === "ANALYZE" && data.pdaReviewBy)
+    if(data.status === "SUBMITED-REJECT" || data.status === "SUBMITED-APPEAL" || (data.status === "ACTION-ISSUED" && data.pdaReviewBy) || (data.status === "ANALYZE" && data.pdaReviewBy)
     || data.status === "RE-SUBMIT" || data.status === "OPEN-REJECT" || data.status === "ISSUED-REJECT"){
         return 'row-rejected';
     }
@@ -848,6 +905,9 @@ const isbtnActionAuthorize = (data, useraction) => {
     if(isviewOnly.value === false && data.status === 'SUBMITED-REJECT' && UserStatusAuth.value.includes("NEW") && useraction === "EDIT"){
         return true;
     }
+    else if(isviewOnly.value === false && data.status === 'SUBMITED-APPEAL' && UserStatusAuth.value.includes("NEW") && useraction === "EDIT"){
+        return true;
+    }
     else if(isviewOnly.value === false && ['SUBMITED', 'RE-SUBMIT'].includes(data.status) && UserStatusAuth.value.includes('SUBMITED') && useraction === "ACKNOWLEDGE" ){
         return true;
     }
@@ -870,12 +930,32 @@ const isbtnActionAuthorize = (data, useraction) => {
     else if(isviewOnly.value === false && data.status === 'REVIEW' && UserStatusAuth.value.includes(data.status) && useraction === "REVIEWER-ACTION"){
         return true;
     }
+    else if(isviewOnly.value === false && isSpAdmin.value === true && useraction === "ADMIN-EDIT"){
+        return true;
+    }
     else{
         return false;
     }
 };
 
-
+const onClicEditSpAdmin = async (formNumber,useraction) => {
+    selectedFormNo.value = formNumber;
+    const jsonArray = issuFeedbackContent.value.filter(item => item.formNo === formNumber);
+    if(jsonArray){
+        const sttsFnd = jsonArray[0].statusOfFinding;
+        if(sttsFnd){
+            const cartype = StatusOfFindingoptions.value.find(option => option.id === sttsFnd);
+            if (!cartype) {
+                const opt = { id: sttsFnd, text: `${sttsFnd}` };
+                StatusOfFindingoptions.value.push(opt);
+                selectedStatusOfFinding.value = opt;
+            } else {
+                selectedStatusOfFinding.value = cartype;
+            }
+        }
+    }
+    modalEdit.value.show();
+};
 const onClickAction = async (formNumber,useraction) => {
     store.dispatch('updateIssueData', { FormNumber: formNumber, userAction: useraction });
     router.push({ name: 'issueSubmission' });
@@ -1015,11 +1095,28 @@ const GetFormAuthorize = async () => {
     }
 }
 
+const GetisSpAdmin = async () => {
+    if(store.getters['auth/getUserPlant']){
+        const data = {
+            plant: store.getters['auth/getUserPlant'],
+            userId:store.getters['auth/getUserId'],
+            FormId: ['ISSUEFEEDBACKRPT'],
+        }
+
+        const result = await store.dispatch('common/GetisSpAdmin', data);
+        if(result !== null){
+            isSpAdmin.value = result;
+        } 
+    }
+}
+
 onBeforeMount(async () => {
     try {
         //prevent calling api for menu before login
         if (!store.getters['auth/isLoggedIn']) return;
         await GetFormAuthorize();
+        await GetisSpAdmin();
+        
     }
     catch (e) {
         toast.error(e.message)
@@ -1029,6 +1126,21 @@ onBeforeMount(async () => {
 onMounted(async () => {
     if(store.getters['auth/getUserPlant']){
         await pageinit();
+        modalEdit.value = new Modal(document.getElementById('editModal'));
+        const StatusOfFindingOption = await getGlobalsetting('StatusOfFindingOption');
+        if(StatusOfFindingOption != null){
+            StatusOfFindingoptions.value = StatusOfFindingOption.map((item) => {
+                return { id: item.settingValue, text: item.settingValue };
+            });
+            const defaultselec = StatusOfFindingoptions.value.find(option => option.id === 'Non Conformance');
+            if (!defaultselec) {
+                const opt = { id: defaultselec, text: `${defaultselec}` };
+                StatusOfFindingoptions.value.push(opt);
+                selectedStatusOfFinding.value = opt;
+            } else {
+                selectedStatusOfFinding.value = defaultselec;
+            }
+        }
     }
 });
 
@@ -1053,6 +1165,7 @@ const pageinit = async () => {
         }
         if (usrSttsAuth.includes('SUBMITED')) {
             usrSttsAuth.push('SUBMITED-REJECT');
+            usrSttsAuth.push('SUBMITED-APPEAL');
         }
         UserStatusAuth.value = usrSttsAuth;
     }
@@ -1092,6 +1205,7 @@ const pageinit = async () => {
     selectedStatus.value = [];
     statusOption.value = [
     { id: 'SUBMITED', text: 'SUBMITED' },
+    { id: 'SUBMITED-APPEAL', text: 'SUBMITED-APPEAL' },
     { id: 'SUBMITED-REJECT', text: 'SUBMITED-REJECT' },
     { id: 'RE-SUBMIT', text: 'RE-SUBMIT' },
     { id: 'OPEN', text: 'OPEN' },
@@ -1137,8 +1251,8 @@ const pageinit = async () => {
         
         const sttsID = ReportParam.value?.paramStatus;
         if(sttsID){
-            if(sttsID === 'SUBMITED' || sttsID === 'SUBMITED-REJECT' || sttsID === 'RE-SUBMIT'){
-                const opt = statusOption.value.filter(option => option.id === 'SUBMITED' || option.id === 'SUBMITED-REJECT'|| option.id === 'RE-SUBMIT');
+            if(sttsID === 'SUBMITED' || sttsID === 'SUBMITED-REJECT' || sttsID === 'SUBMITED-APPEAL' || sttsID === 'RE-SUBMIT'){
+                const opt = statusOption.value.filter(option => option.id === 'SUBMITED' || option.id === 'SUBMITED-REJECT' || option.id === 'SUBMITED-APPEAL' || option.id === 'RE-SUBMIT');
                 selectedStatus.value = opt;
             }
             else if(sttsID === 'OPEN' || sttsID === 'OPEN-REJECT'){
@@ -1349,5 +1463,38 @@ const fetchDataAndExport = () => {
     XLSX.writeFile(wb, `IssueFeedbackReport_${new Date().toISOString().split('T')[0]}.xlsx`);
 };
 
+const ProcessUpdate = async () => {
+    if((selectedStatusOfFinding.value !== undefined ? selectedStatusOfFinding.value : null) === null){
+        toast.warning('Please Select Status Of Finding');
+    }
+    else{
+        var data = new FormData();
+        let url= 'ifbr/ProcessUpdate';
+        data.append('StatusOfFinding', selectedStatusOfFinding.value?.id);
+        data.append('UserId', store.getters['auth/getUserId']);
+        data.append('UserName', store.getters['auth/getUserName']);
+        data.append('UserPlant', store.getters['auth/getUserPlant']);
+        data.append('FormNo', selectedFormNo.value !== undefined ? selectedFormNo.value : null);
+        
+        var result = await store.dispatch(url, data);
+        if(result){
+            if(result.success ==true){
+                Swal.fire({
+                    title: 'Success!',
+                    text: result.message,
+                    icon: 'success',
+                    confirmButtonText: 'OK',
+                    allowOutsideClick: false 
+                }).then((result) => {
+                    GetData();
+                    modalEdit.value.hide();
+                });
+            }
+            else{
+                toast.error(result.message);
+            }
+        }
+    }
+}
 
 </script>
