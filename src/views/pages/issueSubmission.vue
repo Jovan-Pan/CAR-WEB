@@ -1517,7 +1517,9 @@ const isShowSectionC = computed(() => {
 
 const isShowSectionD = computed(() => {
     let isShow = true; 
-    if (['NEW', 'SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT','OPEN','OPEN-REJECT','PDA-DECISION','ISSUED','ACTION-ISSUED','ISSUED-REJECTED (WA)'].includes(IssueStatus.value))
+    if (['NEW', 'SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL'
+    ,'OPEN','OPEN-REJECT','OPEN-APPEAL'
+    ,'PDA-DECISION','PDA-DECISION-APPEAL','ISSUED','ISSUED-APPEAL','ACTION-ISSUED','ISSUED-REJECTED (WA)'].includes(IssueStatus.value))
     {
         if(PDAReviewBy.value && (IssueStatus.value === 'ACTION-ISSUED' || IssueStatus.value === 'ANALYZE') ){
             isShow = true;
@@ -1530,7 +1532,10 @@ const isShowSectionD = computed(() => {
 });
 const isShowSectionE = computed(() => {
     let isShow = true; 
-    if (['NEW', 'SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT','OPEN','OPEN-REJECT','PDA-DECISION','ISSUED','ISSUED-REJECT','ACTION-ISSUED','ISSUED-REJECTED (WA)','ISSUED-REJECT','ANALYZE'].includes(IssueStatus.value))
+    if (['NEW'
+    , 'SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL'
+    ,'OPEN','OPEN-REJECT','OPEN-APPEAL'
+    ,'PDA-DECISION','PDA-DECISION-APPEAL','ISSUED','ISSUED-APPEAL','ISSUED-REJECT','ACTION-ISSUED','ISSUED-REJECTED (WA)','ISSUED-REJECT','ANALYZE'].includes(IssueStatus.value))
     {
         isShow = false;
     }
@@ -1568,6 +1573,7 @@ const FormStatusTitle = computed(() => {
 
 const UserStatusAuth = ref([]);
 const isUserStatusAuth = computed(() => {
+    console.log(IssueStatus.value,UserStatusAuth.value,userAction.value ,buttonText.value)
     return UserStatusAuth.value.includes(IssueStatus.value) && userAction.value !== "PREVIEW" && buttonText.value !== 'Unknown Status';
 });
 const isUserStatusAuthReject = computed(() => {
@@ -1586,13 +1592,13 @@ const isUserStatusAuthReject = computed(() => {
 const isUserStatusAuthVoid = computed(() => {
     return UserStatusAuth.value.includes(IssueStatus.value) && isUserStatusAuth.value
     && (
-        (userAction.value === 'ACKNOWLEDGE'  && ['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL'].includes(IssueStatus.value) ) || (userAction.value === 'PDA-REVIEW'  && IssueStatus.value === 'ANALYZE')
+        (userAction.value === 'ACKNOWLEDGE'  && ['SUBMITED', 'SUBMITED-REJECT'].includes(IssueStatus.value) ) || (userAction.value === 'PDA-REVIEW'  && IssueStatus.value === 'ANALYZE')
     )
      ;
 });
 const isUserStatusAuthAppeal = computed(() => {
     return UserStatusAuth.value.includes(IssueStatus.value) 
-    && (userAction.value === 'RECEIVER-ACT' && isUserStatusAuth.value && (IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ISSUED-REJECT') );
+    && (userAction.value === 'RECEIVER-ACT' && isUserStatusAuth.value && ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) );
 });
 
 let userInteraction = ref(false);
@@ -1756,14 +1762,14 @@ const DeptAuth = ref([]);
 const selectedSuppOrDept = ref('');
 const SuppOrDeptoptions = ref([]);
 const isddlSuppOrDeptEnabled = computed(() => {
-  return IssueStatus.value === 'NEW' || (['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["ACKNOWLEDGE"].includes(userAction.value));
+  return IssueStatus.value === 'NEW' || (['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value));
 });
 
 
 const selectedVendor = ref('');
 const Vendoroptions = ref([]);
 const isVendorEnabled = computed(() => {
-  return selectedSuppOrDept.value?.id === 'VEND' && (IssueStatus.value === 'NEW' || (['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["ACKNOWLEDGE"].includes(userAction.value))) ;
+  return selectedSuppOrDept.value?.id === 'VEND' && (IssueStatus.value === 'NEW' || (['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value))) ;
 });
 
 const TotQty = ref(null);
@@ -1848,14 +1854,14 @@ const AcknowledgeOn = computed(() => {
 });
 const AcknowledgeComment  = ref('');
 const AcknowledgeCommentEnabled = computed(() => {
-  return ['SUBMITED', 'RE-SUBMIT'].includes(IssueStatus.value) && userAction.value === "ACKNOWLEDGE" && isUserStatusAuth.value;
+  return ['SUBMITED', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && userAction.value === "ACKNOWLEDGE" && isUserStatusAuth.value;
 });
 const AcknowledgeByText = computed(() => {
     let text = '';
     if (IssueStatus.value === 'VOID') {
         text = t('issuesubmission.acknowledgeVoidBy');
     } 
-    else if (IssueStatus.value === 'SUBMITED-REJECT' || IssueStatus.value === 'RE-SUBMIT') {
+    else if (['SUBMITED-REJECT', 'RE-SUBMIT'].includes(IssueStatus.value)) {
         text = t('issuesubmission.acknowledgeRejBy');
     } 
     else{
@@ -1868,7 +1874,7 @@ const AcknowledgeOnText = computed(() => {
     if (IssueStatus.value === 'VOID') {
         text = t('issuesubmission.acknowledgeVoidOn');
     } 
-    else if (IssueStatus.value === 'SUBMITED-REJECT' || IssueStatus.value === 'RE-SUBMIT') {
+    else if (['SUBMITED-REJECT', 'RE-SUBMIT'].includes(IssueStatus.value)) {
         text = t('issuesubmission.acknowledgeRejOn');
     } 
     else{
@@ -1881,7 +1887,7 @@ const AcknowledgeCommentText = computed(() => {
     if (IssueStatus.value === 'VOID') {
         text = t('issuesubmission.acknowledgeVoidReason');
     } 
-    else if (IssueStatus.value === 'SUBMITED-REJECT' || IssueStatus.value === 'RE-SUBMIT') {
+    else if (['SUBMITED-REJECT', 'RE-SUBMIT'].includes(IssueStatus.value)) {
         text = t('issuesubmission.rejectReason');
     } 
     else{
@@ -1893,7 +1899,7 @@ const AcknowledgeCommentText = computed(() => {
 const selectedImmediteActCatPDA = ref('');
 const ImmediteActCatPDAoptions  = ref([]);
 const isImmediteActCatPDAEnabled = computed(() => {
-  return( ['OPEN', 'OPEN-REJECT'].includes(IssueStatus.value) && userAction.value === "PDA-DECISION") && isUserStatusAuth.value 
+  return( ['OPEN', 'OPEN-REJECT', 'OPEN-APPEAL'].includes(IssueStatus.value) && userAction.value === "PDA-DECISION") && isUserStatusAuth.value 
 });
 
 const PDADecComment = ref('');
@@ -1912,7 +1918,7 @@ const PDADecionOn = computed(() => {
     }
 });
 const isPDADecCommentEnabled = computed(() => {
-  return( ['OPEN', 'OPEN-REJECT'].includes(IssueStatus.value) && userAction.value === "PDA-DECISION") && isUserStatusAuth.value 
+  return( ['OPEN', 'OPEN-REJECT', 'OPEN-APPEAL'].includes(IssueStatus.value) && userAction.value === "PDA-DECISION") && isUserStatusAuth.value 
 });
 
 
@@ -1934,7 +1940,7 @@ const PDADecionAckOn = computed(() => {
     }
 });
 const isPDADecionAckCommentEnabled = computed(() => {
-  return (IssueStatus.value === 'PDA-DECISION' && userAction.value === "PDA-APPROVAL" && isUserStatusAuth.value);
+  return (['PDA-DECISION', 'PDA-DECISION-APPEAL'].includes(IssueStatus.value) && userAction.value === "PDA-APPROVAL" && isUserStatusAuth.value);
 });
 const PDADecionAckText = computed(() => {
     let text = '';
@@ -1976,48 +1982,48 @@ const isImmedieteActReceiverEnabled = computed(() => {
 });
 const ImmActRecDetail = ref('');
 const istxtImmActRecDetailEnb = computed(() => {
-  return ['ISSUED', 'ISSUED-REJECT'].includes(IssueStatus.value) && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
+  return ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
 });
 const CostPC = ref('');
 const istxtCostPCEnb = computed(() => {
-  return ['ISSUED', 'ISSUED-REJECT'].includes(IssueStatus.value) && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
+  return ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
 });
 const CurencySelected = ref('');
 const CurrencyOptions = ref([]);
 const isddlCurrencyEnb = computed(() => {
-  return ['ISSUED', 'ISSUED-REJECT'].includes(IssueStatus.value) && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
+  return ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
 });
 const ActionResult = ref('');
 const istxtActionResultEnb = computed(() => {
-  return ['ISSUED', 'ISSUED-REJECT'].includes(IssueStatus.value) && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
+  return ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
 });
 
 const isFlrecieverImgImmediteActEnabled = computed(() => {
-  return ['ISSUED', 'ISSUED-REJECT'].includes(IssueStatus.value) && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
+  return ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
 });
 const isFlrecieverFlImmediteActEnabled = computed(() => {
-  return ['ISSUED', 'ISSUED-REJECT'].includes(IssueStatus.value) && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
+  return ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
 });
 
 const SelectedRootCause = ref('');
 const RootCauseoptions = ref([]);
 const isddlRootCauseReceiverEnabled = computed(() => {
-  return ['ISSUED', 'ISSUED-REJECT'].includes(IssueStatus.value) && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
+  return ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
 });
 const RootCauseDet = ref('');
 const istxtRootCauseDetEnb = computed(() => {
-  return ['ISSUED', 'ISSUED-REJECT'].includes(IssueStatus.value) && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
+  return ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
 });
 const ProcessGroupSelected = ref('');
 const ProcessGrpOptions = ref([]);
 const isddlProcessGrpEnb = computed(() => {
-  return ['ISSUED', 'ISSUED-REJECT'].includes(IssueStatus.value) && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
+  return ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
 });
 const isFlrecieverImgRootCauseEnabled = computed(() => {
-  return ['ISSUED', 'ISSUED-REJECT'].includes(IssueStatus.value) && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
+  return ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
 });
 const isFlrecieverFlRootCauseEnabled = computed(() => {
-  return ['ISSUED', 'ISSUED-REJECT'].includes(IssueStatus.value) && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
+  return ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
 });
 
 const tablerowsPerPage = ref(5);
@@ -2123,13 +2129,13 @@ const GetDataNcTextSentence = async () => {
 
 const CorrectiveAct = ref('');
 const isTxtCorrectvActEnb = computed(() => {
-  return ['ISSUED', 'ISSUED-REJECT'].includes(IssueStatus.value) && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
+  return ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
 });
 const isFlrecieverImgCorrectiveActEnabled = computed(() => {
-  return ['ISSUED', 'ISSUED-REJECT'].includes(IssueStatus.value) && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
+  return ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
 });
 const isFlrecieverFlCorrectiveActEnabled = computed(() => {
-  return ['ISSUED', 'ISSUED-REJECT'].includes(IssueStatus.value) && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
+  return ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
 });
 
 const ActionBy = computed(() => {
@@ -2149,10 +2155,10 @@ const ActionOn = computed(() => {
 const ActionComment  = ref('');
 const EffectiveDate  = ref('');
 const isActionCommentEnabled = computed(() => {
-    return ['ISSUED', 'ISSUED-REJECT'].includes(IssueStatus.value) && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
+    return ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
 });
 const istxtEffectiveDateEnb = computed(() => {
-    return ['ISSUED', 'ISSUED-REJECT'].includes(IssueStatus.value) && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
+    return ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
 });
 const ActionByText = computed(() => {
     let text = '';
@@ -2519,17 +2525,17 @@ const buttonText = computed(() => {
     else if (userAction.value === 'EDIT' && ['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL'].includes(IssueStatus.value)) {
         text = 'Update';
     }
-    else if (userAction.value === 'ACKNOWLEDGE' && ['SUBMITED', 'RE-SUBMIT'].includes(IssueStatus.value)) {
+    else if (userAction.value === 'ACKNOWLEDGE' && ['SUBMITED', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value)) {
         text = 'Approve';
     } else if (userAction.value === 'PDA-DECISION' && IssueStatus.value === 'OPEN') {
         text = 'Submit';
-    } else if (userAction.value === 'PDA-DECISION' && IssueStatus.value === 'OPEN-REJECT') {
+    } else if (userAction.value === 'PDA-DECISION' && ['OPEN-REJECT', 'OPEN-APPEAL'].includes(IssueStatus.value)) {
         text = 'Update';
-    }else if (userAction.value === 'PDA-APPROVAL' && IssueStatus.value === 'PDA-DECISION') {
+    }else if (userAction.value === 'PDA-APPROVAL' && ['PDA-DECISION', 'PDA-DECISION-APPEAL'].includes(IssueStatus.value)) {
         text = 'Approve';
     }else if (userAction.value === 'RECEIVER-ACT' && IssueStatus.value === 'ISSUED') {
         text = 'Submit';
-    }else if (userAction.value === 'RECEIVER-ACT' && IssueStatus.value === 'ISSUED-REJECT') {
+    }else if (userAction.value === 'RECEIVER-ACT' && ['ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value)) {
         text = 'Update';
     }else if (userAction.value === 'RECEIVER-APPROVAL' && IssueStatus.value === 'ACTION-ISSUED') {
         text = 'Approve';
@@ -3159,7 +3165,7 @@ const submitValidation = async () => {
             valid= false;
         }
     }
-    else if(userAction.value == "PDA-DECISION" && ['OPEN', 'OPEN-REJECT'].includes(IssueStatus.value) )
+    else if(userAction.value == "PDA-DECISION" && ['OPEN', 'OPEN-REJECT', 'OPEN-APPEAL'].includes(IssueStatus.value) )
     {
         if(!isImmediteActCatPDASelected.value){
             valid= false;
@@ -3261,17 +3267,27 @@ const ProcessSubmit = async () => {
             data.append('NCCategoryFiles', files.file);
         });
         
-        data.append('IssueStatus', 'RE-SUBMITED');
+        if(IssueStatus.value == "SUBMITED-APPEAL"){
+            data.append('IssueStatus', 'RE-SUBMIT-APPEAL');
+        }
+        else{
+            data.append('IssueStatus', 'RE-SUBMIT');
+        }
         data.append('Comment', IssueerComment.value !== undefined && IssueerComment.value !== null ? IssueerComment.value : '');
 
-        data.append('mailWStatus', "RE-SUBMITED");
+        data.append('mailWStatus', "RE-SUBMIT");
         data.append('mailactionType', "issuerUpdate");
         data.append('sendmailUserAction', "Re-Submit");
     }
-    else if (userAction.value === 'ACKNOWLEDGE' && ['SUBMITED', 'RE-SUBMIT'].includes(IssueStatus.value) && buttonText.value == 'Approve'){
+    else if (userAction.value === 'ACKNOWLEDGE' && ['SUBMITED', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && buttonText.value == 'Approve'){
         url= 'ism/issuerMngUpdate';
+        if(IssueStatus.value == "RE-SUBMIT-APPEAL"){
+            data.append('IssueStatus', 'OPEN-APPEAL');
+        }
+        else{
+            data.append('IssueStatus', 'OPEN');
+        }
         
-        data.append('IssueStatus', 'SUBMITED');
         data.append('Comment', AcknowledgeComment.value !== undefined && AcknowledgeComment.value !== null ? AcknowledgeComment.value : '');
 
         data.append('mailWStatus', "OPEN");
@@ -3289,10 +3305,14 @@ const ProcessSubmit = async () => {
         data.append('mailactionType', "pdaDecision");
         data.append('sendmailUserAction', "Submit The PDA Decision ");
     }
-    else if (userAction.value === 'PDA-DECISION' && IssueStatus.value === 'OPEN-REJECT' && buttonText.value == 'Update'){
+    else if (userAction.value === 'PDA-DECISION' && ['OPEN-REJECT', 'OPEN-APPEAL'].includes(IssueStatus.value) && buttonText.value == 'Update'){
         url= 'ism/pdaDecisionUpdate';
-        
-        data.append('IssueStatus', 'PDA-DECISION');
+        if(IssueStatus.value == "OPEN-APPEAL"){
+            data.append('IssueStatus', 'PDA-DECISION-APPEAL');
+        }
+        else{
+            data.append('IssueStatus', 'PDA-DECISION');
+        }
         data.append('PDAImmediteAct', selectedImmediteActCatPDA.value !== undefined ? (selectedImmediteActCatPDA.value?.id?.toString() || '') : null);
         data.append('Comment', PDADecComment.value !== undefined && PDADecComment.value !== null ? PDADecComment.value : '');
 
@@ -3300,17 +3320,22 @@ const ProcessSubmit = async () => {
         data.append('mailactionType', "pdaDecisionUpdate");
         data.append('sendmailUserAction', "PDA Decision Update");
     }
-    else if (userAction.value === 'PDA-APPROVAL' && IssueStatus.value === 'PDA-DECISION' && buttonText.value == 'Approve'){
+    else if (userAction.value === 'PDA-APPROVAL' && ['PDA-DECISION', 'PDA-DECISION-APPEAL'].includes(IssueStatus.value) && buttonText.value == 'Approve'){
         url= 'ism/pdaApproval';
+        if(IssueStatus.value == "PDA-DECISION-APPEAL"){
+            data.append('IssueStatus', 'ISSUED-APPEAL');
+        }
+        else{
+            data.append('IssueStatus', 'ISSUED');
+        }
         
-        data.append('IssueStatus', 'ISSUED');
         data.append('Comment', PDAAprovalComment.value !== undefined && PDAAprovalComment.value !== null ? PDAAprovalComment.value : '');
 
         data.append('mailWStatus', "ISSUED");
         data.append('mailactionType', "pdaDecisionApprove");
         data.append('sendmailUserAction', "PDA Decision Approved");
     }
-    else if (userAction.value === 'RECEIVER-ACT' && ['ISSUED', 'ISSUED-REJECT'].includes(IssueStatus.value) 
+    else if (userAction.value === 'RECEIVER-ACT' && ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) 
     && (buttonText.value == 'Submit' || buttonText.value == 'Update')){
         
         let issuestts = "";
@@ -3337,7 +3362,7 @@ const ProcessSubmit = async () => {
             data.append('sendmailUserAction', "Supllier Submited");
             data.append('mailactionType', "ReceiverAction");
         } 
-        else if(buttonText.value == 'Update' && ['ISSUED', 'ISSUED-REJECT'].includes(IssueStatus.value)){
+        else if(buttonText.value == 'Update' && ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value)){
             url= 'ism/ReceiverActionUpdate';
             data.append('mailWStatus', "ISSUED");
             data.append('sendmailUserAction', "Supllier Action Update");
@@ -3507,8 +3532,7 @@ const SubmitRejectOrVoid = async () => {
     data.append('NCCategory', selectedNCCategory.value?.ncCategory);
     data.append('NCReason', selectedNCCategory.value?.ncReason);
     data.append('NCDescription', NCDescription.value !== undefined && NCDescription.value !== null ? NCDescription.value : '');
-    debugger;
-    if (['SUBMITED', 'RE-SUBMIT'].includes(IssueStatus.value) && userAction.value === 'ACKNOWLEDGE' && RejectOrVoid.value == "REJECT"){
+    if (['SUBMITED', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && userAction.value === 'ACKNOWLEDGE' && RejectOrVoid.value == "REJECT"){
         url = 'ism/issuerMgrReject';
         data.append('IssueStatus', 'OPEN');
 
@@ -3516,7 +3540,7 @@ const SubmitRejectOrVoid = async () => {
         data.append('mailactionType', "IssuerMgrReject");
         data.append('sendmailUserAction', "Reject (ISSUER MGR)");
     }
-    else if (['SUBMITED', 'RE-SUBMIT'].includes(IssueStatus.value) && userAction.value === 'ACKNOWLEDGE' && RejectOrVoid.value == "VOID"){
+    else if (['SUBMITED', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && userAction.value === 'ACKNOWLEDGE' && RejectOrVoid.value == "VOID"){
         url = 'ism/issuerMgrVoid';
         data.append('IssueStatus', 'VOID');
 
@@ -3524,9 +3548,9 @@ const SubmitRejectOrVoid = async () => {
         data.append('mailactionType', "IssuerMgrVoid");
         data.append('sendmailUserAction', "VOID (ISSUER MGR)");
     }
-    else if(IssueStatus.value === 'PDA-DECISION' && userAction.value =="PDA-APPROVAL" && RejectOrVoid.value == "REJECT"){
+    else if(['PDA-DECISION', 'PDA-DECISION-APPEAL'].includes(IssueStatus.value) && userAction.value =="PDA-APPROVAL" && RejectOrVoid.value == "REJECT"){
         url = 'ism/pdaActionReject';
-        data.append('IssueStatus', 'OPEN');
+        data.append('IssueStatus', 'OPEN-REJECT');
 
         data.append('mailWStatus', "PDA-REJECT");
         data.append('mailactionType', "pdaIssueReject");
@@ -3777,7 +3801,7 @@ const GetData = async () => {
                 SamplingCheck.value = result.maindata[0].samplingCheck;
                 NcRatio.value = result.maindata[0].ncRatio;
 
-                if(['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["ACKNOWLEDGE"].includes(userAction.value)){
+                if(['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL','RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value)){
                     await GetVendor();
                 }
                 const deptId = result.maindata[0].dept;
@@ -3837,7 +3861,7 @@ const GetData = async () => {
 
                 AcknowledgeComment.value = result.maindata[0].acknowledgeByComment;
 
-                if (userAction.value === 'PDA-DECISION' && ['OPEN', 'OPEN-REJECT'].includes(IssueStatus.value) && isUserStatusAuth.value ){
+                if (userAction.value === 'PDA-DECISION' && ['OPEN', 'OPEN-REJECT', 'OPEN-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value ){
                     await getImmidateActionList();
                 }
 
@@ -3856,7 +3880,7 @@ const GetData = async () => {
                 }
                 PDADecComment.value = result.maindata[0].pdaActionComment;
                 PDAAprovalComment.value = result.maindata[0].pdaAprovalComment;
-                if(IssueStatus.value === 'PDA-DECISION' && userAction.value === "PDA-APPROVAL"){
+                if(['PDA-DECISION', 'PDA-DECISION-APPEAL'].includes(IssueStatus.value) && userAction.value === "PDA-APPROVAL"){
                     PDAAprovalComment.value = '';
                 }
 
@@ -4287,12 +4311,18 @@ onMounted(async () => {
             }
             if (usrSttsAuth.includes('SUBMITED')) {
                 usrSttsAuth.push('RE-SUBMIT');
+                usrSttsAuth.push('RE-SUBMIT-APPEAL');
             }
             if (usrSttsAuth.includes('OPEN')) {
                 usrSttsAuth.push('OPEN-REJECT');
+                usrSttsAuth.push('OPEN-APPEAL');
+            }
+            if (usrSttsAuth.includes('PDA-DECISION')) {
+                usrSttsAuth.push('PDA-DECISION-APPEAL');
             }
             if (usrSttsAuth.includes('ISSUED')) {
                 usrSttsAuth.push('ISSUED-REJECT');
+                usrSttsAuth.push('ISSUED-APPEAL');
             }
         }
         const StatusOfFindingOption = await getGlobalsetting('StatusOfFindingOption');
@@ -4387,11 +4417,10 @@ watch(
         
     }
     else{
-        if(['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["ACKNOWLEDGE"].includes(userAction.value)){
+        if(['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL','RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value)){
             if (newSuppOrDept !== oldSuppOrDept) {
             if (newSuppOrDept !== 'VEND') {
                 if(newSuppOrDept !== '' && oldSuppOrDept != ''){
-                    console.log(newSuppOrDept,oldSuppOrDept)
                     selectedVendor.value = ''; // Clear selectedVendor if selectedSuppOrDept is not 'VEND'   
                 }
             }

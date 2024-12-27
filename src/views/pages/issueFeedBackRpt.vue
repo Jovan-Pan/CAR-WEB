@@ -648,8 +648,13 @@ const isSpAdmin = ref(false);
 const setDefDataShow = ref(0);
 
 const rowClassMethod = (data) => {
-    if(data.status === "SUBMITED-REJECT" || data.status === "SUBMITED-APPEAL" || (data.status === "ACTION-ISSUED" && data.pdaReviewBy) || (data.status === "ANALYZE" && data.pdaReviewBy)
-    || data.status === "RE-SUBMIT" || data.status === "OPEN-REJECT" || data.status === "ISSUED-REJECT"){
+    const statusToHighlight = ["SUBMITED-REJECT","SUBMITED-APPEAL"
+    ,"RE-SUBMIT","RE-SUBMIT-APPEAL"
+    ,"OPEN-REJECT","OPEN-APPEAL"
+    ,"PDA-DECISION-APPEAL"
+    ,"ISSUED-REJECT","ISSUED-APPEAL"];
+    if( statusToHighlight.includes(data.status) || (data.status === "ACTION-ISSUED" && data.pdaReviewBy) || (data.status === "ANALYZE" && data.pdaReviewBy) )
+    {
         return 'row-rejected';
     }
     else{
@@ -908,16 +913,16 @@ const isbtnActionAuthorize = (data, useraction) => {
     else if(isviewOnly.value === false && data.status === 'SUBMITED-APPEAL' && UserStatusAuth.value.includes("NEW") && useraction === "EDIT"){
         return true;
     }
-    else if(isviewOnly.value === false && ['SUBMITED', 'RE-SUBMIT'].includes(data.status) && UserStatusAuth.value.includes('SUBMITED') && useraction === "ACKNOWLEDGE" ){
+    else if(isviewOnly.value === false && ['SUBMITED', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL'].includes(data.status) && UserStatusAuth.value.includes('SUBMITED') && useraction === "ACKNOWLEDGE" ){
         return true;
     }
-    else if( (isviewOnly.value === false && ['OPEN', 'OPEN-REJECT'].includes(data.status)) && UserStatusAuth.value.includes("OPEN") && useraction === "PDA-DECISION"){
+    else if( (isviewOnly.value === false && ['OPEN', 'OPEN-REJECT',"OPEN-APPEAL"].includes(data.status)) && UserStatusAuth.value.includes("OPEN") && useraction === "PDA-DECISION"){
         return true;
     }
-    else if(isviewOnly.value === false && data.status === 'PDA-DECISION' && UserStatusAuth.value.includes(data.status) && useraction === "PDA-APPROVAL"){
+    else if(isviewOnly.value === false && ['PDA-DECISION','PDA-DECISION-APPEAL'].includes(data.status) && UserStatusAuth.value.includes(data.status) && useraction === "PDA-APPROVAL"){
         return true;
     }
-    else if( isviewOnly.value === false && (data.status === 'ISSUED' || data.status === 'ISSUED-REJECT') && UserStatusAuth.value.includes("ISSUED") && useraction === "RECEIVER-ACT"){
+    else if( isviewOnly.value === false && ['ISSUED','ISSUED-REJECT','ISSUED-APPEAL'].includes(data.status) && UserStatusAuth.value.includes("ISSUED") && useraction === "RECEIVER-ACT"){
         return true;
     }
     else if( isviewOnly.value === false &&  (data.status === 'ISSUED-REJECTED (WA)' || data.status === 'ACTION-ISSUED') 
@@ -1167,6 +1172,12 @@ const pageinit = async () => {
             usrSttsAuth.push('SUBMITED-REJECT');
             usrSttsAuth.push('SUBMITED-APPEAL');
         }
+        if (usrSttsAuth.includes('PDA-DECISION')) {
+            usrSttsAuth.push('PDA-DECISION-APPEAL');
+        }
+        if (usrSttsAuth.includes('ISSUED')) {
+            usrSttsAuth.push('ISSUED-APPEAL');
+        }
         UserStatusAuth.value = usrSttsAuth;
     }
 
@@ -1208,12 +1219,16 @@ const pageinit = async () => {
     { id: 'SUBMITED-APPEAL', text: 'SUBMITED-APPEAL' },
     { id: 'SUBMITED-REJECT', text: 'SUBMITED-REJECT' },
     { id: 'RE-SUBMIT', text: 'RE-SUBMIT' },
+    { id: 'RE-SUBMIT-APPEAL', text: 'RE-SUBMIT-APPEAL' },
     { id: 'OPEN', text: 'OPEN' },
     { id: 'OPEN-REJECT', text: 'OPEN-REJECT' },
+    { id: 'OPEN-APPEAL', text: 'OPEN-APPEAL' },
     { id: 'PDA-DECISION', text: 'PDA-DECISION' },
+    { id: 'PDA-DECISION-APPEAL', text: 'PDA-DECISION-APPEAL' },
     { id: 'ACTION-ISSUED', text: 'ACTION-ISSUED' },
     { id: 'ISSUED', text: 'ISSUED' },
     { id: 'ISSUED-REJECT', text: 'ISSUED-REJECT' },
+    { id: 'ISSUED-APPEAL', text: 'ISSUED-APPEAL' },
     { id: 'ANALYZE', text: 'ANALYZE' },
     { id: 'VOID', text: 'VOID' },
     { id: 'REJECT', text: 'REJECT' },
@@ -1250,17 +1265,22 @@ const pageinit = async () => {
     if(ReportParam.value){
         
         const sttsID = ReportParam.value?.paramStatus;
+        debugger;
         if(sttsID){
             if(sttsID === 'SUBMITED' || sttsID === 'SUBMITED-REJECT' || sttsID === 'SUBMITED-APPEAL' || sttsID === 'RE-SUBMIT'){
-                const opt = statusOption.value.filter(option => option.id === 'SUBMITED' || option.id === 'SUBMITED-REJECT' || option.id === 'SUBMITED-APPEAL' || option.id === 'RE-SUBMIT');
+                const opt = statusOption.value.filter(option => option.id === 'SUBMITED' || option.id === 'SUBMITED-REJECT' || option.id === 'SUBMITED-APPEAL' || option.id === 'RE-SUBMIT'|| option.id === 'RE-SUBMIT-APPEAL');
                 selectedStatus.value = opt;
             }
-            else if(sttsID === 'OPEN' || sttsID === 'OPEN-REJECT'){
-                const opt = statusOption.value.filter(option => option.id === 'OPEN' || option.id === 'OPEN-REJECT');
+            else if(['OPEN','OPEN-REJECT','OPEN-APPEAL'].includes(sttsID)){
+                const opt = statusOption.value.filter(option => option.id === 'OPEN' || option.id === 'OPEN-REJECT'|| option.id === 'OPEN-APPEAL');
                 selectedStatus.value = opt;
             }
-            else if(sttsID === 'ISSUED-REJECT' || sttsID === 'ISSUED'){
-                const opt = statusOption.value.filter(option => option.id === 'ISSUED' || option.id === 'ISSUED-REJECT');
+            else if(['PDA-DECISION','PDA-DECISION-APPEAL'].includes(sttsID)){
+                const opt = statusOption.value.filter(option => option.id === 'PDA-DECISION' || option.id === 'PDA-DECISION-APPEAL');
+                selectedStatus.value = opt;
+            }
+            else if(['ISSUED','ISSUED-REJECT','ISSUED-APPEAL'].includes(sttsID)){
+                const opt = statusOption.value.filter(option => option.id === 'ISSUED' || option.id === 'ISSUED-REJECT'|| option.id === 'ISSUED-APPEAL');
                 selectedStatus.value = opt;
             }
             else{
@@ -1268,19 +1288,22 @@ const pageinit = async () => {
                 selectedStatus.value = [opt];
             }
             
-            if(sttsID.includes('SUBMITED','SUBMITED-REJECT','RE-SUBMITED','OPEN','OPEN-REJECT','PDA-DECISION','ISSUED','ISSUED-REJECT')){
+            if(['SUBMITED','SUBMITED-REJECT','RE-SUBMIT'
+            ,'OPEN','OPEN-REJECT','OPEN-APPEAL'
+            ,'PDA-DECISION','PDA-DECISION-APPEAL'
+            ,'ISSUED','ISSUED-REJECT'].includes(sttsID)){
                 const mainsttsopt = mainstatusOption.value.filter(option => option.id === 'CAR RAISE');
                 selectedmainStatus.value = mainsttsopt;
             }
-            else if(sttsID.includes('ACTION-ISSUED','ANALYZE')){
+            else if(['ACTION-ISSUED','ANALYZE'].includes(sttsID)){
                 const mainsttsopt = mainstatusOption.value.filter(option => option.id === 'OPEN');
                 selectedmainStatus.value = mainsttsopt;
             }
-            else if(sttsID.includes('REVIEW')){
+            else if(['REVIEW'].includes(sttsID)){
                 const mainsttsopt = mainstatusOption.value.filter(option => option.id === 'PENDING APPROVAL');
                 selectedmainStatus.value = mainsttsopt;
             }
-            else if(sttsID.includes('COMPLETE','NOT EFFECTIVE')){
+            else if(['COMPLETE','NOT EFFECTIVE'].includes(sttsID)){
                 const mainsttsopt = mainstatusOption.value.filter(option => option.id === 'CLOSED');
                 selectedmainStatus.value = mainsttsopt;
             }
