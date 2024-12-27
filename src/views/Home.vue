@@ -528,6 +528,7 @@ onMounted(async () => {
             }
             if (usrSttsAuth.includes('SUBMITED')) {
                 usrSttsAuth.push('RE-SUBMIT');
+                usrSttsAuth.push('RE-SUBMIT-APPEAL');
             }
             
             UserStatusAuth.value = usrSttsAuth;
