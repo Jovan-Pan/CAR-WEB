@@ -95,6 +95,10 @@
         "decisionBy": "决定人",
         "decisionOn": "决定日期",
 
+        "issueVoidByComment": "問題作廢原因",
+        "issueVoidBy": "問題作廢者",
+        "issueVoidUpdatedDate": "問題作廢日期",
+
         "acknowledgeBy": "确认人",
         "acknowledgeOn": "确认时间",
         "acknowledgeRejBy": "拒绝确认人",
