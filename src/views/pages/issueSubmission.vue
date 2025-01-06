@@ -1591,7 +1591,7 @@ const isUserStatusAuthVoid = computed(() => {
     && (
         (userAction.value === 'EDIT' && IssueStatus.value === 'SUBMITED-APPEAL' )
         || (userAction.value === 'ACKNOWLEDGE'  && ['SUBMITED', 'SUBMITED-REJECT'].includes(IssueStatus.value) ) 
-        || (userAction.value === 'PDA-REVIEW'  && IssueStatus.value === 'ANALYZE')
+        //|| (userAction.value === 'PDA-REVIEW'  && IssueStatus.value === 'ANALYZE')
     )
      ;
 });
