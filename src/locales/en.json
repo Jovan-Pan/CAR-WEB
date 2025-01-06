@@ -95,6 +95,10 @@
         "decisionBy":"Decision By",
         "decisionOn":"Decision On",
 
+        "issueVoidByComment":"Issue Void By Comment",
+        "issueVoidBy":"Issue Void By",
+        "issueVoidUpdatedDate":"Issue Void Date",
+
         "acknowledgeBy":"Acknowledge By",
         "acknowledgeOn":"Acknowledge On",
         "acknowledgeRejBy":"Acknowledge Reject By",

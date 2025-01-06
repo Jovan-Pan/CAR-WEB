@@ -389,6 +389,18 @@ export default {
         return response.data;
         
         },
+        async issuerVoid(_, payload) {
+            globals.$store.commit('triggerLoading', true);
+            var url = globals.$store.getters['config/getTransactionApiUrl'] + '/api/IssueSubmission/issuerVoid'
+            const response = await globals.$axios.post(url, payload, {
+                headers: {
+                'Content-Type': 'multipart/form-data'
+                }
+            });
+            globals.$store.commit('triggerLoading', false)
+            return response.data;
+            
+            },
         async issuerMngUpdate(_, payload) {
         globals.$store.commit('triggerLoading', true);
         var url = globals.$store.getters['config/getTransactionApiUrl'] + '/api/IssueSubmission/issuerMngUpdate'

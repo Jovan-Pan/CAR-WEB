@@ -489,7 +489,7 @@
                                         <div class="col-md-6">
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="txtIssueBy">{{$t('issueFeedbckRpt.issueBy')}}</label>
+                                                    <label for="txtIssueBy">{{IssueerByText}}</label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <input class="form-control form-control-sm text-black" v-model="IssueBy" id="txtIssueBy" autocomplete="off" readonly/>
@@ -497,7 +497,7 @@
                                             </div>
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="txtIssueOn">{{$t('issueFeedbckRpt.issueDate')}}</label>
+                                                    <label for="txtIssueOn">{{IssueerOnText}}</label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <input class="form-control form-control-sm text-black" v-model="IssueOn" id="txtIssueOn" autocomplete="off" readonly/>
@@ -505,7 +505,7 @@
                                             </div>
                                             <div class="row row-space">
                                             <div class="col-md-5">
-                                                <label for="txtIssueerComment">{{$t('issueFeedbckRpt.issueByComment')}}</label>
+                                                <label for="txtIssueerComment">{{IssueerCommentText}}</label>
                                             </div>
                                             <div class="col-md-7">
                                                 <textarea class="form-control form-control-sm text-black" v-model="IssueerComment" id="txtIssueerComment" rows="2" 
@@ -1573,16 +1573,13 @@ const FormStatusTitle = computed(() => {
 
 const UserStatusAuth = ref([]);
 const isUserStatusAuth = computed(() => {
-    console.log(IssueStatus.value,UserStatusAuth.value,userAction.value ,buttonText.value)
     return UserStatusAuth.value.includes(IssueStatus.value) && userAction.value !== "PREVIEW" && buttonText.value !== 'Unknown Status';
 });
 const isUserStatusAuthReject = computed(() => {
     return UserStatusAuth.value.includes(IssueStatus.value) 
     && 
     (
-        (userAction.value === 'ACKNOWLEDGE') || (userAction.value === 'PDA-APPROVAL')
-        //request to take out reject from receiver action
-    // || (userAction.value === 'RECEIVER-ACT' && (IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED' || IssueStatus.value === 'ISSUED-REJECTED (WA)') ) 
+       (userAction.value === 'ACKNOWLEDGE') || (userAction.value === 'PDA-APPROVAL')
     || (userAction.value === 'RECEIVER-APPROVAL' && IssueStatus.value === 'ACTION-ISSUED' )
     || (userAction.value === 'PDA-REVIEW' && isUserStatusAuth.value && IssueStatus.value === 'ANALYZE') 
     || (userAction.value === 'REVIEWER-ACTION' && isUserStatusAuth.value && IssueStatus.value === 'REVIEW') 
@@ -1592,7 +1589,9 @@ const isUserStatusAuthReject = computed(() => {
 const isUserStatusAuthVoid = computed(() => {
     return UserStatusAuth.value.includes(IssueStatus.value) && isUserStatusAuth.value
     && (
-        (userAction.value === 'ACKNOWLEDGE'  && ['SUBMITED', 'SUBMITED-REJECT'].includes(IssueStatus.value) ) || (userAction.value === 'PDA-REVIEW'  && IssueStatus.value === 'ANALYZE')
+        (userAction.value === 'EDIT' && IssueStatus.value === 'SUBMITED-APPEAL' )
+        || (userAction.value === 'ACKNOWLEDGE'  && ['SUBMITED', 'SUBMITED-REJECT'].includes(IssueStatus.value) ) 
+        //|| (userAction.value === 'PDA-REVIEW'  && IssueStatus.value === 'ANALYZE')
     )
      ;
 });
@@ -1837,6 +1836,52 @@ const IssueerComment  = ref('');
 const IssueerCommentEnabled = computed(() => {
     return IssueStatus.value === 'NEW' || (userAction.value === "EDIT" && ['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value);
 });
+const IssueerByText = computed(() => {
+    let text = '';
+    if (IssueStatus.value === 'VOID') {
+        text = t('issueFeedbckRpt.issueBy');
+        if(IssueFeedbackdata.value){
+            if(IssueFeedbackdata.value.acknowledgeByDate < (IssueFeedbackdata.value.issueUpdatedDate == null ? IssueFeedbackdata.value.issueDate : IssueFeedbackdata.value.issueUpdatedDate) ){
+                text = t('issuesubmission.issueVoidBy');
+            }
+        }
+    } 
+    else{
+        text = t('issueFeedbckRpt.issueBy');
+    }
+    return text;
+});
+const IssueerOnText = computed(() => {
+    let text = '';
+    if (IssueStatus.value === 'VOID') {
+        text = t('issuesubmission.issueDate');
+        if(IssueFeedbackdata.value){
+            if(IssueFeedbackdata.value.acknowledgeByDate < (IssueFeedbackdata.value.issueUpdatedDate == null ? IssueFeedbackdata.value.issueDate : IssueFeedbackdata.value.issueUpdatedDate) ){
+                text = t('issuesubmission.issueVoidUpdatedDate');
+            }
+        }
+    } 
+    else{
+        text = t('issueFeedbckRpt.issueDate');
+    }
+    return text;
+});
+const IssueerCommentText = computed(() => {
+    let text = '';
+    if (IssueStatus.value === 'VOID') {
+        text = t('issuesubmission.issueByComment');
+        if(IssueFeedbackdata.value){
+            if(IssueFeedbackdata.value.acknowledgeByDate < (IssueFeedbackdata.value.issueUpdatedDate == null ? IssueFeedbackdata.value.issueDate : IssueFeedbackdata.value.issueUpdatedDate) ){
+                text = t('issuesubmission.issueVoidByComment');
+            }
+        }
+    } 
+    else{
+        text = t('issueFeedbckRpt.issueByComment');
+    }
+    return text;
+});
+
 
 const AcknowledgeBy = computed(() => {
     if(IssueFeedbackdata.value){
@@ -1859,7 +1904,12 @@ const AcknowledgeCommentEnabled = computed(() => {
 const AcknowledgeByText = computed(() => {
     let text = '';
     if (IssueStatus.value === 'VOID') {
-        text = t('issuesubmission.acknowledgeVoidBy');
+        text = t('issuesubmission.acknowledgeBy');
+        if(IssueFeedbackdata.value){
+            if(IssueFeedbackdata.value.acknowledgeByDate > (IssueFeedbackdata.value.issueUpdatedDate == null ? IssueFeedbackdata.value.issueDate : IssueFeedbackdata.value.issueUpdatedDate) ){
+                text = t('issuesubmission.acknowledgeVoidBy');
+            }
+        }
     } 
     else if (['SUBMITED-REJECT', 'RE-SUBMIT'].includes(IssueStatus.value)) {
         text = t('issuesubmission.acknowledgeRejBy');
@@ -1872,7 +1922,12 @@ const AcknowledgeByText = computed(() => {
 const AcknowledgeOnText = computed(() => {
     let text = '';
     if (IssueStatus.value === 'VOID') {
-        text = t('issuesubmission.acknowledgeVoidOn');
+        text = t('issuesubmission.acknowledgeOn');
+        if(IssueFeedbackdata.value){
+            if(IssueFeedbackdata.value.acknowledgeByDate > (IssueFeedbackdata.value.issueUpdatedDate == null ? IssueFeedbackdata.value.issueDate : IssueFeedbackdata.value.issueUpdatedDate) ){
+                text = t('issuesubmission.acknowledgeVoidOn');
+            }
+        }
     } 
     else if (['SUBMITED-REJECT', 'RE-SUBMIT'].includes(IssueStatus.value)) {
         text = t('issuesubmission.acknowledgeRejOn');
@@ -1885,7 +1940,12 @@ const AcknowledgeOnText = computed(() => {
 const AcknowledgeCommentText = computed(() => {
     let text = '';
     if (IssueStatus.value === 'VOID') {
-        text = t('issuesubmission.acknowledgeVoidReason');
+        text = t('issuesubmission.Comment');
+        if(IssueFeedbackdata.value){
+            if(IssueFeedbackdata.value.acknowledgeByDate > (IssueFeedbackdata.value.issueUpdatedDate == null ? IssueFeedbackdata.value.issueDate : IssueFeedbackdata.value.issueUpdatedDate) ){
+                text = t('issuesubmission.acknowledgeVoidReason');
+            }
+        }
     } 
     else if (['SUBMITED-REJECT', 'RE-SUBMIT'].includes(IssueStatus.value)) {
         text = t('issuesubmission.rejectReason');
@@ -3604,7 +3664,15 @@ const SubmitRejectOrVoid = async () => {
         data.append('mailactionType', "ReviewerReject");
         data.append('sendmailUserAction', "REJECT (Issue Reviewer)");
     } 
-    
+    else if( IssueStatus.value === 'SUBMITED-APPEAL' && userAction.value =="EDIT" && RejectOrVoid.value == "VOID"){
+        url= 'ism/issuerVoid';
+        data.append('IssueStatus', 'VOID');
+
+        data.append('mailWStatus', "ISSUER-VOID");
+        data.append('mailactionType', "issuerUpdate");
+        data.append('sendmailUserAction', "VOID (ISSUER)");
+    } 
+
     if( selectedRejectReason.value?.id !== "OTHERS"){
         data.append('rejectReason', selectedRejectReason.value !== undefined ? selectedRejectReason.value?.id : null);
     }
