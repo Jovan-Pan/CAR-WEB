@@ -33,6 +33,16 @@
                                             <p class="log-version text-primary mb-0">Version 1.0.2</p>
                                         </div>
                                         <div class="d-sm-flex justify-content-between mb-2">
+                                            <span class="log-relese-date">07 01, 2025</span>
+                                        </div>
+                                        <div class="log mb-2">
+                                            <div class="log-change d-flex align-items-start mb-2">
+                                                <span class="badge badge-pills outline-badge-info me-3">update</span>
+                                                <p class="change d-inline-block">Able to void Rejected Issue when in CAR RAISE Level Flow </p>
+                                            </div>
+                                        </div>
+
+                                        <div class="d-sm-flex justify-content-between mb-2">
                                             <span class="log-relese-date">06 01, 2025</span>
                                         </div>
                                         <div class="log mb-2">

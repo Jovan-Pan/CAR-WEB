@@ -1589,7 +1589,7 @@ const isUserStatusAuthReject = computed(() => {
 const isUserStatusAuthVoid = computed(() => {
     return UserStatusAuth.value.includes(IssueStatus.value) && isUserStatusAuth.value
     && (
-        (userAction.value === 'EDIT' && IssueStatus.value === 'SUBMITED-APPEAL' )
+        (userAction.value === 'EDIT' && ['SUBMITED', 'SUBMITED-APPEAL', 'SUBMITED-REJECT'].includes(IssueStatus.value) )
         || (userAction.value === 'ACKNOWLEDGE'  && ['SUBMITED', 'SUBMITED-REJECT'].includes(IssueStatus.value) ) 
         //|| (userAction.value === 'PDA-REVIEW'  && IssueStatus.value === 'ANALYZE')
     )
@@ -3664,7 +3664,7 @@ const SubmitRejectOrVoid = async () => {
         data.append('mailactionType', "ReviewerReject");
         data.append('sendmailUserAction', "REJECT (Issue Reviewer)");
     } 
-    else if( IssueStatus.value === 'SUBMITED-APPEAL' && userAction.value =="EDIT" && RejectOrVoid.value == "VOID"){
+    else if( ['SUBMITED-APPEAL', 'SUBMITED-REJECT'].includes(IssueStatus.value) && userAction.value =="EDIT" && RejectOrVoid.value == "VOID"){
         url= 'ism/issuerVoid';
         data.append('IssueStatus', 'VOID');
 
