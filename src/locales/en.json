@@ -94,10 +94,18 @@
         "Comment":"Comment",
         "decisionBy":"Decision By",
         "decisionOn":"Decision On",
+
+        "issueVoidByComment":"Issue Void By Comment",
+        "issueVoidBy":"Issue Void By",
+        "issueVoidUpdatedDate":"Issue Void Date",
+
         "acknowledgeBy":"Acknowledge By",
         "acknowledgeOn":"Acknowledge On",
         "acknowledgeRejBy":"Acknowledge Reject By",
         "acknowledgeRejOn":"Acknowledge Reject On",
+        "acknowledgeVoidBy":"Acknowledge Void By",
+        "acknowledgeVoidOn":"Acknowledge Void On",
+        "acknowledgeVoidReason":"Void Reason",
 
         "immedieteAction":"Immediate Action",
         "immedieteActionDetail":"Immediate Action Detail",
@@ -328,6 +336,7 @@
         "pdaReview":"PDA-REVIEW",
         "revAction":"ISSUER REVIEW",
         "preview":"PREVIEW",
+        "adminEdit":"Edit",
 
         "actionType":"Attachment Of",
         "fileName":"File Name",

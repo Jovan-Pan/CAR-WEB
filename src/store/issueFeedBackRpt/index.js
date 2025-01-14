@@ -309,6 +309,24 @@ export default {
             finally {
                 globals.$store.commit('triggerLoading', false);
             }
+        },
+        async ProcessUpdate(_, payload) {
+            try {
+                globals.$store.commit('triggerLoading', true);
+                var url = globals.$store.getters['config/getTransactionApiUrl'] + '/api/IssueFeedbackReport/ProcessUpdate'
+                const response = await globals.$axios.post(url, payload, {
+                headers: {
+                    'Content-Type': 'multipart/form-data'
+                }
+                });
+                return response.data;
+            }
+            catch (e) {
+                toast.error(e.message)
+            }
+            finally {
+                globals.$store.commit('triggerLoading', false)
+            }
         }
     }
 }
