@@ -94,10 +94,18 @@
         "Comment": "评论",
         "decisionBy": "决定人",
         "decisionOn": "决定日期",
+
+        "issueVoidByComment": "問題作廢原因",
+        "issueVoidBy": "問題作廢者",
+        "issueVoidUpdatedDate": "問題作廢日期",
+
         "acknowledgeBy": "确认人",
-        "acknowledgeOn": "确认日期",
-        "acknowledgeRejBy": "确认拒绝人",
-        "acknowledgeRejOn": "确认拒绝日期",
+        "acknowledgeOn": "确认时间",
+        "acknowledgeRejBy": "拒绝确认人",
+        "acknowledgeRejOn": "拒绝确认时间",
+        "acknowledgeVoidBy": "作废确认人",
+        "acknowledgeVoidOn": "作废确认时间",
+        "acknowledgeVoidReason": "作废原因",
 
         "immedieteAction": "即时行动",
         "immedieteActionDetail": "即时行动详情",
@@ -271,10 +279,12 @@
         "issueUpdatedBy": "更新发布者",
         "issueUpdatedByName": "更新发布者姓名",
         "issueUpdatedDate": "更新发布日期",
+
         "acknowledgeBy": "确认人",
         "acknowledgeByname": "确认者姓名",
         "acknowledgeByDate": "确认日期",
         "acknowledgeByComment": "确认评论",
+
         "pDAActionBy": "PDA行动人",
         "pDAActionByName": "PDA行动者姓名",
         "pDAActionDate": "PDA行动日期",
@@ -328,6 +338,7 @@
         "pdaReview": "PDA-复审",
         "revAction": "发布者复审",
         "preview": "预览",
+        "adminEdit": "编辑",
 
         "actionType": "附件类型",
         "fileName": "文件名",
