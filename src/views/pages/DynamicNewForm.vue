@@ -110,6 +110,7 @@
                                                         rows="1"
                                                         :maxLength="selectedField.FieldLength"
                                                         :type="computedFieldType(selectedField.FieldType)"
+                                                        :disabled="!isddlDynamicEnabled"
                                                         disabled
                                                         >
                                                     </textarea>
@@ -219,6 +220,7 @@
                                                         track-by="label"
                                                         :allow-clear="true"
                                                         class="custom-multiselect"
+                                                        :disabled="!isddlDynamicEnabled"
                                                         @open="onUserInteraction"
                                                         >
                                                         <template #noResult>
@@ -3181,7 +3183,7 @@ const ProcessSubmit = async () => {
         data.append('sendmailUserAction', "Re-Submit");
     }
     else if (userAction.value === 'ACKNOWLEDGE' && ['SUBMITED', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && buttonText.value == 'Approve'){
-        url= 'ism/issuerMngUpdate';
+        url= 'dnf/issuerMngUpdate';
         if(IssueStatus.value == "RE-SUBMIT-APPEAL"){
             data.append('IssueStatus', 'OPEN-APPEAL');
         }
@@ -3650,22 +3652,22 @@ const GetData = async () => {
   const fieldMapping = TableMappingFieldName.value.find(
     f => f.UIDisplay.toLowerCase() === lowerFieldName
   )
-
+  const RealFealdname = fieldMapping.FieldName.toLowerCase()
   // Jika konfigurasi ada, assign opsi untuk field (misalnya dropdown)
   if (fieldConfig.FieldElement == "Dropdown" && fieldConfig.FieldType != "datetime"){
     dynamicModels.value[fieldName].options = getOptions(fieldConfig, fieldName);
   
 
-  if (lowerMainData.hasOwnProperty(lowerFieldName)) {
+  if (lowerMainData.hasOwnProperty(RealFealdname)) {
       const foundOption = dynamicModels.value[fieldName].options.find(opt => {
-        return opt.label = lowerMainData[lowerFieldName];
+        return opt.label = lowerMainData[RealFealdname];
       });
       
       // Jika ditemukan opsi yang sesuai, assign sebagai value (selected option)
-   if(foundOption != null){
+//    if(foundOption != null){
         // dynamicModels.value[fieldName].value = foundOption;
-        dynamicModels.value[fieldMapping.FieldName].value = foundOption;
-        }
+        dynamicModels.value[fieldName].value = foundOption;
+        // }
     //   } else {
     //   }
     //  else {
@@ -3676,7 +3678,8 @@ const GetData = async () => {
     }
   } else {
         // dynamicModels.value[fieldName].value = lowerMainData[lowerFieldName];
-        dynamicModels.value[fieldMapping.FieldName].value = lowerMainData[lowerFieldName];
+        // dynamicModels.value[fieldMapping.FieldName].value = lowerMainData[lowerFieldName];
+        dynamicModels.value[fieldName].value = lowerMainData[RealFealdname];
     }
 });
 

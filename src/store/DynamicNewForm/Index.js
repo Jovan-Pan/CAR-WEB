@@ -68,5 +68,18 @@ export default {
                 globals.$store.commit('triggerLoading', false)
             }
         },
+
+        async issuerMngUpdate(_, payload) {
+            globals.$store.commit('triggerLoading', true);
+            var url = globals.$store.getters['config/getTransactionApiUrl'] + '/api/DynamicNewForm/issuerMngUpdate'
+            const response = await globals.$axios.post(url, payload, {
+                headers: {
+                'Content-Type': 'multipart/form-data'
+                }
+            });
+            globals.$store.commit('triggerLoading', false)
+            return response.data;
+            
+            },
     }
 }
