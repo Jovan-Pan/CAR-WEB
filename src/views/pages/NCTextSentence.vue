@@ -17,17 +17,26 @@
             <div class="col-xl-12 col-lg-12 col-md-12 col-12 layout-spacing">
                 <div class="panel br-4">
                     <div class="panel-body">
-                            <div class="tab-buttons">
-                                <Button :class="{ 'active-tab': activeTab === 'list' }" 
-                                        icon="pi pi-server" 
-                                        @click="activeTab = 'list'"
-                                        severity="secondary" />
-                                <Button :class="{ 'active-tab': activeTab === 'edit' }" 
-                                        icon="pi pi-wrench" 
-                                        @click="activeTab = 'edit'"
-                                        style="margin-left: 0.5rem;" 
-                                        severity="secondary" />
-                            </div>
+                        <div class="row  row-space-section">
+                            <!-- Tabs Navigation -->
+                            <ul class="custom-nav-tabs nav nav-tabs" role="tablist">
+                                <li class="nav-item">
+                                    <button
+                                    class="nav-link pi pi-server"
+                                    :class="{ active: activeTab === 'list' }"
+                                    @click="activeTab = 'list'"
+                                    >
+                                    </button>
+                                </li>
+                                <li class="nav-item">
+                                    <button
+                                    class="nav-link pi pi-wrench"
+                                    :class="{ active: activeTab === 'edit' }"
+                                    @click="activeTab = 'edit'"
+                                    >
+                                    </button>
+                                </li>
+                            </ul>
                                 <div v-if="activeTab === 'list'">
                                 <Toolbar class="toolbar-custom">
                                     <template #start>
@@ -169,7 +178,7 @@
                                 <div v-if="activeTab === 'edit'">
                                     <div class="edit-form">
                                         <label for="TextSentence">{{ $t('NcTextSentence.TextSentence') }}</label>
-                                        <InputText id="TextSentence" type="text" v-model="editForm.TextSentence" />
+                                        <InputText id="TextSentence" type="text" v-model="editForm.TextSentence" class="input-field" />
                                         <label for="isFirstSentence" class="ml-2">
                                             <input id="isFirstSentence" type="checkbox" v-model="editForm.isFirstSentence"  :true-value="true" :false-value="false" >
                                             {{ $t('NcTextSentence.isFirstSentence') }}
@@ -178,12 +187,12 @@
                                             <input id="isLastSentence" type="checkbox" v-model="editForm.isLastSentence"  :true-value="true" :false-value="false" >
                                             {{ $t('NcTextSentence.isLastSentence') }}
                                         </label>
-                                    <div class="button-container">
-                                        <Button :label="$t('Masterdata.cancel')" class="p-button-danger mr-2" @click="cancelEdit" />
-                                        <Button :label="$t('Masterdata.save')" class="p-button-success" @click="saveEdit" />
+                                    </div>
+                                    <div class="dialog-footer">
+                                        <Button :label="$t('Masterdata.cancel')"icon="pi pi-times" class="p-button-text p-button-outlined p-button-danger" @click="cancelEdit" />
+                                        <Button :label="$t('Masterdata.save')" icon="pi pi-check"class="p-button-text p-button-outlined p-button-success" @click="saveEdit" />
                                     </div>
                                 </div>
-                            </div>
                             <Dialog 
                                 v-model:visible="isDeleteDialogVisible"
                                 modal
@@ -243,7 +252,7 @@
 
                                 <div class="dialog-footer">
                                     <Button :label="$t('Masterdata.not')" icon="pi pi-times" class="p-button-text p-button-outlined p-button-danger" @click="hideRecoverDialog" />
-                                    <Button :label="$t('Masterdata.Yes')" icon="pi pi-check" class="p-button-text" @click="DataRecover" />
+                                    <Button :label="$t('Masterdata.Yes')" icon="pi pi-check" class="p-button-text p-button-outlined p-button-success" @click="DataRecover" />
                                 </div>
                             </Dialog>
                             <Dialog 
@@ -268,13 +277,13 @@
                                 </div>
                                 <div class="dialog-footer">
                                     <Button :label="$t('Masterdata.not')" icon="pi pi-times" class="p-button-text p-button-outlined p-button-danger" @click="hideDelPermanentDialog" />
-                                    <Button :label="$t('Masterdata.Yes')" icon="pi pi-check"  class="p-button-text" @click="DataPermDelete" />
+                                    <Button :label="$t('Masterdata.Yes')" icon="pi pi-check"  class="p-button-text p-button-outlined p-button-success" @click="DataPermDelete" />
                                 </div>
                             </Dialog>
                             <Dialog 
                                 v-model:visible="isSearchADVDialogVisible"
                                 modal
-                                class="small-dialog"
+                                class="Custom-Dialog"
                                 :closable="false" 
                                 :draggable="false">
 
@@ -286,12 +295,12 @@
                                 </template>
                                 
                                 <div class="dialog-content">
-                                    <label for="TextSentenceADV" class="resized-label">{{ $t('NcTextSentence.TextSentence') }}</label>
+                                    <label for="TextSentenceADV" >{{ $t('NcTextSentence.TextSentence') }}</label>
                                     <InputText id="TextSentenceADV" type="text" v-model="SearchADVValue" @keydown.enter="SearchADVValueclick"/>
                                 </div>
                                 <div class="dialog-footer">
                                     <Button :label="$t('Masterdata.close')" icon="pi pi-times" class="p-button-text p-button-outlined p-button-danger"  @click="hideSearchADVDialog" />
-                                    <Button :label="$t('Masterdata.search')" icon="pi pi-search" class="p-button-text" @click="SearchADVValueclick" />
+                                    <Button :label="$t('Masterdata.search')" icon="pi pi-search" class="p-button-text p-button-outlined p-button-success" @click="SearchADVValueclick" />
                                 </div>
                             </Dialog>
                             <Dialog 
@@ -367,7 +376,7 @@
                                 <Button 
                                     :label="$t('Masterdata.close')"  
                                     icon="pi pi-times" 
-                                    severity="danger"
+                                    class="p-button-text p-button-outlined p-button-danger"
                                     @click="hideInvalidDataDialog" 
                                 />
                             </div>
@@ -377,6 +386,7 @@
                 </div>
             </div>
         </div>
+    </div>
 </template>
 <style scoped>
     .layout-px-spacing {

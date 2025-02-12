@@ -118,16 +118,16 @@
                                             <Column field="status" :header="$t('issueFeedbckRpt.action')" :frozen="true">
                                                 <template #body="slotProps">
                                                     <div class="btn-group" role="group" aria-label="Basic example">
-                                                    <button type="button" class="btn btn-outline-primary btn-sm" @click="onClickAction(slotProps.data.formNo, 'PREVIEW')" ><i class="bi bi-eye" style="color: blue;"></i> {{$t('issueFeedbckRpt.preview')}}</button>
-                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'EDIT',)" @click="onClickAction(slotProps.data.formNo, 'EDIT')"><i class="bi bi-pencil-square" style="color: orangered;"></i> {{ $t('issueFeedbckRpt.edit') }}</button>
-                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'ACKNOWLEDGE')" @click="onClickAction(slotProps.data.formNo, 'ACKNOWLEDGE')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.acknowledge') }}</button>
-                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'PDA-DECISION')" @click="onClickAction(slotProps.data.formNo, 'PDA-DECISION')"><i class="bi bi-pencil-square" style="color: orangered;"></i> {{ $t('issueFeedbckRpt.pdaDecision') }}</button>
-                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'PDA-APPROVAL')" @click="onClickAction(slotProps.data.formNo, 'PDA-APPROVAL')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.pdaApproval') }}</button>
-                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'RECEIVER-ACT')" @click="onClickAction(slotProps.data.formNo, 'RECEIVER-ACT')"><i class="bi bi-pencil-square" style="color: orangered;"></i> {{ $t('issueFeedbckRpt.recAction') }}</button>
-                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'RECEIVER-APPROVAL')" @click="onClickAction(slotProps.data.formNo, 'RECEIVER-APPROVAL')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.recApproval') }}</button>
-                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'PDA-REVIEW')" @click="onClickAction(slotProps.data.formNo, 'PDA-REVIEW')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.pdaReview') }}</button>
-                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'REVIEWER-ACTION')" @click="onClickAction(slotProps.data.formNo, 'REVIEWER-ACTION')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.revAction') }}</button>
-                                                    <button type="button" class="btn btn-outline-warning btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'ADMIN-EDIT')" @click="onClicEditSpAdmin(slotProps.data.formNo, 'ADMIN-EDIT')"><i class="bi bi-pencil-square" style="color: coral;"></i> {{ $t('issueFeedbckRpt.adminEdit') }}</button>
+                                                    <button type="button" class="btn btn-outline-primary btn-sm" @click="onClickAction(slotProps.data.formNo, slotProps.data.formType, 'PREVIEW')" ><i class="bi bi-eye" style="color: blue;"></i> {{$t('issueFeedbckRpt.preview')}}</button>
+                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'EDIT',)" @click="onClickAction(slotProps.data.formNo, slotProps.data.formType, 'EDIT')"><i class="bi bi-pencil-square" style="color: orangered;"></i> {{ $t('issueFeedbckRpt.edit') }}</button>
+                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'ACKNOWLEDGE')" @click="onClickAction(slotProps.data.formNo, slotProps.data.formType, 'ACKNOWLEDGE')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.acknowledge') }}</button>
+                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'PDA-DECISION')" @click="onClickAction(slotProps.data.formNo, slotProps.data.formType, 'PDA-DECISION')"><i class="bi bi-pencil-square" style="color: orangered;"></i> {{ $t('issueFeedbckRpt.pdaDecision') }}</button>
+                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'PDA-APPROVAL')" @click="onClickAction(slotProps.data.formNo, slotProps.data.formType, 'PDA-APPROVAL')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.pdaApproval') }}</button>
+                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'RECEIVER-ACT')" @click="onClickAction(slotProps.data.formNo, slotProps.data.formType, 'RECEIVER-ACT')"><i class="bi bi-pencil-square" style="color: orangered;"></i> {{ $t('issueFeedbckRpt.recAction') }}</button>
+                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'RECEIVER-APPROVAL')" @click="onClickAction(slotProps.data.formNo, slotProps.data.formType, 'RECEIVER-APPROVAL')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.recApproval') }}</button>
+                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'PDA-REVIEW')" @click="onClickAction(slotProps.data.formNo, slotProps.data.formType, 'PDA-REVIEW')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.pdaReview') }}</button>
+                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'REVIEWER-ACTION')" @click="onClickAction(slotProps.data.formNo, slotProps.data.formType, 'REVIEWER-ACTION')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.revAction') }}</button>
+                                                    <button type="button" class="btn btn-outline-warning btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'ADMIN-EDIT')" @click="onClicEditSpAdmin(slotProps.data.formNo, slotProps.data.formType, 'ADMIN-EDIT')"><i class="bi bi-pencil-square" style="color: coral;"></i> {{ $t('issueFeedbckRpt.adminEdit') }}</button>
                                                     </div>
                                                 </template>
                                             </Column>
@@ -961,9 +961,15 @@ const onClicEditSpAdmin = async (formNumber,useraction) => {
     }
     modalEdit.value.show();
 };
-const onClickAction = async (formNumber,useraction) => {
+const onClickAction = async (formNumber,formType,useraction) => {
     store.dispatch('updateIssueData', { FormNumber: formNumber, userAction: useraction });
+    if(formType != "NCR" && formType != "QFR")
+    {
     router.push({ name: 'issueSubmission' });
+    }
+    else{
+    router.push({ name: 'DynamicNewForm' });
+    }
 };
 
 const formatDate = (date) => {

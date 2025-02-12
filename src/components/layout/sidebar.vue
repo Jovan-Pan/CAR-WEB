@@ -32,10 +32,12 @@ export default {
         const router = useRouter();
 
         const onMenuClick = (menuId,controllerName) => {
+            console.log('onMenuClick triggered with:', menuId, controllerName);
+            debugger
             if (menuId && controllerName) {
                 store.dispatch('updateIssueData', { FormNumber: null, userAction: null });
 
-                if (controllerName === 'issueSubmission') {
+                if (controllerName === 'issueSubmission' || controllerName === 'DynamicNewForm') {
                     router.push({
                         name: controllerName,
                         query: { forceReload: new Date().getTime() } // Add a unique timestamp

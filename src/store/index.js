@@ -12,9 +12,18 @@ import MasterDataModule from './MasterData/index'
 import errorLogModule from './errorLog/index'
 import immediateActionModule from './ImmediateActionCategory/index'
 import NCTextSentenceModule from './MasterData/./NCTextSentence'
+import CARCategoryModdule from './MasterData/./CARCategory'
+import PossibleHazardsModdule from './MasterData/./PossibleHazards'
+import TypeofcontraventionModule from './MasterData/./Typeofcontravention'
+import RiskCategoryModule from './MasterData/./RiskCategory'
+import DynamicFormConfigurationModule from './DynamicFormConfiguration/index'
+import DynamicNewFormModule from './DynamicNewForm/Index';
+import DynamicFlowConfigurationModule from './DynamicFlowConfiguration/index';
+import TableMappingFieldNameModule from './TableMappingFieldName/index';
 
 import createPersistedState from "vuex-persistedstate";
 import packageInfo from "../../package.json";
+
 
 export default new createStore({
     modules: {
@@ -27,7 +36,15 @@ export default new createStore({
         msd:MasterDataModule,
         el:errorLogModule,
         iac:immediateActionModule,
-        ncts:NCTextSentenceModule
+        ncts:NCTextSentenceModule,
+        ccm:CARCategoryModdule,
+        phm:PossibleHazardsModdule,
+        toc:TypeofcontraventionModule,
+        rcm:RiskCategoryModule,
+        dfc:DynamicFormConfigurationModule,
+        dnf:DynamicNewFormModule,
+        dfl:DynamicFlowConfigurationModule,
+        tmf:TableMappingFieldNameModule
     },
     state: {
         packageVersion: packageInfo.version,
@@ -36,7 +53,8 @@ export default new createStore({
         is_show_search: false,
         is_dark_mode: false,
         dark_mode: 'light',
-        locale: 'en',
+        // locale: 'en',
+        locale: localStorage.getItem('i18n_locale') || 'en',
         menu_style: 'horizontal',
         layout_style: 'full',
         isLoading:false,
@@ -62,11 +80,17 @@ export default new createStore({
         toggleSearch(state, value) {
             state.is_show_search = value;
         },
+        // toggleLocale(state, value) {
+        //     value = value || 'en';
+        //     i18n.global.locale = value;
+        //     localStorage.setItem('i18n_locale', value);
+        //     state.locale = value;
+        // },
         toggleLocale(state, value) {
             value = value || 'en';
+            state.locale = value;
             i18n.global.locale = value;
             localStorage.setItem('i18n_locale', value);
-            state.locale = value;
         },
         toggleDarkMode(state, value) {
             //light|dark|system
@@ -133,7 +157,10 @@ export default new createStore({
             return state.is_dark_mode
         },
         issueData: (state) => state.issueData,
-        paramStatus: (state) => state.paramStatus
+        paramStatus: (state) => state.paramStatus,
+        locale: (state) => state.locale,
+        countryList: (state) => state.countryList
+
     },
     actions: {
         logout({dispatch}){
