@@ -2803,7 +2803,7 @@ const getUserStatusAuthorize = async () => {
             Userid: store.getters['auth/getUserId']
         }
 
-        return await store.dispatch('ism/getUserStatusAuthorize', data);   
+        return await store.dispatch('dnf/getUserStatusAuthorize', data);   
     }
 }
 
@@ -2813,7 +2813,7 @@ const getReason = async (reasontype) => {
         reasontype: reasontype
     }
 
-    return await store.dispatch('ism/getReason', data);
+    return await store.dispatch('dnf/getReason', data);
 }
 
 const getGlobalsetting = async (settingid) => {
@@ -2847,7 +2847,7 @@ const getProduct = async () => {
         Userid: store.getters['auth/getUserId']
     }
 
-    const result = await store.dispatch('ism/GetProduct', data);
+    const result = await store.dispatch('dnf/GetProduct', data);
     if(result != null){
         Productoptions.value = result.map((item, index) => ({
             id: item.product, 
@@ -2865,7 +2865,7 @@ const getModel = async () => {
         productAuthList : productauthrz
     }
 
-    const result = await store.dispatch('ism/GetMatGrp', data);
+    const result = await store.dispatch('dnf/GetMatGrp', data);
     if(result != null){
         Modeloptions.value = result.map((item, index) => ({
             id: item.matgrp, 
@@ -2879,7 +2879,7 @@ const getMatType = async () => {
         plant: store.getters['auth/getUserPlant']
     }
 
-    const result = await store.dispatch('ism/GetMatType', data);
+    const result = await store.dispatch('dnf/GetMatType', data);
     if(result != null){
         MatTypeoptions.value = result.map((item, index) => ({
             id: item.materialType, 
@@ -2913,7 +2913,7 @@ const GetMaterial = async () => {
         searchTerm: searchTermMatcode.value
     }
 
-    const result = await store.dispatch('ism/getMaterial', data);
+    const result = await store.dispatch('dnf/getMaterial', data);
     if(result != null){
         MatCodeoptions.value = result.map((item, index) => ({
             id: item.material, 
@@ -2931,7 +2931,7 @@ const getNCCategory = async () => {
         plant: store.getters['auth/getUserPlant']
     }
 
-    const result = await store.dispatch('ism/GetNCCategory', data);
+    const result = await store.dispatch('dnf/GetNCCategory', data);
     if(result != null){
         NCCategoryoptions.value = result.map((item, index) => ({
             id: item.id, 
@@ -2950,7 +2950,7 @@ const GetSystemDeptVsUser = async () => {
             Userid: store.getters['auth/getUserId']
         }
 
-        const result = await store.dispatch('ism/GetSystemDeptVsUser', data);
+        const result = await store.dispatch('dnf/GetSystemDeptVsUser', data);
         if(result != null){
             SuppOrDeptoptions.value = result.map((item, index) => ({
                 id: item.dept, 
@@ -2966,7 +2966,7 @@ const GetVendor = async () => {
         plant: store.getters['auth/getUserPlant']
     }
 
-    const result = await store.dispatch('ism/GetVendor', data);
+    const result = await store.dispatch('dnf/GetVendor', data);
     if(result != null){
         Vendoroptions.value = result.map((item, index) => ({
             id: item.vendorCode, 
@@ -2981,7 +2981,7 @@ const GetCurrency = async () => {
         plant: store.getters['auth/getUserPlant']
     }
 
-    const result = await store.dispatch('ism/GetCurrency', data);
+    const result = await store.dispatch('dnf/GetCurrency', data);
     if(result != null){
         CurrencyOptions.value = result.map((item, index) => ({
             id: item.currencyCode, 
@@ -2996,7 +2996,7 @@ const getImmidateActionList = async () => {
         plant: store.getters['auth/getUserPlant']
     }
 
-    const result = await store.dispatch('ism/getImmidateActionList', data);
+    const result = await store.dispatch('dnf/getImmidateActionList', data);
     if(result != null){
         ImmediteActCatPDAoptions.value = result.map((item, index) => ({
             id: item, 
@@ -3010,7 +3010,7 @@ const getRootCauseList = async () => {
         plant: store.getters['auth/getUserPlant']
     }
 
-    const result = await store.dispatch('ism/getRootCauseList', data);
+    const result = await store.dispatch('dnf/getRootCauseList', data);
     if(result){
         RootCauseoptions.value = result.map((item, index) => ({
             id: item, 
@@ -3024,7 +3024,7 @@ const getProcessGrp = async () => {
         plant: store.getters['auth/getUserPlant']
     }
 
-    const result = await store.dispatch('ism/getProcessGrp', data);
+    const result = await store.dispatch('dnf/getProcessGrp', data);
     if(result != null){
         ProcessGrpOptions.value = result.map((item, index) => ({
             id: item.procecessGrpCode, 
@@ -3047,7 +3047,7 @@ const ddlProcessGrponChange = async () => {
         SetFormTypeStatusRange: SetFormTypeStatusRange.value,
     }
 
-    const result = await store.dispatch('ism/cekAvailableCompletePastIssue', data);
+    const result = await store.dispatch('dnf/cekAvailableCompletePastIssue', data);
     if(result != null){
         if(result.content){
             selectedNCStatus.value = "Repeated"
@@ -3136,8 +3136,12 @@ const ProcessSubmit = async () => {
       }
     }
 
+    const fieldMapping = TableMappingFieldName.value.find(
+    f => f.UIDisplay.toLowerCase() === key
+  )
+
     if (fieldValue !== undefined && fieldValue !== null && fieldValue !== '') {
-      data.append(`DynamicParameters[${dynamicIndex}].FieldName`, key);
+      data.append(`DynamicParameters[${dynamicIndex}].FieldName`, fieldMapping.FieldName);
       data.append(`DynamicParameters[${dynamicIndex}].FieldValue`, fieldValue);
 
       dynamicIndex++;
@@ -3161,7 +3165,7 @@ const ProcessSubmit = async () => {
         data.append('sendmailUserAction', "Submitted");
     }
     else if (userAction.value === 'EDIT' && ['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL'].includes(IssueStatus.value) && buttonText.value == 'Update'){
-        url= 'ism/issuerUpdate';
+        url= 'dnf/issuerUpdate';
         Issuerimages.value.forEach(image => {
             data.append('NCCategoryImgFiles', image.file);
         });
@@ -3198,7 +3202,7 @@ const ProcessSubmit = async () => {
         data.append('sendmailUserAction', "Updated");
     }
     else if (userAction.value === 'PDA-DECISION' && IssueStatus.value === 'OPEN' && buttonText.value == 'Submit'){
-        url= 'ism/pdaDecision';
+        url= 'dnf/pdaDecision';
         
         data.append('IssueStatus', 'PDA-DECISION');
         data.append('PDAImmediteAct', selectedImmediteActCatPDA.value !== undefined ? (selectedImmediteActCatPDA.value?.id?.toString() || '') : null);
@@ -3209,7 +3213,7 @@ const ProcessSubmit = async () => {
         data.append('sendmailUserAction', "Submit The PDA Decision ");
     }
     else if (userAction.value === 'PDA-DECISION' && ['OPEN-REJECT', 'OPEN-APPEAL'].includes(IssueStatus.value) && buttonText.value == 'Update'){
-        url= 'ism/pdaDecisionUpdate';
+        url= 'dnf/pdaDecisionUpdate';
         if(IssueStatus.value == "OPEN-APPEAL"){
             data.append('IssueStatus', 'PDA-DECISION-APPEAL');
         }
@@ -3224,7 +3228,7 @@ const ProcessSubmit = async () => {
         data.append('sendmailUserAction', "PDA Decision Update");
     }
     else if (userAction.value === 'PDA-APPROVAL' && ['PDA-DECISION', 'PDA-DECISION-APPEAL'].includes(IssueStatus.value) && buttonText.value == 'Approve'){
-        url= 'ism/pdaApproval';
+        url= 'dnf/pdaApproval';
         if(IssueStatus.value == "PDA-DECISION-APPEAL"){
             data.append('IssueStatus', 'ISSUED-APPEAL');
         }
@@ -3260,13 +3264,13 @@ const ProcessSubmit = async () => {
         }
 
         if(buttonText.value == 'Submit' && IssueStatus.value === 'ISSUED'){
-            url= 'ism/ReceiverAction';
+            url= 'dnf/ReceiverAction';
             data.append('mailWStatus', "ACTION-ISSUED");
             data.append('sendmailUserAction', "Supllier Submited");
             data.append('mailactionType', "ReceiverAction");
         } 
         else if(buttonText.value == 'Update' && ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value)){
-            url= 'ism/ReceiverActionUpdate';
+            url= 'dnf/ReceiverActionUpdate';
             data.append('mailWStatus', "ISSUED");
             data.append('sendmailUserAction', "Supllier Action Update");
             data.append('mailactionType', "ReceiverActionUpdate");
@@ -3312,7 +3316,7 @@ const ProcessSubmit = async () => {
        
     }
     else if (userAction.value === 'RECEIVER-APPROVAL' && IssueStatus.value === 'ACTION-ISSUED' && buttonText.value == 'Approve'){
-        url= 'ism/ReceiverApproval';
+        url= 'dnf/ReceiverApproval';
         data.append('IssueStatus', 'ANALYZE');
 
         data.append('mailWStatus', "ANALYZE");
@@ -3320,7 +3324,7 @@ const ProcessSubmit = async () => {
         data.append('mailactionType', "ReceiverApproval");
     }
     else if (userAction.value === 'RECEIVER-APPROVAL' && IssueStatus.value === 'ISSUED-REJECTED (WA)' && buttonText.value == 'Approve To Reject'){
-        url= 'ism/ReceiverApprovalToReject';
+        url= 'dnf/ReceiverApprovalToReject';
         data.append('IssueStatus', 'ISSUED-REJECTED');
 
         data.append('mailWStatus', "ANALYZE");
@@ -3328,7 +3332,7 @@ const ProcessSubmit = async () => {
         data.append('mailactionType', "ReceiverApprovalToReject");
     }
     else if (userAction.value === 'PDA-REVIEW' && IssueStatus.value === 'ANALYZE' && buttonText.value == 'Approve'){
-        url= 'ism/PDAReviewerAprove';
+        url= 'dnf/PDAReviewerAprove';
         data.append('IssueStatus', 'REVIEW');
         
         const dateStr = ReviewDate.value;
@@ -3344,7 +3348,7 @@ const ProcessSubmit = async () => {
         data.append('mailactionType', "PDAReviewerAprove");
     }
     else if (userAction.value === 'REVIEWER-ACTION' && IssueStatus.value === 'REVIEW' && buttonText.value == 'Approve'){
-        url= 'ism/ReviewerSubmit';
+        url= 'dnf/ReviewerSubmit';
         data.append('IssueStatus', 'COMPLETE');
         
         data.append('Comment', ReviewComment.value !== undefined && ReviewComment.value !== null ? ReviewComment.value : '');
@@ -3436,7 +3440,7 @@ const SubmitRejectOrVoid = async () => {
     data.append('NCReason', selectedNCCategory.value?.ncReason);
     data.append('NCDescription', NCDescription.value !== undefined && NCDescription.value !== null ? NCDescription.value : '');
     if (['SUBMITED', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && userAction.value === 'ACKNOWLEDGE' && RejectOrVoid.value == "REJECT"){
-        url = 'ism/issuerMgrReject';
+        url = 'dnf/issuerMgrReject';
         data.append('IssueStatus', 'OPEN');
 
         data.append('mailWStatus', "ISSUER-MGR-REJECT");
@@ -3444,7 +3448,7 @@ const SubmitRejectOrVoid = async () => {
         data.append('sendmailUserAction', "Reject (ISSUER MGR)");
     }
     else if (['SUBMITED', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && userAction.value === 'ACKNOWLEDGE' && RejectOrVoid.value == "VOID"){
-        url = 'ism/issuerMgrVoid';
+        url = 'dnf/issuerMgrVoid';
         data.append('IssueStatus', 'VOID');
 
         data.append('mailWStatus', "ISSUER-MGR-VOID");
@@ -3452,7 +3456,7 @@ const SubmitRejectOrVoid = async () => {
         data.append('sendmailUserAction', "VOID (ISSUER MGR)");
     }
     else if(['PDA-DECISION', 'PDA-DECISION-APPEAL'].includes(IssueStatus.value) && userAction.value =="PDA-APPROVAL" && RejectOrVoid.value == "REJECT"){
-        url = 'ism/pdaActionReject';
+        url = 'dnf/pdaActionReject';
         data.append('IssueStatus', 'OPEN-REJECT');
 
         data.append('mailWStatus', "PDA-REJECT");
@@ -3460,7 +3464,7 @@ const SubmitRejectOrVoid = async () => {
         data.append('sendmailUserAction', "Reject (PDA)");
     }
     else if(['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) && userAction.value =="RECEIVER-ACT" && RejectOrVoid.value == "APPEAL"){
-        url = 'ism/ReceiverActionAppeal';
+        url = 'dnf/ReceiverActionAppeal';
         data.append('IssueStatus', 'SUBMITED-APPEAL');
 
         data.append('mailWStatus', "RECEIVER-PIC-APPEAL");
@@ -3468,7 +3472,7 @@ const SubmitRejectOrVoid = async () => {
         data.append('sendmailUserAction', "Appeal (Supplier)");
     }
     else if(IssueStatus.value === 'ISSUED' && userAction.value =="RECEIVER-ACT" && RejectOrVoid.value == "REJECT"){
-        url = 'ism/ReceiverActionReject';
+        url = 'dnf/ReceiverActionReject';
         data.append('IssueStatus', 'OPEN');
 
         data.append('mailWStatus', "RECEIVER-PIC-REJECT");
@@ -3476,7 +3480,7 @@ const SubmitRejectOrVoid = async () => {
         data.append('sendmailUserAction', "Reject (Supplier)");
     }
     else if(IssueStatus.value === 'ACTION-ISSUED' && userAction.value =="RECEIVER-APPROVAL" && RejectOrVoid.value == "REJECT"){
-        url = 'ism/ReceiverMngReject';
+        url = 'dnf/ReceiverMngReject';
         data.append('IssueStatus', 'ISSUED');
 
         data.append('mailWStatus', "RECEIVER-MNG-REJECT");
@@ -3484,7 +3488,7 @@ const SubmitRejectOrVoid = async () => {
         data.append('sendmailUserAction', "Reject (Supplier)");
     }
     else if( IssueStatus.value === 'ANALYZE' && userAction.value =="PDA-REVIEW" && RejectOrVoid.value == "REJECT"){
-        url = 'ism/PDAReviewerReject';
+        url = 'dnf/PDAReviewerReject';
         data.append('IssueStatus', 'REJECT');
 
         data.append('mailWStatus', "PDA-REVIEW-REJECT");
@@ -3492,7 +3496,7 @@ const SubmitRejectOrVoid = async () => {
         data.append('sendmailUserAction', "Reject (PDA Review)");
     } 
     else if( IssueStatus.value === 'ANALYZE' && userAction.value =="PDA-REVIEW" && RejectOrVoid.value == "VOID"){
-        url = 'ism/PDAReviewerVoid';
+        url = 'dnf/PDAReviewerVoid';
         data.append('IssueStatus', 'VOID');
 
         data.append('mailWStatus', "PDA-REVIEW-REJECT");
@@ -3500,7 +3504,7 @@ const SubmitRejectOrVoid = async () => {
         data.append('sendmailUserAction', "VOID (PDA Review)");
     } 
     else if( IssueStatus.value === 'REVIEW' && userAction.value =="REVIEWER-ACTION" && RejectOrVoid.value == "REJECT"){
-        url = 'ism/ReviewerReject';
+        url = 'dnf/ReviewerReject';
         data.append('IssueStatus', 'NOT EFFECTIVE');
 
         data.append('mailWStatus', "ISSUER-REVIEW-REJECT");
@@ -3508,7 +3512,7 @@ const SubmitRejectOrVoid = async () => {
         data.append('sendmailUserAction', "REJECT (Issue Reviewer)");
     } 
     else if( ['SUBMITED-APPEAL', 'SUBMITED-REJECT'].includes(IssueStatus.value) && userAction.value =="EDIT" && RejectOrVoid.value == "VOID"){
-        url= 'ism/issuerVoid';
+        url= 'dnf/issuerVoid';
         data.append('IssueStatus', 'VOID');
 
         data.append('mailWStatus', "ISSUER-VOID");
@@ -3624,7 +3628,7 @@ const GetData = async () => {
         deptAuthList: DeptAuth.value,
         productAuthList: productAuthorize.value,
     };
-    var result = await store.dispatch('ism/GetDataReport', payload);
+    var result = await store.dispatch('dnf/GetDataReport', payload);
     if(result){
         result = JSON.parse(result.data);
         if(result.success ==true){
@@ -5542,7 +5546,6 @@ const onSearchMatChange = debounce((searchText, field) => {
 const onClickSubmit = async () => {
     //  if(await submitValidation()){
          await ProcessSubmit();
-        // await TestingInsert();
     // }
 };
 
@@ -5599,438 +5602,6 @@ const appendFormData = (formData, key, value, fieldType) => {
     formData.append(`${key}_type`, fieldType);
 };
 
-const TestingInsert = async () => {
-  const data = new FormData();
-  let url= '';
-  let issendemail = true;
-  data.append('FormType', FormType.value?.id);
-  data.append('UserId', store.getters['auth/getUserId']);
-  data.append('UserName', store.getters['auth/getUserName']);
-  data.append('UserPlant', store.getters['auth/getUserPlant']);
-  data.append('IssueType', selectedNCStatus.value);
-  data.append('Comment', IssueerComment.value !== undefined && IssueerComment.value !== null ? IssueerComment.value : '');
-
-  data.append('IssueStatus', 'SUBMITTED');
-  data.append('mailWStatus', "SUBMITTED");
-  data.append('mailactionType', "ProcessSubmit");
-  data.append('sendmailUserAction', "Submitted");
-
-  // Append images
-  Issuerimages.value.forEach(image => {
-    data.append('NCCategoryImgFiles', image.file);
-  });
-
-  // Append files
-  IssuerFileNC.value.forEach(files => {
-    data.append('NCCategoryFiles', files.file);
-  });
-
-  // Reindex dynamic parameters yang fieldValue-nya tidak kosong
-  let dynamicIndex = 0;
-  Object.entries(dynamicModels.value).forEach(([key, { value, fieldType }]) => {
-    let fieldValue = value;
-
-    // Jika value adalah objek, periksa properti yang relevan
-    if (typeof value === 'object' && value !== null && value !== '') {
-      if (value.label !== undefined) {
-        fieldValue = value.label;
-      } else if (value instanceof Date) {
-        fieldValue = value.toISOString();
-      } else if (value.value !== undefined) {
-        fieldValue = value.value;
-      }
-    }
-
-    // Filter hanya parameter dengan fieldValue tidak kosong
-    if (fieldValue !== undefined && fieldValue !== null && fieldValue !== '') {
-      // Gunakan penamaan key yang sesuai dengan model binding di backend (misalnya, huruf kapital "DynamicParameters")
-      data.append(`DynamicParameters[${dynamicIndex}].FieldName`, key);
-      data.append(`DynamicParameters[${dynamicIndex}].FieldValue`, fieldValue);
-      // Jika diperlukan, tambahkan fieldType:
-      // data.append(`DynamicParameters[${dynamicIndex}].FieldType`, fieldType);
-      dynamicIndex++; // hanya naikkan index jika parameter dikirim
-    }
-  });
-  const result = await store.dispatch('dnf/ProcessSubmit', data);
-};
-
-    // const getUserStatusAuthorize = async () => {
-//         if(store.getters['auth/getUserPlant']){
-//         const data = {
-//             plant: store.getters['auth/getUserPlant'],
-//             Userid: store.getters['auth/getUserId']
-//         }
-
-//         return await store.dispatch('ism/getUserStatusAuthorize', data);   
-//     }
-// }
-
-// const ProcessSubmit = async () => {
-//     var data = new FormData();
-//     let url= '';
-//     let issendemail = true;
-//     data.append('FormType', FormType.value?.id);
-//     data.append('FormNumber', FormNumber.value !== undefined ? FormNumber.value : null);
-//     data.append('UserId', store.getters['auth/getUserId']);
-//     data.append('UserName', store.getters['auth/getUserName']);
-//     data.append('UserPlant', store.getters['auth/getUserPlant']);
-//     const formattedDetectionDate = DetectionDate.value.toISOString();
-    
-//     data.append('DetectionDate', formattedDetectionDate);
-//     data.append('Product', selectedProduct.value?.id);
-//     data.append('StatusOfFinding', selectedStatusOfFinding.value?.id);
-//     data.append('Model', selectedModel.value?.id);
-//     data.append('MaterialType', selectedMatType.value?.id);
-//     data.append('MaterialCode', selectedMatCode.value?.id);
-//     data.append('MaterialDesc', selectedMatCode.value?.desc);
-//     data.append('NcQty', NcQty.value !== undefined ? (NcQty.value?.toString() || '') : null);
-//     data.append('SamplingCheck', SamplingCheck.value !== undefined ? (SamplingCheck.value?.toString() || '') : null);
-//     data.append('NcRatio', NcRatio.value !== undefined ? (NcRatio.value?.toString() || '') : null);
-//     data.append('Dept', selectedSuppOrDept.value?.id);
-//     data.append('VendorCode', selectedVendor.value !== undefined ? (selectedVendor.value?.id?.toString() || '') : null);
-//     data.append('VendorDesc', selectedVendor.value !== undefined ? (selectedVendor.value?.vendDesc?.toString() || '') : null);
-//     data.append('TttlQty', TotQty.value !== undefined ? (TotQty.value?.toString() || '') :null );
-//     data.append('TttlQtyUOM', selectedTtlQtyUOM.value !== undefined ? selectedTtlQtyUOM.value?.id :null);
-//     data.append('AffectedCavity', AffectedCavity.value !== undefined ? (AffectedCavity.value?.toString() || '') : null);
-//     data.append('IssueType', selectedNCStatus.value);
-//     data.append('NCCode', selectedNCCategory.value?.ncCode);
-//     data.append('NCCategory', selectedNCCategory.value?.ncCategory);
-//     data.append('NCReason', selectedNCCategory.value?.ncReason);
-//     data.append('NCDescription', NCDescription.value !== undefined && NCDescription.value !== null ? NCDescription.value : '');
-    
-//     if(IssueStatus.value === "NEW"){
-//         url= 'ism/ProcessSubmit';
-//         Issuerimages.value.forEach(image => {
-//             data.append('NCCategoryImgFiles', image.file);
-//         });
-
-//         IssuerFileNC.value.forEach(files => {
-//             data.append('NCCategoryFiles', files.file);
-//         });
-//         data.append('IssueStatus', 'SUBMITED');
-//         data.append('Comment', IssueerComment.value !== undefined && IssueerComment.value !== null ? IssueerComment.value : '');
-
-//         data.append('mailWStatus', "SUBMITED");
-//         data.append('mailactionType', "ProcessSubmit");
-//         data.append('sendmailUserAction', "Submitted");
-//     }
-//     else if (userAction.value === 'EDIT' && ['SUBMITED', 'SUBMITED-REJECT'].includes(IssueStatus.value) && buttonText.value == 'Update'){
-//         url= 'ism/issuerUpdate';
-//         Issuerimages.value.forEach(image => {
-//             data.append('NCCategoryImgFiles', image.file);
-//         });
-
-//         IssuerFileNC.value.forEach(files => {
-//             data.append('NCCategoryFiles', files.file);
-//         });
-        
-//         data.append('IssueStatus', 'RE-SUBMITED');
-//         data.append('Comment', IssueerComment.value !== undefined && IssueerComment.value !== null ? IssueerComment.value : '');
-
-//         data.append('mailWStatus', "RE-SUBMITED");
-//         data.append('mailactionType', "issuerUpdate");
-//         data.append('sendmailUserAction', "Re-Submit");
-//     }
-//     else if (userAction.value === 'ACKNOWLEDGE' && ['SUBMITED', 'RE-SUBMIT'].includes(IssueStatus.value) && buttonText.value == 'Approve'){
-//         url= 'ism/issuerMngUpdate';
-        
-//         data.append('IssueStatus', 'SUBMITED');
-//         data.append('Comment', AcknowledgeComment.value !== undefined && AcknowledgeComment.value !== null ? AcknowledgeComment.value : '');
-
-//         data.append('mailWStatus', "OPEN");
-//         data.append('mailactionType', "issuerMngUpdate");
-//         data.append('sendmailUserAction', "Updated");
-//     }
-//     else if (userAction.value === 'PDA-DECISION' && IssueStatus.value === 'OPEN' && buttonText.value == 'Submit'){
-//         url= 'ism/pdaDecision';
-        
-//         data.append('IssueStatus', 'PDA-DECISION');
-//         data.append('PDAImmediteAct', selectedImmediteActCatPDA.value !== undefined ? (selectedImmediteActCatPDA.value?.id?.toString() || '') : null);
-//         data.append('Comment', PDADecComment.value !== undefined && PDADecComment.value !== null ? PDADecComment.value : '');
-
-//         data.append('mailWStatus', "PDA-DECISION");
-//         data.append('mailactionType', "pdaDecision");
-//         data.append('sendmailUserAction', "Submit The PDA Decision ");
-//     }
-//     else if (userAction.value === 'PDA-DECISION' && IssueStatus.value === 'OPEN-REJECT' && buttonText.value == 'Update'){
-//         url= 'ism/pdaDecisionUpdate';
-        
-//         data.append('IssueStatus', 'PDA-DECISION');
-//         data.append('PDAImmediteAct', selectedImmediteActCatPDA.value !== undefined ? (selectedImmediteActCatPDA.value?.id?.toString() || '') : null);
-//         data.append('Comment', PDADecComment.value !== undefined && PDADecComment.value !== null ? PDADecComment.value : '');
-
-//         data.append('mailWStatus', "PDA-DECISION");
-//         data.append('mailactionType', "pdaDecisionUpdate");
-//         data.append('sendmailUserAction', "PDA Decision Update");
-//     }
-//     else if (userAction.value === 'PDA-APPROVAL' && IssueStatus.value === 'PDA-DECISION' && buttonText.value == 'Approve'){
-//         url= 'ism/pdaApproval';
-        
-//         data.append('IssueStatus', 'ISSUED');
-//         data.append('Comment', PDAAprovalComment.value !== undefined && PDAAprovalComment.value !== null ? PDAAprovalComment.value : '');
-
-//         data.append('mailWStatus', "ISSUED");
-//         data.append('mailactionType', "pdaDecisionApprove");
-//         data.append('sendmailUserAction', "PDA Decision Approved");
-//     }
-//     else if (userAction.value === 'RECEIVER-ACT' && ['ISSUED', 'ISSUED-REJECT'].includes(IssueStatus.value) 
-//     && (buttonText.value == 'Submit' || buttonText.value == 'Update')){
-        
-//         let issuestts = "";
-//         if(!isHaveImmActRecDetail.value || !isHaveCostPerPc.value|| !isHaveActionResult.value
-//         //|| !isHaveImmActAtch.value
-//         || !isRootCauseSelected.value|| !isHaveRootCauseDet.value|| !isProcessGroupSelected.value
-//         //|| !isHaveRootCauseAtch.value
-//         || !isHaveCorrectiveAct.value
-//         //|| !isHaveCorrectiveActAtch.value
-//         || !isEffectiveDateSelected.value){
-//             issendemail = false;
-//             issuestts =  'ISSUED';
-//             if(IssueStatus.value == 'ISSUED-REJECT'){
-//                 issuestts =  'ISSUED-REJECT';
-//             }
-//         }
-//         else{
-//             issuestts =  'ACTION-ISSUED';
-//         }
-
-//         if(buttonText.value == 'Submit' && IssueStatus.value === 'ISSUED'){
-//             url= 'ism/ReceiverAction';
-//             data.append('mailWStatus', "ACTION-ISSUED");
-//             data.append('sendmailUserAction', "Supllier Submited");
-//             data.append('mailactionType', "ReceiverAction");
-//         } 
-//         else if(buttonText.value == 'Update' && ['ISSUED', 'ISSUED-REJECT'].includes(IssueStatus.value)){
-//             url= 'ism/ReceiverActionUpdate';
-//             data.append('mailWStatus', "ISSUED");
-//             data.append('sendmailUserAction', "Supllier Action Update");
-//             data.append('mailactionType', "ReceiverActionUpdate");
-//         }
-
-//         data.append('IssueStatus', issuestts);
-//         data.append('ImmActRecDetail', ImmActRecDetail.value !== undefined && ImmActRecDetail.value !== null ? ImmActRecDetail.value : '');
-//         data.append('CostPC', CostPC.value !== undefined ? (CostPC.value?.toString() || '') :null );
-//         data.append('Curency', CurencySelected.value !== undefined ? (CurencySelected.value?.id?.toString() || '') : null);
-//         data.append('ActionResult', ActionResult.value !== undefined ? (ActionResult.value?.toString() || '') :null );
-//         data.append('rootcause', SelectedRootCause.value !== undefined ? (SelectedRootCause.value?.id?.toString() || '') : null);
-//         data.append('RootCauseDetail', RootCauseDet.value !== undefined && RootCauseDet.value !== null ? RootCauseDet.value : '');
-//         data.append('procecessGrpCode', ProcessGroupSelected.value !== undefined ? (ProcessGroupSelected.value?.id?.toString() || '') : null);
-//         data.append('correctiveAct', CorrectiveAct.value !== undefined && CorrectiveAct.value !== null ? CorrectiveAct.value : '');
-//         let formattedDate = EffectiveDate.value;
-//         if(formattedDate){
-//             formattedDate = EffectiveDate.value?.toISOString();
-//             data.append('EffectiveDate', formattedDate);
-//         }
-        
-//         data.append('Comment', ActionComment.value !== undefined && ActionComment.value !== null ? ActionComment.value : '');
-//         ReceveiverImmediteActimages.value.forEach(image => {
-//             data.append('immediteActReceiverImgFiles', image.file);
-//         });
-//         ReceiverFileImmedieteAct.value.forEach(files => {
-//             data.append('immediteActReceiverFiles', files.file);
-//         });
-
-//         ReceveiverRootCauseimages.value.forEach(image => {
-//             data.append('rootCauseReceiverImgFiles', image.file);
-//         });
-//         ReceiverFileRootCause.value.forEach(files => {
-//             data.append('rootCauseReceiverFiles', files.file);
-//         });
-
-//         ReceveiverCorrectiveActimages.value.forEach(image => {
-//             data.append('correctiveActReceiverImgFiles', image.file);
-//         });
-//         ReceiverFileCorrectiveAct.value.forEach(files => {
-//             data.append('correctiveActReceiverFiles', files.file);
-//         });
-
-       
-//     }
-//     else if (userAction.value === 'RECEIVER-APPROVAL' && IssueStatus.value === 'ACTION-ISSUED' && buttonText.value == 'Approve'){
-//         url= 'ism/ReceiverApproval';
-//         data.append('IssueStatus', 'ANALYZE');
-
-//         data.append('mailWStatus', "ANALYZE");
-//         data.append('sendmailUserAction', "Supllier Action Approved");
-//         data.append('mailactionType', "ReceiverApproval");
-//     }
-//     else if (userAction.value === 'RECEIVER-APPROVAL' && IssueStatus.value === 'ISSUED-REJECTED (WA)' && buttonText.value == 'Approve To Reject'){
-//         url= 'ism/ReceiverApprovalToReject';
-//         data.append('IssueStatus', 'ISSUED-REJECTED');
-
-//         data.append('mailWStatus', "ANALYZE");
-//         data.append('sendmailUserAction', "Supllier Approve To Rejec");
-//         data.append('mailactionType', "ReceiverApprovalToReject");
-//     }
-//     else if (userAction.value === 'PDA-REVIEW' && IssueStatus.value === 'ANALYZE' && buttonText.value == 'Approve'){
-//         url= 'ism/PDAReviewerAprove';
-//         data.append('IssueStatus', 'REVIEW');
-        
-//         const dateStr = ReviewDate.value;
-//         const [day, month, year] = dateStr.split('-').map(Number);
-//         const date = new Date(year, month - 1, day);
-//         date.setHours(23, 59, 59, 999);
-        
-//         data.append('ReviewDate', date.toISOString());
-//         data.append('Comment', PDAReviewComment.value !== undefined && PDAReviewComment.value !== null ? PDAReviewComment.value : '');
-
-//         data.append('mailWStatus', "REVIEW");
-//         data.append('sendmailUserAction', "PDA Review & Approved");
-//         data.append('mailactionType', "PDAReviewerAprove");
-//     }
-//     else if (userAction.value === 'REVIEWER-ACTION' && IssueStatus.value === 'REVIEW' && buttonText.value == 'Approve'){
-//         url= 'ism/ReviewerSubmit';
-//         data.append('IssueStatus', 'COMPLETE');
-        
-//         data.append('Comment', ReviewComment.value !== undefined && ReviewComment.value !== null ? ReviewComment.value : '');
-//         data.append('ReviewMethod', ReviewMethod.value !== undefined && ReviewMethod.value !== null ? ReviewMethod.value : '');
-//         Reviewerimages.value.forEach(image => {
-//             data.append('reviewerImgFiles', image.file);
-//         });
-
-//         ReviewerFiles.value.forEach(files => {
-//             data.append('reviewerFiles', files.file);
-//         });
-
-//         data.append('mailWStatus', "COMPLETE");
-//         data.append('sendmailUserAction', "Issue Approve To Complete");
-//         data.append('mailactionType', "ReviewerSubmit");
-//     }
-
-//     if(url != ''){
-//         var result = await store.dispatch(url, data);
-//         if(result){
-//             if(result.success ==true){
-//                 if(!FormNumber.value){
-//                     data.set('FormNumber', result.content);
-//                 }
-//                 if(issendemail == true){
-//                     let urlsendemail= 'sms/sendemail';
-//                     var sendmailresult = await store.dispatch(urlsendemail, data);
-//                     if(sendmailresult){
-//                         if(sendmailresult.success ==true){
-//                             if(!sendmailresult.message){
-//                                 toast.success("Mail notif Sended");
-//                             }
-//                             else{
-//                                 toast.warning(sendmailresult.message);
-//                             }
-//                         }
-//                         else{
-//                             toast.warning(sendmailresult.message);
-//                         }
-//                     }
-//                 }
-
-//                 Swal.fire({
-//                     title: 'Success!',
-//                     text: result.message,
-//                     icon: 'success',
-//                     confirmButtonText: 'OK',
-//                     allowOutsideClick: false 
-//                 }).then((result) => {
-//                     if (result.isConfirmed) {
-//                         navigateHome();
-//                     }
-//                 });
-//             }
-//             else{
-//                 toast.error(result.message);
-//             }
-//         }
-//     }
-// }
-
-// const fetchData = async () => {
-//     // userAction.value = issueData.value.userAction || 'NEW';
-//     userAction.value ='NEW';
-//     // if ((issueData.value.FormNumber || '') !== '') {
-//         // FormNumber.value = issueData.value.FormNumber || '';
-
-//     //     const FormTypeStatusRange = await getGlobalsetting('FormTypeStatusRange'); 
-//     //     if(FormTypeStatusRange != null){
-//     //         SetFormTypeStatusRange.value = FormTypeStatusRange[0].settingValue;
-//     //     }
-        
-//     //     if(store.getters['auth/getUserDept'] !== "VEND"){
-//     //         await GetSystemDeptVsUser();
-//     //         await getProduct();
-//     //     }
-//     //     else{
-//     //         DeptAuth.value.push("VEND");
-//     //         productAuthorize.value.push("ALL");
-//     //     }
-        
-//     //     await GetData();
-//     // }
-//     // else{
-//     //     if(userAction.value === "NEW" && !UserStatusAuth.value?.includes("NEW")){
-//             // navigateHome();
-//         // }
-//         // else{
-//             const detdate = await getGlobalsetting('DetectionDateLimit'); 
-//             if(detdate != null){
-//                 SettDetectionDt.value = detdate[0].settingValue;
-//             }
-//         //     const uomlist = await getGlobalsetting('CarUOMOption');
-//         //     if(uomlist != null){
-//         //         TtlQtyUOMoptions.value = uomlist.map((item, index) => ({
-//         //             id: item.settingValue, 
-//         //             text: item.settingValue
-//         //         }));
-//         //     }
-//         //     const FormTypeStatusRange = await getGlobalsetting('FormTypeStatusRange'); 
-//         //     if(FormTypeStatusRange != null){
-//         //         SetFormTypeStatusRange.value = FormTypeStatusRange[0].settingValue;
-//         //     }
-//             const currentDate = new Date();
-//             const pastDate = new Date(currentDate);
-//             pastDate.setMonth(currentDate.getMonth() - SettDetectionDt.value);
-//             minPastMonth.value = pastDate;
-
-//             // await getProduct();
-//             // await getModel();
-//             // await getMatType();
-//             // await getNCCategory();
-//             // await GetSystemDeptVsUser();
-//             // await GetVendor();
-//     //     }
-//     // }
-// };
-
-// const buttonText = computed(() => {
-//     let text = '';
-//     if (userAction.value === 'NEW') {
-//         text = 'Submit';
-//     } 
-//     else if (userAction.value === 'EDIT' && ['SUBMITED', 'SUBMITED-REJECT'].includes(IssueStatus.value)) {
-//         text = 'Update';
-//     }
-//     else if (userAction.value === 'ACKNOWLEDGE' && ['SUBMITED', 'RE-SUBMIT'].includes(IssueStatus.value)) {
-//         text = 'Approve';
-//     } else if (userAction.value === 'PDA-DECISION' && IssueStatus.value === 'OPEN') {
-//         text = 'Submit';
-//     } else if (userAction.value === 'PDA-DECISION' && IssueStatus.value === 'OPEN-REJECT') {
-//         text = 'Update';
-//     }else if (userAction.value === 'PDA-APPROVAL' && IssueStatus.value === 'PDA-DECISION') {
-//         text = 'Approve';
-//     }else if (userAction.value === 'RECEIVER-ACT' && IssueStatus.value === 'ISSUED') {
-//         text = 'Submit';
-//     }else if (userAction.value === 'RECEIVER-ACT' && IssueStatus.value === 'ISSUED-REJECT') {
-//         text = 'Update';
-//     }else if (userAction.value === 'RECEIVER-APPROVAL' && IssueStatus.value === 'ACTION-ISSUED') {
-//         text = 'Approve';
-//     }
-//     else if (userAction.value === 'PDA-REVIEW' && IssueStatus.value === 'ANALYZE') {
-//         text = 'Approve';
-//     }else if (userAction.value === 'REVIEWER-ACTION' && IssueStatus.value === 'REVIEW') {
-//         text = 'Approve';
-//     }else {
-//         text = 'Unknown Status';
-//     }
-    
-//     return text;
-// });
 
 // Computed properties to get the selected values
 const selectedProduct = computed(() => dynamicModels.value['Product']?.value);
@@ -6166,25 +5737,25 @@ watch(
             }
         }
     }
-        // if(isddlCurrencyEnb){
-        //     await GetCurrency();
-        //     const crcy = Modeloptions.value.find(option => option.id === 'SGD');
-        //     if (!crcy) {
-        //         const newopt = { id: 'SGD', text: `SGD` };
-        //         CurrencyOptions.value.push(newopt);
-        //         CurencySelected.value = newopt;
-        //     } else {
-        //         CurencySelected.value = crcy;
-        //     }
-        // }
+        if(isddlCurrencyEnb){
+            await GetCurrency();
+            const crcy = Modeloptions.value.find(option => option.id === 'SGD');
+            if (!crcy) {
+                const newopt = { id: 'SGD', text: `SGD` };
+                CurrencyOptions.value.push(newopt);
+                CurencySelected.value = newopt;
+            } else {
+                CurencySelected.value = crcy;
+            }
+        }
 
-    //     if(isddlRootCauseReceiverEnabled){
-    //         await getRootCauseList();
-    //     }
+        if(isddlRootCauseReceiverEnabled){
+            await getRootCauseList();
+        }
         
-    //     if(isddlProcessGrpEnb){
-    //         await getProcessGrp();
-    //     }
+        if(isddlProcessGrpEnb){
+            await getProcessGrp();
+        }
     }
   }
 }
