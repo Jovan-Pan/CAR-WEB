@@ -118,7 +118,7 @@
 
                                                 <template v-if="selectedField.FieldElement === 'Textbox' && selectedField.FieldName==='NcRatio'">
                                                     <textarea
-                                                        v-model="dynamicModels[selectedField.FieldName].value"
+                                                         v-model="dynamicModels[selectedField.FieldName].value"
                                                         class="form-control form-control-sm text-black"
                                                         :id="selectedField.Name"
                                                         rows="1"
@@ -156,7 +156,7 @@
                                                 
                                                 <template v-if="selectedField.FieldName === 'MaterialCode'">
                                                     <Multiselect id="ddlMatCode"
-                                                            v-model="dynamicModels[selectedField.FieldName].value"
+                                                             v-model="dynamicModels[selectedField.FieldName].value"
                                                             :options="getOptions(selectedField, 'MaterialCode')"
                                                             :multiple="false"
                                                             :close-on-select="true"
@@ -187,7 +187,7 @@
 
                                                 <template v-if="selectedField.FieldElement === 'Dropdown' && selectedField.FieldName === 'VendorCode'">
                                                     <Multiselect
-                                                        v-model="dynamicModels[selectedField.FieldName].value"
+                                                         v-model="dynamicModels[selectedField.FieldName].value"
                                                         :options="getOptions(selectedField,selectedField.FieldName)"
                                                         :multiple="false"
                                                         :close-on-select="true"
@@ -209,7 +209,7 @@
 
                                                 <template v-if="selectedField.FieldElement === 'Dropdown' && selectedField.FieldName !== 'MaterialCode' && selectedField.FieldName !== 'VendorCode'">
                                                     <Multiselect
-                                                        v-model="dynamicModels[selectedField.FieldName].value"
+                                                         v-model="dynamicModels[selectedField.FieldName].value"
                                                         :options="getOptions(selectedField,selectedField.FieldName)"
                                                         :multiple="false"
                                                         :close-on-select="true"
@@ -235,7 +235,7 @@
                                                         :key="index"
                                                         class="form-check">
                                                         <input
-                                                            v-model="dynamicModels[selectedField.FieldName].value"
+                                                             v-model="dynamicModels[selectedField.FieldName].value"
                                                             :value="option.value"
                                                             type="checkbox"
                                                             :id="`${selectedField.FieldName}_${index}`"
@@ -254,7 +254,7 @@
                                                         :key="index"
                                                         class="form-check">
                                                         <input
-                                                            v-model="dynamicModels[selectedField.FieldName].value"
+                                                             v-model="dynamicModels[selectedField.FieldName].value"
                                                             :value="option.value"
                                                             :id="`${selectedField.FieldName}_${index}`"
                                                             class="form-check-input"
@@ -269,7 +269,14 @@
 
                                                 <!-- Error Message -->
                                                 <p v-if="selectedField.Mandatory===false && !isFieldSelected(selectedField.FieldName)" class="error-message">
-                                                    {{ t('DynamicFormConfiguration.Slect'+ selectedField.FieldName) }}
+                                                    <div v-if="selectedField.FieldElement == 'Dropdown' || selectedField.FieldElement == 'Radiobox' ">
+                                                        {{ t('DynamicFormConfiguration.SlectDropDown') + selectedField.FieldName }}    
+                                                    </div>
+                                                    
+                                                    <div v-if="selectedField.FieldElement == 'Textbox'">
+                                                        {{ t('DynamicFormConfiguration.SlectTextbox') + selectedField.FieldName }}    
+                                                    </div>
+                                                    <!-- {{ t('DynamicFormConfiguration.Slect'+ selectedField.FieldName) }} -->
                                                     <!-- {{ t('DynamicFormConfiguration.Slect' + selectedField.FieldName) }} -->
                                                 </p>
                                             </div>
@@ -3060,9 +3067,11 @@ const ddlProcessGrponChange = async () => {
 
 const submitValidation = async () => {
     let valid= true;
+    sortedAndFilteredDynamicFormData.value.forEach(selectedField => {
     if((userAction.value == "NEW" && IssueStatus.value == "NEW")  || (userAction.value == "EDIT" && IssueStatus.value == 'SUBMITED') ){
-        if(!isFormTypeSelected.value || !isDetectionDateSelected.value || !isProductSelected.value ||!isStatusOfFindingSelected.value || !isModelSelected.value|| !isMatTypeSelected.value|| !isMatCodeSelected.value
-        || !isSuppOrDeptSelected.value|| !isVendorSelected.value|| !isTotQtySelected.value|| !isNCCategorySelected.value
+        if( selectedField.Mandatory === false && !isFieldSelected(selectedField.FieldName)
+        // !isFormTypeSelected.value || !isDetectionDateSelected.value || !isProductSelected.value ||!isStatusOfFindingSelected.value || !isModelSelected.value|| !isMatTypeSelected.value|| !isMatCodeSelected.value
+        // || !isSuppOrDeptSelected.value|| !isVendorSelected.value|| !isTotQtySelected.value|| !isNCCategorySelected.value
         //|| !isHaveIssuerFileNCSelected.value
         ){
             valid= false;
@@ -3108,13 +3117,16 @@ const submitValidation = async () => {
     if(valid == false){
         toast.warning("Please Please Complete Mandatory Form Info");
     }
+})
     return valid;
+    
 };
 
 const ProcessSubmit = async () => {
     var data = new FormData();
     let url= '';
     let issendemail = true;
+    await GetTableMappingFieldName();
     data.append('FormType', FormType.value?.id);
     data.append('FormNumber', FormNumber.value !== undefined ? FormNumber.value : null);
     data.append('UserId', store.getters['auth/getUserId']);
@@ -3135,11 +3147,11 @@ const ProcessSubmit = async () => {
         fieldValue = value.value;
       }
     }
-
+    debugger
     const fieldMapping = TableMappingFieldName.value.find(
-    f => f.UIDisplay.toLowerCase() === key
+    f => f.UIDisplay === key
   )
-
+debugger
     if (fieldValue !== undefined && fieldValue !== null && fieldValue !== '') {
       data.append(`DynamicParameters[${dynamicIndex}].FieldName`, fieldMapping.FieldName);
       data.append(`DynamicParameters[${dynamicIndex}].FieldValue`, fieldValue);
@@ -3666,19 +3678,15 @@ const GetData = async () => {
       const foundOption = dynamicModels.value[fieldName].options.find(opt => {
         return opt.label = lowerMainData[RealFealdname];
       });
-      
-      // Jika ditemukan opsi yang sesuai, assign sebagai value (selected option)
-//    if(foundOption != null){
+    
+   if(foundOption != null && foundOption != undefined){
         // dynamicModels.value[fieldName].value = foundOption;
         dynamicModels.value[fieldName].value = foundOption;
-        // }
-    //   } else {
-    //   }
-    //  else {
-    //   // Jika field bukan dropdown atau tidak ada opsi, langsung assign nilai dari mainData
-    //   dynamicModels.value[fieldName].value = lowerMainData[lowerFieldName];
+        }
+     else {
+      dynamicModels.value[fieldName].value = lowerMainData[RealFealdname];
 
-    // }
+    }
     }
   } else {
         // dynamicModels.value[fieldName].value = lowerMainData[lowerFieldName];
@@ -4255,6 +4263,7 @@ onBeforeMount(async () => {
 onMounted(async () => {
     if(store.getters['auth/getUserPlant']){
         await GetDynamicFormConfiguration();
+        await GetTableMappingFieldName();
         await getFormType();
         document.addEventListener('keydown', handleKeydown);
         const ImgAtchExt = await getGlobalsetting('ImgAtchExtension');
@@ -4599,7 +4608,23 @@ const fetchData = async () => {
 const DynamicFormData = ref([]);
 const dynamicModels = ref({});
 const GetDynamicFormConfiguration = async () => {
-    const result = await store.dispatch('dnf/GetDynamicFormConfiguration');
+     const data = {
+            // search: search,
+            // delflag : delflag,
+            // formTypeAdv: FormTypeAdvValue.value,
+            // fieldNameAdv: FieldNameAdvValue.value,
+            // fieldTypeAdv: FieldTypeAdvValue.value,
+            // fieldLengthAdv: FieldLengthAdvValue.value,
+            // mandatoryAdv: MandatoryAdvValue.value,
+            // fieldElementAdv: FieldElementAdvValue.value,
+            // optionDataResourceAdv: OptionDataResourceAdvValue.value,
+            // dbResourceAdv: DBResourceAdvValue.value,
+            // queryAdv: QueryAdvValue.value,
+            // dataOptionAdv: DataOptionAdvValue.value,
+            // sequenceAdv: SequenceAdvValue.value,
+            Plant : store.getters['auth/getUserPlant']
+        }
+    const result = await store.dispatch('dnf/GetDynamicFormConfiguration',data);
     if (result != null) {
         DynamicFormData.value = result.map ((item) => ({
             ID: item.id,
@@ -4658,7 +4683,7 @@ const GetTableMappingFieldName = async () => {
         }
 
     const result = await store.dispatch('tmf/GetTableMappingFieldName', data);
-
+debugger
     if (result != null) {
             TableMappingFieldName.value = result.map((item) => ({
                 ID: item.id,
@@ -5538,15 +5563,15 @@ const clearMatSelection = () => {
 //   }
 // }, 500);
 
-// Sederhanakan onSearchMatChange karena tidak perlu mengatur options lagi
+
 const onSearchMatChange = debounce((searchText, field) => {
   searchTermMatcode.value = searchText;
 }, 500);    
 
 const onClickSubmit = async () => {
-    //  if(await submitValidation()){
+     if(await submitValidation()){
          await ProcessSubmit();
-    // }
+    }
 };
 
 const appendFormData = (formData, key, value, fieldType) => {
@@ -5630,6 +5655,17 @@ const ddlProduc_onChange = async () => {
     // selectedMatCode.value = "";
     // MatCodeDesc.value = "";
 };
+
+ const getMappingFieldName = (selectedField) => {
+    // Compare by converting both strings to lowercase (and trimming if needed)
+    debugger
+    const mapping = TableMappingFieldName.value.find(
+      f => f.UIDisplay.toLowerCase().trim() === selectedField.FieldName.toLowerCase().trim()
+    );
+    const RealFealdnameM = mapping.UIDisplay
+    // Return the mapped FieldName if found; otherwise, return the original FieldName
+    return RealFealdnameM;
+  }
 
 const ddlModel_onChange = async () => {
     if (dynamicModels.value['MaterialCode']) {

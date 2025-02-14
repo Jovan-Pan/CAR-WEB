@@ -1565,7 +1565,8 @@ const isselectedFields = computed(() => {
             dbResourceAdv: DBResourceAdvValue.value,
             queryAdv: QueryAdvValue.value,
             dataOptionAdv: DataOptionAdvValue.value,
-            sequenceAdv: SequenceAdvValue.value
+            sequenceAdv: SequenceAdvValue.value,
+            Plant : store.getters['auth/getUserPlant']
         }
 
     const result = await store.dispatch('dfc/GetDynamicFormConfiguration',data);
@@ -1665,7 +1666,7 @@ const isselectedFields = computed(() => {
         debugger
     const data = {
     FormType: SelectedFormType.value.text,
-    FieldName: selectedFieldName.value.text,
+    FieldName: selectedFieldName.value.id,
     fieldType: fieldType.value,
     fieldLength: fieldLength.value,
     Mandatory: allowNull.value || false,

@@ -567,6 +567,8 @@
         "provTextboxFormType":"Please provide Form Type in the text area",
         "provTextboxquery":"Please provide Query in the text area",
         "Slect" : "Please provide",
+        "SlectDropDown" : "Please select ",
+        "SlectTextbox" : "Please input ",
         "OptionDataResource" : "OptionData Resource",
         "sequence" : "Sequence",
         "DataOption" : "Data Option",
