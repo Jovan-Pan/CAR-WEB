@@ -1123,7 +1123,7 @@
                 FieldNameoptions.value = allFieldNames.map((columnName) => ({
                 text: columnName,
                 id: columnName,
-                $isDisabled : existingFieldNames.includes(columnName)
+                // $isDisabled : existingFieldNames.includes(columnName)
             }));
             }
         };
