@@ -23,7 +23,7 @@ export default {
             try {
                 debugger
                 globals.$store.commit('triggerLoading', true);
-                let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/TableMappingFieldName/GetTableMappingFieldName?search=${payload.search}&searchADVFN=${payload.searchADVFN}&searchADVUID=${payload.searchADVUID}&searchADVLANG=${payload.searchADVLANG}&delflag=${payload.delflag}`;
+                let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/TableMappingFieldName/GetTableMappingFieldName?search=${payload.search}&searchADVFN=${payload.searchADVFN}&searchADVUID=${payload.searchADVUID}&searchADVLANG=${payload.searchADVLANG}&delflag=${payload.delflag}&plant=${payload.plant}`;
     
                 const response = await globals.$axios.get(url);
                 if (!response.data.success) {
@@ -39,6 +39,36 @@ export default {
                 if (e.response) {
                     if (e.response.status === 404) {
                         toast.warning(`Data Not Found in TableMappingFieldName`);
+                        return false;
+                    }
+                }
+    
+                toast.error(e.message)
+            }
+            finally {
+                globals.$store.commit('triggerLoading', false)
+            }
+        },
+        async CheckExistingData(_, payload) {
+            try {
+                globals.$store.commit('triggerLoading', true);
+                let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/TableMappingFieldName/CheckExistingData`;
+    
+                const response = await globals.$axios.post(url,payload);
+
+                if (!response.data.success) {
+                    toast.error(response.data.message)
+                    return;
+                }
+                // else if(response.data.content == null || response.data.content.length == 0){
+                //     toast.success('CheckExistingData successfully');
+                // }
+                return response.data.content;
+            }
+            catch (e) {
+                if (e.response) {
+                    if (e.response.status === 404) {
+                        toast.warning(`Table Not Found in TableMappingFieldName`);
                         return false;
                     }
                 }

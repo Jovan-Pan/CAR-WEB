@@ -425,6 +425,19 @@ const handleInputFormtype = async (newValue) => {
     await GetTotalRecordForEachStts();
 };
 
+const initializeFormTypeDropdownOptions = async () => {
+    const allFieldNamesSetting = await getGlobalsetting('CARDynamicFormTypeOption');
+    console.log(allFieldNamesSetting);
+        if (allFieldNamesSetting != null) {
+            const allFieldNames = allFieldNamesSetting.map((item) => item.settingValue.trim());
+
+            formTypeOption.value = allFieldNames.map((settingValue) => ({
+            text: settingValue,
+            id: settingValue
+        }));
+    }
+};
+
 const GetSystemDeptVsUser = async () => {
     if(store.getters['auth/getUserPlant']){
         const data = {
@@ -517,6 +530,7 @@ onBeforeMount(async () => {
 onMounted(async () => {
     if(store.getters['auth/getUserPlant']){
         await GetFormAuthorize();
+        await initializeFormTypeDropdownOptions();
         const usrSttsAuth= await getUserStatusAuthorize();
         if(usrSttsAuth){
             if (usrSttsAuth.includes('ACTION-ISSUED')) {
