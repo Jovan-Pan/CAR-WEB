@@ -1891,7 +1891,10 @@ const GetTableMappingFieldName = async () => {
 const initializeDropdownOptionss = async () => {
     debugger
     // const allFieldNamesSetting = await getGlobalsetting('CARDynamicFieldOption');
-    const allFieldNamesSetting = await store.dispatch('dnf/GetDynamicFormConfiguration');
+    const data = {
+        Plant : store.getters['auth/getUserPlant']
+    }
+    const allFieldNamesSetting = await store.dispatch('dnf/GetDynamicFormConfiguration',data);
             if (allFieldNamesSetting != null) {
                 debugger
                 const allFieldNames = allFieldNamesSetting.map((item) => item.fieldName.trim());
