@@ -82,7 +82,8 @@ export default {
                 debugger
                 globals.$store.commit('triggerLoading', true);
                 let url = globals.$store.getters['config/getTransactionApiUrl'] + 
-                `/api/DynamicFormConfiguration/GetDynamicFormConfiguration?Plant=${payload.Plant}` +
+                `/api/DynamicFormConfiguration/GetDynamicFormConfiguration?language=${payload.language}` +
+                `&Plant=${payload.Plant}` +
                 `&search=${payload.search}` +
                 `&searchADV=${payload.searchADV}` +
                 `&delflag=${payload.delflag}` +

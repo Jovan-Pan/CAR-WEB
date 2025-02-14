@@ -94,7 +94,7 @@
                                             </label>
                                         </template>
                                     </Toolbar>
-                                    <DataTable ref=dt :value="datatable" :filters="filters" filterDisplay="row" paginator :rows="rowsPerPage"
+                                    <DataTable ref=dt :value="DynamicFormData" :filters="filters" filterDisplay="row" paginator :rows="rowsPerPage"
                                             :paginatorTemplate="customPaginatorTemplate" class="small-input" dataKey="id"
                                             :currentPageReportTemplate="
                                              $t('showing') + ' {first} ' +
@@ -1167,7 +1167,7 @@ const isselectedFields = computed(() => {
     const editRecord = (record) =>{
         debugger
         SelectedFormType.value = FormTypeOptions.value.find(option => option.text === record.FormType),
-        selectedFieldName.value = DynamicFormoptions.value.find(option => option.text === record.FieldName),
+        selectedFieldName.value = TableMappingFieldNameOptions.value.find(option => option.text === record.FieldName),
         fieldType.value = record.FieldType,
         fieldLength.value =  record.FieldLength,
         allowNull.value = record.Mandatory,
@@ -1553,6 +1553,7 @@ const isselectedFields = computed(() => {
         const delflag = includeDeleted.value;
 
         const data = {
+            language : store.state.locale,
             search: search,
             delflag : delflag,
             formTypeAdv: FormTypeAdvValue.value,
@@ -1663,6 +1664,9 @@ const isselectedFields = computed(() => {
 };
 
     const InsertNewData = async () => {
+        if(!isSelectedFormType && !isselectedFields && !isselectedsequence && !isselectedFieldElement){
+
+        }
         debugger
     const data = {
     FormType: SelectedFormType.value.text,
@@ -1892,9 +1896,12 @@ const initializeDropdownOptionss = async () => {
     debugger
     // const allFieldNamesSetting = await getGlobalsetting('CARDynamicFieldOption');
     const data = {
-        Plant : store.getters['auth/getUserPlant']
+        Plant : store.getters['auth/getUserPlant'],
+        language : store.state.locale,
+        delflag : includeDeleted.value
     }
-    const allFieldNamesSetting = await store.dispatch('dnf/GetDynamicFormConfiguration',data);
+    // const allFieldNamesSetting = await store.dispatch('dfc/GetDynamicFormConfiguration',data);
+    const allFieldNamesSetting =  await GetDynamicFormConfiguration();
             if (allFieldNamesSetting != null) {
                 debugger
                 const allFieldNames = allFieldNamesSetting.map((item) => item.fieldName.trim());

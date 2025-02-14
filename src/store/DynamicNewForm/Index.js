@@ -24,7 +24,10 @@ export default {
                 debugger
                 globals.$store.commit('triggerLoading', true);
                 let url = globals.$store.getters['config/getTransactionApiUrl'] + 
-                `/api/DynamicFormConfiguration/GetDynamicFormConfiguration?Plant=${payload.Plant}`
+                `/api/DynamicFormConfiguration/GetDynamicFormConfiguration?Plant=${payload.Plant}` + 
+                `&language=${payload.language}` +
+                `&Plant=${payload.Plant}`
+                
                 const response = await globals.$axios.get(url);
                 if (!response.data.success) {
                     toast.error(response.data.message)
