@@ -182,7 +182,12 @@
         "menu_Setting": "设置",
         "menu_sendemailsetting": "发送邮件设置",
         "menu_errorLog": "错误日志",
-        "menu_NcTextSentence":"文本句子"
+        "menu_NcTextSentence":"文本句子",
+        "menu_CARCategory": "CAR类别",
+        "menu_PossibleHazards": "可能的危害",
+        "menu_RiskCategory": "风险类别",
+        "menu_Typeofcontravention": "违规类型"
+
     },
 
     "homePage": {
@@ -380,11 +385,11 @@
         "filterIssueRemark" : "筛选问题备注"
     },
     "immedieteActionCategory": {
-        "ImmediateName": "即时名称",
+        "immidateName": "即时名称",
         "no": "编号",
         "plant": "工厂",
         "filterplant": "筛选工厂",
-        "filterImmediateName":  "筛选即时名称",
+        "filterimmidateName": "筛选即时名称",
         "createdBy": "创建人",
         "filtercreatedBy": "筛选创建人",
         "createdDate": "创建日期",
@@ -460,6 +465,102 @@
         "filterupdatedByName": "筛选更新人姓名",
         "FilterUpdatedDate": "筛选更新日期",
         "filterTextSentence": "筛选文本句子"
-    }
+    },
+    "CARCategory": {
+        "no": "编号",
+        "Plant": "工厂",
+        "CARCategory": "CAR类别",
+        "createdBy": "创建人",
+        "CreatedByName": "创建人名称",
+        "createdDate": "创建日期",
+        "UpdatedBy": "更新人",
+        "updatedByName": "更新人名称",
+        "UpdatedDate": "更新日期",
+        "filterPlant": "筛选工厂",
+        "filterCARCategory": "筛选CAR类别",
+        "filtercreatedBy": "筛选创建人",
+        "filterCreatedByName": "筛选创建人名称",
+        "filtercreatedDate": "筛选创建日期",
+        "FilterUpdatedBy": "筛选更新人",
+        "filterupdatedByName": "筛选更新人名称",
+        "FilterUpdatedDate": "筛选更新日期"
+    },
 
+    "PossibleHazards": {
+        "no": "编号",
+        "Plant": "工厂",
+        "PossibleHazards": "可能的危害",
+        "createdBy": "创建人",
+        "CreatedByName": "创建人名称",
+        "createdDate": "创建日期",
+        "UpdatedBy": "更新人",
+        "updatedByName": "更新人名称",
+        "UpdatedDate": "更新日期",
+        "filterPlant": "筛选工厂",
+        "filterPossibleHazards": "筛选可能的危害",
+        "filtercreatedBy": "筛选创建人",
+        "filterCreatedByName": "筛选创建人名称",
+        "filtercreatedDate": "筛选创建日期",
+        "FilterUpdatedBy": "筛选更新人",
+        "filterupdatedByName": "筛选更新人名称",
+        "FilterUpdatedDate": "筛选更新日期"
+    },
+
+    "Typeofcontravention": {
+        "no": "编号",
+        "Plant": "工厂",
+        "Typeofcontravention": "违规类型",
+        "createdBy": "创建人",
+        "CreatedByName": "创建人名称",
+        "createdDate": "创建日期",
+        "UpdatedBy": "更新人",
+        "updatedByName": "更新人名称",
+        "UpdatedDate": "更新日期",
+        "filterPlant": "筛选工厂",
+        "filterTypeofcontravention": "筛选违规类型",
+        "filtercreatedBy": "筛选创建人",
+        "filterCreatedByName": "筛选创建人名称",
+        "filtercreatedDate": "筛选创建日期",
+        "FilterUpdatedBy": "筛选更新人",
+        "filterupdatedByName": "筛选更新人名称",
+        "FilterUpdatedDate": "筛选更新日期"
+    },
+
+    "RiskCategory": {
+        "no": "编号",
+        "Plant": "工厂",
+        "RiskCategory": "风险类别",
+        "createdBy": "创建人",
+        "CreatedByName": "创建人名称",
+        "createdDate": "创建日期",
+        "UpdatedBy": "更新人",
+        "updatedByName": "更新人名称",
+        "UpdatedDate": "更新日期",
+        "filterPlant": "筛选工厂",
+        "filterRiskCategory": "筛选风险类别",
+        "filtercreatedBy": "筛选创建人",
+        "filterCreatedByName": "筛选创建人名称",
+        "filtercreatedDate": "筛选创建日期",
+        "FilterUpdatedBy": "筛选更新人",
+        "filterupdatedByName": "筛选更新人名称",
+        "FilterUpdatedDate": "筛选更新日期"
+    },
+
+    "DynamicFormConfiguration" : {
+        "DynamicFormConfiguration": "动态表单配置",
+        "FormType": "表单类型",
+        "FieldName": "字段名称",
+        "FieldType": "字段类型",
+        "FieldLength": "字段长度",
+        "FieldElement": "字段元素",
+        "DBResource": "数据库资源",
+        "Mandatory": "必填",
+        "query": "查询",
+        "OptionValue": "选项值",
+        "SlectFieldName": "请选择字段名称",
+        "SlectFieldElement": "请选择字段元素",
+        "SlectDBResource": "请选择数据库资源",
+        "provTextboxFormType": "请在文本框中提供表单类型",
+        "provTextboxQuery": "请在文本框中提供查询"
+    }
 }

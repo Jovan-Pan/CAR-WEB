@@ -38,11 +38,25 @@
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="ddllang">
                             <perfect-scrollbar>
-                                <li v-for="item in countryList" :key="item.code">
+                                <!-- <li v-for="item in countryList" :key="item.code">
                                     <a href="javascript:;" class="dropdown-item d-flex align-items-center"
                                         :class="{ active: $i18n.locale === item.code }"
                                         @click.prevent="changeLanguage(item)">
                                         <span>{{ $t(`${item.code}`) }}</span>
+                                    </a>
+                                </li> -->
+                                <!-- <li v-for="item in store.getters.countryList" :key="item.code">
+                                    <a href="javascript:;" class="dropdown-item d-flex align-items-center"
+                                    :class="{ active: i18n.locale.value === item.code }"
+                                    @click.prevent="changeLanguage(item)">
+                                    <span>{{ item.code }}</span>
+                                    </a>
+                                </li> -->
+                                <li v-for="item in countryList" :key="item.code">
+                                    <a href="javascript:;" class="dropdown-item d-flex align-items-center"
+                                    :class="{ active: $i18n.locale === item.code }"
+                                    @click.prevent="changeLanguage(item)">
+                                    <span>{{ $t(`${item.code}`) }}</span>
                                     </a>
                                 </li>
                             </perfect-scrollbar>
@@ -155,11 +169,11 @@ import { useStore } from 'vuex';
 import { useRouter } from 'vue-router';
 
 const i18n = useI18n();
-const selectedLang = ref(null);
+// const selectedLang = ref(null);
 
 const store = useStore();
 const router = useRouter();
-
+const selectedLang = ref(store.state.locale);
 const showLanguageToggle = process.env.VUE_APP_SHOW_LANGUAGE_TOGGLE == 'true';
 
 const imageSource = window.innerWidth <= 425 ? '@/assets/images/logo_shimano_mobile.svg' : '@/assets/images/logo_shimano.svg';
@@ -173,15 +187,23 @@ const toggleMode = (mode) => {
     window.$appSetting.toggleMode(mode);
 };
 
-const changeLanguage = (item) => {
-    selectedLang.value = item;
-    window.$appSetting.toggleLanguage(item);
+// const changeLanguage = (item) => {
+//     selectedLang.value = item;
+//     window.$appSetting.toggleLanguage(item);
 
-    i18n.locale.value = item.code;
+//     // i18n.locale.value = item.code;
+//     i18n.global.locale = item.code;
+// };
+
+const changeLanguage = (item) => {
+  selectedLang.value = item.code;
+  store.commit('toggleLocale', item.code);
+  i18n.locale.value = item.code;
 };
 
 const onMenuClick = (menuId,controllerName) => {
-    if(controllerName === 'issueSubmission'){
+    debugger
+    if(controllerName === 'issueSubmission'|| controllerName === 'DynamicNewForm'){
         store.dispatch('updateIssueData', { FormNumber: null, userAction: null }); 
         router.push({
             name: controllerName,

@@ -30,8 +30,8 @@ axiosInstance.interceptors.request.use(function (config) {
     if (config.url.includes(transactionApiUrl))
         config.withCredentials = true;
 
-    config.headers['Accept-Language'] = i18n.global.locale;
-    
+    // config.headers['Accept-Language'] = i18n.global.locale;
+    config.headers['Accept-Language'] = store.getters.locale;    
     return config;
 });
 
