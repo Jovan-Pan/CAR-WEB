@@ -1941,6 +1941,16 @@ const GetTestingQueryResult = async () => {
     {
         return toast.warning("Please Write the query");
     }
+
+    const matches = txtquerymodel.value.match(/@\w+/g); 
+    if (matches) {
+        // Filter parameter yang bukan '@plant' atau '@userid'
+        const invalidParams = matches.filter(param => param !== "@plant" && param !== "@userid");
+
+        if (invalidParams.length > 0) {
+            return toast.warning('Avaliable Paramater to Use\n1.@Userid\n2.@Plant');
+        }
+    }
     const data ={
         DBResource: selecteddbResource.value.name,
         query: txtquerymodel.value

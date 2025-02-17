@@ -5252,9 +5252,9 @@ debugger
     });
 };
 
-watch(
-    []
-)
+watch(() => store.state.locale, () => {
+    GetDynamicFormConfiguration();// Reload the table data when the language changes
+});
 watch(
     () => selectedFieldName.value,
     (newValue) => {
