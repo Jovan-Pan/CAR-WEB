@@ -214,10 +214,17 @@
                                                 </p>
                                             </div>
                                         </div>
-                                        <label for="UIDisplay">{{ $t('TableMappingFieldName.UIDisplay') }}</label>
+                                        <label for="UIDisplay">{{ $t('TableMappingFieldName.UIDisplay') }} <span class="text-danger">*</span></label>
                                         <InputText id="UIDisplay" type="text" v-model="selectedUIDisplay" class="input-field"/>
-                                        <label for="Language">{{ $t('TableMappingFieldName.Language') }}</label>
+                                        <p v-if="!isProvideValue(selectedUIDisplay)" class="error-message">
+                                            {{$t('TableMappingFieldName.provTextboxUIDisplay')}}
+                                        </p>
+                                                
+                                        <label for="Language">{{ $t('TableMappingFieldName.Language') }} <span class="text-danger">*</span></label>
                                         <InputText id="Language" type="text" v-model="selectedLanguage"  class="input-field"/>
+                                        <p v-if="!isProvideValue(selectedLanguage)" class="error-message">
+                                            {{$t('TableMappingFieldName.provTextboxLanguage')}}
+                                        </p>
                                     </div>
                                     <div class="dialog-footer">
                                         <Button :label="$t('Masterdata.cancel')" icon="pi pi-times" class="p-button-text p-button-outlined p-button-danger" @click="cancelEdit" />
@@ -452,6 +459,7 @@
     import {exportToExcel} from '@/utils/excelUtils.js';
     import 'primeicons/primeicons.css'
     import * as XLSX from 'xlsx';
+import TableMappingFieldName from '@/store/TableMappingFieldName';
 
     const store = useStore();
     const toast = useToast();
@@ -551,6 +559,9 @@
 
     const cancelEdit = () => {
         editForm.value = {  TableMappingFieldName :'' };
+        selectedFieldName.value =''; 
+        selectedUIDisplay.value ='';
+        selectedLanguage.value ='';
         activeTab.value = 'list';
     };
 
@@ -650,20 +661,56 @@
             return '';
     };
 
+    const isProvideValue = (fieldname) => {
+        let results = false;
+        if(fieldname !== undefined && fieldname !== null && fieldname !== ''){
+            results = true;
+        }
+        return results;
+    }
+
+    const validationBeforeSubmit = async () =>{
+        let isDataValid = true;
+        const UIDisplay = selectedUIDisplay.value;
+        const Language = selectedLanguage.value;
+
+        if(!isProvideValue(selectedFieldName) || !isProvideValue(selectedFieldName.value.text) || !isProvideValue(UIDisplay) || !isProvideValue(Language)){
+            isDataValid = false;
+            //toast.warning($t('TableMappingFieldName.provMandatoryData'));
+            toast.warning('Please provive mandatory data');
+            return;
+        }
+
+        if(!isEditMode.value){
+            // Only check when insert new data
+            // checking does same data already exist
+            const ResultData = await CheckExistingData();
+            if (ResultData.length > 0) {
+                isDataValid = false;
+                toast.warning(`Data already exist !`);
+                return;
+            }
+        }
+
+        return isDataValid;
+    }
+
     const saveEdit = async () => {
-        if (isEditMode.value) {
+        let isDataValid = await validationBeforeSubmit();
+        if(isDataValid){
+            if (isEditMode.value) {
             await UpdateData();
             await GetTableMappingFieldName();
             activeTab.value = 'list';
-        } else {
-            await InsertNewData();
-            if(IsSuccess)
-            {
-                await GetTableMappingFieldName();
-                activeTab.value = 'list';
+            } else {
+                await InsertNewData();
+                if(IsSuccess)
+                {
+                    await GetTableMappingFieldName();
+                    activeTab.value = 'list';
+                }
             }
         }
-        // activeTab.value = 'list';
     };
 
     const handleSearch = () => {
@@ -952,7 +999,8 @@
             searchADVFN : SearchADVFN,
             searchADVUID : SearchADVUID,
             searchADVLANG : SearchADVLANG,
-            delflag : delflag
+            delflag : delflag,
+            plant: store.getters['auth/getUserPlant']
         }
 
     const result = await store.dispatch('tmf/GetTableMappingFieldName', data);
@@ -992,6 +1040,17 @@
 
     const IsNullOrEmpty = (value)  => {
       return !value || value.trim() === '';
+    };
+
+    const CheckExistingData = async () => {
+        const data = {
+            Plant: store.getters['auth/getUserPlant'],
+            FieldName: selectedFieldName.value.text,
+            Language : selectedLanguage.value
+        }
+
+    const response  = await store.dispatch('tmf/CheckExistingData', data);
+    return response;
     };
 
     const InsertNewData = async () => {

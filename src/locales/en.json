@@ -648,6 +648,9 @@
         "filtercreatedDate" : "Filter CreatedDate",
         "FilterUpdatedBy" :"Filter Updated By",
         "filterupdatedByName" : "Filter updatedByName",
-        "FilterUpdatedDate" : "Filter Updated Date"
+        "FilterUpdatedDate" : "Filter Updated Date",
+        "provTextboxUIDisplay":"Please provide UI Display in the text area",
+        "provTextboxLanguage":"Please provide Language in the text area",
+        "provMandatoryData":"Please provide Mandatory Data Before submit"
     }
 }

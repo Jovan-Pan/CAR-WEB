@@ -4609,20 +4609,9 @@ const DynamicFormData = ref([]);
 const dynamicModels = ref({});
 const GetDynamicFormConfiguration = async () => {
      const data = {
-            // search: search,
-            // delflag : delflag,
-            // formTypeAdv: FormTypeAdvValue.value,
-            // fieldNameAdv: FieldNameAdvValue.value,
-            // fieldTypeAdv: FieldTypeAdvValue.value,
-            // fieldLengthAdv: FieldLengthAdvValue.value,
-            // mandatoryAdv: MandatoryAdvValue.value,
-            // fieldElementAdv: FieldElementAdvValue.value,
-            // optionDataResourceAdv: OptionDataResourceAdvValue.value,
-            // dbResourceAdv: DBResourceAdvValue.value,
-            // queryAdv: QueryAdvValue.value,
-            // dataOptionAdv: DataOptionAdvValue.value,
-            // sequenceAdv: SequenceAdvValue.value,
-            Plant : store.getters['auth/getUserPlant']
+        Plant : store.getters['auth/getUserPlant'],
+        language : store.state.locale,
+        delflag : false
         }
     const result = await store.dispatch('dnf/GetDynamicFormConfiguration',data);
     if (result != null) {
