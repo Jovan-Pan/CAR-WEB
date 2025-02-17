@@ -84,6 +84,7 @@ export default {
                 let url = globals.$store.getters['config/getTransactionApiUrl'] + 
                 `/api/DynamicFormConfiguration/GetDynamicFormConfiguration?language=${payload.language}` +
                 `&Plant=${payload.Plant}` +
+                `&userid=${payload.userid}` +
                 `&search=${payload.search}` +
                 `&searchADV=${payload.searchADV}` +
                 `&delflag=${payload.delflag}` +

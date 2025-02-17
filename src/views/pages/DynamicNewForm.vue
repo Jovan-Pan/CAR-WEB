@@ -5017,7 +5017,8 @@ const GetDynamicFormConfiguration = async () => {
      const data = {
         Plant : store.getters['auth/getUserPlant'],
         language : store.state.locale,
-        delflag : false
+        delflag : false,
+        userid: store.getters['auth/getUserId']
         }
         debugger
     const result = await store.dispatch('dnf/GetDynamicFormConfiguration',data);

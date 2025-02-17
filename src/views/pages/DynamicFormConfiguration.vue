@@ -1567,7 +1567,8 @@ const isselectedFields = computed(() => {
             queryAdv: QueryAdvValue.value,
             dataOptionAdv: DataOptionAdvValue.value,
             sequenceAdv: SequenceAdvValue.value,
-            Plant : store.getters['auth/getUserPlant']
+            Plant : store.getters['auth/getUserPlant'],
+            userid: store.getters['auth/getUserId']
         }
 
     const result = await store.dispatch('dfc/GetDynamicFormConfiguration',data);
@@ -1942,7 +1943,7 @@ const GetTestingQueryResult = async () => {
         return toast.warning("Please Write the query");
     }
 
-    const matches = txtquerymodel.value.match(/@\w+/g); 
+    const matches = txtquerymodel.value.toLowerCase().match(/@\w+/g); 
     if (matches) {
         // Filter parameter yang bukan '@plant' atau '@userid'
         const invalidParams = matches.filter(param => param !== "@plant" && param !== "@userid");
@@ -1953,7 +1954,10 @@ const GetTestingQueryResult = async () => {
     }
     const data ={
         DBResource: selecteddbResource.value.name,
-        query: txtquerymodel.value
+        query: txtquerymodel.value,
+        Plant : store.getters['auth/getUserPlant'],
+        userid: store.getters['auth/getUserId']
+
     }
     const result = await store.dispatch('dfc/GetTestingQueryResult',data);
 
