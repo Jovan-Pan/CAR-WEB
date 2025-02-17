@@ -25,6 +25,7 @@ export default {
                 globals.$store.commit('triggerLoading', true);
                 let url = globals.$store.getters['config/getTransactionApiUrl'] + 
                 `/api/DynamicFormConfiguration/GetDynamicFormConfiguration?Plant=${payload.Plant}` + 
+                `&userid=${payload.userid}` +
                 `&language=${payload.language}` +
                 `&Plant=${payload.Plant}`
                 
