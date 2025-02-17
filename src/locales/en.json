@@ -72,6 +72,13 @@
     "issuesubmission":{
         "PageTitleNCR":"NCR Single Parts Feedback Report",
         "PageTitleQFR":"QFR Single Parts Feedback Report",
+        "PageTitleGeneral":"General Single Parts Feedback Report",
+        "PageTitle5S":"5S Single Parts Feedback Report",
+        "PageTitleAudits":"Audits Single Parts Feedback Report",
+        "PageTitleIFMS":"IFMS Single Parts Feedback Report",
+        "PageTitleSafety":"Safety Single Parts Feedback Report",
+        "PageTitleSSN":"SSN Single Parts Feedback Report",
+        "PageTitleWarranty":"Warranty Single Parts Feedback Report",
         "sectionA":"Section A- Raise CAR",
         "issueto":"Issue To",
         "ncPicture":"NC Picture",

@@ -88,23 +88,23 @@
                                                 <!-- Field (7 grid spaces) -->
                                             <div class="col-md-7">
                                                 <!-- Render based on the field type -->
-                                                <template v-if="selectedField.FieldElement === 'Textbox' && selectedField.FieldType !== 'datetime' && selectedField.FieldName!=='MaterialDescription'&& selectedField.FieldName!=='NcRatio'">
+                                                <template v-if="selectedField.FieldElement === 'Textbox' && selectedField.FieldType !== 'datetime' && selectedField.FieldNameForModel!=='MaterialDescription'&& selectedField.FieldNameForModel!=='NcRatio'">
                                                     <textarea
-                                                        v-model="dynamicModels[selectedField.FieldName].value"
+                                                        v-model="dynamicModels[selectedField.FieldNameForModel].value"
                                                         class="form-control form-control-sm text-black"
                                                         :id="selectedField.Name"
                                                         rows="1"
                                                         :maxLength="selectedField.FieldLength"
                                                         :type="computedFieldType(selectedField.FieldType)"
                                                         :disabled="!isddlDynamicEnabled"
-                                                        @input="validateInput($event,selectedField.FieldName)"
+                                                        @input="validateInput($event,selectedField.FieldNameForModel)"
                                                         >
                                                     </textarea>
                                                 </template>
 
-                                                <template v-if="selectedField.FieldElement === 'Textbox' && selectedField.FieldName==='MaterialDescription'">
+                                                <template v-if="selectedField.FieldElement === 'Textbox' && selectedField.FieldNameForModel==='MaterialDescription'">
                                                     <textarea
-                                                        v-model="dynamicModels[selectedField.FieldName].value"
+                                                        v-model="dynamicModels[selectedField.FieldNameForModel].value"
                                                         class="form-control form-control-sm text-black"
                                                         :id="selectedField.Name"
                                                         rows="1"
@@ -116,15 +116,15 @@
                                                     </textarea>
                                                 </template>
 
-                                                <template v-if="selectedField.FieldElement === 'Textbox' && selectedField.FieldName==='NcRatio'">
+                                                <template v-if="selectedField.FieldElement === 'Textbox' && selectedField.FieldNameForModel==='NcRatio'">
                                                     <textarea
-                                                         v-model="dynamicModels[selectedField.FieldName].value"
+                                                         v-model="dynamicModels[selectedField.FieldNameForModel].value"
                                                         class="form-control form-control-sm text-black"
                                                         :id="selectedField.Name"
                                                         rows="1"
                                                         :maxLength="selectedField.FieldLength"
                                                         :type="computedFieldType(selectedField.FieldType)"
-                                                        @input="validateInput($event,selectedField.FieldName)"
+                                                        @input="validateInput($event,selectedField.FieldNameForModel)"
                                                         disabled
                                                         >
                                                     </textarea>
@@ -132,10 +132,10 @@
 
                                                 <template v-if="selectedField.FieldElement === 'Textbox' && selectedField.FieldType === 'datetime'">
                                                     <VueDatePicker
-                                                        :id="selectedField.FieldName"
+                                                        :id="selectedField.FieldNameForModel"
                                                         auto-apply  
                                                         :placeholder="$t('global.selectDate')"
-                                                        v-model="dynamicModels[selectedField.FieldName].value"
+                                                        v-model="dynamicModels[selectedField.FieldNameForModel].value"
                                                         :enable-time-picker="false"
                                                         :auto-position="true"
                                                         :range="false"
@@ -149,15 +149,10 @@
                                                     </VueDatePicker>
                                                 </template>
 
-                                                <template>
-                                                    <input class="form-control form-control-sm text-black" type="number" v-model="NcQty" id="txtNCQty" autocomplete="off"
-                                                    :disabled="!isNcQtyEnabled" min="0" @input="validateInput($event, 'NcQty')" @keydown="restrictNegativeInput"/>
-                                                </template>
-                                                
-                                                <template v-if="selectedField.FieldName === 'MaterialCode'">
+                                                <template v-if="selectedField.FieldNameForModel === 'MaterialCode'">
                                                     <Multiselect id="ddlMatCode"
-                                                             v-model="dynamicModels[selectedField.FieldName].value"
-                                                            :options="getOptions(selectedField, 'MaterialCode')"
+                                                             v-model="dynamicModels[selectedField.FieldNameForModel].value"
+                                                            :options="getOptions(selectedField, selectedField.FieldNameForModel)"
                                                             :multiple="false"
                                                             :close-on-select="true"
                                                             :preserve-selection="true"
@@ -185,10 +180,10 @@
                                                         </Multiselect>
                                                 </template>
 
-                                                <template v-if="selectedField.FieldElement === 'Dropdown' && selectedField.FieldName === 'VendorCode'">
+                                                <template v-if="selectedField.FieldElement === 'Dropdown' && selectedField.FieldNameForModel === 'VendorCode'">
                                                     <Multiselect
-                                                         v-model="dynamicModels[selectedField.FieldName].value"
-                                                        :options="getOptions(selectedField,selectedField.FieldName)"
+                                                         v-model="dynamicModels[selectedField.FieldNameForModel].value"
+                                                        :options="getOptions(selectedField,selectedField.FieldNameForModel)"
                                                         :multiple="false"
                                                         :close-on-select="true"
                                                         :preserve-selection="true"
@@ -207,10 +202,10 @@
                                                     </Multiselect>
                                                 </template>
 
-                                                <template v-if="selectedField.FieldElement === 'Dropdown' && selectedField.FieldName !== 'MaterialCode' && selectedField.FieldName !== 'VendorCode'">
+                                                <template v-if="selectedField.FieldElement === 'Dropdown' && selectedField.FieldNameForModel !== 'MaterialCode' && selectedField.FieldNameForModel !== 'VendorCode'">
                                                     <Multiselect
-                                                         v-model="dynamicModels[selectedField.FieldName].value"
-                                                        :options="getOptions(selectedField,selectedField.FieldName)"
+                                                         v-model="dynamicModels[selectedField.FieldNameForModel].value"
+                                                        :options="getOptions(selectedField,selectedField.FieldNameForModel)"
                                                         :multiple="false"
                                                         :close-on-select="true"
                                                         :preserve-selection="true"
@@ -235,7 +230,7 @@
                                                         :key="index"
                                                         class="form-check">
                                                         <input
-                                                             v-model="dynamicModels[selectedField.FieldName].value"
+                                                             v-model="dynamicModels[selectedField.FieldNameForModel].value"
                                                             :value="option.value"
                                                             type="checkbox"
                                                             :id="`${selectedField.FieldName}_${index}`"
@@ -254,7 +249,7 @@
                                                         :key="index"
                                                         class="form-check">
                                                         <input
-                                                             v-model="dynamicModels[selectedField.FieldName].value"
+                                                             v-model="dynamicModels[selectedField.FieldNameForModel].value"
                                                             :value="option.value"
                                                             :id="`${selectedField.FieldName}_${index}`"
                                                             class="form-check-input"
@@ -268,7 +263,7 @@
                                                 </template>
 
                                                 <!-- Error Message -->
-                                                <p v-if="selectedField.Mandatory===false && !isFieldSelected(selectedField.FieldName)" class="error-message">
+                                                <p v-if="selectedField.Mandatory===false && !isFieldSelected(selectedField.FieldNameForModel)" class="error-message">
                                                     <div v-if="selectedField.FieldElement == 'Dropdown' || selectedField.FieldElement == 'Radiobox' ">
                                                         {{ t('DynamicFormConfiguration.SlectDropDown') + selectedField.FieldName }}    
                                                     </div>
@@ -1352,7 +1347,7 @@ const IssueStatus = computed(() => {
 
 
 const isShowSectionB = computed(() => {
-    let isShow = true; 
+    let isShow = true;
     if (['NEW', 'SUBMITED', 'SUBMITED-REJECT', 'RE-SUBMIT'].includes(IssueStatus.value)) {
         isShow = false;
     }
@@ -1414,6 +1409,27 @@ const FormTitle = computed(() => {
     else if (FormType.value?.id === 'QFR') {
         text = `${t('issuesubmission.PageTitleQFR')}`;
     }
+    else if (FormType.value?.id === 'General') {
+        text = `${t('issuesubmission.PageTitleGeneral')}`;
+    }
+    else if (FormType.value?.id === '5S') {
+        text = `${t('issuesubmission.PageTitle5S')}`;
+    }
+    else if (FormType.value?.id === 'Audits') {
+        text = `${t('issuesubmission.PageTitleAudits')}`;
+    }
+    else if (FormType.value?.id === 'IFMS') {
+        text = `${t('issuesubmission.PageTitleIFMS')}`;
+    }
+    else if (FormType.value?.id === 'Safety') {
+        text = `${t('issuesubmission.PageTitleSafety')}`;
+    }
+    else if (FormType.value?.id === 'SSN') {
+        text = `${t('issuesubmission.PageTitleSSN')}`;
+    }
+    else if (FormType.value?.id === 'Warranty') {
+        text = `${t('issuesubmission.PageTitleWarranty')}`;
+    }
     return text;
 });
 
@@ -1424,6 +1440,27 @@ const FormStatusTitle = computed(() => {
     } 
     else if (FormType.value?.id === 'QFR') {
         text = `${t('issuesubmission.QFRStatus')}`;
+    }
+    else if (FormType.value?.id === 'General') {
+        text = `${t('issuesubmission.GeneralStatus')}`;
+    }
+    else if (FormType.value?.id === '5S') {
+        text = `${t('issuesubmission.5SStatus')}`;
+    }
+    else if (FormType.value?.id === 'Audits') {
+        text = `${t('issuesubmission.AuditsStatus')}`;
+    }
+    else if (FormType.value?.id === 'IFMS') {
+        text = `${t('issuesubmission.IFMSStatus')}`;
+    }
+    else if (FormType.value?.id === 'Safety') {
+        text = `${t('issuesubmission.SafetyStatus')}`;
+    }
+    else if (FormType.value?.id === 'SSN') {
+        text = `${t('issuesubmission.SSNStatus')}`;
+    }
+    else if (FormType.value?.id === 'Warranty') {
+        text = `${t('issuesubmission.WarrantyStatus')}`;
     }
     return text;
 });
@@ -2838,13 +2875,13 @@ const getFormType = async () => {
     FormTypeoptions.value = [
     { id: 'NCR', text: 'NCR' },
     { id: 'QFR', text: 'QFR' },
-    { id: 'SSN', text: 'SSN' , $isDisabled: true},
-    { id: 'Warranty', text: 'Warranty' , $isDisabled: true},
-    { id: 'Audits', text: 'Audits' , $isDisabled: true},
-    { id: '5S', text: '5S' , $isDisabled: true},
-    { id: 'Safety', text: 'Safety' , $isDisabled: true},
-    { id: 'IFMS', text: 'IFMS' , $isDisabled: true},
-    { id: 'General', text: 'General' , $isDisabled: true}
+    { id: 'SSN', text: 'SSN' },
+    { id: 'Warranty', text: 'Warranty' },
+    { id: 'Audits', text: 'Audits' },
+    { id: '5S', text: '5S' },
+    { id: 'Safety', text: 'Safety' },
+    { id: 'IFMS', text: 'IFMS' },
+    { id: 'General', text: 'General' }
     ];
 }
 
@@ -3069,7 +3106,7 @@ const submitValidation = async () => {
     let valid= true;
     sortedAndFilteredDynamicFormData.value.forEach(selectedField => {
     if((userAction.value == "NEW" && IssueStatus.value == "NEW")  || (userAction.value == "EDIT" && IssueStatus.value == 'SUBMITED') ){
-        if( selectedField.Mandatory === false && !isFieldSelected(selectedField.FieldName)
+        if( selectedField.Mandatory === false && !isFieldSelected(selectedField.FieldNameForModel)
         // !isFormTypeSelected.value || !isDetectionDateSelected.value || !isProductSelected.value ||!isStatusOfFindingSelected.value || !isModelSelected.value|| !isMatTypeSelected.value|| !isMatCodeSelected.value
         // || !isSuppOrDeptSelected.value|| !isVendorSelected.value|| !isTotQtySelected.value|| !isNCCategorySelected.value
         //|| !isHaveIssuerFileNCSelected.value
@@ -3133,7 +3170,7 @@ const ProcessSubmit = async () => {
     data.append('UserName', store.getters['auth/getUserName']);
     data.append('UserPlant', store.getters['auth/getUserPlant']);
     data.append('IssueType', selectedNCStatus.value);
-    
+    debugger
     let dynamicIndex = 0;
     Object.entries(dynamicModels.value).forEach(([key, { value, fieldType }]) => {
     let fieldValue = value;
@@ -3149,7 +3186,7 @@ const ProcessSubmit = async () => {
     }
     debugger
     const fieldMapping = TableMappingFieldName.value.find(
-    f => f.UIDisplay === key
+    f => f.FieldName === key
   )
 debugger
     if (fieldValue !== undefined && fieldValue !== null && fieldValue !== '') {
@@ -3160,7 +3197,19 @@ debugger
     }
     });
 
+    // const allFormTypes = DynamicFlow.value.map(item => item.FormType);
+    // const hasFormTypes = DynamicFlow.value.some(item => item.FormType === FormType.value?.id);
+    await GetDynamicFlowConfiguration();
+    const hasRaiseCar = DynamicFlow.value.some(item => item.FormType === FormType.value?.id && item.flow.map(f => f.trim()).includes("RAISE CAR"));
+    const hasDisposition = DynamicFlow.value.some(item => item.FormType === FormType.value?.id && item.flow.map(f => f.trim()).includes("DISPOSITION"));
+    const hasCarIssued = DynamicFlow.value.some(item => item.FormType === FormType.value?.id && item.flow.map(f => f.trim()).includes("CAR ISSUED"));
+    const hasReceiver = DynamicFlow.value.some(item => item.FormType === FormType.value?.id && item.flow.map(f => f.trim()).includes("RECEIVER"));
+    const hasReceiverApproval = DynamicFlow.value.some(item => item.FormType === FormType.value?.id && item.flow.map(f => f.trim()).includes("RECEIVER APPROVAL"));
+    const hasIssuerApproval = DynamicFlow.value.some(item => item.FormType === FormType.value?.id && item.flow.map(f => f.trim()).includes("ISSUER APPROVAL"));
+    const hasVerification = DynamicFlow.value.some(item => item.FormType === FormType.value?.id && item.flow.map(f => f.trim()).includes("VERIFICATION"));
+
     if(IssueStatus.value === "NEW"){
+        debugger
         url= 'dnf/ProcessSubmit';
         Issuerimages.value.forEach(image => {
             data.append('NCCategoryImgFiles', image.file);
@@ -3169,7 +3218,76 @@ debugger
         IssuerFileNC.value.forEach(files => {
             data.append('NCCategoryFiles', files.file);
         });
-        data.append('IssueStatus', 'SUBMITED');
+        
+        if(hasRaiseCar)
+        {
+            data.append('IssueStatus', 'SUBMITED');
+            data.append('MainStatus', "CAR RAISE");
+        }
+        else if(hasDisposition)
+        {
+            if(IssueStatus.value == "RE-SUBMIT-APPEAL"){
+                data.append('IssueStatus', 'OPEN-APPEAL');
+            }
+            else{
+                data.append('IssueStatus', 'OPEN');
+            }
+            data.append('MainStatus', "CAR RAISE");
+        }
+        else if(hasCarIssued)
+        {
+            data.append('IssueStatus', 'PDA-DECISION');
+            data.append('MainStatus', "CAR RAISE");
+        }
+        else if(hasReceiver)
+        {
+            if(IssueStatus.value == "OPEN-APPEAL"){
+            data.append('IssueStatus', 'PDA-DECISION-APPEAL');
+            }
+            else{
+                data.append('IssueStatus', 'PDA-DECISION');
+            }
+            if(IssueStatus.value == "ISSUED"){
+                data.append('MainStatus', "CAR RAISE")
+            }
+            else
+            {
+                data.append('MainStatus', "OPEN")
+            }
+        }
+        if(hasReceiverApproval)
+        {
+            let issuestts = "";
+        if(!isHaveImmActRecDetail.value || !isHaveCostPerPc.value|| !isHaveActionResult.value
+        //|| !isHaveImmActAtch.value
+        || !isRootCauseSelected.value|| !isHaveRootCauseDet.value|| !isProcessGroupSelected.value
+        //|| !isHaveRootCauseAtch.value
+        || !isHaveCorrectiveAct.value
+        //|| !isHaveCorrectiveActAtch.value
+        || !isEffectiveDateSelected.value){
+            issendemail = false;
+            issuestts =  'ISSUED';
+            if(IssueStatus.value == 'ISSUED-REJECT'){
+                issuestts =  'ISSUED-REJECT';
+            }
+        }
+        else{
+            issuestts =  'ACTION-ISSUED';
+        }
+        data.append('IssueStatus', issuestts);
+        data.append('MainStatus', "OPEN");
+        }
+           
+        else if(hasIssuerApproval)
+        {
+            data.append('IssueStatus', 'ANALYZE');
+            data.append('MainStatus', "PENDING APPROVAL");
+        }
+        else if(hasVerification)
+        {
+            data.append('IssueStatus', 'REVIEW');
+            data.append('MainStatus', "CLOSED");
+        }
         data.append('Comment', IssueerComment.value !== undefined && IssueerComment.value !== null ? IssueerComment.value : '');
 
         data.append('mailWStatus', "SUBMITED");
@@ -3200,64 +3318,41 @@ debugger
     }
     else if (userAction.value === 'ACKNOWLEDGE' && ['SUBMITED', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && buttonText.value == 'Approve'){
         url= 'dnf/issuerMngUpdate';
-        if(IssueStatus.value == "RE-SUBMIT-APPEAL"){
-            data.append('IssueStatus', 'OPEN-APPEAL');
+debugger
+        if(hasDisposition)
+        {
+            if(IssueStatus.value == "RE-SUBMIT-APPEAL"){
+                data.append('IssueStatus', 'OPEN-APPEAL');
+            }
+            else{
+                data.append('IssueStatus', 'OPEN');
+            }
+            data.append('MainStatus', "CAR RAISE");
         }
-        else{
-            data.append('IssueStatus', 'OPEN');
+        else if(hasCarIssued)
+        {
+            data.append('IssueStatus', 'PDA-DECISION');
+            data.append('MainStatus', "CAR RAISE");
         }
-        
-        data.append('Comment', AcknowledgeComment.value !== undefined && AcknowledgeComment.value !== null ? AcknowledgeComment.value : '');
-
-        data.append('mailWStatus', "OPEN");
-        data.append('mailactionType', "issuerMngUpdate");
-        data.append('sendmailUserAction', "Updated");
-    }
-    else if (userAction.value === 'PDA-DECISION' && IssueStatus.value === 'OPEN' && buttonText.value == 'Submit'){
-        url= 'dnf/pdaDecision';
-        
-        data.append('IssueStatus', 'PDA-DECISION');
-        data.append('PDAImmediteAct', selectedImmediteActCatPDA.value !== undefined ? (selectedImmediteActCatPDA.value?.id?.toString() || '') : null);
-        data.append('Comment', PDADecComment.value !== undefined && PDADecComment.value !== null ? PDADecComment.value : '');
-
-        data.append('mailWStatus', "PDA-DECISION");
-        data.append('mailactionType', "pdaDecision");
-        data.append('sendmailUserAction', "Submit The PDA Decision ");
-    }
-    else if (userAction.value === 'PDA-DECISION' && ['OPEN-REJECT', 'OPEN-APPEAL'].includes(IssueStatus.value) && buttonText.value == 'Update'){
-        url= 'dnf/pdaDecisionUpdate';
-        if(IssueStatus.value == "OPEN-APPEAL"){
+        else if(hasReceiver)
+        {
+            if(IssueStatus.value == "OPEN-APPEAL"){
             data.append('IssueStatus', 'PDA-DECISION-APPEAL');
         }
         else{
             data.append('IssueStatus', 'PDA-DECISION');
         }
-        data.append('PDAImmediteAct', selectedImmediteActCatPDA.value !== undefined ? (selectedImmediteActCatPDA.value?.id?.toString() || '') : null);
-        data.append('Comment', PDADecComment.value !== undefined && PDADecComment.value !== null ? PDADecComment.value : '');
-
-        data.append('mailWStatus', "PDA-DECISION");
-        data.append('mailactionType', "pdaDecisionUpdate");
-        data.append('sendmailUserAction', "PDA Decision Update");
-    }
-    else if (userAction.value === 'PDA-APPROVAL' && ['PDA-DECISION', 'PDA-DECISION-APPEAL'].includes(IssueStatus.value) && buttonText.value == 'Approve'){
-        url= 'dnf/pdaApproval';
-        if(IssueStatus.value == "PDA-DECISION-APPEAL"){
-            data.append('IssueStatus', 'ISSUED-APPEAL');
+        if(IssueStatus.value == "ISSUED"){
+                data.append('MainStatus', "CAR RAISE")
+            }
+            else
+            {
+                data.append('MainStatus', "OPEN")
+            }
         }
-        else{
-            data.append('IssueStatus', 'ISSUED');
-        }
-        
-        data.append('Comment', PDAAprovalComment.value !== undefined && PDAAprovalComment.value !== null ? PDAAprovalComment.value : '');
-
-        data.append('mailWStatus', "ISSUED");
-        data.append('mailactionType', "pdaDecisionApprove");
-        data.append('sendmailUserAction', "PDA Decision Approved");
-    }
-    else if (userAction.value === 'RECEIVER-ACT' && ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) 
-    && (buttonText.value == 'Submit' || buttonText.value == 'Update')){
-        
-        let issuestts = "";
+        if(hasReceiverApproval)
+        {
+            let issuestts = "";
         if(!isHaveImmActRecDetail.value || !isHaveCostPerPc.value|| !isHaveActionResult.value
         //|| !isHaveImmActAtch.value
         || !isRootCauseSelected.value|| !isHaveRootCauseDet.value|| !isProcessGroupSelected.value
@@ -3273,6 +3368,291 @@ debugger
         }
         else{
             issuestts =  'ACTION-ISSUED';
+        }
+        data.append('IssueStatus', issuestts);
+        data.append('MainStatus', "OPEN");
+        }
+           
+        else if(hasIssuerApproval)
+        {
+            data.append('IssueStatus', 'ANALYZE');
+            data.append('MainStatus', "PENDING APPROVAL");
+        }
+        else if(hasVerification)
+        {
+            data.append('IssueStatus', 'REVIEW');
+            data.append('MainStatus', "CLOSED");
+        }
+        // if(IssueStatus.value == "RE-SUBMIT-APPEAL"){
+        //     data.append('IssueStatus', 'OPEN-APPEAL');
+        // }
+        // else{
+        //     data.append('IssueStatus', 'OPEN');
+        // }
+        
+        data.append('Comment', AcknowledgeComment.value !== undefined && AcknowledgeComment.value !== null ? AcknowledgeComment.value : '');
+
+        data.append('mailWStatus', "OPEN");
+        data.append('mailactionType', "issuerMngUpdate");
+        data.append('sendmailUserAction', "Updated");
+    }
+    else if (userAction.value === 'PDA-DECISION' && IssueStatus.value === 'OPEN' && buttonText.value == 'Submit'){
+        url= 'dnf/pdaDecision';
+        
+        if(hasCarIssued)
+        {
+            data.append('IssueStatus', 'PDA-DECISION');
+            data.append('MainStatus', "CAR RAISE");
+        }
+        else if(hasReceiver)
+        {
+            if(IssueStatus.value == "OPEN-APPEAL"){
+            data.append('IssueStatus', 'PDA-DECISION-APPEAL');
+        }
+        else{
+            data.append('IssueStatus', 'PDA-DECISION');
+        }
+        if(IssueStatus.value == "ISSUED"){
+                data.append('MainStatus', "CAR RAISE")
+            }
+            else
+            {
+                data.append('MainStatus', "OPEN")
+            }
+        }
+        if(hasReceiverApproval)
+        {
+            let issuestts = "";
+        if(!isHaveImmActRecDetail.value || !isHaveCostPerPc.value|| !isHaveActionResult.value
+        //|| !isHaveImmActAtch.value
+        || !isRootCauseSelected.value|| !isHaveRootCauseDet.value|| !isProcessGroupSelected.value
+        //|| !isHaveRootCauseAtch.value
+        || !isHaveCorrectiveAct.value
+        //|| !isHaveCorrectiveActAtch.value
+        || !isEffectiveDateSelected.value){
+            issendemail = false;
+            issuestts =  'ISSUED';
+            if(IssueStatus.value == 'ISSUED-REJECT'){
+                issuestts =  'ISSUED-REJECT';
+            }
+        }
+        else{
+            issuestts =  'ACTION-ISSUED';
+        }
+        data.append('IssueStatus', issuestts);
+        data.append('MainStatus', "OPEN");
+        }
+           
+        else if(hasIssuerApproval)
+        {
+            data.append('IssueStatus', 'ANALYZE');
+            data.append('MainStatus', "PENDING APPROVAL");
+        }
+    
+        else if(hasVerification)
+        {
+            data.append('IssueStatus', 'REVIEW');
+            data.append('MainStatus', "CLOSED");
+        }
+        // data.append('IssueStatus', 'PDA-DECISION');
+        data.append('PDAImmediteAct', selectedImmediteActCatPDA.value !== undefined ? (selectedImmediteActCatPDA.value?.id?.toString() || '') : null);
+        data.append('Comment', PDADecComment.value !== undefined && PDADecComment.value !== null ? PDADecComment.value : '');
+
+        data.append('mailWStatus', "PDA-DECISION");
+        data.append('mailactionType', "pdaDecision");
+        data.append('sendmailUserAction', "Submit The PDA Decision ");
+    }
+    else if (userAction.value === 'PDA-DECISION' && ['OPEN-REJECT', 'OPEN-APPEAL'].includes(IssueStatus.value) && buttonText.value == 'Update'){
+        url= 'dnf/pdaDecisionUpdate';
+        if(hasCarIssued)
+        {
+            if(IssueStatus.value == "OPEN-APPEAL"){
+                data.append('IssueStatus', 'PDA-DECISION-APPEAL');
+            }
+            else{
+                data.append('IssueStatus', 'PDA-DECISION');
+            }
+            data.append('MainStatus', "CAR RAISE");
+        }
+        else if(hasReceiver)
+        {
+            if(IssueStatus.value == "PDA-DECISION-APPEAL"){
+                data.append('IssueStatus', 'ISSUED-APPEAL');
+            }
+            else{
+                data.append('IssueStatus', 'ISSUED');
+            }
+            if(IssueStatus.value == "ISSUED"){
+                data.append('MainStatus', "CAR RAISE")
+            }
+            else
+            {
+                data.append('MainStatus', "OPEN")
+            }
+        }
+        else if(hasReceiverApproval)
+        {
+            let issuestts = "";
+        if(!isHaveImmActRecDetail.value || !isHaveCostPerPc.value|| !isHaveActionResult.value
+        //|| !isHaveImmActAtch.value
+        || !isRootCauseSelected.value|| !isHaveRootCauseDet.value|| !isProcessGroupSelected.value
+        //|| !isHaveRootCauseAtch.value
+        || !isHaveCorrectiveAct.value
+        //|| !isHaveCorrectiveActAtch.value
+        || !isEffectiveDateSelected.value){
+            issendemail = false;
+            issuestts =  'ISSUED';
+            if(IssueStatus.value == 'ISSUED-REJECT'){
+                issuestts =  'ISSUED-REJECT';
+            }
+        }
+        else{
+            issuestts =  'ACTION-ISSUED';
+        }
+        data.append('IssueStatus', issuestts);
+        data.append('MainStatus', "OPEN");
+        }
+           
+        else if(hasIssuerApproval)
+        {
+            data.append('IssueStatus', 'ANALYZE');
+            data.append('MainStatus', "PENDING APPROVAL");
+        }
+        else if(hasVerification)
+        {
+            data.append('IssueStatus', 'REVIEW');
+            data.append('MainStatus', "CLOSED");
+        }
+        // if(IssueStatus.value == "OPEN-APPEAL"){
+        //     data.append('IssueStatus', 'PDA-DECISION-APPEAL');
+        // }
+        // else{
+        //     data.append('IssueStatus', 'PDA-DECISION');
+        // }
+        data.append('PDAImmediteAct', selectedImmediteActCatPDA.value !== undefined ? (selectedImmediteActCatPDA.value?.id?.toString() || '') : null);
+        data.append('Comment', PDADecComment.value !== undefined && PDADecComment.value !== null ? PDADecComment.value : '');
+
+        data.append('mailWStatus', "PDA-DECISION");
+        data.append('mailactionType', "pdaDecisionUpdate");
+        data.append('sendmailUserAction', "PDA Decision Update");
+    }
+    else if (userAction.value === 'PDA-APPROVAL' && ['PDA-DECISION', 'PDA-DECISION-APPEAL'].includes(IssueStatus.value) && buttonText.value == 'Approve'){
+        url= 'dnf/pdaApproval';
+        if(hasReceiver)
+        {
+            if(IssueStatus.value == "PDA-DECISION-APPEAL"){
+                data.append('IssueStatus', 'ISSUED-APPEAL');
+            }
+            else{
+                data.append('IssueStatus', 'ISSUED');
+            }
+            if(IssueStatus.value == "ISSUED"){
+                data.append('MainStatus', "CAR RAISE")
+            }
+            else
+            {
+                data.append('MainStatus', "OPEN")
+            }
+        }
+        if(hasReceiverApproval)
+        {
+            let issuestts = "";
+        if(!isHaveImmActRecDetail.value || !isHaveCostPerPc.value|| !isHaveActionResult.value
+        //|| !isHaveImmActAtch.value
+        || !isRootCauseSelected.value|| !isHaveRootCauseDet.value|| !isProcessGroupSelected.value
+        //|| !isHaveRootCauseAtch.value
+        || !isHaveCorrectiveAct.value
+        //|| !isHaveCorrectiveActAtch.value
+        || !isEffectiveDateSelected.value){
+            issendemail = false;
+            issuestts =  'ISSUED';
+            if(IssueStatus.value == 'ISSUED-REJECT'){
+                issuestts =  'ISSUED-REJECT';
+            }
+        }
+        else{
+            issuestts =  'ACTION-ISSUED';
+        }
+        data.append('IssueStatus', issuestts);
+        data.append('MainStatus', "OPEN");
+        }
+           
+        else if(hasIssuerApproval)
+        {
+            data.append('IssueStatus', 'ANALYZE');
+            data.append('MainStatus', "PENDING APPROVAL");
+        }
+        else if(hasVerification)
+        {
+            data.append('IssueStatus', 'REVIEW');
+            data.append('MainStatus', "CLOSED");
+        }
+        // if(IssueStatus.value == "PDA-DECISION-APPEAL"){
+        //     data.append('IssueStatus', 'ISSUED-APPEAL');
+        // }
+        // else{
+        //     data.append('IssueStatus', 'ISSUED');
+        // }
+        
+        data.append('Comment', PDAAprovalComment.value !== undefined && PDAAprovalComment.value !== null ? PDAAprovalComment.value : '');
+
+        data.append('mailWStatus', "ISSUED");
+        data.append('mailactionType', "pdaDecisionApprove");
+        data.append('sendmailUserAction', "PDA Decision Approved");
+    }
+    else if (userAction.value === 'RECEIVER-ACT' && ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) 
+    && (buttonText.value == 'Submit' || buttonText.value == 'Update')){
+        
+        // let issuestts = "";
+        // if(!isHaveImmActRecDetail.value || !isHaveCostPerPc.value|| !isHaveActionResult.value
+        // //|| !isHaveImmActAtch.value
+        // || !isRootCauseSelected.value|| !isHaveRootCauseDet.value|| !isProcessGroupSelected.value
+        // //|| !isHaveRootCauseAtch.value
+        // || !isHaveCorrectiveAct.value
+        // //|| !isHaveCorrectiveActAtch.value
+        // || !isEffectiveDateSelected.value){
+        //     issendemail = false;
+        //     issuestts =  'ISSUED';
+        //     if(IssueStatus.value == 'ISSUED-REJECT'){
+        //         issuestts =  'ISSUED-REJECT';
+        //     }
+        // }
+        // else{
+        //     issuestts =  'ACTION-ISSUED';
+        // }
+        let issuestts = "";
+        if(hasReceiverApproval)
+        {
+            let issuestts = "";
+        if(!isHaveImmActRecDetail.value || !isHaveCostPerPc.value|| !isHaveActionResult.value
+        //|| !isHaveImmActAtch.value
+        || !isRootCauseSelected.value|| !isHaveRootCauseDet.value|| !isProcessGroupSelected.value
+        //|| !isHaveRootCauseAtch.value
+        || !isHaveCorrectiveAct.value
+        //|| !isHaveCorrectiveActAtch.value
+        || !isEffectiveDateSelected.value){
+            issendemail = false;
+            issuestts =  'ISSUED';
+            if(IssueStatus.value == 'ISSUED-REJECT'){
+                issuestts =  'ISSUED-REJECT';
+            }
+        }
+        else{
+            issuestts =  'ACTION-ISSUED';
+        }
+        data.append('IssueStatus', issuestts);
+        data.append('MainStatus', "OPEN");
+        }
+           
+        else if(hasIssuerApproval)
+        {
+            data.append('IssueStatus', 'ANALYZE');
+            data.append('MainStatus', "PENDING APPROVAL");
+        }
+        else if(hasVerification)
+        {
+            data.append('IssueStatus', 'REVIEW');
+            data.append('MainStatus', "CLOSED");
         }
 
         if(buttonText.value == 'Submit' && IssueStatus.value === 'ISSUED'){
@@ -3329,7 +3709,17 @@ debugger
     }
     else if (userAction.value === 'RECEIVER-APPROVAL' && IssueStatus.value === 'ACTION-ISSUED' && buttonText.value == 'Approve'){
         url= 'dnf/ReceiverApproval';
-        data.append('IssueStatus', 'ANALYZE');
+        // data.append('IssueStatus', 'ANALYZE');
+        if(hasIssuerApproval)
+        {
+            data.append('IssueStatus', 'ANALYZE');
+            data.append('MainStatus', "PENDING APPROVAL");
+        }
+        else if(hasVerification)
+        {
+            data.append('IssueStatus', 'REVIEW');
+            data.append('MainStatus', "CLOSED");
+        }
 
         data.append('mailWStatus', "ANALYZE");
         data.append('sendmailUserAction', "Supllier Action Approved");
@@ -3345,8 +3735,15 @@ debugger
     }
     else if (userAction.value === 'PDA-REVIEW' && IssueStatus.value === 'ANALYZE' && buttonText.value == 'Approve'){
         url= 'dnf/PDAReviewerAprove';
-        data.append('IssueStatus', 'REVIEW');
-        
+        // data.append('IssueStatus', 'REVIEW');
+        if(hasVerification)
+        {
+            data.append('IssueStatus', 'REVIEW');
+            data.append('MainStatus', "CLOSED");
+        }
+        else{
+            data.append('IssueStatus', 'COMPLETE');
+        }
         const dateStr = ReviewDate.value;
         const [day, month, year] = dateStr.split('-').map(Number);
         const date = new Date(year, month - 1, day);
@@ -3425,32 +3822,39 @@ debugger
 const SubmitRejectOrVoid = async () => {
     const data = new FormData();
     let url = '';
+    await GetTableMappingFieldName();
     data.append('FormType', FormType.value?.id);
     data.append('FormNumber', FormNumber.value !== undefined ? FormNumber.value : null);
     data.append('UserId', store.getters['auth/getUserId']);
     data.append('UserName', store.getters['auth/getUserName']);
     data.append('UserPlant', store.getters['auth/getUserPlant']);
-    const formattedDetectionDate = DetectionDate.value.toISOString();
-    data.append('DetectionDate', formattedDetectionDate);
-    data.append('Product', selectedProduct.value?.id);
-    data.append('Model', selectedModel.value?.id);
-    data.append('MaterialType', selectedMatType.value?.id);
-    data.append('MaterialCode', selectedMatCode.value?.id);
-    data.append('MaterialDesc', selectedMatCode.value?.desc);
-    data.append('NcQty', NcQty.value !== undefined ? (NcQty.value?.toString() || '') : null);
-    data.append('SamplingCheck', SamplingCheck.value !== undefined ? (SamplingCheck.value?.toString() || '') : null);
-    data.append('NcRatio', NcRatio.value !== undefined ? (NcRatio.value?.toString() || '') : null);
-    data.append('Dept', selectedSuppOrDept.value?.id);
-    data.append('VendorCode', selectedVendor.value !== undefined ? (selectedVendor.value?.id?.toString() || '') : null);
-    data.append('VendorDesc', selectedVendor.value !== undefined ? (selectedVendor.value?.vendDesc?.toString() || '') : null);
-    data.append('TttlQty', TotQty.value !== undefined ? (TotQty.value?.toString() || '') :null );
-    data.append('TttlQtyUOM', selectedTtlQtyUOM.value !== undefined ? selectedTtlQtyUOM.value?.id :null);
-    data.append('AffectedCavity', AffectedCavity.value !== undefined ? (AffectedCavity.value?.toString() || '') : null);
     data.append('IssueType', selectedNCStatus.value);
-    data.append('NCCode', selectedNCCategory.value?.ncCode);
-    data.append('NCCategory', selectedNCCategory.value?.ncCategory);
-    data.append('NCReason', selectedNCCategory.value?.ncReason);
-    data.append('NCDescription', NCDescription.value !== undefined && NCDescription.value !== null ? NCDescription.value : '');
+    debugger
+    let dynamicIndex = 0;
+    Object.entries(dynamicModels.value).forEach(([key, { value, fieldType }]) => {
+    let fieldValue = value;
+
+    if (typeof value === 'object' && value !== null && value !== '') {
+      if (value.label !== undefined) {
+        fieldValue = value.label;
+      } else if (value instanceof Date) {
+        fieldValue = value.toISOString();
+      } else if (value.value !== undefined) {
+        fieldValue = value.value;
+      }
+    }
+    debugger
+    const fieldMapping = TableMappingFieldName.value.find(
+    f => f.FieldName === key
+  )
+debugger
+    if (fieldValue !== undefined && fieldValue !== null && fieldValue !== '') {
+      data.append(`DynamicParameters[${dynamicIndex}].FieldName`, fieldMapping.FieldName);
+      data.append(`DynamicParameters[${dynamicIndex}].FieldValue`, fieldValue);
+
+      dynamicIndex++;
+    }
+    });
     if (['SUBMITED', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && userAction.value === 'ACKNOWLEDGE' && RejectOrVoid.value == "REJECT"){
         url = 'dnf/issuerMgrReject';
         data.append('IssueStatus', 'OPEN');
@@ -3655,43 +4059,44 @@ const GetData = async () => {
           lowerMainData[key.toLowerCase()] = mainData[key];
         });
 
-
-      Object.keys(dynamicModels.value).forEach(fieldName => {
+        // console.log('FieldNameForModel:', selectedField.FieldNameForModel);
+        console.log('dynamicModels:', dynamicModels.value);
+      Object.keys(dynamicModels.value).forEach(FieldNameForModel => {
       debugger
-  const lowerFieldName = fieldName.toLowerCase();
-  console.log(`Processing field: ${fieldName} | lower: ${lowerFieldName}`, lowerMainData[lowerFieldName]);
+  const lowerFieldName = FieldNameForModel.toLowerCase();
+//   console.log(`Processing field: ${fieldName} | lower: ${lowerFieldName}`, lowerMainData[lowerFieldName]);
 
   // Cari konfigurasi field berdasarkan FieldName (dengan perbandingan lowercase)
   const fieldConfig = DynamicFormData.value.find(
-    f => f.FieldName.toLowerCase() === lowerFieldName
+    f => f.FieldNameForModel.toLowerCase() === lowerFieldName
   );
-  const fieldMapping = TableMappingFieldName.value.find(
-    f => f.UIDisplay.toLowerCase() === lowerFieldName
-  )
-  const RealFealdname = fieldMapping.FieldName.toLowerCase()
+//   const fieldMapping = TableMappingFieldName.value.find(
+//     f => f.UIDisplay.toLowerCase() === lowerFieldName
+//   )
+//   const RealFealdname = fieldMapping.FieldName.toLowerCase()
   // Jika konfigurasi ada, assign opsi untuk field (misalnya dropdown)
   if (fieldConfig.FieldElement == "Dropdown" && fieldConfig.FieldType != "datetime"){
-    dynamicModels.value[fieldName].options = getOptions(fieldConfig, fieldName);
+    dynamicModels.value[FieldNameForModel].options = getOptions(fieldConfig, FieldNameForModel);
   
 
-  if (lowerMainData.hasOwnProperty(RealFealdname)) {
-      const foundOption = dynamicModels.value[fieldName].options.find(opt => {
-        return opt.label = lowerMainData[RealFealdname];
+  if (lowerMainData.hasOwnProperty(lowerFieldName )) {
+      const foundOption = dynamicModels.value[FieldNameForModel].options.find(opt => {
+        return opt.label = lowerMainData[lowerFieldName];
       });
     
    if(foundOption != null && foundOption != undefined){
         // dynamicModels.value[fieldName].value = foundOption;
-        dynamicModels.value[fieldName].value = foundOption;
+        dynamicModels.value[FieldNameForModel].value = foundOption;
         }
      else {
-      dynamicModels.value[fieldName].value = lowerMainData[RealFealdname];
+      dynamicModels.value[FieldNameForModel].value = lowerMainData[lowerFieldName];
 
     }
     }
   } else {
         // dynamicModels.value[fieldName].value = lowerMainData[lowerFieldName];
         // dynamicModels.value[fieldMapping.FieldName].value = lowerMainData[lowerFieldName];
-        dynamicModels.value[fieldName].value = lowerMainData[RealFealdname];
+        dynamicModels.value[FieldNameForModel].value = lowerMainData[lowerFieldName];
     }
 });
 
@@ -4264,6 +4669,7 @@ onMounted(async () => {
     if(store.getters['auth/getUserPlant']){
         await GetDynamicFormConfiguration();
         await GetTableMappingFieldName();
+        await GetDynamicFlowConfiguration();
         await getFormType();
         document.addEventListener('keydown', handleKeydown);
         const ImgAtchExt = await getGlobalsetting('ImgAtchExtension');
@@ -4556,33 +4962,33 @@ const fetchData = async () => {
     };
 
     // Initialize default selected fields or load from localStorage
-    const initializeSelectedFields = () => {
-        const savedData = loadFormData(FormType.value?.id); // Load saved data for the selected form type
-        if (savedData.length > 0) {
-            selectedFields.value = savedData;
-        } else {
-            // Set default fields if no saved data exists
-            selectedFields.value = sortedAndFilteredDynamicFormData.value; // Default to all available fields
-        }
-    };
+    // const initializeSelectedFields = () => {
+    //     const savedData = loadFormData(FormType.value?.id); // Load saved data for the selected form type
+    //     if (savedData.length > 0) {
+    //         selectedFields.value = savedData;
+    //     } else {
+    //         // Set default fields if no saved data exists
+    //         selectedFields.value = sortedAndFilteredDynamicFormData.value; // Default to all available fields
+    //     }
+    // };
 
-    const onSelectddlFieldNameselectchange = (updatedValue) => {
-        selectedFields.value = updatedValue; // Update selected fields
-        saveFormData(FormType.value?.id, updatedValue); // Save to localStorage
-        console.log('Updated selected fields:', updatedValue);
-    };
+    // const onSelectddlFieldNameselectchange = (updatedValue) => {
+    //     selectedFields.value = updatedValue; // Update selected fields
+    //     saveFormData(FormType.value?.id, updatedValue); // Save to localStorage
+    //     console.log('Updated selected fields:', updatedValue);
+    // };
 
 
     const selectedFieldName = ref(null); // Holds the selected FieldName
     const selecteddbResource = ref(null);
 
-    const selectedFields = ref([]); // Array for multiple selections
+    // const selectedFields = ref([]); // Array for multiple selections
 
-    selectedFields.value.forEach((field) => {
-        if (!dynamicModels.value[field.FieldName]) {
-            dynamicModels.value[field.FieldName] = null; // Set default value
-        }
-    });
+    // selectedFields.value.forEach((field) => {
+    //     if (!dynamicModels.value[field.FieldName]) {
+    //         dynamicModels.value[field.FieldName] = null; // Set default value
+    //     }
+    // });
     const SelectedFormType = ref(null);
     const selectedFieldElement =ref(null);
     const fieldType = ref(""); // Holds the FieldType value
@@ -4613,12 +5019,15 @@ const GetDynamicFormConfiguration = async () => {
         language : store.state.locale,
         delflag : false
         }
+        debugger
     const result = await store.dispatch('dnf/GetDynamicFormConfiguration',data);
+    debugger
     if (result != null) {
         DynamicFormData.value = result.map ((item) => ({
             ID: item.id,
             plant : item.plant,
             FormType : item.formType,
+            FieldNameForModel : item.fieldNameForModel,
             FieldName : item.fieldName,
             FieldType : item.fieldType,
             FieldLength : item.fieldLength == 0 ? '' : item.fieldLength,
@@ -4645,8 +5054,8 @@ const GetDynamicFormConfiguration = async () => {
         modifyqueryField();
          // Initialize `dynamicModels` with default values
         DynamicFormData.value.forEach((field) => {
-            if (!dynamicModels.value[field.FieldName]) {
-            dynamicModels.value[field.FieldName] = {
+            if (!dynamicModels.value[field.FieldNameForModel]) {
+            dynamicModels.value[field.FieldNameForModel] = {
                 value: field.FieldElement === 'Checkbox' ? [] : null,
                 fieldType: field.FieldType
                 }
@@ -4668,7 +5077,8 @@ const GetTableMappingFieldName = async () => {
             searchADVFN : '',
             searchADVUID : '',
             searchADVLANG : '',
-            delflag : false
+            delflag : false,
+            plant : store.getters['auth/getUserPlant'],
         }
 
     const result = await store.dispatch('tmf/GetTableMappingFieldName', data);
@@ -4694,7 +5104,29 @@ debugger
             }))
         }
     };
+    
+const DynamicFlow = ref([]);
+    const GetDynamicFlowConfiguration = async () => {
 
+        const data = {
+            search: '',
+            searchADV: '',
+            searchFTADV : '',
+            delflag : false
+        }
+
+    const result = await store.dispatch('dfl/GetDynamicFlowConfiguration', data);
+
+    if (result != null) {
+        DynamicFlow.value = result.map((item) => ({
+                ID: item.id,
+                FormType : item.formType,
+                Plant : item.plant,
+                flow: item.flow ? item.flow.split(',') : [] 
+            }))
+        }
+    };
+   
     const getOptions = (selectedField,desiredColumn) => { 
 debugger
         // if (searchTermMatcode.value.length < 3 && desiredColumn=== 'MaterialCode') {
@@ -4743,18 +5175,18 @@ debugger
                     label: columns.map(col => option[col]).join('-')
                 }));
             }
-             if (desiredColumn === 'MaterialCode') {
-                debugger
-                return selectedField.ExecutedQueryResult.map(option => ({
-                    id: option['vendorcode'],
-                    label: option['material'],
-                    desc: option['materialdesc'],
-                    Matcod: option['material'],
-                    product: option['product'],
-                    matgrp: option['matgrp'],
-                    materialtype: option['materialtype']
-                }));
-            }
+            //  if (desiredColumn === 'MaterialCode') {
+            //     debugger
+            //     return selectedField.ExecutedQueryResult.map(option => ({
+            //         id: option['vendorcode'],
+            //         label: option['material'],
+            //         desc: option['materialdesc'],
+            //         Matcod: option['material'],
+            //         product: option['product'],
+            //         matgrp: option['matgrp'],
+            //         materialtype: option['materialtype']
+            //     }));
+            // }
             // debugger
             // if (searchTermMatcode.value.length >= 3 && desiredColumn=== 'MaterialCode') {
             // return selectedField.ExecutedQueryResult
@@ -4766,37 +5198,37 @@ debugger
             //     })
             // }
 
-            const availableProducts = [...new Set(
-                selectedField.ExecutedQueryResult.map(item => item.product)
-            )];
-debugger
-            return selectedField.ExecutedQueryResult
-                .filter(option => {
-                    const searchTerm = searchTermMatcode.value.toLowerCase();
-                    return (!searchTerm || // If searchTerm is null or empty, include all options
-                        (option['material'] && option['material'].toLowerCase().includes(searchTerm)) ||
-                        (option['materialdesc'] && option['materialdesc'].toLowerCase().includes(searchTerm))) &&
-                        availableProducts.includes(option.product); // Filter berdasarkan product yang tersedia
-                })
-                .map(option => ({
-                    label: columns.map(col => option[col]).join('-'),
-                    desc: option['materialdesc'],
-                    Matcod: option['material'],
-                    product: option['product'],
-                    matgrp: option['matgrp'],
-                    materialtype: option['materialtype']
-                }));
+//             const availableProducts = [...new Set(
+//                 selectedField.ExecutedQueryResult.map(item => item.product)
+//             )];
+// debugger
+//             return selectedField.ExecutedQueryResult
+//                 .filter(option => {
+//                     const searchTerm = searchTermMatcode.value.toLowerCase();
+//                     return (!searchTerm || // If searchTerm is null or empty, include all options
+//                         (option['material'] && option['material'].toLowerCase().includes(searchTerm)) ||
+//                         (option['materialdesc'] && option['materialdesc'].toLowerCase().includes(searchTerm))) &&
+//                         availableProducts.includes(option.product); // Filter berdasarkan product yang tersedia
+//                 })
+//                 .map(option => ({
+//                     label: columns.map(col => option[col]).join('-'),
+//                     desc: option['materialdesc'],
+//                     Matcod: option['material'],
+//                     product: option['product'],
+//                     matgrp: option['matgrp'],
+//                     materialtype: option['materialtype']
+//                 }));
 
-        //     return selectedField.ExecutedQueryResult.map(option => ({
-        //   label: columns.map(col => option[col]).join('-'),
-        //   desc : option['materialdesc'],
-        //   Matcod : option['material'],
-        //   product : option['product'],
-        //   matgrp: option['matgrp'],
-        //   materialtype : option['materialtype'],
+            return selectedField.ExecutedQueryResult.map(option => ({
+          label: columns.map(col => option[col]).join('-'),
+          desc : option['materialdesc'],
+          Matcod : option['material'],
+          product : option['product'],
+          matgrp: option['matgrp'],
+          materialtype : option['materialtype'],
 
 
-        // }));
+        }));
       }
       return selectedField.dataOption;
     };   
@@ -4845,33 +5277,33 @@ watch(
         }
     },
 );
-watch(
-    () => selectedFields.value,
-    (newFields) => {
-        saveFormData(FormType.value?.id, newFields); // Save data for the current form type
-    },
-    { deep: true }
-);
-watch(
-    () => FormType.value,
-    (newFormType) => {
-        if (newFormType) {
-            initializeSelectedFields(); // Load fields for the new form type
-        }
-    },
-    { immediate: true }
-);
-watch(
-    () => FormType.value,
-    (newValue) => {
-        if (!newValue) {
-            selectedFields.value = []; // Reset selectedFields if FormType is null
-        } else {
-            initializeSelectedFields(); // Load fields for the selected FormType
-        }
-    },
-    { immediate: true }
-);
+// watch(
+//     () => selectedFields.value,
+//     (newFields) => {
+//         saveFormData(FormType.value?.id, newFields); // Save data for the current form type
+//     },
+//     { deep: true }
+// );
+// watch(
+//     () => FormType.value,
+//     (newFormType) => {
+//         if (newFormType) {
+//             initializeSelectedFields(); // Load fields for the new form type
+//         }
+//     },
+//     { immediate: true }
+// );
+// watch(
+//     () => FormType.value,
+//     (newValue) => {
+//         if (!newValue) {
+//             selectedFields.value = []; // Reset selectedFields if FormType is null
+//         } else {
+//             initializeSelectedFields(); // Load fields for the selected FormType
+//         }
+//     },
+//     { immediate: true }
+// );
 
 // const GetFormAuthorize = async () => {
 //     if(store.getters['auth/getUserPlant']){
@@ -5232,11 +5664,8 @@ const isVendorEnabled = computed(() => {
 // const isFormTypeSelected = computed(() => {
 //     return FormType.value || (!FormType.value && isddlFormTypeEnb.value === false)
 // });
-const isselectedFields = computed(() => {
-    return selectedFields.value || (!selectedFields.value === false)
-});
-const isFieldSelected = (fieldName) => {
-    const value = dynamicModels.value[fieldName]?.value;
+const isFieldSelected = (FieldNameForModel) => {
+    const value = dynamicModels.value[FieldNameForModel]?.value;
     return value !== undefined && value !== null && value !== '';
 };
 // const isFlissuerFileInputEnb = computed(() => {
@@ -5509,7 +5938,7 @@ const computedFieldType = ((fieldType) => {
 //         });
 
 const isShowclearMatSelection = (selectedField) => computed(() => {
-    const materialCodeValue = dynamicModels.value?.[selectedField?.FieldName]?.value;
+    const materialCodeValue = dynamicModels.value?.[selectedField?.FieldNameForModel]?.value;
     return IssueStatus.value === 'NEW' && materialCodeValue != null && materialCodeValue !== '';
 });
 
@@ -5649,9 +6078,9 @@ const ddlProduc_onChange = async () => {
     // Compare by converting both strings to lowercase (and trimming if needed)
     debugger
     const mapping = TableMappingFieldName.value.find(
-      f => f.UIDisplay.toLowerCase().trim() === selectedField.FieldName.toLowerCase().trim()
+      f => f.FieldName.toLowerCase().trim() === selectedField.FieldNameForModel.toLowerCase().trim()
     );
-    const RealFealdnameM = mapping.UIDisplay
+    const RealFealdnameM = mapping.FieldName
     // Return the mapped FieldName if found; otherwise, return the original FieldName
     return RealFealdnameM;
   }
@@ -5692,57 +6121,57 @@ watch(
         if (userInteraction.value) {
             userInteraction.value = false;
 
-            if (newProduct !== oldProduct) {
-                await ddlProduc_onChange();
-            }
+            // if (newProduct !== oldProduct) {
+            //     await ddlProduc_onChange();
+            // }
             
-            if(newMatCode){
-                if (newMatCode !== oldMatCode) {
-                    if (newMatCode?.product !== (dynamicModels.value['Product'].value) ||'') {
+        //     if(newMatCode){
+        //         if (newMatCode !== oldMatCode) {
+        //             if (newMatCode?.product !== (dynamicModels.value['Product'].value) ||'') {
             
-                        const productField = sortedAndFilteredDynamicFormData.value.find(
-                        field => field.FieldName === 'Product'
-                        );
+        //                 const productField = sortedAndFilteredDynamicFormData.value.find(
+        //                 field => field.FieldNameForModel === 'Product'
+        //                 );
 
-                        // Get product options
-                        Productoptions.value = getOptions(productField, 'Product');
-                        dynamicModels.value['Product'].value = Productoptions.value.find(p => p.id === newMatCode?.product) ||'';
-                    };
+        //                 // Get product options
+        //                 Productoptions.value = getOptions(productField, 'Product');
+        //                 dynamicModels.value['Product'].value = Productoptions.value.find(p => p.id === newMatCode?.product) ||'';
+        //             };
 
-                    if (newMatCode?.matgrp !== (dynamicModels.value['Model'].value) ||'') {
+        //             if (newMatCode?.matgrp !== (dynamicModels.value['Model'].value) ||'') {
             
-                        const ModelField = sortedAndFilteredDynamicFormData.value.find(
-                        field => field.FieldName === 'Model'
-                        );
+        //                 const ModelField = sortedAndFilteredDynamicFormData.value.find(
+        //                 field => field.FieldNameForModel === 'Model'
+        //                 );
 
-                        // Get product options
-                        Modeloptions.value = getOptions(ModelField, 'Model');
-                        dynamicModels.value['Model'].value = Modeloptions.value.find(p => p.id === newMatCode?.matgrp) ||'';
-                    };
+        //                 // Get product options
+        //                 Modeloptions.value = getOptions(ModelField, 'Model');
+        //                 dynamicModels.value['Model'].value = Modeloptions.value.find(p => p.id === newMatCode?.matgrp) ||'';
+        //             };
                 
-                    const MaterialTypeField = sortedAndFilteredDynamicFormData.value.find(
-                        field => field.FieldName === 'MaterialType'
-                        );
+        //             const MaterialTypeField = sortedAndFilteredDynamicFormData.value.find(
+        //                 field => field.FieldNameForModel === 'MaterialType'
+        //                 );
 
-                    MaterialTypeoptions.value = getOptions(MaterialTypeField,'MaterialType')
-                    dynamicModels.value['MaterialType'].value = MaterialTypeoptions.value.find(p => p.id === newMatCode?.materialtype) || '';
-                    MatCodeDesc.value = newMatCode.desc;
-                    dynamicModels.value['MaterialDescription'].value = newMatCode.desc; // Ensure the dynamicModels is updated
-                }else{
-                // MatCodeDesc.value = "";
-                    if (dynamicModels.value['MaterialDescription']) {
-                        dynamicModels.value['MaterialDescription'].value = ''; // Ensure the dynamicModels is updated
-                    }
-                }
+        //             MaterialTypeoptions.value = getOptions(MaterialTypeField,'MaterialType')
+        //             dynamicModels.value['MaterialType'].value = MaterialTypeoptions.value.find(p => p.id === newMatCode?.materialtype) || '';
+        //             MatCodeDesc.value = newMatCode.desc;
+        //             dynamicModels.value['MaterialDescription'].value = newMatCode.desc; // Ensure the dynamicModels is updated
+        //         }else{
+        //         // MatCodeDesc.value = "";
+        //             if (dynamicModels.value['MaterialDescription']) {
+        //                 dynamicModels.value['MaterialDescription'].value = ''; // Ensure the dynamicModels is updated
+        //             }
+        //         }
 
-            if (newModel !== oldModel) {
-                await ddlModel_onChange();
-            }
+        //     if (newModel !== oldModel) {
+        //         await ddlModel_onChange();
+        //     }
 
-            if (newMatType !== oldMatType) {
-                await ddlMatType_onChange();
-            }
-        }
+        //     if (newMatType !== oldMatType) {
+        //         await ddlMatType_onChange();
+        //     }
+        // }
 
         if (newSuppOrDept !== oldSuppOrDept) {
             if (newSuppOrDept !== 'VEND') {

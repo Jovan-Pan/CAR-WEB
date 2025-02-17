@@ -995,7 +995,7 @@ editForm.value.VERIFICATION = flowValues.includes('VERIFICATION');
         }
 
     const result = await store.dispatch('dfl/GetDynamicFlowConfiguration', data);
-
+debugger
     if (result != null) {
         tableData.value = result.map((item) => ({
                 ID: item.id,
@@ -1036,7 +1036,7 @@ editForm.value.VERIFICATION = flowValues.includes('VERIFICATION');
     const InsertDynamicFlowConfiguration = async () => {
         debugger
         const data = {
-            formtype : SelectedFormType.value,
+            formtype : SelectedFormType.value.text,
             flow : flowString.value,
             userid: store.getters['auth/getUserId'],
             plant: store.getters['auth/getUserPlant']
