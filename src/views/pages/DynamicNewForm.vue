@@ -158,7 +158,7 @@
                                                             :preserve-selection="true"
                                                             :placeholder="$t('global.selectoptions')"
                                                             label="label"
-                                                            track-by="Matcod"
+                                                            track-by="label"
                                                             :disabled="!isddlMatCodeEnabled"
                                                             class="custom-multiselect"
                                                             @open="onUserInteraction"
@@ -170,7 +170,7 @@
                                                                 Please enter Min 3 char
                                                             </template>
                                                             <template #singleLabel="{ option }">
-                                                                {{ option.Matcod }}
+                                                                {{ option.label }}
                                                             </template>
                                                             <template #clear>
                                                                 <button v-if="isShowclearMatSelection(selectedField).value" type="button" @click="clearMatSelection" class="custom-clear-button">
@@ -3255,7 +3255,7 @@ debugger
                 data.append('MainStatus', "OPEN")
             }
         }
-        if(hasReceiverApproval)
+        else if(hasReceiverApproval)
         {
             let issuestts = "";
         if(!isHaveImmActRecDetail.value || !isHaveCostPerPc.value|| !isHaveActionResult.value
@@ -3277,7 +3277,6 @@ debugger
         data.append('IssueStatus', issuestts);
         data.append('MainStatus', "OPEN");
         }
-           
         else if(hasIssuerApproval)
         {
             data.append('IssueStatus', 'ANALYZE');
@@ -3350,7 +3349,7 @@ debugger
                 data.append('MainStatus', "OPEN")
             }
         }
-        if(hasReceiverApproval)
+        else if(hasReceiverApproval)
         {
             let issuestts = "";
         if(!isHaveImmActRecDetail.value || !isHaveCostPerPc.value|| !isHaveActionResult.value
@@ -3420,7 +3419,7 @@ debugger
                 data.append('MainStatus', "OPEN")
             }
         }
-        if(hasReceiverApproval)
+        else if(hasReceiverApproval)
         {
             let issuestts = "";
         if(!isHaveImmActRecDetail.value || !isHaveCostPerPc.value|| !isHaveActionResult.value
@@ -5140,42 +5139,42 @@ debugger
           ? Object.keys(selectedField.ExecutedQueryResult[0])
           : [];
 
-            if (desiredColumn === 'Product') {
-                return selectedField.ExecutedQueryResult.map(option => ({
-                    id: option['product'], 
-                    label: option['product'] 
-                }));
-            }
+            // if (desiredColumn === 'Product') {
+            //     return selectedField.ExecutedQueryResult.map(option => ({
+            //         id: option['product'], 
+            //         label: option['product'] 
+            //     }));
+            // }
 
-            if (desiredColumn === 'Model') {
-                return selectedField.ExecutedQueryResult.map(option => ({
-                    id: option['matgrp'], 
-                    label: option['matgrp'] 
-                }));
-            }
+            // if (desiredColumn === 'Model') {
+            //     return selectedField.ExecutedQueryResult.map(option => ({
+            //         id: option['matgrp'], 
+            //         label: option['matgrp'] 
+            //     }));
+            // }
 
-            if (desiredColumn === 'MaterialType') {
-                return selectedField.ExecutedQueryResult.map(option => ({
-                    id: option['materialtype'], 
-                    label: option['materialtype'] 
-                }));
-            }
+            // if (desiredColumn === 'MaterialType') {
+            //     return selectedField.ExecutedQueryResult.map(option => ({
+            //         id: option['materialtype'], 
+            //         label: option['materialtype'] 
+            //     }));
+            // }
 
-            if (desiredColumn === 'Dept') {
-                debugger
-                return selectedField.ExecutedQueryResult.map(option => ({
-                    id: option['dept'],
-                    label: option['dept'],
-                }));
-            }
+            // if (desiredColumn === 'Dept') {
+            //     debugger
+            //     return selectedField.ExecutedQueryResult.map(option => ({
+            //         id: option['dept'],
+            //         label: option['dept'],
+            //     }));
+            // }
 
-            if (desiredColumn === 'VendorCode') {
-                debugger
-                return selectedField.ExecutedQueryResult.map(option => ({
-                    id: option['vendorcode'],
-                    label: columns.map(col => option[col]).join('-')
-                }));
-            }
+            // if (desiredColumn === 'VendorCode') {
+            //     debugger
+            //     return selectedField.ExecutedQueryResult.map(option => ({
+            //         id: option['vendorcode'],
+            //         label: columns.map(col => option[col]).join('-')
+            //     }));
+            // }
             //  if (desiredColumn === 'MaterialCode') {
             //     debugger
             //     return selectedField.ExecutedQueryResult.map(option => ({
