@@ -33,7 +33,6 @@ export default {
 
         const onMenuClick = (menuId,controllerName) => {
             console.log('onMenuClick triggered with:', menuId, controllerName);
-            debugger
             if (menuId && controllerName) {
                 store.dispatch('updateIssueData', { FormNumber: null, userAction: null });
 

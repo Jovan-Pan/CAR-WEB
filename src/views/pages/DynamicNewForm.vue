@@ -2946,7 +2946,7 @@ const getMatType = async () => {
 //     }
 // }, 500);
 const GetMaterial = async () => {
-    debugger
+    
     const productauthrz = Productoptions.value.map(item => item.id);
     const data = {
         plant: store.getters['auth/getUserPlant'],
@@ -3206,7 +3206,7 @@ const ProcessSubmit = async () => {
     const hasVerification = DynamicFlow.value.some(item => item.FormType === FormType.value?.id && item.flow.map(f => f.trim()).includes("VERIFICATION"));
 
     if(IssueStatus.value === "NEW"){
-        debugger
+        
         url= 'dnf/ProcessSubmit';
         Issuerimages.value.forEach(image => {
             data.append('NCCategoryImgFiles', image.file);
@@ -3314,7 +3314,7 @@ const ProcessSubmit = async () => {
     }
     else if (userAction.value === 'ACKNOWLEDGE' && ['SUBMITED', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && buttonText.value == 'Approve'){
         url= 'dnf/issuerMngUpdate';
-debugger
+
         if(hasDisposition)
         {
             if(IssueStatus.value == "RE-SUBMIT-APPEAL"){
@@ -3393,7 +3393,7 @@ debugger
         data.append('sendmailUserAction', "Updated");
     }
     else if (userAction.value === 'PDA-DECISION' && IssueStatus.value === 'OPEN' && buttonText.value == 'Submit'){
-    debugger
+    
         url= 'dnf/pdaDecision';
         
         if(hasCarIssued)
@@ -3826,7 +3826,7 @@ const SubmitRejectOrVoid = async () => {
     data.append('UserName', store.getters['auth/getUserName']);
     data.append('UserPlant', store.getters['auth/getUserPlant']);
     data.append('IssueType', selectedNCStatus.value);
-    debugger
+    
     let dynamicIndex = 0;
     Object.entries(dynamicModels.value).forEach(([key, { value, fieldType }]) => {
     let fieldValue = value;
@@ -3840,11 +3840,11 @@ const SubmitRejectOrVoid = async () => {
         fieldValue = value.value;
       }
     }
-    debugger
+    
     const fieldMapping = TableMappingFieldName.value.find(
     f => f.FieldName === key
   )
-debugger
+
     if (fieldValue !== undefined && fieldValue !== null && fieldValue !== '') {
       data.append(`DynamicParameters[${dynamicIndex}].FieldName`, fieldMapping.FieldName);
       data.append(`DynamicParameters[${dynamicIndex}].FieldValue`, fieldValue);
@@ -4018,7 +4018,7 @@ const openModalreject = async (btnsource) => {
 };
 
 const GetData = async () => {
-    debugger
+    
     var colmn = [{
         data: 'FormNo',
         name: null,
@@ -4059,7 +4059,7 @@ const GetData = async () => {
         // console.log('FieldNameForModel:', selectedField.FieldNameForModel);
         console.log('dynamicModels:', dynamicModels.value);
       Object.keys(dynamicModels.value).forEach(FieldNameForModel => {
-      debugger
+      
   const lowerFieldName = FieldNameForModel.toLowerCase();
 //   console.log(`Processing field: ${fieldName} | lower: ${lowerFieldName}`, lowerMainData[lowerFieldName]);
 
@@ -5017,9 +5017,9 @@ const GetDynamicFormConfiguration = async () => {
         delflag : false,
         userid: store.getters['auth/getUserId']
         }
-        debugger
+        
     const result = await store.dispatch('dnf/GetDynamicFormConfiguration',data);
-    debugger
+    
     if (result != null) {
         DynamicFormData.value = result.map ((item) => ({
             ID: item.id,
@@ -5080,7 +5080,7 @@ const GetTableMappingFieldName = async () => {
         }
 
     const result = await store.dispatch('tmf/GetTableMappingFieldName', data);
-debugger
+
     if (result != null) {
             TableMappingFieldName.value = result.map((item) => ({
                 ID: item.id,
@@ -5126,7 +5126,7 @@ const DynamicFlow = ref([]);
     };
    
     const getOptions = (selectedField,desiredColumn) => { 
-debugger
+
         // if (searchTermMatcode.value.length < 3 && desiredColumn=== 'MaterialCode') {
         // return [];
         // }
@@ -5159,7 +5159,7 @@ debugger
             // }
 
             // if (desiredColumn === 'Dept') {
-            //     debugger
+            //     
             //     return selectedField.ExecutedQueryResult.map(option => ({
             //         id: option['dept'],
             //         label: option['dept'],
@@ -5167,14 +5167,14 @@ debugger
             // }
 
             // if (desiredColumn === 'VendorCode') {
-            //     debugger
+            //     
             //     return selectedField.ExecutedQueryResult.map(option => ({
             //         id: option['vendorcode'],
             //         label: columns.map(col => option[col]).join('-')
             //     }));
             // }
             //  if (desiredColumn === 'MaterialCode') {
-            //     debugger
+            //     
             //     return selectedField.ExecutedQueryResult.map(option => ({
             //         id: option['vendorcode'],
             //         label: option['material'],
@@ -5185,7 +5185,7 @@ debugger
             //         materialtype: option['materialtype']
             //     }));
             // }
-            // debugger
+            // 
             // if (searchTermMatcode.value.length >= 3 && desiredColumn=== 'MaterialCode') {
             // return selectedField.ExecutedQueryResult
             // .filter(option => {
@@ -5199,7 +5199,7 @@ debugger
 //             const availableProducts = [...new Set(
 //                 selectedField.ExecutedQueryResult.map(item => item.product)
 //             )];
-// debugger
+// 
 //             return selectedField.ExecutedQueryResult
 //                 .filter(option => {
 //                     const searchTerm = searchTermMatcode.value.toLowerCase();
@@ -5960,7 +5960,7 @@ const clearMatSelection = () => {
 // };
 
 // const onSearchMatChange = debounce((searchText, field) => {
-//     debugger
+//     
 //   searchTermMatcode.value = searchText;
   
 //   if (searchTermMatcode.value.length < 3) {
@@ -6074,7 +6074,7 @@ const ddlProduc_onChange = async () => {
 
  const getMappingFieldName = (selectedField) => {
     // Compare by converting both strings to lowercase (and trimming if needed)
-    debugger
+    
     const mapping = TableMappingFieldName.value.find(
       f => f.FieldName.toLowerCase().trim() === selectedField.FieldNameForModel.toLowerCase().trim()
     );

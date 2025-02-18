@@ -602,7 +602,7 @@ import TableMappingFieldName from '@/store/TableMappingFieldName';
     };
 
     const handleCheckboxChange = () => {
-    debugger
+    
       if (ShowAllColumns.value) {
         store.commit('triggerLoading', true);
 
@@ -641,7 +641,7 @@ import TableMappingFieldName from '@/store/TableMappingFieldName';
     };
 
     const editRecord = (record) =>{
-        debugger
+        
         selectedFieldName.value = FieldNameoptions.value.find(option => option.text === record.FieldName);
         selectedUIDisplay.value = record.UIDisplay;
         selectedLanguage.value = record.Language;
@@ -1171,7 +1171,7 @@ import TableMappingFieldName from '@/store/TableMappingFieldName';
     };
 
     const initializeDropdownOptions = async (result) => {
-        debugger
+        
             // const allFieldNamesSetting = await getGlobalsetting('CARDynamicFieldOption');
             const allFieldNamesSetting = await store.dispatch('dfc/GetIssueFeedbackcolumn');
             if (allFieldNamesSetting != null) {
@@ -1202,7 +1202,7 @@ import TableMappingFieldName from '@/store/TableMappingFieldName';
     // }   
 
     const getGlobalsetting = async (settingid) => {
-        debugger
+        
         const data = {
             plant: store.getters['auth/getUserPlant'],
             settingID: settingid,

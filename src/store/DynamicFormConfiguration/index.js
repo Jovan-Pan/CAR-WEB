@@ -79,7 +79,6 @@ export default {
         },
         async GetDynamicFormConfiguration(_, payload) {
             try {
-                debugger
                 globals.$store.commit('triggerLoading', true);
                 let url = globals.$store.getters['config/getTransactionApiUrl'] + 
                 `/api/DynamicFormConfiguration/GetDynamicFormConfiguration?language=${payload.language}` +

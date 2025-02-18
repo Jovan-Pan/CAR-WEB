@@ -21,10 +21,9 @@ export default {
     actions: {
         async GetDynamicFormConfiguration(_, payload) {
             try {
-                debugger
                 globals.$store.commit('triggerLoading', true);
                 let url = globals.$store.getters['config/getTransactionApiUrl'] + 
-                `/api/DynamicFormConfiguration/GetDynamicFormConfiguration?Plant=${payload.Plant}` + 
+                `/api/DynamicNewForm/GetDynamicFormConfiguration?Plant=${payload.Plant}` + 
                 `&userid=${payload.userid}` +
                 `&language=${payload.language}` +
                 `&Plant=${payload.Plant}`

@@ -202,7 +202,6 @@ const changeLanguage = (item) => {
 };
 
 const onMenuClick = (menuId,controllerName) => {
-    debugger
     if(controllerName === 'issueSubmission'|| controllerName === 'DynamicNewForm'){
         store.dispatch('updateIssueData', { FormNumber: null, userAction: null }); 
         router.push({

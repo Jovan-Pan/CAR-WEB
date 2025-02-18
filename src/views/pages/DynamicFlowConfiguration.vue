@@ -618,7 +618,7 @@
     };
 
     const handleCheckboxChange = () => {
-    debugger
+    
       if (ShowAllColumns.value) {
         store.commit('triggerLoading', true);
 
@@ -665,7 +665,7 @@
     };
 
     const editRecord = (record) =>{
-        debugger
+        
         SelectedFormType.value =  FormTypeOptions.value.find(option => option.text === record.FormType);
     
         
@@ -981,7 +981,7 @@ editForm.value.VERIFICATION = flowValues.includes('VERIFICATION');
     };
 
     const GetDynamicFlowConfiguration = async () => {
-        debugger
+        
         const search = SearchValue.value;
         const searchADV = SearchADVValue.value;
         const searchFTADV = SearchADVFTValue.value
@@ -995,7 +995,7 @@ editForm.value.VERIFICATION = flowValues.includes('VERIFICATION');
         }
 
     const result = await store.dispatch('dfl/GetDynamicFlowConfiguration', data);
-debugger
+
     if (result != null) {
         tableData.value = result.map((item) => ({
                 ID: item.id,
@@ -1034,7 +1034,7 @@ debugger
     };
 
     const InsertDynamicFlowConfiguration = async () => {
-        debugger
+        
         const data = {
             formtype : SelectedFormType.value.text,
             flow : flowString.value,
@@ -1045,7 +1045,7 @@ debugger
     }
 
     const UpdateNewDynamicFlowConfiguration = async () => {
-        debugger
+        
         const data = {
             formtype : SelectedFormType.value.text,
             flow : flowString.value,
@@ -1152,7 +1152,7 @@ debugger
     };
 
     const initializeFormTypeDropdownOptions = async (result) => {
-        debugger
+        
             const allFieldNamesSetting = await getGlobalsetting('CARDynamicFormTypeOption');
             if (allFieldNamesSetting != null) {
                 const allFieldNames = allFieldNamesSetting.map((item) => item.settingValue.trim());
@@ -1167,7 +1167,7 @@ debugger
         };
 
     const getGlobalsetting = async (settingid) => {
-    debugger
+    
     const data = {
         plant: store.getters['auth/getUserPlant'],
         settingID: settingid,
