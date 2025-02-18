@@ -3170,7 +3170,6 @@ const ProcessSubmit = async () => {
     data.append('UserName', store.getters['auth/getUserName']);
     data.append('UserPlant', store.getters['auth/getUserPlant']);
     data.append('IssueType', selectedNCStatus.value);
-    debugger
     let dynamicIndex = 0;
     Object.entries(dynamicModels.value).forEach(([key, { value, fieldType }]) => {
     let fieldValue = value;
@@ -3184,11 +3183,9 @@ const ProcessSubmit = async () => {
         fieldValue = value.value;
       }
     }
-    debugger
     const fieldMapping = TableMappingFieldName.value.find(
     f => f.FieldName === key
   )
-debugger
     if (fieldValue !== undefined && fieldValue !== null && fieldValue !== '') {
       data.append(`DynamicParameters[${dynamicIndex}].FieldName`, fieldMapping.FieldName);
       data.append(`DynamicParameters[${dynamicIndex}].FieldValue`, fieldValue);
@@ -3396,6 +3393,7 @@ debugger
         data.append('sendmailUserAction', "Updated");
     }
     else if (userAction.value === 'PDA-DECISION' && IssueStatus.value === 'OPEN' && buttonText.value == 'Submit'){
+    debugger
         url= 'dnf/pdaDecision';
         
         if(hasCarIssued)
@@ -3445,7 +3443,7 @@ debugger
         else if(hasIssuerApproval)
         {
             data.append('IssueStatus', 'ANALYZE');
-            data.append('MainStatus', "PENDING APPROVAL");
+            data.append('MainStatus', "OPEN");
         }
     
         else if(hasVerification)
@@ -5658,7 +5656,7 @@ return IssueStatus.value === 'NEW';
 // });
 
 const isVendorEnabled = computed(() => {
-    return dynamicModels.value['Dept'].value?.id=== 'VEND'&& (IssueStatus.value === 'NEW' || (['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value))) ;
+    return IssueStatus.value === 'NEW' ;
 });
 
 // const isFormTypeSelected = computed(() => {
