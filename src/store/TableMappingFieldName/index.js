@@ -21,7 +21,6 @@ export default {
     actions: {
         async GetTableMappingFieldName(_, payload) {
             try {
-                debugger
                 globals.$store.commit('triggerLoading', true);
                 let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/TableMappingFieldName/GetTableMappingFieldName?search=${payload.search}&searchADVFN=${payload.searchADVFN}&searchADVUID=${payload.searchADVUID}&searchADVLANG=${payload.searchADVLANG}&delflag=${payload.delflag}&plant=${payload.plant}`;
     

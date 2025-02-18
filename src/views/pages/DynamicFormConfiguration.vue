@@ -950,7 +950,7 @@ const isInvalidDataDialogVisible = ref(false);
 const isTestingQueryDialogVisible = ref(false);
 
 const SequenceOptions = computed(() => {
-    debugger;
+    
     if (!DynamicFormData.value || DynamicFormData.value.length === 0) {
         return [];
     }
@@ -962,7 +962,7 @@ const SequenceOptions = computed(() => {
     return DynamicFormData.value
     // .filter((item) => item.FormType === formType.text && item.plant != null)
     .map((item) => {
-        debugger
+        
         const sequenceNumber = parseInt(item.Sequence, 10) || 0; // Ensure sequence is a number
         return {
             id: sequenceNumber, // Unique identifier for matching
@@ -1101,7 +1101,7 @@ const isselectedFields = computed(() => {
     };
 
     const handleCheckboxChange = () => {
-    debugger
+    
       if (ShowAllColumns.value) {
         store.commit('triggerLoading', true);
 
@@ -1165,7 +1165,7 @@ const isselectedFields = computed(() => {
     };
 
     const editRecord = (record) =>{
-        debugger
+        
         SelectedFormType.value = FormTypeOptions.value.find(option => option.text === record.FormType),
         selectedFieldName.value = TableMappingFieldNameOptions.value.find(option => option.text === record.FieldName),
         fieldType.value = record.FieldType,
@@ -1191,7 +1191,7 @@ const isselectedFields = computed(() => {
     };
 
     const rowClass = (data) => {
-        debugger
+        
         if (data.delFlag === true && includeDeleted.value) {
             return 'red-background';
         }
@@ -1547,7 +1547,7 @@ const isselectedFields = computed(() => {
     };
 
     const GetDynamicFormConfiguration = async () => {
-    debugger
+    
         const search = SearchValue.value;
         const searchADV = SearchADVValue.value;
         const delflag = includeDeleted.value;
@@ -1668,7 +1668,7 @@ const isselectedFields = computed(() => {
         if(!isSelectedFormType && !isselectedFields && !isselectedsequence && !isselectedFieldElement){
 
         }
-        debugger
+        
     const data = {
     FormType: SelectedFormType.value.text,
     FieldName: selectedFieldName.value.id,
@@ -1700,7 +1700,7 @@ const isselectedFields = computed(() => {
     // await GetDynamicFormConfiguration();
 };
 const validateQuery = (query) => {
-    debugger
+    
   const allowedParams = ['@plant', '@userid'];
   const regex = /@\w+/g; // Matches all parameters starting with @
   const lowerCaseQuery = query.toLowerCase();
@@ -1713,7 +1713,7 @@ const validateQuery = (query) => {
 };
 
     const UpdateData = async () => {
-        debugger
+        
         const data = {
             FormType: SelectedFormType.value.text,
             FieldElement: selectedFieldElement.value ? selectedFieldElement.value.name : "",
@@ -1741,7 +1741,7 @@ const validateQuery = (query) => {
     };
 
     const confirmDelete = async () => {
-        debugger
+        
         if (selectedRecord) {
             const data =
             {
@@ -1869,21 +1869,21 @@ const validateQuery = (query) => {
 
 
 
-watch(() => store.state.locale, () => {
-  GetTableMappingFieldName(); // Reload the table data when the language changes
-});
+// watch(() => store.state.locale, () => {
+//   GetTableMappingFieldName(); // Reload the table data when the language changes
+// });
 
 const TableMappingFieldNameOptions = ref([]);
 const GetTableMappingFieldName = async () => {
-    debugger
+    
     const data = {
-        language : store.state.locale
+        language : 'en'
     }
     const result = await store.dispatch('dfc/TableMappingFieldName', data);
     if(result != null){
         TableMappingFieldNameOptions.value =
           result
-          .filter(item => item.language.toLowerCase() === store.state.locale ) // Filter by language
+          .filter(item => item.language.toLowerCase() === 'en' ) // Filter by language
           .map((item, index) => ({
            uidisplay : item.uiDisplay,
            text : item.uiDisplay,
@@ -1894,7 +1894,7 @@ const GetTableMappingFieldName = async () => {
 }
 
 const initializeDropdownOptionss = async () => {
-    debugger
+    
     // const allFieldNamesSetting = await getGlobalsetting('CARDynamicFieldOption');
     const data = {
         Plant : store.getters['auth/getUserPlant'],
@@ -1904,7 +1904,7 @@ const initializeDropdownOptionss = async () => {
     // const allFieldNamesSetting = await store.dispatch('dfc/GetDynamicFormConfiguration',data);
     const allFieldNamesSetting =  await GetDynamicFormConfiguration();
             if (allFieldNamesSetting != null) {
-                debugger
+                
                 const allFieldNames = allFieldNamesSetting.map((item) => item.fieldName.trim());
                 console.log('All Field Names:', allFieldNames);
                 console.log('Existing Field Names:', existingFieldNames.value);
@@ -1937,7 +1937,7 @@ const initializeDropdownOptionss = async () => {
 
 
 const GetTestingQueryResult = async () => {
-    debugger
+    
     if(txtquerymodel.value == '')
     {
         return toast.warning("Please Write the query");
@@ -1945,7 +1945,6 @@ const GetTestingQueryResult = async () => {
 
     const matches = txtquerymodel.value.toLowerCase().match(/@\w+/g); 
     if (matches) {
-        // Filter parameter yang bukan '@plant' atau '@userid'
         const invalidParams = matches.filter(param => param !== "@plant" && param !== "@userid");
 
         if (invalidParams.length > 0) {
@@ -1962,14 +1961,14 @@ const GetTestingQueryResult = async () => {
     const result = await store.dispatch('dfc/GetTestingQueryResult',data);
 
     if (result) {
-        debugger
+        
         updateDynamicTable(result);
         isTestingQueryDialogVisible.value = true;
     }
 };
 
 const updateDynamicTable = (result) => {
-    debugger
+    
     if (result.length > 0) {
         // Gabungkan semua hasil dari executedQueryResult
         const allData = result.flatMap(item => item.executedQueryResult);
@@ -2027,7 +2026,7 @@ const initializeDropdownOptions = async () => {
 };
 
 const initializeFormTypeDropdownOptions = async () => {
-debugger
+
     const allFieldNamesSetting = await getGlobalsetting('CARDynamicFormTypeOption');
         if (allFieldNamesSetting != null) {
             const allFieldNames = allFieldNamesSetting.map((item) => item.settingValue.trim());
@@ -2042,7 +2041,7 @@ debugger
 };
 
 const  assignNextSequenceOnFieldSelection = (fieldName) => {
-        debugger
+        
     if (!fieldName) return;
 
      // Extract existing sequences
@@ -2116,7 +2115,7 @@ const  assignNextSequenceOnFieldSelection = (fieldName) => {
 watch(
     () => selectedFieldName.value,
     (newValue) => {
-        debugger
+        
         if (newValue && newValue.id) {
             const selectedOption = DynamicFormoptions.value.find(option => option.id === newValue.id);
             if (selectedOption) {

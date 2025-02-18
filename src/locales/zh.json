@@ -561,6 +561,8 @@
         "SlectFieldElement": "请选择字段元素",
         "SlectDBResource": "请选择数据库资源",
         "provTextboxFormType": "请在文本框中提供表单类型",
-        "provTextboxQuery": "请在文本框中提供查询"
+        "provTextboxQuery": "请在文本框中提供查询",
+        "SlectDropDown" : "请选择",
+        "SlectTextbox" : "请输入"
     }
 }
