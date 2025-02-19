@@ -3238,22 +3238,6 @@ const ProcessSubmit = async () => {
         }
         else if(hasReceiver)
         {
-            if(IssueStatus.value == "OPEN-APPEAL"){
-            data.append('IssueStatus', 'PDA-DECISION-APPEAL');
-            }
-            else{
-                data.append('IssueStatus', 'PDA-DECISION');
-            }
-            if(IssueStatus.value == "ISSUED"){
-                data.append('MainStatus', "CAR RAISE")
-            }
-            else
-            {
-                data.append('MainStatus', "OPEN")
-            }
-        }
-        else if(hasReceiverApproval)
-        {
             let issuestts = "";
         if(!isHaveImmActRecDetail.value || !isHaveCostPerPc.value|| !isHaveActionResult.value
         //|| !isHaveImmActAtch.value
@@ -3266,23 +3250,26 @@ const ProcessSubmit = async () => {
             issuestts =  'ISSUED';
             if(IssueStatus.value == 'ISSUED-REJECT'){
                 issuestts =  'ISSUED-REJECT';
+                }
             }
-        }
-        else{
-            issuestts =  'ACTION-ISSUED';
-        }
+        
         data.append('IssueStatus', issuestts);
+        data.append('MainStatus', "CAR RAISE");
+        }
+        else if(hasReceiverApproval)
+        {
+        data.append('IssueStatus', "ACTION-ISSUED");
         data.append('MainStatus', "OPEN");
         }
         else if(hasIssuerApproval)
         {
             data.append('IssueStatus', 'ANALYZE');
-            data.append('MainStatus', "PENDING APPROVAL");
+            data.append('MainStatus', "OPEN");
         }
         else if(hasVerification)
         {
             data.append('IssueStatus', 'REVIEW');
-            data.append('MainStatus', "CLOSED");
+            data.append('MainStatus', "PENDING APPROVAL");
         }
         data.append('Comment', IssueerComment.value !== undefined && IssueerComment.value !== null ? IssueerComment.value : '');
 
@@ -3332,22 +3319,6 @@ const ProcessSubmit = async () => {
         }
         else if(hasReceiver)
         {
-            if(IssueStatus.value == "OPEN-APPEAL"){
-            data.append('IssueStatus', 'PDA-DECISION-APPEAL');
-        }
-        else{
-            data.append('IssueStatus', 'PDA-DECISION');
-        }
-        if(IssueStatus.value == "ISSUED"){
-                data.append('MainStatus', "CAR RAISE")
-            }
-            else
-            {
-                data.append('MainStatus', "OPEN")
-            }
-        }
-        else if(hasReceiverApproval)
-        {
             let issuestts = "";
         if(!isHaveImmActRecDetail.value || !isHaveCostPerPc.value|| !isHaveActionResult.value
         //|| !isHaveImmActAtch.value
@@ -3360,24 +3331,27 @@ const ProcessSubmit = async () => {
             issuestts =  'ISSUED';
             if(IssueStatus.value == 'ISSUED-REJECT'){
                 issuestts =  'ISSUED-REJECT';
+                }
             }
-        }
-        else{
-            issuestts =  'ACTION-ISSUED';
-        }
+        
         data.append('IssueStatus', issuestts);
-        data.append('MainStatus', "OPEN");
+        data.append('MainStatus', "CAR RAISE");
+        }
+        else if(hasReceiverApproval)
+        {
+            data.append('IssueStatus', "ACTION-ISSUED");
+            data.append('MainStatus', "OPEN");
         }
            
         else if(hasIssuerApproval)
         {
             data.append('IssueStatus', 'ANALYZE');
-            data.append('MainStatus', "PENDING APPROVAL");
+            data.append('MainStatus', "OPEN");
         }
         else if(hasVerification)
         {
             data.append('IssueStatus', 'REVIEW');
-            data.append('MainStatus', "CLOSED");
+            data.append('MainStatus', "PENDING APPROVAL");
         }
         // if(IssueStatus.value == "RE-SUBMIT-APPEAL"){
         //     data.append('IssueStatus', 'OPEN-APPEAL');
@@ -3403,22 +3377,6 @@ const ProcessSubmit = async () => {
         }
         else if(hasReceiver)
         {
-            if(IssueStatus.value == "OPEN-APPEAL"){
-            data.append('IssueStatus', 'PDA-DECISION-APPEAL');
-        }
-        else{
-            data.append('IssueStatus', 'PDA-DECISION');
-        }
-        if(IssueStatus.value == "ISSUED"){
-                data.append('MainStatus', "CAR RAISE")
-            }
-            else
-            {
-                data.append('MainStatus', "OPEN")
-            }
-        }
-        else if(hasReceiverApproval)
-        {
             let issuestts = "";
         if(!isHaveImmActRecDetail.value || !isHaveCostPerPc.value|| !isHaveActionResult.value
         //|| !isHaveImmActAtch.value
@@ -3431,13 +3389,16 @@ const ProcessSubmit = async () => {
             issuestts =  'ISSUED';
             if(IssueStatus.value == 'ISSUED-REJECT'){
                 issuestts =  'ISSUED-REJECT';
+                }
             }
-        }
-        else{
-            issuestts =  'ACTION-ISSUED';
-        }
+        
         data.append('IssueStatus', issuestts);
-        data.append('MainStatus', "OPEN");
+        data.append('MainStatus', "CAR RAISE");
+        }
+        else if(hasReceiverApproval)
+        {
+            data.append('IssueStatus', "ACTION-ISSUED");
+            data.append('MainStatus', "OPEN");
         }
            
         else if(hasIssuerApproval)
@@ -3449,7 +3410,7 @@ const ProcessSubmit = async () => {
         else if(hasVerification)
         {
             data.append('IssueStatus', 'REVIEW');
-            data.append('MainStatus', "CLOSED");
+            data.append('MainStatus', "PENDING APPROVAL");
         }
         // data.append('IssueStatus', 'PDA-DECISION');
         data.append('PDAImmediteAct', selectedImmediteActCatPDA.value !== undefined ? (selectedImmediteActCatPDA.value?.id?.toString() || '') : null);
@@ -3463,31 +3424,11 @@ const ProcessSubmit = async () => {
         url= 'dnf/pdaDecisionUpdate';
         if(hasCarIssued)
         {
-            if(IssueStatus.value == "OPEN-APPEAL"){
-                data.append('IssueStatus', 'PDA-DECISION-APPEAL');
-            }
-            else{
-                data.append('IssueStatus', 'PDA-DECISION');
-            }
+          
+            data.append('IssueStatus', 'PDA-DECISION');
             data.append('MainStatus', "CAR RAISE");
         }
         else if(hasReceiver)
-        {
-            if(IssueStatus.value == "PDA-DECISION-APPEAL"){
-                data.append('IssueStatus', 'ISSUED-APPEAL');
-            }
-            else{
-                data.append('IssueStatus', 'ISSUED');
-            }
-            if(IssueStatus.value == "ISSUED"){
-                data.append('MainStatus', "CAR RAISE")
-            }
-            else
-            {
-                data.append('MainStatus', "OPEN")
-            }
-        }
-        else if(hasReceiverApproval)
         {
             let issuestts = "";
         if(!isHaveImmActRecDetail.value || !isHaveCostPerPc.value|| !isHaveActionResult.value
@@ -3501,24 +3442,27 @@ const ProcessSubmit = async () => {
             issuestts =  'ISSUED';
             if(IssueStatus.value == 'ISSUED-REJECT'){
                 issuestts =  'ISSUED-REJECT';
+                }
             }
-        }
-        else{
-            issuestts =  'ACTION-ISSUED';
-        }
+        
         data.append('IssueStatus', issuestts);
-        data.append('MainStatus', "OPEN");
+        data.append('MainStatus', "CAR RAISE");
+        }
+        else if(hasReceiverApproval)
+        {
+            data.append('IssueStatus', "ACTION-ISSUED");
+            data.append('MainStatus', "OPEN");
         }
            
         else if(hasIssuerApproval)
         {
             data.append('IssueStatus', 'ANALYZE');
-            data.append('MainStatus', "PENDING APPROVAL");
+            data.append('MainStatus', "OPEN");
         }
         else if(hasVerification)
         {
             data.append('IssueStatus', 'REVIEW');
-            data.append('MainStatus', "CLOSED");
+            data.append('MainStatus', "PENDING APPROVAL");
         }
         // if(IssueStatus.value == "OPEN-APPEAL"){
         //     data.append('IssueStatus', 'PDA-DECISION-APPEAL');
@@ -3537,22 +3481,6 @@ const ProcessSubmit = async () => {
         url= 'dnf/pdaApproval';
         if(hasReceiver)
         {
-            if(IssueStatus.value == "PDA-DECISION-APPEAL"){
-                data.append('IssueStatus', 'ISSUED-APPEAL');
-            }
-            else{
-                data.append('IssueStatus', 'ISSUED');
-            }
-            if(IssueStatus.value == "ISSUED"){
-                data.append('MainStatus', "CAR RAISE")
-            }
-            else
-            {
-                data.append('MainStatus', "OPEN")
-            }
-        }
-        if(hasReceiverApproval)
-        {
             let issuestts = "";
         if(!isHaveImmActRecDetail.value || !isHaveCostPerPc.value|| !isHaveActionResult.value
         //|| !isHaveImmActAtch.value
@@ -3565,24 +3493,27 @@ const ProcessSubmit = async () => {
             issuestts =  'ISSUED';
             if(IssueStatus.value == 'ISSUED-REJECT'){
                 issuestts =  'ISSUED-REJECT';
+                }
             }
-        }
-        else{
-            issuestts =  'ACTION-ISSUED';
-        }
+        
         data.append('IssueStatus', issuestts);
-        data.append('MainStatus', "OPEN");
+        data.append('MainStatus', "CAR RAISE");
+        }
+        if(hasReceiverApproval)
+        {
+            data.append('IssueStatus', "ACTION-ISSUED");
+            data.append('MainStatus', "OPEN");
         }
            
         else if(hasIssuerApproval)
         {
             data.append('IssueStatus', 'ANALYZE');
-            data.append('MainStatus', "PENDING APPROVAL");
+            data.append('MainStatus', "OPEN");
         }
         else if(hasVerification)
         {
             data.append('IssueStatus', 'REVIEW');
-            data.append('MainStatus', "CLOSED");
+            data.append('MainStatus', "PENDING APPROVAL");
         }
         // if(IssueStatus.value == "PDA-DECISION-APPEAL"){
         //     data.append('IssueStatus', 'ISSUED-APPEAL');
@@ -3620,36 +3551,19 @@ const ProcessSubmit = async () => {
         let issuestts = "";
         if(hasReceiverApproval)
         {
-            let issuestts = "";
-        if(!isHaveImmActRecDetail.value || !isHaveCostPerPc.value|| !isHaveActionResult.value
-        //|| !isHaveImmActAtch.value
-        || !isRootCauseSelected.value|| !isHaveRootCauseDet.value|| !isProcessGroupSelected.value
-        //|| !isHaveRootCauseAtch.value
-        || !isHaveCorrectiveAct.value
-        //|| !isHaveCorrectiveActAtch.value
-        || !isEffectiveDateSelected.value){
-            issendemail = false;
-            issuestts =  'ISSUED';
-            if(IssueStatus.value == 'ISSUED-REJECT'){
-                issuestts =  'ISSUED-REJECT';
-            }
-        }
-        else{
-            issuestts =  'ACTION-ISSUED';
-        }
-        data.append('IssueStatus', issuestts);
-        data.append('MainStatus', "OPEN");
+            data.append('IssueStatus', "ACTION-ISSUED");
+            data.append('MainStatus', "OPEN");
         }
            
         else if(hasIssuerApproval)
         {
             data.append('IssueStatus', 'ANALYZE');
-            data.append('MainStatus', "PENDING APPROVAL");
+            data.append('MainStatus', "OPEN");
         }
         else if(hasVerification)
         {
             data.append('IssueStatus', 'REVIEW');
-            data.append('MainStatus', "CLOSED");
+            data.append('MainStatus', "PENDING APPROVAL");
         }
 
         if(buttonText.value == 'Submit' && IssueStatus.value === 'ISSUED'){
@@ -3710,12 +3624,12 @@ const ProcessSubmit = async () => {
         if(hasIssuerApproval)
         {
             data.append('IssueStatus', 'ANALYZE');
-            data.append('MainStatus', "PENDING APPROVAL");
+            data.append('MainStatus', "OPEN");
         }
         else if(hasVerification)
         {
             data.append('IssueStatus', 'REVIEW');
-            data.append('MainStatus', "CLOSED");
+            data.append('MainStatus', "PENDING APPROVAL");
         }
 
         data.append('mailWStatus', "ANALYZE");
@@ -3736,7 +3650,7 @@ const ProcessSubmit = async () => {
         if(hasVerification)
         {
             data.append('IssueStatus', 'REVIEW');
-            data.append('MainStatus', "CLOSED");
+            data.append('MainStatus', "PENDING APPROVAL");
         }
         else{
             data.append('IssueStatus', 'COMPLETE');
@@ -4048,7 +3962,7 @@ const GetData = async () => {
             result = result.content;
             if(result.maindata.length > 0){
                 await GetDynamicFormConfiguration();
-                await GetTableMappingFieldName();
+                // await GetTableMappingFieldName();
                 const mainData = result.maindata[0];
 
                 const lowerMainData = {};
@@ -4116,123 +4030,123 @@ const GetData = async () => {
                 FormNumber.value = result.maindata[0].formNo;
                 DetectionDate.value = new Date(result.maindata[0].detectionDate);
                 
-                const productId = result.maindata[0].product;
-                const product = Productoptions.value.find(option => option.id === productId);
-                if (!product) {
-                    const newProduct = { id: productId, text: `${productId}` };
-                    Productoptions.value.push(newProduct);
-                    selectedProduct.value = newProduct;
-                } else {
-                    selectedProduct.value = product;
-                }
+                // const productId = result.maindata[0].product;
+                // const product = Productoptions.value.find(option => option.id === productId);
+                // if (!product) {
+                //     const newProduct = { id: productId, text: `${productId}` };
+                //     Productoptions.value.push(newProduct);
+                //     selectedProduct.value = newProduct;
+                // } else {
+                //     selectedProduct.value = product;
+                // }
 
-                const cartypeid = result.maindata[0].statusOfFinding;
-                if(cartypeid){
-                    const cartype = StatusOfFindingoptions.value.find(option => option.id === cartypeid);
-                    if (!cartype) {
-                        const opt = { id: cartypeid, text: `${cartypeid}` };
-                        StatusOfFindingoptions.value.push(opt);
-                        selectedStatusOfFinding.value = opt;
-                    } else {
-                        selectedStatusOfFinding.value = cartype;
-                    }
-                }
-                else{
-                    const opt = { id: "", text: "" };
-                    StatusOfFindingoptions.value.push(opt);
-                    selectedStatusOfFinding.value = opt;
-                }
+                // const cartypeid = result.maindata[0].statusOfFinding;
+                // if(cartypeid){
+                //     const cartype = StatusOfFindingoptions.value.find(option => option.id === cartypeid);
+                //     if (!cartype) {
+                //         const opt = { id: cartypeid, text: `${cartypeid}` };
+                //         StatusOfFindingoptions.value.push(opt);
+                //         selectedStatusOfFinding.value = opt;
+                //     } else {
+                //         selectedStatusOfFinding.value = cartype;
+                //     }
+                // }
+                // else{
+                //     const opt = { id: "", text: "" };
+                //     StatusOfFindingoptions.value.push(opt);
+                //     selectedStatusOfFinding.value = opt;
+                // }
 
-                const modelId = result.maindata[0].model;
-                const model = Modeloptions.value.find(option => option.id === modelId);
-                if (!model) {
-                    const newmodel = { id: modelId, text: `${modelId}` };
-                    Modeloptions.value.push(newmodel);
-                    selectedModel.value = newmodel;
-                } else {
-                    selectedModel.value = model;
-                }
+                // const modelId = result.maindata[0].model;
+                // const model = Modeloptions.value.find(option => option.id === modelId);
+                // if (!model) {
+                //     const newmodel = { id: modelId, text: `${modelId}` };
+                //     Modeloptions.value.push(newmodel);
+                //     selectedModel.value = newmodel;
+                // } else {
+                //     selectedModel.value = model;
+                // }
 
-                const materialTypeId = result.maindata[0].materialType;
-                const MESDesc = result.maindata[0].mesDesc;
-                const materialType = MatTypeoptions.value.find(option => option.id === materialTypeId);
-                if (!materialType) {
-                    const newmaterialType = { id: materialTypeId, text: `${materialTypeId+ ` - ` + MESDesc}` };
-                    MatTypeoptions.value.push(newmaterialType);
-                    selectedMatType.value = newmaterialType;
-                } else {
-                    selectedMatType.value = materialType;
-                }
+                // const materialTypeId = result.maindata[0].materialType;
+                // const MESDesc = result.maindata[0].mesDesc;
+                // const materialType = MatTypeoptions.value.find(option => option.id === materialTypeId);
+                // if (!materialType) {
+                //     const newmaterialType = { id: materialTypeId, text: `${materialTypeId+ ` - ` + MESDesc}` };
+                //     MatTypeoptions.value.push(newmaterialType);
+                //     selectedMatType.value = newmaterialType;
+                // } else {
+                //     selectedMatType.value = materialType;
+                // }
 
-                const materialcode = result.maindata[0].materialCode;
-                const materialdesc = result.maindata[0].materialDesc;
-                const materialopt = MatCodeoptions.value.find(option => option.id === materialcode);
-                if (!materialopt) {
-                    const newmaterialopt = { id: materialcode, text: `${materialcode+ ` - ` + materialdesc}`,desc:materialdesc,product:productId,matgrp:modelId,materialType:materialTypeId };
-                    MatCodeoptions.value.push(newmaterialopt);
-                    selectedMatCode.value = newmaterialopt;
-                } else {
-                    selectedMatCode.value = materialopt;
-                }
-                MatCodeDesc.value = materialdesc;
+                // const materialcode = result.maindata[0].materialCode;
+                // const materialdesc = result.maindata[0].materialDesc;
+                // const materialopt = MatCodeoptions.value.find(option => option.id === materialcode);
+                // if (!materialopt) {
+                //     const newmaterialopt = { id: materialcode, text: `${materialcode+ ` - ` + materialdesc}`,desc:materialdesc,product:productId,matgrp:modelId,materialType:materialTypeId };
+                //     MatCodeoptions.value.push(newmaterialopt);
+                //     selectedMatCode.value = newmaterialopt;
+                // } else {
+                //     selectedMatCode.value = materialopt;
+                // }
+                // MatCodeDesc.value = materialdesc;
 
-                NcQty.value = result.maindata[0].ncQty;
-                SamplingCheck.value = result.maindata[0].samplingCheck;
-                NcRatio.value = result.maindata[0].ncRatio;
+                // NcQty.value = result.maindata[0].ncQty;
+                // SamplingCheck.value = result.maindata[0].samplingCheck;
+                // NcRatio.value = result.maindata[0].ncRatio;
 
-                if(['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL','RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value)){
-                    await GetVendor();
-                }
-                const deptId = result.maindata[0].dept;
-                const deptdesc = result.maindata[0].deptName;
-                const deptOpt = SuppOrDeptoptions.value.find(option => option.id === deptId);
-                if (!deptOpt) {
-                    const newdeptOpt = { id: deptId, text: `${deptId+ ` - ` + deptdesc}` };
-                    SuppOrDeptoptions.value.push(newdeptOpt);
-                    selectedSuppOrDept.value = newdeptOpt;
-                } else {
-                    selectedSuppOrDept.value = deptOpt;
-                }
+                // if(['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL','RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value)){
+                //     await GetVendor();
+                // }
+                // const deptId = result.maindata[0].dept;
+                // const deptdesc = result.maindata[0].deptName;
+                // const deptOpt = SuppOrDeptoptions.value.find(option => option.id === deptId);
+                // if (!deptOpt) {
+                //     const newdeptOpt = { id: deptId, text: `${deptId+ ` - ` + deptdesc}` };
+                //     SuppOrDeptoptions.value.push(newdeptOpt);
+                //     selectedSuppOrDept.value = newdeptOpt;
+                // } else {
+                //     selectedSuppOrDept.value = deptOpt;
+                // }
 
-                if(deptId == "VEND"){
-                    const vendorId = result.maindata[0].vendorCode;
-                    const vendordesc = result.maindata[0].vendorDesc;
-                    const vendorOpt = Vendoroptions.value.find(option => option.id === vendorId);
-                    if (!vendorOpt) {
-                        const newvendorOpt = { id: vendorId, text: `${vendorId+ ` - ` + vendordesc}`,vendDesc:`${vendordesc}` };
-                        Vendoroptions.value.push([newvendorOpt]);
-                        selectedVendor.value = newvendorOpt;
-                    } else {
-                        selectedVendor.value = vendorOpt;
-                    }
-                }
+                // if(deptId == "VEND"){
+                //     const vendorId = result.maindata[0].vendorCode;
+                //     const vendordesc = result.maindata[0].vendorDesc;
+                //     const vendorOpt = Vendoroptions.value.find(option => option.id === vendorId);
+                //     if (!vendorOpt) {
+                //         const newvendorOpt = { id: vendorId, text: `${vendorId+ ` - ` + vendordesc}`,vendDesc:`${vendordesc}` };
+                //         Vendoroptions.value.push([newvendorOpt]);
+                //         selectedVendor.value = newvendorOpt;
+                //     } else {
+                //         selectedVendor.value = vendorOpt;
+                //     }
+                // }
 
-                TotQty.value = result.maindata[0].tttlQty;
-                const ttlQtyUomId = result.maindata[0].tttlQtyUOM;
-                const ttlQtyUomOpt = TtlQtyUOMoptions.value.find(option => option.id === ttlQtyUomId);
-                if (!ttlQtyUomOpt) {
-                    const newttlQtyUomOpt = { id: ttlQtyUomId, text: `${ttlQtyUomId}` };
-                    TtlQtyUOMoptions.value.push(newttlQtyUomOpt);
-                    selectedTtlQtyUOM.value = newttlQtyUomOpt;
-                } else {
-                    selectedTtlQtyUOM.value = ttlQtyUomOpt;
-                }
+                // TotQty.value = result.maindata[0].tttlQty;
+                // const ttlQtyUomId = result.maindata[0].tttlQtyUOM;
+                // const ttlQtyUomOpt = TtlQtyUOMoptions.value.find(option => option.id === ttlQtyUomId);
+                // if (!ttlQtyUomOpt) {
+                //     const newttlQtyUomOpt = { id: ttlQtyUomId, text: `${ttlQtyUomId}` };
+                //     TtlQtyUOMoptions.value.push(newttlQtyUomOpt);
+                //     selectedTtlQtyUOM.value = newttlQtyUomOpt;
+                // } else {
+                //     selectedTtlQtyUOM.value = ttlQtyUomOpt;
+                // }
 
-                AffectedCavity.value = result.maindata[0].affectedCavity;
-                selectedNCStatus.value = result.maindata[0].issueType;
+                // AffectedCavity.value = result.maindata[0].affectedCavity;
+                // selectedNCStatus.value = result.maindata[0].issueType;
 
-                const ncCode = result.maindata[0].ncCode;
-                const ncCategory = result.maindata[0].ncCategory;
-                const ncReason = result.maindata[0].ncReason;
-                const ncCatissuerOpt = NCCategoryoptions.value.find(option => option.id === (ncCode+'_'+ncCategory));
-                if (!ncCatissuerOpt) {
-                    const newncCatissuerOpt = { id: `${ncCode +`_`+ ncCategory}`, text: `${ncCategory +` - `+ ncReason}`, ncCode: `${ncCode}`, ncCategory: `${ncCategory}`, ncReason: `${ncReason}` };
-                    NCCategoryoptions.value.push(newncCatissuerOpt);
-                    selectedNCCategory.value = newncCatissuerOpt;
-                } else {
-                    selectedNCCategory.value = ncCatissuerOpt;
-                }
-                NCDescription.value = result.maindata[0].ncDescription;
+                // const ncCode = result.maindata[0].ncCode;
+                // const ncCategory = result.maindata[0].ncCategory;
+                // const ncReason = result.maindata[0].ncReason;
+                // const ncCatissuerOpt = NCCategoryoptions.value.find(option => option.id === (ncCode+'_'+ncCategory));
+                // if (!ncCatissuerOpt) {
+                //     const newncCatissuerOpt = { id: `${ncCode +`_`+ ncCategory}`, text: `${ncCategory +` - `+ ncReason}`, ncCode: `${ncCode}`, ncCategory: `${ncCategory}`, ncReason: `${ncReason}` };
+                //     NCCategoryoptions.value.push(newncCatissuerOpt);
+                //     selectedNCCategory.value = newncCatissuerOpt;
+                // } else {
+                //     selectedNCCategory.value = ncCatissuerOpt;
+                // }
+                // NCDescription.value = result.maindata[0].ncDescription;
 
                 IssueBy.value = (result.maindata[0].issueBy + ' - ' + result.maindata[0].issueByName);
                 IssueOn.value = moment(result.maindata[0].issueDate).format('DD-MM-YYYY HH:mm:ss');
