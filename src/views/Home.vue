@@ -591,6 +591,14 @@ const AllFlow = async () => {
          item.FormType === form.id && item.flow.map(f => f.trim()).includes("VERIFICATION")
       )
     );
+  }else{
+    hasRaiseCar.value = true;
+    hasDisposition.value = true;
+    hasCarIssued.value = true;
+    hasReceiver.value = true;
+    hasReceiverApproval.value = true;
+    hasIssuerApproval.value = true;
+    hasVerification.value = true;
   }
 };
 onBeforeMount(async () => {
