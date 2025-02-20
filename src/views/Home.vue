@@ -74,7 +74,7 @@
                             <div class="col-md-11">
                                 <div class="row">
                                     <!-- SUBMITED -->
-                                    <div class="col-md-3 row-space" @click="onClickAction('SUBMITED')">
+                                    <div class="col-md-3 row-space" @click="onClickAction('SUBMITED')" v-show="hasRaiseCar" >
                                         <div class="card custom-shadow">
                                             <div class="d-flex flex-column cb-home1">
                                                 <div class="card-title d-flex align-items-center justify-content-between w-100">
@@ -92,7 +92,7 @@
                                     </div>
 
                                     <!-- OPEN -->
-                                    <div class="col-md-3 row-space" @click="onClickAction('OPEN')">
+                                    <div class="col-md-3 row-space" @click="onClickAction('OPEN')" v-show="hasDisposition">
                                         <div class="card custom-shadow">
                                             <div class="d-flex flex-column cb-home1">
                                                 <div class="card-title d-flex align-items-center justify-content-between w-100">
@@ -109,7 +109,7 @@
                                     </div>
 
                                     <!-- PDA-DECISION -->
-                                    <div class="col-md-3 row-space" @click="onClickAction('PDA-DECISION')">
+                                    <div class="col-md-3 row-space" @click="onClickAction('PDA-DECISION')" v-show="hasCarIssued">
                                         <div class="card custom-shadow">
                                             <div class="d-flex flex-column cb-home1">
                                                 <div class="card-title d-flex align-items-center justify-content-between w-100">
@@ -134,7 +134,7 @@
                             <div class="col-md-11">
                                 <div class="row">
                                     <!-- ISSUED -->
-                                    <div class="col-md-3 row-space" @click="onClickAction('ISSUED')">
+                                    <div class="col-md-3 row-space" @click="onClickAction('ISSUED')" v-show="hasReceiver">
                                         <div class="card custom-shadow">
                                             <div class="d-flex flex-column cb-home2">
                                                 <div class="card-title d-flex align-items-center justify-content-between w-100">
@@ -151,7 +151,7 @@
                                     </div>
 
                                     <!-- ACTION-ISSUED	 -->
-                                    <div class="col-md-3 row-space" @click="onClickAction('ACTION-ISSUED')">
+                                    <div class="col-md-3 row-space" @click="onClickAction('ACTION-ISSUED')" v-show="hasReceiverApproval">
                                         <div class="card custom-shadow">
                                             <div class="d-flex flex-column cb-home2">
                                                 <div class="card-title d-flex align-items-center justify-content-between w-100">
@@ -193,7 +193,7 @@
                             <div class="col-md-11">
                                 <div class="row">
                                     <!-- ANALYZE	 -->
-                                    <div class="col-md-3 row-space" @click="onClickAction('ANALYZE')">
+                                    <div class="col-md-3 row-space" @click="onClickAction('ANALYZE')" v-show ="hasIssuerApproval">
                                         <div class="card custom-shadow">
                                             <div class="d-flex flex-column cb-home3">
                                                 <div class="card-title d-flex align-items-center justify-content-between w-100">
@@ -210,7 +210,7 @@
                                     </div>
 
                                     <!-- REVIEW	 -->
-                                    <div class="col-md-3 row-space" @click="onClickAction('REVIEW')">
+                                    <div class="col-md-3 row-space" @click="onClickAction('REVIEW')" v-show ="hasVerification">
                                         <div class="card custom-shadow">
                                             <div class="d-flex flex-column cb-home3">
                                                 <div class="card-title d-flex align-items-center justify-content-between w-100">
@@ -423,6 +423,7 @@ const formTypeOption = ref([
 const handleInputFormtype = async (newValue) => {
     selectedFormType.value = newValue;
     await GetTotalRecordForEachStts();
+    await AllFlow();
 };
 
 const initializeFormTypeDropdownOptions = async () => {
@@ -522,6 +523,76 @@ const getGlobalsetting = async (settingid) => {
     
 }
 
+const DynamicFlow = ref([]);
+    const GetDynamicFlowConfiguration = async () => {
+
+        const data = {
+            search: '',
+            searchADV: '',
+            searchFTADV : '',
+            delflag : false
+        }
+
+    const result = await store.dispatch('dfl/GetDynamicFlowConfiguration', data);
+
+    if (result != null) {
+        DynamicFlow.value = result.map((item) => ({
+                ID: item.id,
+                FormType : item.formType,
+                Plant : item.plant,
+                flow: item.flow ? item.flow.split(',') : [] 
+            }))
+        }
+    };
+
+    const hasRaiseCar = ref(true);
+    const hasDisposition = ref(true);
+    const hasCarIssued = ref(true);
+    const hasReceiver = ref(true);
+    const hasReceiverApproval = ref(true);
+    const hasIssuerApproval = ref(true);
+    const hasVerification = ref(true);
+
+const AllFlow = async () => {
+  await GetDynamicFlowConfiguration();
+  if (selectedFormType.value && selectedFormType.value.length > 0) {
+    hasRaiseCar.value = DynamicFlow.value.some(item =>
+      selectedFormType.value.some(form => 
+         item.FormType === form.id && item.flow.map(f => f.trim()).includes("RAISE CAR")
+      )
+    );
+    hasDisposition.value = DynamicFlow.value.some(item =>
+      selectedFormType.value.some(form => 
+         item.FormType === form.id && item.flow.map(f => f.trim()).includes("DISPOSITION")
+      )
+    );
+    hasCarIssued.value = DynamicFlow.value.some(item =>
+      selectedFormType.value.some(form => 
+         item.FormType === form.id && item.flow.map(f => f.trim()).includes("CAR ISSUED")
+      )
+    );
+    hasReceiver.value = DynamicFlow.value.some(item =>
+      selectedFormType.value.some(form => 
+         item.FormType === form.id && item.flow.map(f => f.trim()).includes("RECEIVER")
+      )
+    );
+    hasReceiverApproval.value = DynamicFlow.value.some(item =>
+      selectedFormType.value.some(form => 
+         item.FormType === form.id && item.flow.map(f => f.trim()).includes("RECEIVER APPROVAL")
+      )
+    );
+    hasIssuerApproval.value = DynamicFlow.value.some(item =>
+      selectedFormType.value.some(form => 
+         item.FormType === form.id && item.flow.map(f => f.trim()).includes("ISSUER APPROVAL")
+      )
+    );
+    hasVerification.value = DynamicFlow.value.some(item =>
+      selectedFormType.value.some(form => 
+         item.FormType === form.id && item.flow.map(f => f.trim()).includes("VERIFICATION")
+      )
+    );
+  }
+};
 onBeforeMount(async () => {
     if (!store.getters['auth/isLoggedIn']) return;
     
@@ -531,6 +602,7 @@ onMounted(async () => {
     if(store.getters['auth/getUserPlant']){
         await GetFormAuthorize();
         await initializeFormTypeDropdownOptions();
+        await AllFlow();
         const usrSttsAuth= await getUserStatusAuthorize();
         if(usrSttsAuth){
             if (usrSttsAuth.includes('ACTION-ISSUED')) {
@@ -570,6 +642,13 @@ watch(() => store.getters['auth/getUserPlant'], (newVal) => {
         router.push({ name: 'login' });
     }
 });
+
+// watch(
+//     () => selectedFormType.value,
+//     (newFields) => {
+//         GetTotalRecordForEachStts
+//     }
+// );
 
 onUnmounted(() => {
 });

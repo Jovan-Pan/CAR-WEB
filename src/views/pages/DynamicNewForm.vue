@@ -3204,7 +3204,6 @@ const ProcessSubmit = async () => {
     const hasReceiverApproval = DynamicFlow.value.some(item => item.FormType === FormType.value?.id && item.flow.map(f => f.trim()).includes("RECEIVER APPROVAL"));
     const hasIssuerApproval = DynamicFlow.value.some(item => item.FormType === FormType.value?.id && item.flow.map(f => f.trim()).includes("ISSUER APPROVAL"));
     const hasVerification = DynamicFlow.value.some(item => item.FormType === FormType.value?.id && item.flow.map(f => f.trim()).includes("VERIFICATION"));
-
     if(IssueStatus.value === "NEW"){
         
         url= 'dnf/ProcessSubmit';
@@ -3238,6 +3237,16 @@ const ProcessSubmit = async () => {
         }
         else if(hasReceiver)
         {
+             if(IssueStatus.value == "PDA-DECISION-APPEAL"){
+                data.append('IssueStatus', 'ISSUED-APPEAL');
+            }
+            else{
+                data.append('IssueStatus', 'ISSUED');
+            }
+                data.append('MainStatus', "CAR RAISE");
+        }
+        else if(hasReceiverApproval)
+        {
             let issuestts = "";
         if(!isHaveImmActRecDetail.value || !isHaveCostPerPc.value|| !isHaveActionResult.value
         //|| !isHaveImmActAtch.value
@@ -3252,13 +3261,11 @@ const ProcessSubmit = async () => {
                 issuestts =  'ISSUED-REJECT';
                 }
             }
+            else{
+            issuestts =  'ACTION-ISSUED';
+            }
         
         data.append('IssueStatus', issuestts);
-        data.append('MainStatus', "CAR RAISE");
-        }
-        else if(hasReceiverApproval)
-        {
-        data.append('IssueStatus', "ACTION-ISSUED");
         data.append('MainStatus', "OPEN");
         }
         else if(hasIssuerApproval)
@@ -3319,6 +3326,16 @@ const ProcessSubmit = async () => {
         }
         else if(hasReceiver)
         {
+            if(IssueStatus.value == "PDA-DECISION-APPEAL"){
+                data.append('IssueStatus', 'ISSUED-APPEAL');
+            }
+            else{
+                data.append('IssueStatus', 'ISSUED');
+            }
+        data.append('MainStatus', "CAR RAISE");
+        }
+        else if(hasReceiverApproval)
+        {
             let issuestts = "";
         if(!isHaveImmActRecDetail.value || !isHaveCostPerPc.value|| !isHaveActionResult.value
         //|| !isHaveImmActAtch.value
@@ -3333,13 +3350,11 @@ const ProcessSubmit = async () => {
                 issuestts =  'ISSUED-REJECT';
                 }
             }
+            else{
+            issuestts =  'ACTION-ISSUED';
+            }
         
         data.append('IssueStatus', issuestts);
-        data.append('MainStatus', "CAR RAISE");
-        }
-        else if(hasReceiverApproval)
-        {
-            data.append('IssueStatus', "ACTION-ISSUED");
             data.append('MainStatus', "OPEN");
         }
            
@@ -3377,6 +3392,17 @@ const ProcessSubmit = async () => {
         }
         else if(hasReceiver)
         {
+            if(IssueStatus.value == "PDA-DECISION-APPEAL"){
+                data.append('IssueStatus', 'ISSUED-APPEAL');
+            }
+            else{
+                data.append('IssueStatus', 'ISSUED');
+            }
+
+        data.append('MainStatus', "CAR RAISE");
+        }
+        else if(hasReceiverApproval)
+        {
             let issuestts = "";
         if(!isHaveImmActRecDetail.value || !isHaveCostPerPc.value|| !isHaveActionResult.value
         //|| !isHaveImmActAtch.value
@@ -3391,13 +3417,11 @@ const ProcessSubmit = async () => {
                 issuestts =  'ISSUED-REJECT';
                 }
             }
+            else{
+            issuestts =  'ACTION-ISSUED';
+            }
         
         data.append('IssueStatus', issuestts);
-        data.append('MainStatus', "CAR RAISE");
-        }
-        else if(hasReceiverApproval)
-        {
-            data.append('IssueStatus', "ACTION-ISSUED");
             data.append('MainStatus', "OPEN");
         }
            
@@ -3430,6 +3454,17 @@ const ProcessSubmit = async () => {
         }
         else if(hasReceiver)
         {
+            if(IssueStatus.value == "PDA-DECISION-APPEAL"){
+                data.append('IssueStatus', 'ISSUED-APPEAL');
+            }
+            else{
+                data.append('IssueStatus', 'ISSUED');
+            }
+                data.append('MainStatus', "CAR RAISE");
+        data.append('MainStatus', "CAR RAISE");
+        }
+        else if(hasReceiverApproval)
+        {
             let issuestts = "";
         if(!isHaveImmActRecDetail.value || !isHaveCostPerPc.value|| !isHaveActionResult.value
         //|| !isHaveImmActAtch.value
@@ -3444,13 +3479,11 @@ const ProcessSubmit = async () => {
                 issuestts =  'ISSUED-REJECT';
                 }
             }
+            else{
+            issuestts =  'ACTION-ISSUED';
+            }
         
         data.append('IssueStatus', issuestts);
-        data.append('MainStatus', "CAR RAISE");
-        }
-        else if(hasReceiverApproval)
-        {
-            data.append('IssueStatus', "ACTION-ISSUED");
             data.append('MainStatus', "OPEN");
         }
            
@@ -3481,6 +3514,16 @@ const ProcessSubmit = async () => {
         url= 'dnf/pdaApproval';
         if(hasReceiver)
         {
+            if(IssueStatus.value == "PDA-DECISION-APPEAL"){
+                data.append('IssueStatus', 'ISSUED-APPEAL');
+            }
+            else{
+                data.append('IssueStatus', 'ISSUED');
+            }
+        data.append('MainStatus', "CAR RAISE");
+        }
+        if(hasReceiverApproval)
+        {
             let issuestts = "";
         if(!isHaveImmActRecDetail.value || !isHaveCostPerPc.value|| !isHaveActionResult.value
         //|| !isHaveImmActAtch.value
@@ -3495,13 +3538,11 @@ const ProcessSubmit = async () => {
                 issuestts =  'ISSUED-REJECT';
                 }
             }
+            else{
+            issuestts =  'ACTION-ISSUED';
+            }
         
         data.append('IssueStatus', issuestts);
-        data.append('MainStatus', "CAR RAISE");
-        }
-        if(hasReceiverApproval)
-        {
-            data.append('IssueStatus', "ACTION-ISSUED");
             data.append('MainStatus', "OPEN");
         }
            
@@ -3551,7 +3592,25 @@ const ProcessSubmit = async () => {
         let issuestts = "";
         if(hasReceiverApproval)
         {
-            data.append('IssueStatus', "ACTION-ISSUED");
+            let issuestts = "";
+        if(!isHaveImmActRecDetail.value || !isHaveCostPerPc.value|| !isHaveActionResult.value
+        //|| !isHaveImmActAtch.value
+        || !isRootCauseSelected.value|| !isHaveRootCauseDet.value|| !isProcessGroupSelected.value
+        //|| !isHaveRootCauseAtch.value
+        || !isHaveCorrectiveAct.value
+        //|| !isHaveCorrectiveActAtch.value
+        || !isEffectiveDateSelected.value){
+            issendemail = false;
+            issuestts =  'ISSUED';
+            if(IssueStatus.value == 'ISSUED-REJECT'){
+                issuestts =  'ISSUED-REJECT';
+                }
+            }
+            else{
+            issuestts =  'ACTION-ISSUED';
+            }
+        
+        data.append('IssueStatus', issuestts);
             data.append('MainStatus', "OPEN");
         }
            
@@ -3961,7 +4020,7 @@ const GetData = async () => {
         if(result.success ==true){
             result = result.content;
             if(result.maindata.length > 0){
-                await GetDynamicFormConfiguration();
+                // await GetDynamicFormConfiguration();
                 // await GetTableMappingFieldName();
                 const mainData = result.maindata[0];
 
