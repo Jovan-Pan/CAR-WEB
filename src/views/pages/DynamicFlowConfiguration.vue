@@ -217,7 +217,7 @@
                                                 <fieldset class="custom-fieldset">
                                                     <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }"><h5>{{$t('DynamicFlowConfiguration.flow')}}</h5></label> </legend>
                                                     <div class="row">
-                                                        <div class="col-md-6">
+                                                        <div class="col-md-12">
                                                             <div class="row row-space">
                                                                 <label class="col-md-12 ml-2" for="RAISECAR">
                                                                     <input type="checkbox" id="RAISECAR" v-model="editForm.RAISECAR" @change="updateFlow" >

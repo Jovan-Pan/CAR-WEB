@@ -180,14 +180,65 @@
                                 </div>
                                 <div v-if="activeTab === 'edit'">
                                     <div class="edit-form">
+                                        <div class="col-md-12">
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="ddlFieldName">{{$t('DynamicFormConfiguration.FieldName')}} <span class="text-danger">*</span></label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <Multiselect id="ddlFieldName"
+                                                    v-model="selectedFieldName"
+                                                    :options="FieldNameoptions"
+                                                    :multiple="false"
+                                                    :close-on-select="true"
+                                                    :preserve-selection="true"
+                                                    :placeholder="$t('global.selectoptions')"
+                                                    :noOptionsText="$t('global.nooptions')"
+                                                    label="text"
+                                                    track-by="id"
+                                                    :allow-clear="true"
+                                                    class="custom-multiselect"
+                                                    @select="handleSelect"
+                                                    :disabled="isReadOnlyFN"
+                                                    >
+                                                    <template #option="{ option, addTag }">
+                                                        <span :class="{ 'disabled-option': option.$isDisabled }" :style="{ pointerEvents: option.$isDisabled ? 'none' : 'auto' }">
+                                                        {{ option.text }}
+                                                        </span>
+                                                    </template>
+                                                    <template #noResult>
+                                                        {{$t('global.nomatchingData')}}
+                                                    </template>
+                                                    </Multiselect>
+                                                    <p v-if="!isselectedFields" class="error-message">
+                                                        {{$t('DynamicFormConfiguration.SlectFieldName')}}
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="UIDisplay">{{ $t('TableMappingFieldName.UIDisplay') }} <span class="text-danger">*</span></label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <InputText id="UIDisplay" type="text" v-model="selectedUIDisplay" class="input-field"/>
+                                                    <p v-if="!isProvideValue(selectedUIDisplay)" class="error-message">
+                                                        {{$t('TableMappingFieldName.provTextboxUIDisplay')}}
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    <div class="col-md-12">
                                         <div class="row row-space">
                                             <div class="col-md-5">
-                                                <label for="ddlFieldName">{{$t('DynamicFormConfiguration.FieldName')}} <span class="text-danger">*</span></label>
+                                                <label for="Language">{{ $t('TableMappingFieldName.Language') }} <span class="text-danger">*</span></label>
                                             </div>
                                             <div class="col-md-7">
-                                                <Multiselect id="ddlFieldName"
-                                                v-model="selectedFieldName"
-                                                :options="FieldNameoptions"
+                                                <Multiselect id="Language"
+                                                v-model="selectedLanguage"
+                                                :options="LanguageOptions"
                                                 :multiple="false"
                                                 :close-on-select="true"
                                                 :preserve-selection="true"
@@ -198,39 +249,23 @@
                                                 :allow-clear="true"
                                                 class="custom-multiselect"
                                                 @select="handleSelect"
-                                                :disabled="isReadOnlyFN"
                                                 >
-                                                <template #option="{ option, addTag }">
-                                                    <span :class="{ 'disabled-option': option.$isDisabled }" :style="{ pointerEvents: option.$isDisabled ? 'none' : 'auto' }">
-                                                    {{ option.text }}
-                                                    </span>
-                                                </template>
                                                 <template #noResult>
                                                     {{$t('global.nomatchingData')}}
                                                 </template>
                                                 </Multiselect>
-                                                <p v-if="!isselectedFields" class="error-message">
-                                                    {{$t('DynamicFormConfiguration.SlectFieldName')}}
+                                                <p v-if="!isProvideValue(selectedLanguage)" class="error-message">
+                                                    {{$t('TableMappingFieldName.provTextboxLanguage')}}
                                                 </p>
                                             </div>
                                         </div>
-                                        <label for="UIDisplay">{{ $t('TableMappingFieldName.UIDisplay') }} <span class="text-danger">*</span></label>
-                                        <InputText id="UIDisplay" type="text" v-model="selectedUIDisplay" class="input-field"/>
-                                        <p v-if="!isProvideValue(selectedUIDisplay)" class="error-message">
-                                            {{$t('TableMappingFieldName.provTextboxUIDisplay')}}
-                                        </p>
-                                                
-                                        <label for="Language">{{ $t('TableMappingFieldName.Language') }} <span class="text-danger">*</span></label>
-                                        <InputText id="Language" type="text" v-model="selectedLanguage"  class="input-field"/>
-                                        <p v-if="!isProvideValue(selectedLanguage)" class="error-message">
-                                            {{$t('TableMappingFieldName.provTextboxLanguage')}}
-                                        </p>
-                                    </div>
-                                    <div class="dialog-footer">
-                                        <Button :label="$t('Masterdata.cancel')" icon="pi pi-times" class="p-button-text p-button-outlined p-button-danger" @click="cancelEdit" />
-                                        <Button :label="$t('Masterdata.save')" icon="pi pi-check" class="p-button-text p-button-outlined p-button-success" @click="saveEdit" />
                                     </div>
                                 </div>
+                                <div class="dialog-footer">
+                                    <Button :label="$t('Masterdata.cancel')" icon="pi pi-times" class="p-button-text p-button-outlined p-button-danger" @click="cancelEdit" />
+                                    <Button :label="$t('Masterdata.save')" icon="pi pi-check" class="p-button-text p-button-outlined p-button-success" @click="saveEdit" />
+                                </div>
+                            </div>
                             <Dialog
                                 v-model:visible="isDeleteDialogVisible"
                                 modal
@@ -644,7 +679,7 @@ import TableMappingFieldName from '@/store/TableMappingFieldName';
         
         selectedFieldName.value = FieldNameoptions.value.find(option => option.text === record.FieldName);
         selectedUIDisplay.value = record.UIDisplay;
-        selectedLanguage.value = record.Language;
+        selectedLanguage.value = LanguageOptions.value.find(option => option.text === record.Language);
         editForm.value.TableMappingFieldName = record.TableMappingFieldName;
         
         // selectedID.value = record.ID;
@@ -661,6 +696,8 @@ import TableMappingFieldName from '@/store/TableMappingFieldName';
             return '';
     };
 
+    // const selectedLanguage = ref('');
+    const LanguageOptions = ref([]);
     const isProvideValue = (fieldname) => {
         let results = false;
         if(fieldname !== undefined && fieldname !== null && fieldname !== ''){
@@ -672,7 +709,7 @@ import TableMappingFieldName from '@/store/TableMappingFieldName';
     const validationBeforeSubmit = async () =>{
         let isDataValid = true;
         const UIDisplay = selectedUIDisplay.value;
-        const Language = selectedLanguage.value;
+        const Language = selectedLanguage.value?.text;
 
         if(!isProvideValue(selectedFieldName) || !isProvideValue(selectedFieldName.value.text) || !isProvideValue(UIDisplay) || !isProvideValue(Language)){
             isDataValid = false;
@@ -1046,7 +1083,7 @@ import TableMappingFieldName from '@/store/TableMappingFieldName';
         const data = {
             Plant: store.getters['auth/getUserPlant'],
             FieldName: selectedFieldName.value.text,
-            Language : selectedLanguage.value
+            Language : selectedLanguage.value?.text
         }
 
     const response  = await store.dispatch('tmf/CheckExistingData', data);
@@ -1057,7 +1094,7 @@ import TableMappingFieldName from '@/store/TableMappingFieldName';
         const data = {
             FieldName: selectedFieldName.value.text,
             UIDisplay : selectedUIDisplay.value,
-            Language : selectedLanguage.value,
+            Language : selectedLanguage.value?.text,
             userid: store.getters['auth/getUserId'],
             plant: store.getters['auth/getUserPlant']
         }
@@ -1067,7 +1104,7 @@ import TableMappingFieldName from '@/store/TableMappingFieldName';
     const UpdateData = async () => {
         const data = {
             UIDisplay : selectedUIDisplay.value,
-            Language : selectedLanguage.value,
+            Language : selectedLanguage.value?.text,
             id: selectedRecord.ID,
             userid: store.getters['auth/getUserId']
         }
@@ -1251,6 +1288,12 @@ import TableMappingFieldName from '@/store/TableMappingFieldName';
 
     onMounted(async () => {
     await GetTableMappingFieldName();
+    const LanguageOption = await getGlobalsetting('LanguageOptions');
+        if(LanguageOption != null){
+            LanguageOptions.value = LanguageOption.map((item) => {
+                return { id: item.settingValue, text: item.settingValue };
+            });
+        }
 
     });
 
