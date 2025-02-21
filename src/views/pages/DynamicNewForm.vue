@@ -88,7 +88,8 @@
                                                 <!-- Field (7 grid spaces) -->
                                             <div class="col-md-7">
                                                 <!-- Render based on the field type -->
-                                                <template v-if="selectedField.FieldElement === 'Textbox' && selectedField.FieldType !== 'datetime' && selectedField.FieldNameForModel!=='MaterialDescription'&& selectedField.FieldNameForModel!=='NcRatio'">
+                                                <!-- <template v-if="selectedField.FieldElement === 'Textbox' && selectedField.FieldType !== 'datetime' && selectedField.FieldNameForModel!=='MaterialDescription'&& selectedField.FieldNameForModel!=='NcRatio'"> -->
+                                                <template v-if="selectedField.FieldElement === 'Textbox' && selectedField.FieldType !== 'datetime'">
                                                     <textarea
                                                         v-model="dynamicModels[selectedField.FieldNameForModel].value"
                                                         class="form-control form-control-sm text-black"
@@ -102,7 +103,7 @@
                                                     </textarea>
                                                 </template>
 
-                                                <template v-if="selectedField.FieldElement === 'Textbox' && selectedField.FieldNameForModel==='MaterialDescription'">
+                                                <!-- <template v-if="selectedField.FieldElement === 'Textbox' && selectedField.FieldNameForModel==='MaterialDescription'">
                                                     <textarea
                                                         v-model="dynamicModels[selectedField.FieldNameForModel].value"
                                                         class="form-control form-control-sm text-black"
@@ -128,7 +129,7 @@
                                                         disabled
                                                         >
                                                     </textarea>
-                                                </template>
+                                                </template> -->
 
                                                 <template v-if="selectedField.FieldElement === 'Textbox' && selectedField.FieldType === 'datetime'">
                                                     <VueDatePicker
@@ -149,7 +150,7 @@
                                                     </VueDatePicker>
                                                 </template>
 
-                                                <template v-if="selectedField.FieldNameForModel === 'MaterialCode'">
+                                                <!-- <template v-if="selectedField.FieldNameForModel === 'MaterialCode'">
                                                     <Multiselect id="ddlMatCode"
                                                              v-model="dynamicModels[selectedField.FieldNameForModel].value"
                                                             :options="getOptions(selectedField, selectedField.FieldNameForModel)"
@@ -200,9 +201,10 @@
                                                             {{ $t('global.nomatchingData') }}
                                                         </template>
                                                     </Multiselect>
-                                                </template>
+                                                </template> -->
 
-                                                <template v-if="selectedField.FieldElement === 'Dropdown' && selectedField.FieldNameForModel !== 'MaterialCode' && selectedField.FieldNameForModel !== 'VendorCode'">
+                                                <!-- <template v-if="selectedField.FieldElement === 'Dropdown' && selectedField.FieldNameForModel !== 'MaterialCode' && selectedField.FieldNameForModel !== 'VendorCode'"> -->
+                                                    <template v-if="selectedField.FieldElement === 'Dropdown'">
                                                     <Multiselect
                                                          v-model="dynamicModels[selectedField.FieldNameForModel].value"
                                                         :options="getOptions(selectedField,selectedField.FieldNameForModel)"
@@ -3178,7 +3180,7 @@ const ProcessSubmit = async () => {
       if (value.label !== undefined) {
         fieldValue = value.label;
       } else if (value instanceof Date) {
-        fieldValue = value.toISOString();
+        fieldValue = new Date(value.getTime() - value.getTimezoneOffset() * 60000).toISOString().slice(0, -1);
       } else if (value.value !== undefined) {
         fieldValue = value.value;
       }
@@ -3278,6 +3280,10 @@ const ProcessSubmit = async () => {
             data.append('IssueStatus', 'REVIEW');
             data.append('MainStatus', "PENDING APPROVAL");
         }
+        else
+        {
+            return toast.warning("Please Maintain Dynamic Flow First");
+        }
         data.append('Comment', IssueerComment.value !== undefined && IssueerComment.value !== null ? IssueerComment.value : '');
 
         data.append('mailWStatus', "SUBMITED");
@@ -3294,12 +3300,85 @@ const ProcessSubmit = async () => {
             data.append('NCCategoryFiles', files.file);
         });
         
-        if(IssueStatus.value == "SUBMITED-APPEAL"){
-            data.append('IssueStatus', 'RE-SUBMIT-APPEAL');
+        // if(hasRaiseCar)
+        // {
+        //     if(IssueStatus.value == "SUBMITED-APPEAL"){
+        //         data.append('IssueStatus', 'RE-SUBMIT-APPEAL');
+        //     }
+        //     else{
+        //         data.append('IssueStatus', 'RE-SUBMIT');
+        //     }
+        //     data.append('MainStatus', "CAR RAISE");
+        // }
+         if(hasDisposition)
+        {
+            if(IssueStatus.value == "RE-SUBMIT-APPEAL"){
+                data.append('IssueStatus', 'OPEN-APPEAL');
+            }
+            else{
+                data.append('IssueStatus', 'OPEN');
+            }
+            data.append('MainStatus', "CAR RAISE");
         }
-        else{
-            data.append('IssueStatus', 'RE-SUBMIT');
+        else if(hasCarIssued)
+        {
+            data.append('IssueStatus', 'PDA-DECISION');
+            data.append('MainStatus', "CAR RAISE");
         }
+        else if(hasReceiver)
+        {
+             if(IssueStatus.value == "PDA-DECISION-APPEAL"){
+                data.append('IssueStatus', 'ISSUED-APPEAL');
+            }
+            else{
+                data.append('IssueStatus', 'ISSUED');
+            }
+                data.append('MainStatus', "CAR RAISE");
+        }
+        else if(hasReceiverApproval)
+        {
+            let issuestts = "";
+        if(!isHaveImmActRecDetail.value || !isHaveCostPerPc.value|| !isHaveActionResult.value
+        //|| !isHaveImmActAtch.value
+        || !isRootCauseSelected.value|| !isHaveRootCauseDet.value|| !isProcessGroupSelected.value
+        //|| !isHaveRootCauseAtch.value
+        || !isHaveCorrectiveAct.value
+        //|| !isHaveCorrectiveActAtch.value
+        || !isEffectiveDateSelected.value){
+            issendemail = false;
+            issuestts =  'ISSUED';
+            if(IssueStatus.value == 'ISSUED-REJECT'){
+                issuestts =  'ISSUED-REJECT';
+                }
+            }
+            else{
+            issuestts =  'ACTION-ISSUED';
+            }
+        
+        data.append('IssueStatus', issuestts);
+        data.append('MainStatus', "OPEN");
+        }
+        else if(hasIssuerApproval)
+        {
+            data.append('IssueStatus', 'ANALYZE');
+            data.append('MainStatus', "OPEN");
+        }
+        else if(hasVerification)
+        {
+            data.append('IssueStatus', 'REVIEW');
+            data.append('MainStatus', "PENDING APPROVAL");
+        }
+        else
+        {
+            return toast.warning("Please Maintain Dynamic Flow First");
+        }
+
+        // if(IssueStatus.value == "SUBMITED-APPEAL"){
+        //     data.append('IssueStatus', 'RE-SUBMIT-APPEAL');
+        // }
+        // else{
+        //     data.append('IssueStatus', 'RE-SUBMIT');
+        // }
         data.append('Comment', IssueerComment.value !== undefined && IssueerComment.value !== null ? IssueerComment.value : '');
 
         data.append('mailWStatus', "RE-SUBMIT");
