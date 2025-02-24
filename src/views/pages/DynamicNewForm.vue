@@ -3904,6 +3904,14 @@ const SubmitRejectOrVoid = async () => {
       dynamicIndex++;
     }
     });
+     await GetDynamicFlowConfiguration();
+    const hasRaiseCar = DynamicFlow.value.some(item => item.FormType === FormType.value?.id && item.flow.map(f => f.trim()).includes("RAISE CAR"));
+    const hasDisposition = DynamicFlow.value.some(item => item.FormType === FormType.value?.id && item.flow.map(f => f.trim()).includes("DISPOSITION"));
+    const hasCarIssued = DynamicFlow.value.some(item => item.FormType === FormType.value?.id && item.flow.map(f => f.trim()).includes("CAR ISSUED"));
+    const hasReceiver = DynamicFlow.value.some(item => item.FormType === FormType.value?.id && item.flow.map(f => f.trim()).includes("RECEIVER"));
+    const hasReceiverApproval = DynamicFlow.value.some(item => item.FormType === FormType.value?.id && item.flow.map(f => f.trim()).includes("RECEIVER APPROVAL"));
+    const hasIssuerApproval = DynamicFlow.value.some(item => item.FormType === FormType.value?.id && item.flow.map(f => f.trim()).includes("ISSUER APPROVAL"));
+    const hasVerification = DynamicFlow.value.some(item => item.FormType === FormType.value?.id && item.flow.map(f => f.trim()).includes("VERIFICATION"));
     if (['SUBMITED', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && userAction.value === 'ACKNOWLEDGE' && RejectOrVoid.value == "REJECT"){
         url = 'dnf/issuerMgrReject';
         data.append('IssueStatus', 'OPEN');
@@ -3922,7 +3930,12 @@ const SubmitRejectOrVoid = async () => {
     }
     else if(['PDA-DECISION', 'PDA-DECISION-APPEAL'].includes(IssueStatus.value) && userAction.value =="PDA-APPROVAL" && RejectOrVoid.value == "REJECT"){
         url = 'dnf/pdaActionReject';
-        data.append('IssueStatus', 'OPEN-REJECT');
+        debugger
+        if(hasDisposition){
+            data.append('IssueStatus', 'OPEN-REJECT');
+        }else{
+            data.append('IssueStatus', 'SUBMITED-REJECT');
+        }
 
         data.append('mailWStatus', "PDA-REJECT");
         data.append('mailactionType', "pdaIssueReject");
@@ -3946,7 +3959,16 @@ const SubmitRejectOrVoid = async () => {
     }
     else if(IssueStatus.value === 'ACTION-ISSUED' && userAction.value =="RECEIVER-APPROVAL" && RejectOrVoid.value == "REJECT"){
         url = 'dnf/ReceiverMngReject';
-        data.append('IssueStatus', 'ISSUED');
+        if(hasReceiver){
+            data.append('IssueStatus', 'ISSUED');
+        }else if(hasCarIssued){
+           data.append('IssueStatus', 'PDA-DECISION');
+        }else if(hasDisposition){
+            data.append('IssueStatus', 'OPEN-REJECT');
+        }else{
+            data.append('IssueStatus', 'SUBMITED-REJECT');
+        }
+        //data.append('IssueStatus', 'ISSUED');
 
         data.append('mailWStatus', "RECEIVER-MNG-REJECT");
         data.append('mailactionType', "ReceiverMngReject");
@@ -3955,6 +3977,15 @@ const SubmitRejectOrVoid = async () => {
     else if( IssueStatus.value === 'ANALYZE' && userAction.value =="PDA-REVIEW" && RejectOrVoid.value == "REJECT"){
         url = 'dnf/PDAReviewerReject';
         data.append('IssueStatus', 'REJECT');
+        if(hasReceiver){
+            data.append('IssueStatus', 'ISSUED-REJECT');
+        }else if(hasCarIssued){
+           data.append('IssueStatus', 'PDA-DECISION');
+        }else if(hasDisposition){
+            data.append('IssueStatus', 'OPEN-REJECT');
+        }else{
+            data.append('IssueStatus', 'SUBMITED-REJECT');
+        }
 
         data.append('mailWStatus', "PDA-REVIEW-REJECT");
         data.append('mailactionType', "PDAReviewerReject");
@@ -4102,7 +4133,7 @@ const GetData = async () => {
                 // await GetDynamicFormConfiguration();
                 // await GetTableMappingFieldName();
                 const mainData = result.maindata[0];
-
+debugger
                 const lowerMainData = {};
         Object.keys(mainData).forEach(key => {
           lowerMainData[key.toLowerCase()] = mainData[key];

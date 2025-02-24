@@ -421,7 +421,7 @@
                                                                     {{$t('global.nomatchingData')}}
                                                                 </template>
                                                                 </Multiselect>
-                                                                <p v-if="!isselectedFieldElement" class="error-message">
+                                                                <p v-if="!isselectOptionDataResource" class="error-message">
                                                                     {{$t('DynamicFormConfiguration.SlectFieldElement')}}
                                                                 </p>
                                                             </div>
@@ -980,6 +980,9 @@ const isSelectedFormType = computed(() => {
 const isselectedFieldElement = computed(() => {
     return selectedFieldElement.value || (!selectedFieldElement.value  === false)
 });
+const isselectOptionDataResource = computed(() =>{
+    return selectOptionDataResource.value || (!selectOptionDataResource.value === false)
+})
 const isselecteddbResource = computed(() => {
     return selecteddbResource.value || (!selecteddbResource.value  === false)
 });
@@ -1205,11 +1208,11 @@ const isselectedFields = computed(() => {
             activeTab.value = 'list';
         } else {
             await InsertNewData();
-            if(IsSuccess)
-            {
-                await GetDynamicFormConfiguration();
-                activeTab.value = 'list';
-            }
+            // if(IsSuccess)
+            // {
+            //     await GetDynamicFormConfiguration();
+            //     activeTab.value = 'list';
+            // }
         }
         // activeTab.value = 'list';
     };
@@ -1665,8 +1668,18 @@ const isselectedFields = computed(() => {
 };
 
     const InsertNewData = async () => {
-        if(!isSelectedFormType && !isselectedFields && !isselectedsequence && !isselectedFieldElement){
+        debugger
+        console.log('SelectedFormType:', SelectedFormType.value);
+    console.log('selectedFieldName:', selectedFieldName.value);
+    console.log('selectedFieldElement:', selectedFieldElement.value);
+    console.log('selectOptionDataResource:', selectOptionDataResource.value);
 
+        if(SelectedFormType.value === '' || selectedFieldName.value ==='' || selectedFieldElement.value ===''){
+            return toast.warning("Please Select the Mandatory Field First")
+        }
+        if (selectedFieldElement?.name ==="Dropdown" && (selectOptionDataResource === null || selectOptionDataResource === undefined))
+        {
+            return toast.warning("Please Select the Option Data Resource")
         }
         
     const data = {
@@ -1696,6 +1709,11 @@ const isselectedFields = computed(() => {
     else
     {
         const response = await store.dispatch('dfc/InsertNewData', data);
+        // if(IsSuccess)
+        //     {
+                await GetDynamicFormConfiguration();
+                activeTab.value = 'list';
+            // }
     }
     // await GetDynamicFormConfiguration();
 };
