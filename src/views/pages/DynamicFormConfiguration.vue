@@ -1669,17 +1669,24 @@ const isselectedFields = computed(() => {
 
     const InsertNewData = async () => {
         debugger
-        console.log('SelectedFormType:', SelectedFormType.value);
-    console.log('selectedFieldName:', selectedFieldName.value);
-    console.log('selectedFieldElement:', selectedFieldElement.value);
-    console.log('selectOptionDataResource:', selectOptionDataResource.value);
-
         if(SelectedFormType.value === '' || selectedFieldName.value ==='' || selectedFieldElement.value ===''){
             return toast.warning("Please Select the Mandatory Field First")
         }
-        if (selectedFieldElement?.name ==="Dropdown" && (selectOptionDataResource === null || selectOptionDataResource === undefined))
+        if (selectedFieldElement.value?.name ==="Dropdown" && (selectOptionDataResource.value === null || selectOptionDataResource.value === undefined || selectOptionDataResource.value === ''))
         {
             return toast.warning("Please Select the Option Data Resource")
+        }
+        if (selectOptionDataResource.value?.name === "Manual Input" && txtqueryoptionmodel.value === null )
+        {
+            return toast.warning("Please input Option Value First")
+        }
+        if (selectOptionDataResource.value?.name === "Execute Query" && selecteddbResource.value?.name === undefined)
+        {
+            return toast.warning("Please Select the Database Resource First")
+        }
+        if (selectOptionDataResource.value?.name === "Execute Query" && txtquerymodel.value === null)
+        {
+            return toast.warning("Please Input the Query First")
         }
         
     const data = {
@@ -1956,7 +1963,7 @@ const initializeDropdownOptionss = async () => {
 
 const GetTestingQueryResult = async () => {
     
-    if(txtquerymodel.value == '')
+    if(txtquerymodel.value === null)
     {
         return toast.warning("Please Write the query");
     }

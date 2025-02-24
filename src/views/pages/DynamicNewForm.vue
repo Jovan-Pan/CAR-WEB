@@ -4003,8 +4003,10 @@ const SubmitRejectOrVoid = async () => {
         url = 'dnf/ReviewerReject';
         if(hasDisposition){
         data.append('IssueStatus', 'NOT EFFECTIVE');
+        data.append('MainStatus', 'CLOSED')
         }else{
             data.append('IssueStatus', 'SUBMITED-REJECT');
+            data.append('MainStatus', 'CAR RAISE')
         }
         data.append('mailWStatus', "ISSUER-REVIEW-REJECT");
         data.append('mailactionType', "ReviewerReject");
