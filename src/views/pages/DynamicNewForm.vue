@@ -3960,7 +3960,7 @@ const SubmitRejectOrVoid = async () => {
     else if(IssueStatus.value === 'ACTION-ISSUED' && userAction.value =="RECEIVER-APPROVAL" && RejectOrVoid.value == "REJECT"){
         url = 'dnf/ReceiverMngReject';
         if(hasReceiver){
-            data.append('IssueStatus', 'ISSUED');
+            data.append('IssueStatus', 'ISSUED-REJECT');
         }else if(hasCarIssued){
            data.append('IssueStatus', 'PDA-DECISION');
         }else if(hasDisposition){
@@ -3976,7 +3976,7 @@ const SubmitRejectOrVoid = async () => {
     }
     else if( IssueStatus.value === 'ANALYZE' && userAction.value =="PDA-REVIEW" && RejectOrVoid.value == "REJECT"){
         url = 'dnf/PDAReviewerReject';
-        data.append('IssueStatus', 'REJECT');
+        //data.append('IssueStatus', 'REJECT');
         if(hasReceiver){
             data.append('IssueStatus', 'ISSUED-REJECT');
         }else if(hasCarIssued){
@@ -4001,8 +4001,11 @@ const SubmitRejectOrVoid = async () => {
     } 
     else if( IssueStatus.value === 'REVIEW' && userAction.value =="REVIEWER-ACTION" && RejectOrVoid.value == "REJECT"){
         url = 'dnf/ReviewerReject';
+        if(hasDisposition){
         data.append('IssueStatus', 'NOT EFFECTIVE');
-
+        }else{
+            data.append('IssueStatus', 'SUBMITED-REJECT');
+        }
         data.append('mailWStatus', "ISSUER-REVIEW-REJECT");
         data.append('mailactionType', "ReviewerReject");
         data.append('sendmailUserAction', "REJECT (Issue Reviewer)");
