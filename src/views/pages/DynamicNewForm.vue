@@ -214,7 +214,7 @@
                                                         :placeholder="$t('global.selectoptions')"
                                                         :noOptionsText="$t('global.nooptions')"
                                                         label="label"
-                                                        track-by="label"
+                                                        track-by="id"
                                                         :allow-clear="true"
                                                         class="custom-multiselect"
                                                         :disabled="!isddlDynamicEnabled"
@@ -3177,8 +3177,8 @@ const ProcessSubmit = async () => {
     let fieldValue = value;
 
     if (typeof value === 'object' && value !== null && value !== '') {
-      if (value.label !== undefined) {
-        fieldValue = value.label;
+      if (value.id !== undefined) {
+        fieldValue = value.id;
       } else if (value instanceof Date) {
         fieldValue = new Date(value.getTime() - value.getTimezoneOffset() * 60000).toISOString().slice(0, -1);
       } else if (value.value !== undefined) {
@@ -3634,6 +3634,9 @@ const ProcessSubmit = async () => {
         {
             data.append('IssueStatus', 'REVIEW');
             data.append('MainStatus', "PENDING APPROVAL");
+        }else{
+            data.append('IssueStatus', 'COMPLETE');
+            data.append('MainStatus', "CLOSED");
         }
         // if(IssueStatus.value == "PDA-DECISION-APPEAL"){
         //     data.append('IssueStatus', 'ISSUED-APPEAL');
@@ -4138,7 +4141,7 @@ const GetData = async () => {
                 // await GetDynamicFormConfiguration();
                 // await GetTableMappingFieldName();
                 const mainData = result.maindata[0];
-debugger
+
                 const lowerMainData = {};
         Object.keys(mainData).forEach(key => {
           lowerMainData[key.toLowerCase()] = mainData[key];
@@ -4150,7 +4153,7 @@ debugger
       
   const lowerFieldName = FieldNameForModel.toLowerCase();
 //   console.log(`Processing field: ${fieldName} | lower: ${lowerFieldName}`, lowerMainData[lowerFieldName]);
-
+debugger
   // Cari konfigurasi field berdasarkan FieldName (dengan perbandingan lowercase)
   const fieldConfig = DynamicFormData.value.find(
     f => f.FieldNameForModel.toLowerCase() === lowerFieldName
@@ -5306,12 +5309,14 @@ const DynamicFlow = ref([]);
 //                 }));
 
             return selectedField.ExecutedQueryResult.map(option => ({
-          label: columns.map(col => option[col]).join('-'),
-          desc : option['materialdesc'],
-          Matcod : option['material'],
-          product : option['product'],
-          matgrp: option['matgrp'],
-          materialtype : option['materialtype'],
+        //   label: columns.map(col => option[col]).join('-'),
+        //   desc : option['materialdesc'],
+        //   Matcod : option['material'],
+        //   product : option['product'],
+        //   matgrp: option['matgrp'],
+        //   materialtype : option['materialtype'],
+        label :option['label'],
+        id :option['id']
 
 
         }));
@@ -6096,19 +6101,19 @@ const appendFormData = (formData, key, value, fieldType) => {
         }
     }
 
-    if (key === 'MaterialCode' && typeof value === 'object' && value.Matcod) {
-        formData.append(key, value.Matcod);
-        formData.append(`${key}_type`, fieldType);
-        console.log(`Appended MaterialCode field: ${key} with value: ${value.Matcod}`);
-        return;
-    }
+    // if (key === 'MaterialCode' && typeof value === 'object' && value.Matcod) {
+    //     formData.append(key, value.Matcod);
+    //     formData.append(`${key}_type`, fieldType);
+    //     console.log(`Appended MaterialCode field: ${key} with value: ${value.Matcod}`);
+    //     return;
+    // }
 
-    if (key === 'Dept' && typeof value === 'object' && value.id) {
-        formData.append(key, value.id);
-        formData.append(`${key}_type`, fieldType);
-        console.log(`Appended Dept field: ${key} with value: ${value.id}`);
-        return;
-    }
+    // if (key === 'Dept' && typeof value === 'object' && value.id) {
+    //     formData.append(key, value.id);
+    //     formData.append(`${key}_type`, fieldType);
+    //     console.log(`Appended Dept field: ${key} with value: ${value.id}`);
+    //     return;
+    // }
 
     if (typeof value === 'object' && !Array.isArray(value)) {
         if (value.value !== undefined) {
@@ -6259,24 +6264,24 @@ watch(
         //     }
         // }
 
-        if (newSuppOrDept !== oldSuppOrDept) {
-            if (newSuppOrDept !== 'VEND') {
-                dynamicModels.value['VendorCode'].value = ''; // Clear selectedVendor if selectedSuppOrDept is not 'VEND'
-            }
-        }
+        // if (newSuppOrDept !== oldSuppOrDept) {
+        //     if (newSuppOrDept !== 'VEND') {
+        //         dynamicModels.value['VendorCode'].value = ''; // Clear selectedVendor if selectedSuppOrDept is not 'VEND'
+        //     }
+        // }
 
         
     }
     else{
-        if(['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL','RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value)){
-            if (newSuppOrDept !== oldSuppOrDept) {
-            if (newSuppOrDept !== 'VEND') {
-                if(newSuppOrDept !== '' && oldSuppOrDept != ''){
-                    dynamicModels.value['VendorCode'].value = ''; // Clear selectedVendor if selectedSuppOrDept is not 'VEND'   
-                }
-            }
-        }
-    }
+    //     if(['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL','RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value)){
+    //         if (newSuppOrDept !== oldSuppOrDept) {
+    //         if (newSuppOrDept !== 'VEND') {
+    //             if(newSuppOrDept !== '' && oldSuppOrDept != ''){
+    //                 dynamicModels.value['VendorCode'].value = ''; // Clear selectedVendor if selectedSuppOrDept is not 'VEND'   
+    //             }
+    //         }
+    //     }
+    // }
         if(isddlCurrencyEnb){
             await GetCurrency();
             const crcy = Modeloptions.value.find(option => option.id === 'SGD');

@@ -672,17 +672,30 @@ const isUserVendor = computed(() => {
 });
 
 const UserStatusAuth = ref([]);
-const formTypeOption = ref([
-    { id: 'NCR', text: 'NCR' },
-    { id: 'QFR', text: 'QFR' },
-    { id: 'SSN', text: 'SSN' , $isDisabled: true},
-    { id: 'Warranty', text: 'Warranty', $isDisabled: true },
-    { id: 'Audits', text: 'Audits', $isDisabled: true },
-    { id: '5S', text: '5S' , $isDisabled: true},
-    { id: 'Safety', text: 'Safety' , $isDisabled: true},
-    { id: 'IFMS', text: 'IFMS' , $isDisabled: true},
-    { id: 'General', text: 'General', $isDisabled: true }
-]);
+// const formTypeOption = ref([
+//     { id: 'NCR', text: 'NCR' },
+//     { id: 'QFR', text: 'QFR' },
+//     { id: 'SSN', text: 'SSN' , $isDisabled: true},
+//     { id: 'Warranty', text: 'Warranty', $isDisabled: true },
+//     { id: 'Audits', text: 'Audits', $isDisabled: true },
+//     { id: '5S', text: '5S' , $isDisabled: true},
+//     { id: 'Safety', text: 'Safety' , $isDisabled: true},
+//     { id: 'IFMS', text: 'IFMS' , $isDisabled: true},
+//     { id: 'General', text: 'General', $isDisabled: true }
+// ]);
+const formTypeOption = ref([]);
+const initializeFormTypeDropdownOptions = async () => {
+
+const allFieldNamesSetting = await getGlobalsetting('CARDynamicFormTypeOption');
+    if (allFieldNamesSetting != null) {
+        const allFieldNames = allFieldNamesSetting.map((item) => item.settingValue.trim());
+
+        formTypeOption.value = allFieldNames.map((settingValue) => ({
+        text: settingValue,
+        id: settingValue
+        }));
+    }
+};
 const selectedFormType = ref(null);
 
 const FormNumberOption = ref([]);
@@ -1137,6 +1150,7 @@ onBeforeMount(async () => {
 onMounted(async () => {
     if(store.getters['auth/getUserPlant']){
         await pageinit();
+        await initializeFormTypeDropdownOptions();
         modalEdit.value = new Modal(document.getElementById('editModal'));
         const StatusOfFindingOption = await getGlobalsetting('StatusOfFindingOption');
         if(StatusOfFindingOption != null){
