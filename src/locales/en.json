@@ -578,8 +578,9 @@
         "SlectFieldName":"Please select Field Name from the list.",
         "SlectFieldElement":"Please select Field Element from the list.",
         "SlectDBResource":"Please select Database Resource from the list.",
-        "provTextboxFormType":"Please provide Form Type in the text area",
+        "provTextboxFormType":"Please Select Form Type From the List",
         "provTextboxquery":"Please provide Query in the text area",
+        "provTextboxManualinputvalue" : "Please Provide value in the text area",
         "Slect" : "Please provide",
         "SlectDropDown" : "Please select ",
         "SlectTextbox" : "Please input ",
@@ -611,7 +612,9 @@
         "filterupdatedByName" : "Filter updatedByName",
         "FilterUpdatedDate" : "Filter Updated Date",
         "Test": "Test",
-        "QueryResult" :"QueryResult"
+        "QueryResult" :"QueryResult",
+        "AvaParam" :"Avaliable Paramater to Use @Userid and @Plant",
+        "QueryCase" : "query must include aliases (AS)."
     },
     "DynamicFlowConfiguration" : {
         "no" : "No.",

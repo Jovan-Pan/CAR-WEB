@@ -2208,6 +2208,10 @@ const ReviewDate = computed(() => {
                 const effectiveDate = moment(IssueFeedbackdata.value.effectivedate, 'YYYY-MM-DD'); // Adjust the format as per your data format
                 const newDate = effectiveDate.clone().add(ReviewDateRange.value, 'months');
                 return newDate.format('DD-MM-YYYY');
+            }else {
+                const today = moment(); 
+                const newDate = today.clone().add(ReviewDateRange.value, 'months');
+                return newDate.format('DD-MM-YYYY');
             }
         }
     }
@@ -3206,6 +3210,9 @@ const ProcessSubmit = async () => {
     const hasReceiverApproval = DynamicFlow.value.some(item => item.FormType === FormType.value?.id && item.flow.map(f => f.trim()).includes("RECEIVER APPROVAL"));
     const hasIssuerApproval = DynamicFlow.value.some(item => item.FormType === FormType.value?.id && item.flow.map(f => f.trim()).includes("ISSUER APPROVAL"));
     const hasVerification = DynamicFlow.value.some(item => item.FormType === FormType.value?.id && item.flow.map(f => f.trim()).includes("VERIFICATION"));
+    if(!hasRaiseCar && !hasDisposition && !hasCarIssued && !hasReceiver && !hasReceiverApproval && !hasIssuerApproval &&!hasVerification){
+        return toast.warning("Please Maintain Dynamic Flow Configuration First")
+    }
     if(IssueStatus.value === "NEW"){
         
         url= 'dnf/ProcessSubmit';
@@ -3269,6 +3276,7 @@ const ProcessSubmit = async () => {
         
         data.append('IssueStatus', issuestts);
         data.append('MainStatus', "OPEN");
+
         }
         else if(hasIssuerApproval)
         {
@@ -3300,17 +3308,7 @@ const ProcessSubmit = async () => {
             data.append('NCCategoryFiles', files.file);
         });
         
-        // if(hasRaiseCar)
-        // {
-        //     if(IssueStatus.value == "SUBMITED-APPEAL"){
-        //         data.append('IssueStatus', 'RE-SUBMIT-APPEAL');
-        //     }
-        //     else{
-        //         data.append('IssueStatus', 'RE-SUBMIT');
-        //     }
-        //     data.append('MainStatus', "CAR RAISE");
-        // }
-         if(hasDisposition)
+        if(hasDisposition)
         {
             if(IssueStatus.value == "RE-SUBMIT-APPEAL"){
                 data.append('IssueStatus', 'OPEN-APPEAL');
@@ -3368,9 +3366,9 @@ const ProcessSubmit = async () => {
             data.append('IssueStatus', 'REVIEW');
             data.append('MainStatus', "PENDING APPROVAL");
         }
-        else
-        {
-            return toast.warning("Please Maintain Dynamic Flow First");
+        else{
+            data.append('IssueStatus', 'COMPLETE');
+            data.append('MainStatus', "CLOSED");
         }
 
         // if(IssueStatus.value == "SUBMITED-APPEAL"){
@@ -3435,8 +3433,7 @@ const ProcessSubmit = async () => {
         
         data.append('IssueStatus', issuestts);
             data.append('MainStatus', "OPEN");
-        }
-           
+        }  
         else if(hasIssuerApproval)
         {
             data.append('IssueStatus', 'ANALYZE');
@@ -3446,6 +3443,10 @@ const ProcessSubmit = async () => {
         {
             data.append('IssueStatus', 'REVIEW');
             data.append('MainStatus', "PENDING APPROVAL");
+        }
+        else{
+            data.append('IssueStatus', 'COMPLETE');
+            data.append('MainStatus', "CLOSED");
         }
         // if(IssueStatus.value == "RE-SUBMIT-APPEAL"){
         //     data.append('IssueStatus', 'OPEN-APPEAL');
@@ -3502,18 +3503,20 @@ const ProcessSubmit = async () => {
         
         data.append('IssueStatus', issuestts);
             data.append('MainStatus', "OPEN");
-        }
-           
+        }     
         else if(hasIssuerApproval)
         {
             data.append('IssueStatus', 'ANALYZE');
             data.append('MainStatus', "OPEN");
         }
-    
         else if(hasVerification)
         {
             data.append('IssueStatus', 'REVIEW');
             data.append('MainStatus', "PENDING APPROVAL");
+        }
+        else{
+            data.append('IssueStatus', 'COMPLETE');
+            data.append('MainStatus', "CLOSED");
         }
         // data.append('IssueStatus', 'PDA-DECISION');
         data.append('PDAImmediteAct', selectedImmediteActCatPDA.value !== undefined ? (selectedImmediteActCatPDA.value?.id?.toString() || '') : null);
@@ -3564,8 +3567,7 @@ const ProcessSubmit = async () => {
         
         data.append('IssueStatus', issuestts);
             data.append('MainStatus', "OPEN");
-        }
-           
+        }    
         else if(hasIssuerApproval)
         {
             data.append('IssueStatus', 'ANALYZE');
@@ -3575,6 +3577,10 @@ const ProcessSubmit = async () => {
         {
             data.append('IssueStatus', 'REVIEW');
             data.append('MainStatus', "PENDING APPROVAL");
+        }
+        else{
+            data.append('IssueStatus', 'COMPLETE');
+            data.append('MainStatus', "CLOSED");
         }
         // if(IssueStatus.value == "OPEN-APPEAL"){
         //     data.append('IssueStatus', 'PDA-DECISION-APPEAL');
@@ -3623,8 +3629,7 @@ const ProcessSubmit = async () => {
         
         data.append('IssueStatus', issuestts);
             data.append('MainStatus', "OPEN");
-        }
-           
+        }  
         else if(hasIssuerApproval)
         {
             data.append('IssueStatus', 'ANALYZE');
@@ -3694,8 +3699,7 @@ const ProcessSubmit = async () => {
         
         data.append('IssueStatus', issuestts);
             data.append('MainStatus', "OPEN");
-        }
-           
+        }  
         else if(hasIssuerApproval)
         {
             data.append('IssueStatus', 'ANALYZE');
@@ -3705,8 +3709,10 @@ const ProcessSubmit = async () => {
         {
             data.append('IssueStatus', 'REVIEW');
             data.append('MainStatus', "PENDING APPROVAL");
+        }else{
+            data.append('IssueStatus', 'COMPLETE');
+            data.append('MainStatus', "CLOSED");
         }
-
         if(buttonText.value == 'Submit' && IssueStatus.value === 'ISSUED'){
             url= 'dnf/ReceiverAction';
             data.append('mailWStatus', "ACTION-ISSUED");
@@ -3771,6 +3777,9 @@ const ProcessSubmit = async () => {
         {
             data.append('IssueStatus', 'REVIEW');
             data.append('MainStatus', "PENDING APPROVAL");
+        }else{
+            data.append('IssueStatus', 'COMPLETE');
+            data.append('MainStatus', "CLOSED");
         }
 
         data.append('mailWStatus', "ANALYZE");
@@ -3795,6 +3804,7 @@ const ProcessSubmit = async () => {
         }
         else{
             data.append('IssueStatus', 'COMPLETE');
+            data.append('MainStatus', "CLOSED");
         }
         const dateStr = ReviewDate.value;
         const [day, month, year] = dateStr.split('-').map(Number);
@@ -4146,17 +4156,18 @@ const GetData = async () => {
         Object.keys(mainData).forEach(key => {
           lowerMainData[key.toLowerCase()] = mainData[key];
         });
-
+        const formTypeLower = lowerMainData.formtype?.toLowerCase() || '';
         // console.log('FieldNameForModel:', selectedField.FieldNameForModel);
         console.log('dynamicModels:', dynamicModels.value);
       Object.keys(dynamicModels.value).forEach(FieldNameForModel => {
       
   const lowerFieldName = FieldNameForModel.toLowerCase();
+//   const formtypelower =dynamicModels.value.FormType.tolowercase();
 //   console.log(`Processing field: ${fieldName} | lower: ${lowerFieldName}`, lowerMainData[lowerFieldName]);
 debugger
   // Cari konfigurasi field berdasarkan FieldName (dengan perbandingan lowercase)
-  const fieldConfig = DynamicFormData.value.find(
-    f => f.FieldNameForModel.toLowerCase() === lowerFieldName
+  const fieldConfig = DynamicFormData.value.filter(
+    f => f.FieldNameForModel.toLowerCase() === lowerFieldName && f.FormType.toLowerCase() === formTypeLower
   );
 //   const fieldMapping = TableMappingFieldName.value.find(
 //     f => f.UIDisplay.toLowerCase() === lowerFieldName

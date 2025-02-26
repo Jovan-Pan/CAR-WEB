@@ -456,7 +456,7 @@
                                                         <div class="row row-space" v-if="selectOptionDataResource?.name ==='Execute Query' &&selectedFieldElement?.name !=='Textbox'">
                                                             <div class="col-md-5">
                                                             <label for="txtquery">{{$t('DynamicFormConfiguration.query')}} <span class="text-danger">*</span>
-                                                                 <i class="pi pi-info" v-tooltip="'Avaliable Paramater to Use\n1.@Userid\n2.@Plant'"></i></label>
+                                                                 <i class="pi pi-info"  v-tooltip="`${$t('DynamicFormConfiguration.AvaParam')} - ${$t('DynamicFormConfiguration.QueryCase')}`"></i></label>
                                                             </div>
                                                             <div class="col-md-7">
                                                                 <textarea class="form-control form-control-sm text-black" v-model="txtquerymodel" id="txtquery" rows="5"
@@ -477,7 +477,7 @@
                                                                 <textarea class="form-control form-control-sm text-black" v-model="txtqueryoptionmodel" id="txtqueryoption" rows="5"
                                                                 maxLength="150"></textarea>
                                                                 <p v-if="!istxtqueryoptionmodel" class="error-message">
-                                                                    {{$t('DynamicFormConfiguration.provTextboxquery')}}
+                                                                    {{$t('DynamicFormConfiguration.provTextboxManualinputvalue')}}
                                                                 </p>
                                                             </div>
                                                         </div>
@@ -791,7 +791,7 @@
                                         <InputText v-model="TestingQueryFilters['global'].value" :placeholder="$t('Masterdata.filterallcolumns')"  />
                                     </div>
                                     <div class="col-md-2">
-                                        <Button :label="$t('Masterdata.export')" icon="pi pi-file-import" @click="exportInvalidDataXLSX" class="small-button-invalid "/>
+                                        <Button :label="$t('Masterdata.export')" icon="pi pi-file-import" @click="exportTestingQueryXLSX" class="small-button-invalid "/>
                                     </div>
                                 </div>
                                 <div class="row">
@@ -1281,6 +1281,104 @@ const isselectedFields = computed(() => {
     const selectItem = async (item) => {
         selectedID.value = item.ID;
     }
+
+    const exportTestingQueryXLSX = async () => {
+    try {
+        const dataArray = Array.isArray(TestingQueryDataTable?.value)
+            ? TestingQueryDataTable.value
+            : [];
+
+        if (dataArray.length === 0) {
+            console.warn("No data available to export.");
+            return;
+        }
+
+        const ExcelJS = require('exceljs');
+        const workbook = new ExcelJS.Workbook();
+        const worksheet = workbook.addWorksheet('Sheet1');
+
+        const fileName = "TestingQueryResult.xlsx";
+
+        const getFilterValue = (filter) => (filter?.value ?? '').toString();
+        const globalFilter = getFilterValue(TestingQueryFilters?.global);
+
+        const columns = Array.isArray(dynamicColumns.value)
+            ? dynamicColumns.value.map(col => col.field)
+            : [];
+
+        if (columns.length === 0) {
+            console.warn("No columns available for export.");
+            return;
+        }
+
+        // Fungsi untuk pencocokan filter (case-insensitive)
+        const includesFilter = (dataValue, filterValue) => {
+            if (!filterValue) return true;
+            const lowerDataValue = (dataValue ?? '').toString().toLowerCase();
+            const lowerFilterValue = filterValue.toLowerCase();
+            return lowerDataValue.includes(lowerFilterValue);
+        };
+
+        const filteredData = dataArray.filter(row => {
+            return columns.every(col => includesFilter(row[col], getFilterValue(TestingQueryFilters[col]))) ||
+                   columns.some(col => includesFilter(row[col], globalFilter));
+        });
+
+        console.log("Filtered Data:", filteredData);
+
+        if (filteredData.length === 0) {
+            console.warn("No matching data found after filtering.");
+            return;
+        }
+
+        const rowsToExport = filteredData.slice(0, rowsPerPageInvaliddata.value);
+        
+        worksheet.addRow(["Testing Query Export"]);
+        worksheet.addRow(columns);
+
+        // Tambahkan data ke worksheet
+        rowsToExport.forEach(row => {
+            const rowData = columns.map(col => row[col] ?? ""); // Pastikan nilai tidak undefined
+            console.log("Adding row:", rowData);
+            worksheet.addRow(rowData);
+        });
+
+        // Format header
+        worksheet.getRow(1).font = { bold: true };
+        worksheet.getRow(1).eachCell(cell => {
+            cell.fill = {
+                type: 'pattern',
+                pattern: 'solid',
+                fgColor: { argb: '5CA6D3' }
+            };
+        });
+
+        
+        worksheet.columns.forEach((column, index) => {
+            let maxLength = columns[index]?.length || 10;
+            column.eachCell({ includeEmpty: true }, cell => {
+                if (cell.value) {
+                    maxLength = Math.max(maxLength, cell.value.toString().length);
+                }
+            });
+            column.width = maxLength + 2;
+        });
+
+        // Generate dan download file Excel
+        const buffer = await workbook.xlsx.writeBuffer();
+        const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = fileName;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+    } catch (error) {
+        console.error('Error generating Excel file:', error);
+    }
+};
 
     const exportInvalidDataXLSX = async () => {
     const ExcelJS = require('exceljs');

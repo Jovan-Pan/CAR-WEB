@@ -62,7 +62,7 @@
                                                 <b v-if="SearchValue.trim()">[{{ SearchValue }}]</b>
                                                 <b v-if="SearchADVFNValue.trim()">{{ $t('TableMappingFieldName.FieldName') }} [{{ SearchADVFNValue }}]</b>
                                                 <b v-if="SearchADVUIDValue.trim()">{{ $t('TableMappingFieldName.UIDisplay') }} [{{ SearchADVUIDValue }}]</b>
-                                                <b v-if="SearchADVLANGValue.trim()">{{ $t('TableMappingFieldName.Language') }} [{{ SearchADVLANGValue }}]</b>
+                                                <b v-if="SearchADVLANGValue?.text?.trim()">{{ $t('TableMappingFieldName.Language') }} [{{ SearchADVLANGValue?.text }}]</b>
                                             </a>
                                         </div>
                                 <Toolbar class="toolbar-custom">
@@ -249,6 +249,7 @@
                                                 :allow-clear="true"
                                                 class="custom-multiselect"
                                                 @select="handleSelect"
+                                                :disabled="isReadOnlyFN"
                                                 >
                                                 <template #noResult>
                                                     {{$t('global.nomatchingData')}}
@@ -368,12 +369,41 @@
                                 </template>
 
                                 <div class="dialog-content">
+                                
                                     <label for="FieldNameADV">{{ $t('TableMappingFieldName.FieldName') }}</label>
                                     <InputText id="FieldNameADV" type="text" v-model="SearchADVFNValue" @keydown.enter="SearchADVValueclick"/>
-                                    <label for="UIDisplay">{{ $t('TableMappingFieldName.UIDisplay') }}</label>
-                                    <InputText id="UIDisplay" type="text" v-model="SearchADVUIDValue" @keydown.enter="SearchADVValueclick"/>
-                                    <label for="LanguageD">{{ $t('TableMappingFieldName.Language') }}</label>
-                                    <InputText id="LanguageD" type="text" v-model="SearchADVLANGValue" @keydown.enter="SearchADVValueclick"/>
+                                    <label for="UIDisplay" class="mt-2">{{ $t('TableMappingFieldName.UIDisplay') }}</label>
+                                    <InputText id="UIDisplay" type="text" v-model="SearchADVUIDValue" @keydown.enter="SearchADVValueclick" class="mb-3"/>
+                                    <div class="col-md-12">
+                                        <div class="row row-space">
+                                            <div class="col-md-5">
+                                                <label for="Language">{{ $t('TableMappingFieldName.Language') }} </label>
+                                            </div>
+                                            <div class="col-md-7">
+                                                <Multiselect id="Language"
+                                                v-model="SearchADVLANGValue"
+                                                :options="LanguageOptions"
+                                                :multiple="false"
+                                                :close-on-select="true"                   
+                                                :preserve-selection="true"
+                                                :placeholder="$t('global.selectoptions')"
+                                                :noOptionsText="$t('global.nooptions')"
+                                                label="text"
+                                                track-by="id"
+                                                :allow-clear="true"
+                                                class="custom-multiselect"
+                                                @select="handleSelect"
+                                                :disabled="isReadOnlyFN"
+                                                >
+                                                <template #noResult>
+                                                    {{$t('global.nomatchingData')}}
+                                                </template>
+                                                </Multiselect>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- <label for="LanguageD">{{ $t('TableMappingFieldName.Language') }}</label>
+                                    <InputText id="LanguageD" type="text" v-model="SearchADVLANGValue" @keydown.enter="SearchADVValueclick"/> -->
                                 </div>
                                 <div class="dialog-footer">
                                     <Button :label="$t('Masterdata.close')" icon="pi pi-times" class="p-button-text p-button-outlined p-button-danger"  @click="hideSearchADVDialog" />
@@ -589,7 +619,8 @@ import TableMappingFieldName from '@/store/TableMappingFieldName';
         CreatedDate: { value: null, matchMode: FilterMatchMode.CONTAINS },
         UpdatedBy: { value: null, matchMode: FilterMatchMode.CONTAINS },
         UpdatedByName: { value: null, matchMode: FilterMatchMode.CONTAINS },
-        UpdatedDate: { value: null, matchMode: FilterMatchMode.CONTAINS }
+        UpdatedDate: { value: null, matchMode: FilterMatchMode.CONTAINS },
+        delFlag: { value: null, matchMode: FilterMatchMode.CONTAINS },
     });
 
     const cancelEdit = () => {
@@ -654,9 +685,17 @@ import TableMappingFieldName from '@/store/TableMappingFieldName';
     };
 
     const SearchADVValueclick = () => {
+        debugger
         SearchValue.value='';
         GetTableMappingFieldName();
-        if (SearchADVFNValue.value.trim() !== '' || SearchADVUIDValue.value.trim() !== '' || SearchADVLANGValue.value.trim() !== '') {
+        
+        const langText = (SearchADVLANGValue.value && typeof SearchADVLANGValue.value === 'object')
+        ? (SearchADVLANGValue.value.text || '') // Ambil text jika ada
+        : (SearchADVLANGValue.value || '');
+
+        if ((SearchADVFNValue.value || '').trim() !== '' || 
+        (SearchADVUIDValue.value || '').trim() !== '' ||
+        langText.trim() !== '') {
          searchTriggered.value = true;
         }
         else
@@ -925,10 +964,11 @@ import TableMappingFieldName from '@/store/TableMappingFieldName';
     const UpdatedBy = getFilterValue(filters.value.UpdatedBy);
     const UpdatedByName = getFilterValue(filters.value.UpdatedByName);
     const UpdatedDate = getFilterValue(filters.value.UpdatedDate);
+    const delFlag = getFilterValue(filters.value.delFlag);
     const search = (SearchValue.value ?? '').toString();
     const SearchADVFN = (SearchADVFNValue.value ?? '').toString();
     const SearchADVUID = (SearchADVUIDValue.value ?? '').toString();
-    const SearchADVLANG = (SearchADVLANGValue.value ?? '').toString();
+    const SearchADVLANG = (SearchADVLANGValue.value?.text ?? '').toString();
 
     // Helper function for filtering
     function includesFilter(dataValue, filterValue) {
@@ -950,6 +990,7 @@ import TableMappingFieldName from '@/store/TableMappingFieldName';
             includesFilter(val.UpdatedBy, UpdatedBy) &&
             includesFilter(val.UpdatedByName, UpdatedByName) &&
             includesFilter(val.UpdatedDate, UpdatedDate) &&
+            includesFilter(val.delFlag, delFlag) &&
             (includesFilter(val.FieldName, search) ||
              includesFilter(val.UIDisplay, search) ||
              includesFilter(val.Language, search) ) &&
@@ -965,15 +1006,16 @@ import TableMappingFieldName from '@/store/TableMappingFieldName';
                 includesFilter(val.CreatedDate, global) ||
                 includesFilter(val.UpdatedBy, global) ||
                 includesFilter(val.UpdatedByName, global) ||
-                includesFilter(val.UpdatedDate, global))
+                includesFilter(val.UpdatedDate, global) ||
+                includesFilter(val.delFlag, global))
         );
     });
 
   const rowsToExport = filteredData.slice(0, rowsPerPage.value);
-
+console.log(rowsToExport)
     // Prepare data rows
     const excelRows = [
-        ['NO', 'FieldName', 'UI Display', 'Language', 'CreatedBy','CreatedByName','CreatedDate','UpdatedBy','UpdatedByName','UpdatedDate' ],
+        ['NO', 'FieldName', 'UI Display', 'Language', 'CreatedBy','CreatedByName','CreatedDate','UpdatedBy','UpdatedByName','UpdatedDate','Delflag' ],
         ...rowsToExport.map(row => [
             row['NO'] || '',
             row['FieldName'] || '',
@@ -984,7 +1026,8 @@ import TableMappingFieldName from '@/store/TableMappingFieldName';
             row['CreatedDate'] || '',
             row['UpdatedBy'] || '',
             row['UpdatedByName'] || '',
-            row['UpdatedDate'] || ''
+            row['UpdatedDate'] || '',
+            row['delFlag'].toString() || ''
         ])
     ];
    // Add rows to the worksheet
@@ -1025,10 +1068,13 @@ import TableMappingFieldName from '@/store/TableMappingFieldName';
     };
 
     const GetTableMappingFieldName = async () => {
+        debugger
         const search = SearchValue.value;
         const SearchADVFN = SearchADVFNValue.value;
         const SearchADVUID = SearchADVUIDValue.value;
-        const SearchADVLANG = SearchADVLANGValue.value;
+        const SearchADVLANG = (SearchADVLANGValue.value && typeof SearchADVLANGValue.value === 'object')
+    ? (SearchADVLANGValue.value.text || '')
+    : (SearchADVLANGValue.value || '');
         const delflag = includeDeleted.value
 
         const data = {
@@ -1041,7 +1087,7 @@ import TableMappingFieldName from '@/store/TableMappingFieldName';
         }
 
     const result = await store.dispatch('tmf/GetTableMappingFieldName', data);
-
+        console.log(result)
     if (result != null) {
         tableData.value = result.map((item) => ({
                 ID: item.id,
