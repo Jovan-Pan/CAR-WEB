@@ -51,7 +51,7 @@ export default {
         async TableMappingFieldName (_, payload) {
             try {
                 globals.$store.commit('triggerLoading', true);
-                let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/TableMappingFieldName/GetTableMappingFieldName?language=${payload.language}`;
+                let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/DynamicFormConfiguration/GetTableMappingFieldName?plant=${payload.plant}`;
     
                 const response = await globals.$axios.get(url);
                 if (!response.data.success) {

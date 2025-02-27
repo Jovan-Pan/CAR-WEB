@@ -53,7 +53,7 @@
                                     <div id="plant-field" class="field-wrapper input">
                                         <label for="plant">{{ $t('plant').toUpperCase() }}</label>
                                         <select v-model="plant" class="form-control">
-                                            
+                                            <option value="" disabled selected>Select Plant</option>
                                             <option v-for="plant in plantList" :value="plant" :key="plant">
                                                 {{ plant }}
                                             </option>

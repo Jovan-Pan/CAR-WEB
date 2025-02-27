@@ -3158,7 +3158,7 @@ const submitValidation = async () => {
         }
     }
     if(valid == false){
-        toast.warning("Please Please Complete Mandatory Form Info");
+        toast.warning("Please Complete Mandatory Form Info");
     }
 })
     return valid;
@@ -3213,6 +3213,7 @@ const ProcessSubmit = async () => {
     if(!hasRaiseCar && !hasDisposition && !hasCarIssued && !hasReceiver && !hasReceiverApproval && !hasIssuerApproval &&!hasVerification){
         return toast.warning("Please Maintain Dynamic Flow Configuration First")
     }
+    
     if(IssueStatus.value === "NEW"){
         
         url= 'dnf/ProcessSubmit';
@@ -4769,7 +4770,7 @@ onMounted(async () => {
         await GetDynamicFormConfiguration();
         await GetTableMappingFieldName();
         await GetDynamicFlowConfiguration();
-        await getFormType();
+        await initializeFormTypeDropdownOptions();
         document.addEventListener('keydown', handleKeydown);
         const ImgAtchExt = await getGlobalsetting('ImgAtchExtension');
         if(ImgAtchExt != null){
@@ -5205,6 +5206,18 @@ const GetTableMappingFieldName = async () => {
         }
     };
     
+const initializeFormTypeDropdownOptions = async () => {
+    const allFieldNamesSetting = await getGlobalsetting('CARDynamicFormTypeOption');
+        if (allFieldNamesSetting != null) {
+            const allFieldNames = allFieldNamesSetting.map((item) => item.settingValue.trim());
+
+            FormTypeoptions.value = allFieldNames.map((settingValue) => ({
+            text: settingValue,
+            id: settingValue
+        }));
+    }
+};
+
 const DynamicFlow = ref([]);
     const GetDynamicFlowConfiguration = async () => {
 
