@@ -60,8 +60,8 @@
                                             <label style="margin-top:0;">{{ $t('Masterdata.Searchresultfor') }} </label>
                                             <a>
                                                 <b v-if="SearchValue.trim()">[{{ SearchValue }}]</b>
-                                                <b v-if="SearchADVFTValue.trim()">{{ $t('DynamicFlowConfiguration.FormType') }} [{{ SearchADVFTValue }}]</b>
-                                                <b v-if="SearchADVValue.trim()">{{ $t('DynamicFlowConfiguration.flow') }} [{{ SearchADVValue }}]</b>
+                                                <b v-if="SearchADVFTValue?.text?.trim()">{{ $t('DynamicFlowConfiguration.FormType') }} [{{ SearchADVFTValue?.text }}]</b>
+                                                <b v-if="flowStringADV.trim()">{{ $t('DynamicFlowConfiguration.flow') }} [{{ flowStringADV }}]</b>
                                             </a>
                                         </div>
                                 <Toolbar class="toolbar-custom">
@@ -349,7 +349,6 @@
                             <Dialog
                                 v-model:visible="isSearchADVDialogVisible"
                                 modal
-                                class="Custom-Dialog"
                                 :closable="false"
                                 :draggable="false">
 
@@ -360,7 +359,7 @@
                                     </div>
                                 </template>
 
-                                <div class="dialog-content-row">
+                                <!-- <div class="dialog-content-row">
                                     <div class="field">
                                         <label for="DynamicFormTypeConfigurationADV">{{ $t('DynamicFlowConfiguration.FormType') }}</label>
                                         <InputText id="DynamicFormTypeConfigurationADV" type="text" v-model="SearchADVFTValue" @keydown.enter="SearchADVValueclick"/>
@@ -369,7 +368,76 @@
                                         <label for="Dynamic</div>FlowConfigurationADV">{{ $t('DynamicFlowConfiguration.flow') }}</label>
                                         <InputText id="DynamicFlowConfigurationADV" type="text" v-model="SearchADVValue" @keydown.enter="SearchADVValueclick"/>
                                     </div>
+                                </div> -->
+                            <div class="row edit-form-flow">
+                                <div class="col-md-6">
+                                    <div class="row row-space mt-3">
+                                        <div class="col-md-5">
+                                            <label for="DynamicFormTypeConfigurationADV">{{$t('DynamicFormConfiguration.FormType')}}</label>
+                                        </div>
+                                        <div class="col-md-7">
+                                            <Multiselect id="DynamicFormTypeConfigurationADV"
+                                            v-model="SearchADVFTValue"
+                                            :options="FormTypeOptionsADV"
+                                            :multiple="false"
+                                            :close-on-select="true"
+                                            :preserve-selection="true"
+                                            :placeholder="$t('global.selectoptions')"
+                                            :noOptionsText="$t('global.nooptions')"
+                                            label="text"
+                                            track-by="id"
+                                            :allow-clear="true"
+                                            class="custom-multiselect"
+                                            >
+                                            <template #noResult>
+                                                {{$t('global.nomatchingData')}}
+                                            </template>
+                                            </Multiselect>
+                                        </div>
+                                    </div>
                                 </div>
+                                <div class="col-md-6">
+                                    <div class="col-md-12">
+                                        <fieldset class="custom-fieldset">
+                                            <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }"><h5>{{$t('DynamicFlowConfiguration.flow')}}</h5></label> </legend>
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <div class="row row-space">
+                                                        <label class="col-md-12 ml-2" for="RAISECAR">
+                                                            <input type="checkbox" id="RAISECAR" v-model="editFormADV.RAISECAR" @change="updateFlowADV" >
+                                                            {{ $t('DynamicFlowConfiguration.RAISECAR') }}
+                                                        </label>
+                                                        <label class="col-md-12 ml-2" for="DISPOSITION">
+                                                            <input type="checkbox" id="DISPOSITION" v-model="editFormADV.DISPOSITION" @change="updateFlowADV" >
+                                                            {{ $t('DynamicFlowConfiguration.DISPOSITION') }}
+                                                        </label>
+                                                        <label class="col-md-12 ml-2" for="CARISSUED">
+                                                            <input type="checkbox" id="CARISSUED" v-model="editFormADV.CARISSUED" @change="updateFlowADV" >
+                                                            {{ $t('DynamicFlowConfiguration.CARISSUED') }}
+                                                        </label>
+                                                        <label class="col-md-12 ml-2" for="RECEIVER">
+                                                            <input type="checkbox" id="RECEIVER" v-model="editFormADV.RECEIVER" @change="updateFlowADV" >
+                                                            {{ $t('DynamicFlowConfiguration.RECEIVER') }}
+                                                        </label>
+                                                        <label class="col-md-12 ml-2" for="RECEIVERAPPROVAL">
+                                                            <input type="checkbox" id="RECEIVERAPPROVAL" v-model="editFormADV.RECEIVERAPPROVAL" @change="updateFlowADV" >
+                                                            {{ $t('DynamicFlowConfiguration.RECEIVERAPPROVAL') }}
+                                                        </label>
+                                                        <label class="col-md-12 ml-2" for="ISSUERAPPROVAL" >
+                                                            <input type="checkbox" id="ISSUERAPPROVAL" v-model="editFormADV.ISSUERAPPROVAL" @change="updateFlowADV" >
+                                                            {{ $t('DynamicFlowConfiguration.ISSUERAPPROVAL') }}
+                                                        </label>
+                                                        <label class="col-md-12 ml-2" for="VERIFICATION">
+                                                            <input type="checkbox" id="VERIFICATION" v-model="editFormADV.VERIFICATION" @change="updateFlowADV" >
+                                                            {{ $t('DynamicFlowConfiguration.VERIFICATION') }}
+                                                        </label>
+                                                    </div>    
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                    </div>
+                                </div>
+                            </div>
                                 <div class="dialog-footer">
                                     <Button :label="$t('Masterdata.close')" icon="pi pi-times" class="p-button-text p-button-outlined p-button-danger"  @click="hideSearchADVDialog" />
                                     <Button :label="$t('Masterdata.search')" icon="pi pi-search" class="p-button-text p-button-outlined p-button-success" @click="SearchADVValueclick" />
@@ -513,13 +581,25 @@
     ISSUERAPPROVAL : '',
     VERIFICATION : ''
     });
+    const editFormADV = ref({
+    FormType : '',
+    RAISECAR : '',
+    DISPOSITION : '',
+    CARISSUED : '',
+    RECEIVER : '',
+    RECEIVERAPPROVAL : '',
+    ISSUERAPPROVAL : '',
+    VERIFICATION : ''
+    });
     const SelectedFormType = ref([]);
     const flowItems = ref([]);
+    const flowItemsADV = ref([]);
     const isviewOnly = ref(true);
     const SearchValue = ref('');
     const SearchADVValue = ref('');
     const SearchADVFTValue = ref('')
     const flowString =ref([]);
+    const flowStringADV = ref([]);
     const triggerFileUpload = () => {
         fileInput.value.click();
     };
@@ -530,6 +610,7 @@
     const rowsPerPageInvaliddata = ref(10);
     const isInvalidDataDialogVisible = ref(false);
     const FormTypeOptions = ref([]);
+    const FormTypeOptionsADV = ref([]);
     const isReadOnlyFT = ref(false);
 
     const handleFileUpload = async (event) => {
@@ -635,9 +716,10 @@
     };
 
     const SearchADVValueclick = () => {
+        updateFlowADV();
         SearchValue.value='';
         GetDynamicFlowConfiguration();
-        if (SearchADVValue.value.trim() !== '' || SearchADVFTValue.value.trim() !=='') {
+        if (SearchADVValue?.value.trim() !== '' || SearchADVFTValue?.value?.text?.trim() !=='') {
          searchTriggered.value = true;
         }
         else
@@ -700,6 +782,20 @@ editForm.value.VERIFICATION = flowValues.includes('VERIFICATION');
             console.log("FLoWW  "+flowString.value);
         };
 
+        const updateFlowADV = () => {
+            flowItemsADV.value = [];
+            if (editFormADV.value.RAISECAR) flowItemsADV.value.push('RAISE CAR');
+            if (editFormADV.value.DISPOSITION) flowItemsADV.value.push('DISPOSITION');
+            if (editFormADV.value.CARISSUED) flowItemsADV.value.push('CAR ISSUED');
+            if (editFormADV.value.RECEIVER) flowItemsADV.value.push('RECEIVER');
+            if (editFormADV.value.RECEIVERAPPROVAL) flowItemsADV.value.push('RECEIVER APPROVAL');
+            if (editFormADV.value.ISSUERAPPROVAL) flowItemsADV.value.push('ISSUER APPROVAL');
+            if (editFormADV.value.VERIFICATION) flowItemsADV.value.push('VERIFICATION');
+            // editForm.value.flow = flowItemsADV.value.join(', ');
+            flowStringADV.value = flowItemsADV.value.join(', ');
+            console.log(flowStringADV.value)
+        };
+
     const rowClass = (data) => {
         if (data.delFlag === true && includeDeleted.value) {
             return 'red-background';
@@ -724,7 +820,7 @@ editForm.value.VERIFICATION = flowValues.includes('VERIFICATION');
         };
 
     const handleSearch = () => {
-        if (SearchValue.value.trim() !== '' || SearchADVFTValue.value.trim() !=='') {
+        if (SearchValue.value.trim() !== '' || SearchADVFTValue?.value?.text?.trim() !=='') {
             searchTriggered.value = true;
             SearchADVValue.value ='';
             SearchADVFTValue.value = '';
@@ -983,14 +1079,16 @@ editForm.value.VERIFICATION = flowValues.includes('VERIFICATION');
     const GetDynamicFlowConfiguration = async () => {
         
         const search = SearchValue.value;
-        const searchADV = SearchADVValue.value;
-        const searchFTADV = SearchADVFTValue.value
+        const searchADV = flowStringADV.value;
+        const searchFTADV = SearchADVFTValue?.value?.text || '';
+        const searchFLADV = flowStringADV.value;
         const delflag = includeDeleted.value
 
         const data = {
             search: search,
             searchADV:searchADV,
             searchFTADV : searchFTADV,
+            // searchFLADV : searchFLADV,
             delflag : delflag
         }
 
@@ -1162,6 +1260,10 @@ editForm.value.VERIFICATION = flowValues.includes('VERIFICATION');
                 text: settingValue,
                 id: settingValue,
                 $isDisabled : existingFieldNames.includes(settingValue)
+            }));
+                FormTypeOptionsADV.value = allFieldNames.map((settingValue) => ({
+                text: settingValue,
+                id: settingValue
             }));
             }
         };

@@ -63,8 +63,8 @@
                                                                     || FieldLengthAdvValue.trim()
                                                                     || MandatoryAdvValue.trim()
                                                                     || FieldElementAdvValue?.id?.trim()
-                                                                    || OptionDataResourceAdvValue.trim()
-                                                                    || DBResourceAdvValue.trim()
+                                                                    || OptionDataResourceAdvValue?.id?.trim()
+                                                                    || DBResourceAdvValue?.id?.trim()
                                                                     || QueryAdvValue.trim()
                                                                     || DataOptionAdvValue.trim()
                                                                     || SequenceAdvValue.trim())" id="divResult" style="margin-left :20px;">
@@ -77,8 +77,8 @@
                                                 <b v-if="FieldLengthAdvValue.trim()">{{ $t('DynamicFormConfiguration.FieldLength') }} [{{ FieldLengthAdvValue }}]</b>
                                                 <b v-if="MandatoryAdvValue.trim()">{{ $t('DynamicFormConfiguration.Mandatory') }} [{{ MandatoryAdvValue }}]</b>
                                                 <b v-if="FieldElementAdvValue?.id?.trim()">{{ $t('DynamicFormConfiguration.FieldElement') }} [{{ FieldElementAdvValue?.id }}]</b>
-                                                <b v-if="OptionDataResourceAdvValue.trim()">{{ $t('DynamicFormConfiguration.OptionDataResource') }} [{{ OptionDataResourceAdvValue }}]</b>
-                                                <b v-if="DBResourceAdvValue.trim()">{{ $t('DynamicFormConfiguration.DBResource') }} [{{ DBResourceAdvValue }}]</b>
+                                                <b v-if="OptionDataResourceAdvValue?.id?.trim()">{{ $t('DynamicFormConfiguration.OptionDataResource') }} [{{ OptionDataResourceAdvValue?.id }}]</b>
+                                                <b v-if="DBResourceAdvValue?.id?.trim()">{{ $t('DynamicFormConfiguration.DBResource') }} [{{ DBResourceAdvValue?.id }}]</b>
                                                 <b v-if="QueryAdvValue.trim()">{{ $t('DynamicFormConfiguration.query') }} [{{ QueryAdvValue }}]</b>
                                                 <b v-if="DataOptionAdvValue.trim()">{{ $t('DynamicFormConfiguration.DataOption') }} [{{ DataOptionAdvValue }}]</b>
                                                 <b v-if="SequenceAdvValue.trim()">{{ $t('DynamicFormConfiguration.sequence') }} [{{ SequenceAdvValue }}]</b>
@@ -693,12 +693,53 @@
                                                                     </Multiselect>
                                                         </div>
                                                         <div class="field">
-                                                            <label for="OptionDataResourceAdv">{{ $t('DynamicFormConfiguration.OptionDataResource') }}</label>
-                                                            <InputText id="OptionDataResourceAdv" type="text" class="dialog-input mr-2" v-model="OptionDataResourceAdvValue" @keydown.enter="SearchADVValueclick"/>
+                                                            <!-- <label for="OptionDataResourceAdv">{{ $t('DynamicFormConfiguration.OptionDataResource') }}</label>
+                                                            <InputText id="OptionDataResourceAdv" type="text" class="dialog-input mr-2" v-model="OptionDataResourceAdvValue" @keydown.enter="SearchADVValueclick"/> -->
+                                                            <label for="OptionDataResourceAdv">{{$t('DynamicFormConfiguration.OptionDataResource')}}</label>
+                                                            <!-- </div>
+                                                            <div class="col-md-7"> -->
+                                                                <Multiselect id="OptionDataResourceAdv"
+                                                                v-model="OptionDataResourceAdvValue"
+                                                                :options="OptionsDataResource"
+                                                                :multiple="false"
+                                                                :close-on-select="true"
+                                                                :preserve-selection="true"
+                                                                :placeholder="$t('global.selectoptions')"
+                                                                :noOptionsText="$t('global.nooptions')"
+                                                                label="name"
+                                                                track-by="id"
+                                                                :allow-clear="true"
+                                                                class="custom-multiselect"
+                                                                >
+                                                                <template #noResult>
+                                                                    {{$t('global.nomatchingData')}}
+                                                                </template>
+                                                                </Multiselect>
+                                                            <!-- </div>
+                                                        </div> -->
                                                         </div>
                                                         <div class="field">
-                                                            <label for="DBResourceAdv">{{ $t('DynamicFormConfiguration.DBResource') }}</label>
-                                                            <InputText id="DBResourceAdv" type="text" class="dialog-input mr-2" v-model="DBResourceAdvValue" @keydown.enter="SearchADVValueclick"/>
+                                                            <!-- <label for="DBResourceAdv">{{ $t('DynamicFormConfiguration.DBResource') }}</label>
+                                                            <InputText id="DBResourceAdv" type="text" class="dialog-input mr-2" v-model="DBResourceAdvValue" @keydown.enter="SearchADVValueclick"/> -->
+
+                                                                <label for="DBResourceAdv">{{$t('DynamicFormConfiguration.DBResource')}}</label>
+                                                                <Multiselect id="DBResourceAdv"
+                                                                v-model="DBResourceAdvValue"
+                                                                :options="dbResourceOptions"
+                                                                :multiple="false"
+                                                                :close-on-select="true"
+                                                                :preserve-selection="true"
+                                                                :placeholder="$t('global.selectoptions')"
+                                                                :noOptionsText="$t('global.nooptions')"
+                                                                label="name"
+                                                                track-by="id"
+                                                                :allow-clear="true"
+                                                                class="custom-multiselect"
+                                                                >
+                                                                <template #noResult>
+                                                                    {{$t('global.nomatchingData')}}
+                                                                </template>
+                                                                </Multiselect>
                                                         </div>
                                                         <div class="field">
                                                             <label for="QueryAdv">{{ $t('DynamicFormConfiguration.query') }}</label>
@@ -940,8 +981,8 @@ const FieldElementOptions = [
     { id: 'Radiobox', name: 'Radiobox' }
 ];
 const OptionsDataResource = [
-    { id: 'ManualInput', name: 'Manual Input' },
-    { id: 'ExecuteQuery', name: 'Execute Query' }
+    { id: 'Manual Input', name: 'Manual Input' },
+    { id: 'Execute Query', name: 'Execute Query' }
 ];
 const dbResourceOptions = [
     { id: 'CAR', name: 'CAR' },
@@ -1208,8 +1249,8 @@ const isselectedFields = computed(() => {
         || FieldLengthAdvValue.value.trim() !== ''
         || MandatoryAdvValue.value.trim() !== ''
         || FieldElementAdvValue.value?.id?.trim() !== ''
-        || OptionDataResourceAdvValue.value.trim() !== ''
-        || DBResourceAdvValue.value.trim() !== ''
+        || OptionDataResourceAdvValue.value?.id?.trim() !== ''
+        || DBResourceAdvValue.value?.id?.trim() !== ''
         || QueryAdvValue.value.trim() !== ''
         || DataOptionAdvValue.value.trim() !== ''
         || SequenceAdvValue.value.trim() !== '') {
@@ -1282,6 +1323,18 @@ const isselectedFields = computed(() => {
 
     const saveEdit = async () => {
         if (isEditMode.value) {
+            if(selectedFieldElement.value?.name === "Textbox"){
+                selecteddbResource.value= "",
+                txtquerymodel.value= "",
+                txtqueryoptionmodel.value= "",
+                selectOptionDataResource.value =""
+            }
+            if(selectOptionDataResource.value?.name === "Manual Input"){
+                selecteddbResource.value= "",
+                txtquerymodel.value= ""
+            }else{
+                txtqueryoptionmodel.value= ""
+            }
             await UpdateData();
             // await GetDynamicFormConfiguration();
             // activeTab.value = 'list';
@@ -1410,7 +1463,7 @@ const isselectedFields = computed(() => {
             return;
         }
 
-        const rowsToExport = filteredData.slice(0, rowsPerPageInvaliddata.value);
+        const rowsToExport = filteredData;
         
         worksheet.addRow(["Testing Query Export"]);
         worksheet.addRow(columns);
@@ -1744,8 +1797,8 @@ const isselectedFields = computed(() => {
             fieldLengthAdv: FieldLengthAdvValue.value,
             mandatoryAdv: MandatoryAdvValue.value,
             fieldElementAdv: FieldElementAdvValue.value?.id || '',
-            optionDataResourceAdv: OptionDataResourceAdvValue.value,
-            dbResourceAdv: DBResourceAdvValue.value,
+            optionDataResourceAdv: OptionDataResourceAdvValue.value?.id ||'',
+            dbResourceAdv: DBResourceAdvValue.value?.id || '',
             queryAdv: QueryAdvValue.value,
             dataOptionAdv: DataOptionAdvValue.value,
             sequenceAdv: SequenceAdvValue.value,
@@ -1889,6 +1942,8 @@ const isselectedFields = computed(() => {
         if (validateQuery(txtquerymodel.value)) {
             const response = await store.dispatch('dfc/InsertNewData', data);
             // await GetDynamicFormConfiguration();
+            await GetDynamicFormConfiguration();
+                activeTab.value = 'list';
         } else {
             toast.warning('Cannot insert. Query contains invalid parameters.');
         }
@@ -2149,6 +2204,12 @@ const GetTestingQueryResult = async () => {
         return toast.warning("Please Write the query");
     }
 
+    const queryLower = txtquerymodel.value.trim().toLowerCase();
+    // Check for forbidden SQL statements
+    if (/^\s*(insert|update|delete|drop|alter|truncate|exec|create)\s+/i.test(queryLower)) {
+        return toast.error("Only SELECT queries are allowed!");
+    }
+
     const matches = txtquerymodel.value.toLowerCase().match(/@\w+/g); 
     if (matches) {
         const invalidParams = matches.filter(param => param !== "@plant" && param !== "@userid");
@@ -2355,7 +2416,7 @@ watch(
     },
 );
 
-// watch(
+// watch(h
 //     () => SelectedFormType,async (newVal) => {
 //     if (isAddMode.value) {
 //     assignNextSequenceOnFieldSelection(newValue.id);
@@ -2366,7 +2427,7 @@ watch(
 watch(selectOptionDataResource, (newValue, oldValue) => {
     if (newValue !== oldValue) {
         // Clear all values if FieldElement changes
-        if (oldValue !== null) {
+            if(isAddMode.value){
             clearFormFields();
         }
     }
