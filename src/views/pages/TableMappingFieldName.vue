@@ -393,7 +393,6 @@
                                                 :allow-clear="true"
                                                 class="custom-multiselect"
                                                 @select="handleSelect"
-                                                :disabled="isReadOnlyFN"
                                                 >
                                                 <template #noResult>
                                                     {{$t('global.nomatchingData')}}

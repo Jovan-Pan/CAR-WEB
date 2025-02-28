@@ -3109,60 +3109,63 @@ const ddlProcessGrponChange = async () => {
 }
 
 const submitValidation = async () => {
-    let valid= true;
-    sortedAndFilteredDynamicFormData.value.forEach(selectedField => {
-    if((userAction.value == "NEW" && IssueStatus.value == "NEW")  || (userAction.value == "EDIT" && IssueStatus.value == 'SUBMITED') ){
-        if( selectedField.Mandatory === false && !isFieldSelected(selectedField.FieldNameForModel)
-        // !isFormTypeSelected.value || !isDetectionDateSelected.value || !isProductSelected.value ||!isStatusOfFindingSelected.value || !isModelSelected.value|| !isMatTypeSelected.value|| !isMatCodeSelected.value
-        // || !isSuppOrDeptSelected.value|| !isVendorSelected.value|| !isTotQtySelected.value|| !isNCCategorySelected.value
-        //|| !isHaveIssuerFileNCSelected.value
-        ){
-            valid= false;
+    let valid = true;
+
+    if (FormType.value === '') {
+        toast.warning("Please Select Form Type First");
+        return false;
+    }
+
+    const isInvalid = sortedAndFilteredDynamicFormData.value.some(selectedField => {
+        if ((userAction.value === "NEW" && IssueStatus.value === "NEW") ||
+            (userAction.value === "EDIT" && IssueStatus.value === "SUBMITED")) {
+            
+            if (!selectedField.Mandatory && !isFieldSelected(selectedField.FieldNameForModel)) {
+                toast.warning("Please Complete Mandatory Form Info");
+                return true;
+            }
+        } 
+        else if (userAction.value === "PDA-DECISION" && ['OPEN', 'OPEN-REJECT', 'OPEN-APPEAL'].includes(IssueStatus.value)) {
+            if (!isImmediteActCatPDASelected.value) {
+                toast.warning("Please Complete Mandatory Form Info");
+                return true;
+            }
+        } 
+        else if ((userAction.value === "RECEIVER-ACT" && IssueStatus.value === "ISSUED") ||
+                 (userAction.value === "RECEIVER-ACT" && IssueStatus.value === "ACTION-ISSUED")) {
+            // if (!isHaveImmActRecDetail.value || !isHaveCostPerPc.value || !isHaveActionResult.value
+            //     || !isHaveImmActAtch.value || !isRootCauseSelected.value || !isHaveRootCauseDet.value
+            //     || !isProcessGroupSelected.value || !isHaveRootCauseAtch.value || !isHaveCorrectiveAct.value
+            //     || !isHaveCorrectiveActAtch.value || !isEffectiveDateSelected.value) {
+            //     toast.warning("Please Complete Mandatory Form Info");
+            //     return true;
+            // }
+        } 
+        else if (userAction.value === "RECEIVER-APPROVAL" && IssueStatus.value === "ACTION-ISSUED" && buttonText.value === "Approve") {
+            if (!isHaveImmActRecDetail.value || !isHaveCostPerPc.value || !isHaveActionResult.value
+                || !isRootCauseSelected.value || !isHaveRootCauseDet.value || !isProcessGroupSelected.value
+                || !isHaveCorrectiveAct.value || !isEffectiveDateSelected.value) {
+                toast.warning("Please Complete Mandatory Form Info");
+                return true;
+            }
+        } 
+        else if (userAction.value === "PDA-REVIEW" && IssueStatus.value === "ANALYZE") {
+            if (!isHaveReviewDate.value) {
+                toast.warning("Please Complete Mandatory Form Info");
+                return true;
+            }
+        } 
+        else if (userAction.value === "REVIEWER-ACTION" && IssueStatus.value === "REVIEW") {
+            if (!isHaveReviewMethod.value) {
+                toast.warning("Please Complete Mandatory Form Info");
+                return true;
+            }
         }
-    }
-    else if(userAction.value == "PDA-DECISION" && ['OPEN', 'OPEN-REJECT', 'OPEN-APPEAL'].includes(IssueStatus.value) )
-    {
-        if(!isImmediteActCatPDASelected.value){
-            valid= false;
-        }
-    }
-    else if((userAction.value == "RECEIVER-ACT" && IssueStatus.value == "ISSUED")  || (userAction.value == "RECEIVER-ACT" && IssueStatus.value == 'ACTION-ISSUED') )
-    {
-        // if(!isHaveImmActRecDetail.value || !isHaveCostPerPc.value|| !isHaveActionResult.value|| !isHaveImmActAtch.value|| !isRootCauseSelected.value|| !isHaveRootCauseDet.value|| !isProcessGroupSelected.value|| !isHaveRootCauseAtch.value|| !isHaveCorrectiveAct.value|| !isHaveCorrectiveActAtch.value|| !isEffectiveDateSelected.value){
-        //     valid= false;
-        // }
-    }
-    else if(userAction.value === 'RECEIVER-APPROVAL' && IssueStatus.value === 'ACTION-ISSUED' && buttonText.value == 'Approve')
-    {
-        if(!isHaveImmActRecDetail.value || !isHaveCostPerPc.value|| !isHaveActionResult.value
-        //|| !isHaveImmActAtch.value
-        || !isRootCauseSelected.value|| !isHaveRootCauseDet.value|| !isProcessGroupSelected.value
-        //|| !isHaveRootCauseAtch.value
-        || !isHaveCorrectiveAct.value
-        //|| !isHaveCorrectiveActAtch.value
-        || !isEffectiveDateSelected.value){
-            valid= false;
-        }
-    }
-    else if((userAction.value == "PDA-REVIEW" && IssueStatus.value == "ANALYZE"))
-    {
-        if(!isHaveReviewDate.value){
-            valid= false;
-        }
-    }else if((userAction.value == "REVIEWER-ACTION" && IssueStatus.value == "REVIEW"))
-    {
-        if(!isHaveReviewMethod.value
-        //|| !isHaveReviewAtch.value
-        ){
-            valid= false;
-        }
-    }
-    if(valid == false){
-        toast.warning("Please Complete Mandatory Form Info");
-    }
-})
-    return valid;
-    
+
+        return false;
+    });
+
+    return !isInvalid; 
 };
 
 const ProcessSubmit = async () => {
@@ -6227,107 +6230,5 @@ const getProductOptions = (field) => {
 const Productoptions = ref([]);
 const Modeloptions = ref([]);
 const MaterialTypeoptions =ref([]);
-
-watch(
-  [selectedProduct,selectedModel, selectedMatType, selectedMatCode, selectedSuppOrDept],
-  async ([newProduct,newModel,newMatType,newMatCode, newSuppOrDept], [oldProduct,oldModel,oldMatType,oldMatCode, oldSuppOrDept]) => {
-    if(IssueStatus.value == "NEW"){
-        
-        if (userInteraction.value) {
-            userInteraction.value = false;
-
-            // if (newProduct !== oldProduct) {
-            //     await ddlProduc_onChange();
-            // }
-            
-        //     if(newMatCode){
-        //         if (newMatCode !== oldMatCode) {
-        //             if (newMatCode?.product !== (dynamicModels.value['Product'].value) ||'') {
-            
-        //                 const productField = sortedAndFilteredDynamicFormData.value.find(
-        //                 field => field.FieldNameForModel === 'Product'
-        //                 );
-
-        //                 // Get product options
-        //                 Productoptions.value = getOptions(productField, 'Product');
-        //                 dynamicModels.value['Product'].value = Productoptions.value.find(p => p.id === newMatCode?.product) ||'';
-        //             };
-
-        //             if (newMatCode?.matgrp !== (dynamicModels.value['Model'].value) ||'') {
-            
-        //                 const ModelField = sortedAndFilteredDynamicFormData.value.find(
-        //                 field => field.FieldNameForModel === 'Model'
-        //                 );
-
-        //                 // Get product options
-        //                 Modeloptions.value = getOptions(ModelField, 'Model');
-        //                 dynamicModels.value['Model'].value = Modeloptions.value.find(p => p.id === newMatCode?.matgrp) ||'';
-        //             };
-                
-        //             const MaterialTypeField = sortedAndFilteredDynamicFormData.value.find(
-        //                 field => field.FieldNameForModel === 'MaterialType'
-        //                 );
-
-        //             MaterialTypeoptions.value = getOptions(MaterialTypeField,'MaterialType')
-        //             dynamicModels.value['MaterialType'].value = MaterialTypeoptions.value.find(p => p.id === newMatCode?.materialtype) || '';
-        //             MatCodeDesc.value = newMatCode.desc;
-        //             dynamicModels.value['MaterialDescription'].value = newMatCode.desc; // Ensure the dynamicModels is updated
-        //         }else{
-        //         // MatCodeDesc.value = "";
-        //             if (dynamicModels.value['MaterialDescription']) {
-        //                 dynamicModels.value['MaterialDescription'].value = ''; // Ensure the dynamicModels is updated
-        //             }
-        //         }
-
-        //     if (newModel !== oldModel) {
-        //         await ddlModel_onChange();
-        //     }
-
-        //     if (newMatType !== oldMatType) {
-        //         await ddlMatType_onChange();
-        //     }
-        // }
-
-        // if (newSuppOrDept !== oldSuppOrDept) {
-        //     if (newSuppOrDept !== 'VEND') {
-        //         dynamicModels.value['VendorCode'].value = ''; // Clear selectedVendor if selectedSuppOrDept is not 'VEND'
-        //     }
-        // }
-
-        
-    }
-    else{
-    //     if(['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL','RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value)){
-    //         if (newSuppOrDept !== oldSuppOrDept) {
-    //         if (newSuppOrDept !== 'VEND') {
-    //             if(newSuppOrDept !== '' && oldSuppOrDept != ''){
-    //                 dynamicModels.value['VendorCode'].value = ''; // Clear selectedVendor if selectedSuppOrDept is not 'VEND'   
-    //             }
-    //         }
-    //     }
-    // }
-        if(isddlCurrencyEnb){
-            await GetCurrency();
-            const crcy = Modeloptions.value.find(option => option.id === 'SGD');
-            if (!crcy) {
-                const newopt = { id: 'SGD', text: `SGD` };
-                CurrencyOptions.value.push(newopt);
-                CurencySelected.value = newopt;
-            } else {
-                CurencySelected.value = crcy;
-            }
-        }
-
-        if(isddlRootCauseReceiverEnabled){
-            await getRootCauseList();
-        }
-        
-        if(isddlProcessGrpEnb){
-            await getProcessGrp();
-        }
-    }
-  }
-}
-);
 
 </script>
