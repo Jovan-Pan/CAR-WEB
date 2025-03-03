@@ -222,7 +222,7 @@
                                                     <label for="UIDisplay">{{ $t('TableMappingFieldName.UIDisplay') }} <span class="text-danger">*</span></label>
                                                 </div>
                                                 <div class="col-md-7">
-                                                    <InputText id="UIDisplay" type="text" v-model="selectedUIDisplay" class="input-field"/>
+                                                    <InputText id="UIDisplay" type="text" v-model="selectedUIDisplay" class="input-field" maxlength="100"/>
                                                     <p v-if="!isProvideValue(selectedUIDisplay)" class="error-message">
                                                         {{$t('TableMappingFieldName.provTextboxUIDisplay')}}
                                                     </p>

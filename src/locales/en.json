@@ -613,7 +613,7 @@
         "FilterUpdatedDate" : "Filter Updated Date",
         "Test": "Test",
         "QueryResult" :"QueryResult",
-        "AvaParam" :"Avaliable Paramater to Use @Userid and @Plant",
+        "AvaParam" :"Avaliable Paramater to Use @Userid and @Plant\nYour query must contain 'AS label' and 'AS id'.\nExample: SELECT plant AS label, plant AS id FROM tplant",
         "QueryCase" : "query must include aliases (AS)."
     },
     "DynamicFlowConfiguration" : {
