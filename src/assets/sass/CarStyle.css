@@ -551,3 +551,8 @@ background-color: rgba(250, 25, 25, 0.377);
 .pi-info::after {
   white-space: pre-line;
 }
+
+\\for Query info 
+.tooltip-content {
+    white-space: pre-line;
+}

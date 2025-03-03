@@ -379,7 +379,7 @@
                                                                 <div class="col-md-7">
                                                                     <Multiselect id="ddlFieldElement"
                                                                     v-model="selectedFieldElement"
-                                                                    :options="FieldElementOptions"
+                                                                    :options="filteredFieldElementOptions|| []"
                                                                     :multiple="false"
                                                                     :close-on-select="true"
                                                                     :preserve-selection="true"
@@ -456,7 +456,9 @@
                                                         <div class="row row-space" v-if="selectOptionDataResource?.name ==='Execute Query' &&selectedFieldElement?.name !=='Textbox'">
                                                             <div class="col-md-5">
                                                             <label for="txtquery">{{$t('DynamicFormConfiguration.query')}} <span class="text-danger">*</span>
-                                                                 <i class="pi pi-info"  v-tooltip="`${$t('DynamicFormConfiguration.AvaParam')} - ${$t('DynamicFormConfiguration.QueryCase')}`"></i></label>
+                                                                <i class="pi pi-info" 
+   v-tooltip="'Available Parameters to Use:<br>@Userid and @Plant<br>Query must include aliases (AS)'"
+   data-pr-tooltip-options='{"escape": false}'></i></label>
                                                             </div>
                                                             <div class="col-md-7">
                                                                 <textarea class="form-control form-control-sm text-black" v-model="txtquerymodel" id="txtquery" rows="5"
@@ -962,6 +964,9 @@ import Column from 'primevue/column';
 import Toolbar from 'primevue/toolbar';
 import Button from 'primevue/button';
 import InputText from 'primevue/inputtext';
+import { Tooltip } from 'primevue/tooltip';
+// Tooltip.bind(document.querySelectorAll('[data-pr-tooltip]'));
+// defineDirective('tooltip', Tooltip);
 import { FilterMatchMode } from 'primevue/api';
 import { format } from 'date-fns';
 import { useConfirm } from 'primevue/useconfirm';
@@ -974,12 +979,24 @@ const store = useStore()
 const toast = useToast();
 const router = useRouter();
 
-const FieldElementOptions = [
+const FieldElementOptions = ref([
     { id: 'Textbox', name: 'Textbox' },
     { id: 'Dropdown', name: 'Dropdown' },
     { id: 'Checkbox', name: 'Checkbox' },
     { id: 'Radiobox', name: 'Radiobox' }
-];
+]);
+
+const filteredFieldElementOptions = computed(() => {
+        const allowedTypes = ['bit'];
+
+        return allowedTypes.includes(fieldType.value)
+        ? FieldElementOptions.value
+        : [
+              { id: "Textbox", name: "Textbox" },
+              { id: "Dropdown", name: "Dropdown" }
+          ];
+    });
+
 const OptionsDataResource = [
     { id: 'Manual Input', name: 'Manual Input' },
     { id: 'Execute Query', name: 'Execute Query' }
@@ -1063,32 +1080,27 @@ const SequenceOptions = computed(() => {
     }
 
        // Get the selected form type
-    const formType = SelectedFormType.value?.text || SelectedFormType.value || ''; // Handle undefined cases
+    const formType = SelectedFormType.value?.text || SelectedFormType.value || ''; 
+    const userPlant = store.getters['auth/getUserPlant'];
 
     // Generate sequence dynamically based on sequence number and field name
     if (!isAddMode.value) {
         return DynamicFormData.value
-        .filter((item) => item.FormType === formType)
+        .filter((item) => item.FormType === formType &&  item.plant == userPlant)
         .map((item) => {
-            console.log("Item:", item);
-        const sequenceNumber = parseInt(item.Sequence, 10) || 0; // Ensure sequence is a number
         return {
-            id: sequenceNumber, // Unique identifier for matching
-            name:sequenceNumber,
-            // formtype : item.FormType,
+            id: parseInt(item.Sequence, 10) || 0,
+            name:parseInt(item.Sequence, 10) || 0
             };
-        });
+        }).sort((a, b) => a.id - b.id); 
     }else{
         return DynamicFormData.value
         .map((item) => {
-            
-        const sequenceNumber = parseInt(item.Sequence, 10) || 0; // Ensure sequence is a number
         return {
-            id: sequenceNumber, // Unique identifier for matching
-            name:sequenceNumber,
-            // formtype : item.FormType,
+            id: parseInt(item.Sequence, 10) || 0,
+            name: parseInt(item.Sequence, 10) || 0
             };
-        });
+        }).sort((a, b) => a.id - b.id); 
     }
 });
 
@@ -1288,13 +1300,13 @@ const isselectedFields = computed(() => {
     };
 
     const editRecord = (record) =>{
-        
+        debugger
         SelectedFormType.value = FormTypeOptions.value.find(option => option.text === record.FormType),
         selectedFieldName.value = TableMappingFieldNameOptions.value.find(option => option.text === record.FieldName),
         fieldType.value = record.FieldType,
         fieldLength.value =  record.FieldLength,
         allowNull.value = record.Mandatory,
-        selectedFieldElement.value = FieldElementOptions.find(option => option.name === record.FieldElement),
+        selectedFieldElement.value = FieldElementOptions.value.find(option => option.name === record.FieldElement),
         selectOptionDataResource.value = OptionsDataResource.find(option => option.name === record.OptionDataResource),
         selecteddbResource.value = dbResourceOptions.find(option => option.name === record.DBResource),
         txtquerymodel.value =  record.query,
@@ -1322,8 +1334,7 @@ const isselectedFields = computed(() => {
     };
 
     const saveEdit = async () => {
-        if (isEditMode.value) {
-            if(selectedFieldElement.value?.name === "Textbox"){
+        if(selectedFieldElement.value?.name === "Textbox"){
                 selecteddbResource.value= "",
                 txtquerymodel.value= "",
                 txtqueryoptionmodel.value= "",
@@ -1335,6 +1346,7 @@ const isselectedFields = computed(() => {
             }else{
                 txtqueryoptionmodel.value= ""
             }
+        if (isEditMode.value) {
             await UpdateData();
             // await GetDynamicFormConfiguration();
             // activeTab.value = 'list';
@@ -1786,11 +1798,12 @@ const isselectedFields = computed(() => {
         const search = SearchValue.value;
         const searchADV = SearchADVValue.value;
         const delflag = includeDeleted.value;
+        const userPlant = store.getters['auth/getUserPlant'];
 
         const data = {
             language : store.state.locale,
             search: search,
-            delflag : delflag,
+            delflag : true,
             formTypeAdv: FormTypeAdvValue.value?.text || '',
             fieldNameAdv: FieldNameAdvValue.value?.id || '',
             fieldTypeAdv: FieldTypeAdvValue.value,
@@ -1805,6 +1818,7 @@ const isselectedFields = computed(() => {
             Plant : store.getters['auth/getUserPlant'],
             userid: store.getters['auth/getUserId']
         }
+        
 
     const result = await store.dispatch('dfc/GetDynamicFormConfiguration',data);
     if (result != null) {
@@ -1853,7 +1867,9 @@ const isselectedFields = computed(() => {
                 NO: index + 1 +'.'
             }));
             //datatable
-            datatable.value = result.map ((item) => ({
+            datatable.value = result
+            .filter((item) =>item.plant == userPlant && (includeDeleted.value || item.delFlag === false))
+            .map ((item) => ({
             ID: item.id,
             plant : item.plant,
             FormType : item.formType,
@@ -1909,55 +1925,71 @@ const isselectedFields = computed(() => {
         {
             return toast.warning("Please Select the Option Data Resource")
         }
-        if (selectOptionDataResource.value?.name === "Manual Input" && txtqueryoptionmodel.value === null )
+        if (selectOptionDataResource.value?.name === "Manual Input" && (txtqueryoptionmodel.value === null || txtqueryoptionmodel.value === undefined || txtqueryoptionmodel.value === '' ))
         {
             return toast.warning("Please input Option Value First")
         }
-        if (selectOptionDataResource.value?.name === "Execute Query" && selecteddbResource.value?.name === undefined)
+        if (selectOptionDataResource.value?.name === "Execute Query" && (selecteddbResource.value === null || selecteddbResource.value?.name === undefined || selecteddbResource.value === ''))
         {
             return toast.warning("Please Select the Database Resource First")
         }
-        if (selectOptionDataResource.value?.name === "Execute Query" && txtquerymodel.value === null)
+        if (selectOptionDataResource.value?.name === "Execute Query" && (txtquerymodel.value === null || txtquerymodel.value === undefined || txtquerymodel.value === '' ))
         {
             return toast.warning("Please Input the Query First")
         }
-        
-    const data = {
-    FormType: SelectedFormType.value.text,
-    FieldName: selectedFieldName.value.id,
-    fieldType: fieldType.value,
-    fieldLength: fieldLength.value,
-    Mandatory: allowNull.value || false,
-    FieldElement: selectedFieldElement.value.name,
-    OptionDataResource: selectOptionDataResource.value?.name,
-    DBResource: selecteddbResource.value?.name,
-    query: txtquerymodel.value,
-    dataOption: txtqueryoptionmodel.value,
-    Sequence:selectedsequence.value?.name,
-    userid: store.getters['auth/getUserId'],
-    plant: store.getters['auth/getUserPlant']
-    }
-    if (txtquerymodel.value) {
-        // Validate the query
-        if (validateQuery(txtquerymodel.value)) {
-            const response = await store.dispatch('dfc/InsertNewData', data);
-            // await GetDynamicFormConfiguration();
-            await GetDynamicFormConfiguration();
-                activeTab.value = 'list';
-        } else {
-            toast.warning('Cannot insert. Query contains invalid parameters.');
+
+        const queryLower = txtquerymodel?.value?.trim().toLowerCase();
+        // Check for forbidden SQL statements
+        if (/^\s*(insert|update|delete|drop|alter|truncate|exec|create)\s+/i.test(queryLower)) {
+            return toast.error("Only SELECT queries are allowed!");
         }
-    }
-    else
-    {
-        const response = await store.dispatch('dfc/InsertNewData', data);
-        // if(IsSuccess)
-        //     {
+
+        // ✅ Check if query has both "label" and "id" as aliases
+        const aliasRegex = /\bas\s+(['"]?label['"]?)|\bas\s+(['"]?id['"]?)/gi;
+        const aliasMatches = [...queryLower.matchAll(aliasRegex)].map(match => match[1] || match[2]); 
+        const hasLabel = aliasMatches.includes("label");
+        const hasId = aliasMatches.includes("id");
+
+        if (selectOptionDataResource.value?.name === "Execute Query" && (!hasLabel || !hasId)) {
+            return toast.warning("Your query must contain 'AS label' and 'AS id'.\nExample: SELECT plant AS label, plant AS id FROM tplant");
+        }
+
+        const data = {
+        FormType: SelectedFormType.value.text,
+        FieldName: selectedFieldName.value.id,
+        fieldType: fieldType.value,
+        fieldLength: fieldLength.value,
+        Mandatory: allowNull.value || false,
+        FieldElement: selectedFieldElement.value.name,
+        OptionDataResource: selectOptionDataResource.value?.name,
+        DBResource: selecteddbResource.value?.name,
+        query: txtquerymodel.value,
+        dataOption: txtqueryoptionmodel.value,
+        Sequence:selectedsequence.value?.name,
+        userid: store.getters['auth/getUserId'],
+        plant: store.getters['auth/getUserPlant']
+        }
+        if (txtquerymodel.value) {
+            // Validate the query
+            if (validateQuery(txtquerymodel.value)) {
+                const response = await store.dispatch('dfc/InsertNewData', data);
+                // await GetDynamicFormConfiguration();
                 await GetDynamicFormConfiguration();
-                activeTab.value = 'list';
-            // }
-    }
-    // await GetDynamicFormConfiguration();
+                    activeTab.value = 'list';
+            } else {
+                toast.warning('Cannot insert. Query contains invalid parameters.');
+            }
+        }
+        else
+        {
+            const response = await store.dispatch('dfc/InsertNewData', data);
+            // if(IsSuccess)
+            //     {
+                    await GetDynamicFormConfiguration();
+                    activeTab.value = 'list';
+                // }
+        }
+        // await GetDynamicFormConfiguration();
 };
 const validateQuery = (query) => {
     
@@ -1974,6 +2006,41 @@ const validateQuery = (query) => {
 
     const UpdateData = async () => {
         debugger
+        if(SelectedFormType.value === '' || selectedFieldName.value ==='' || selectedFieldElement.value ===''){
+            return toast.warning("Please Select the Mandatory Field First")
+        }
+        if (selectedFieldElement.value?.name ==="Dropdown" && (selectOptionDataResource.value === null || selectOptionDataResource.value === undefined || selectOptionDataResource.value === ''))
+        {
+            return toast.warning("Please Select the Option Data Resource")
+        }
+        if (selectOptionDataResource.value?.name === "Manual Input" && (txtqueryoptionmodel.value === null || txtqueryoptionmodel.value === undefined || txtqueryoptionmodel.value === '' ))
+        {
+            return toast.warning("Please input Option Value First")
+        }
+        if (selectOptionDataResource.value?.name === "Execute Query" && (selecteddbResource.value === null || selecteddbResource.value?.name === undefined || selecteddbResource.value === ''))
+        {
+            return toast.warning("Please Select the Database Resource First")
+        }
+        if (selectOptionDataResource.value?.name === "Execute Query" && (txtquerymodel.value === null || txtquerymodel.value === undefined || txtquerymodel.value === '' ))
+        {
+            return toast.warning("Please Input the Query First")
+        }
+
+        const queryLower = txtquerymodel.value.trim().toLowerCase();
+        // Check for forbidden SQL statements
+        if (/^\s*(insert|update|delete|drop|alter|truncate|exec|create)\s+/i.test(queryLower)) {
+            return toast.error("Only SELECT queries are allowed!");
+        }
+
+        // ✅ Check if query has both "label" and "id" as aliases
+        const aliasRegex = /\bas\s+(['"]?label['"]?)|\bas\s+(['"]?id['"]?)/gi;
+        const aliasMatches = [...queryLower.matchAll(aliasRegex)].map(match => match[1] || match[2]); 
+        const hasLabel = aliasMatches.includes("label");
+        const hasId = aliasMatches.includes("id");
+        
+        if (selectOptionDataResource.value?.name === "Execute Query" &&(!hasLabel || !hasId)) {
+            return toast.warning("Your query must contain 'AS label' and 'AS id'.\nExample: SELECT plant AS label, plant AS id FROM tplant");
+        }
         const data = {
             FormType: SelectedFormType.value.text,
             FieldElement: selectedFieldElement.value ? selectedFieldElement.value.name : "",
@@ -1983,7 +2050,8 @@ const validateQuery = (query) => {
             dataOption: txtqueryoptionmodel.value && txtqueryoptionmodel.value.trim() !== "" ? txtqueryoptionmodel.value : "",
             Sequence:selectedsequence.value ? selectedsequence.value.name : "",
             id: selectedRecord.ID,
-            userid: store.getters['auth/getUserId']
+            userid: store.getters['auth/getUserId'],
+            plant: store.getters['auth/getUserPlant']
         }
         if (txtquerymodel.value) {
         // Validate the query
@@ -2016,17 +2084,64 @@ const validateQuery = (query) => {
         }
     };
 
-    const DataRecover = async () => {
-        if (selectedRecord) {
-            const data = {
-                 userid: store.getters['auth/getUserId'],
-                 id: selectedRecord.ID
-                };
-            const response = await store.dispatch('dfc/DataRecover', data);
-                hideRecoverDialog();
-                await GetDynamicFormConfiguration();
+    // const DataRecover = async () => {
+    //     debugger
+    //     if (selectedRecord) {
+    //         // await assignNextSequenceOnFieldSelection(selectedRecord.FieldName)
+    //         const data = {
+    //              userid: store.getters['auth/getUserId'],
+    //              id: selectedRecord.ID,
+    //              sequence: 
+    //             };
+    //         const response = await store.dispatch('dfc/DataRecover', data);
+    //             hideRecoverDialog();
+    //             await GetDynamicFormConfiguration();
+    //     };
+    // };
+
+const DataRecover = async () => {
+    if (selectedRecord) {
+        let recoverSequence = selectedRecord.Sequence;
+        const userPlant = store.getters['auth/getUserPlant'];
+
+        const existingSequences = DynamicFormData.value
+            .filter(item => {
+                return (
+                    item.FormType.toLowerCase() === selectedRecord.FormType.toLowerCase() &&
+                    item.plant == userPlant &&
+                    item.delFlag === false
+                );
+            })
+            .map(item => {
+                console.log("Filtered item:", item);
+                return item.Sequence ? parseInt(item.Sequence, 10) : null;
+            })
+            .filter(seq => seq !== null && !isNaN(seq));
+
+        let nextSequence = recoverSequence;
+
+        if(existingSequences.includes(recoverSequence))
+        {
+            // Determine the next available sequence
+            nextSequence = 1;
+            for (let i = 0; i < existingSequences.length; i++) {
+                if (existingSequences[i] !== nextSequence) {
+                    break; // Found a gap
+                }
+                nextSequence++;
+            }
+        }   
+        const data = {
+            userid: store.getters['auth/getUserId'],
+            id: selectedRecord.ID,
+            sequence: nextSequence
         };
-    };
+
+        await store.dispatch('dfc/DataRecover', data);
+        hideRecoverDialog();
+        await GetDynamicFormConfiguration();
+    }
+};
 
     const DataPermDelete = async () => {
         if (selectedRecord) {
@@ -2147,7 +2262,8 @@ const GetTableMappingFieldName = async () => {
           result
           .map((item, index) => ({
            uidisplay : item.uiDisplay,
-           text : item.fieldNameManipulate,
+           //text : item.fieldNameManipulate,
+           text: item.fieldName,
            fieldname : item.fieldName,
            id : item.fieldName,
         }));
@@ -2158,18 +2274,31 @@ const initializeDropdownOptionss = async () => {
     debugger
     // const allFieldNamesSetting = await getGlobalsetting('CARDynamicFieldOption');
     const data = {
-        Plant : store.getters['auth/getUserPlant'],
         language : store.state.locale,
-        delflag : includeDeleted.value
+        search: '',
+        delflag : true,
+        formTypeAdv: '',
+        fieldNameAdv: '',
+        fieldTypeAdv:'',
+        fieldLengthAdv: '',
+        mandatoryAdv: '',
+        fieldElementAdv: '',
+        optionDataResourceAdv:'',
+        dbResourceAdv: '',
+        queryAdv: '',
+        dataOptionAdv: '',
+        sequenceAdv: '',
+        Plant : store.getters['auth/getUserPlant'],
+        userid: store.getters['auth/getUserId']
     }
     const allFieldNamesSetting = await store.dispatch('dfc/GetDynamicFormConfiguration',data);
     // const allFieldNamesSetting =  await GetDynamicFormConfiguration();
             if (allFieldNamesSetting != null) {
                 debugger
-                const allFieldNames = allFieldNamesSetting.map((item) => item.fieldName.trim());
-                console.log('All Field Names:', allFieldNames);
-                console.log('Existing Field Names:', existingFieldNames.value);
-
+                const allFieldNames = allFieldNamesSetting.map(item => ({
+            fieldName: item.fieldName ? item.fieldName.trim() : '',
+            formType: item.formType ? item.formType.trim() : ''
+            }));
                  // Get form type from editForm
                 // const formType =SelectedFormType.value || '';
                 const formType =SelectedFormType.value || '';
@@ -2177,7 +2306,7 @@ const initializeDropdownOptionss = async () => {
                 TableMappingFieldNameOptions.value = TableMappingFieldNameOptions.value.map((option) => {
                 // Check if the current form type has the field
                 // let isDisabled = existingFieldNames.value.some((field) => {
-                    let isDisabled = existingFieldNames.value?.some((field) => {
+                    let isDisabled = allFieldNames?.some((field) => {
                     const fieldName = field.fieldName;
                     const fieldFormType = field.formType || '';
                     // return fieldName === option.id.toUpperCase() && fieldFormType === formType.text;
@@ -2199,9 +2328,14 @@ debugger
 
 const GetTestingQueryResult = async () => {
     
-    if(txtquerymodel.value === null)
+    if (selectOptionDataResource.value?.name === "Execute Query" && (selecteddbResource.value === null || selecteddbResource.value?.name === undefined || selecteddbResource.value === ''))
     {
-        return toast.warning("Please Write the query");
+        return toast.warning("Please Select the Database Resource First")
+    }
+
+    if (txtquerymodel.value === null || txtquerymodel.value === undefined || txtquerymodel.value === '' )
+    {
+        return toast.warning("Please Input the Query First")
     }
 
     const queryLower = txtquerymodel.value.trim().toLowerCase();
@@ -2218,6 +2352,17 @@ const GetTestingQueryResult = async () => {
             return toast.warning('Avaliable Paramater to Use\n1.@Userid\n2.@Plant');
         }
     }
+
+     // ✅ Check if query has both "label" and "id" as aliases
+     const aliasRegex = /\bas\s+(['"]?label['"]?)|\bas\s+(['"]?id['"]?)/gi;
+    const aliasMatches = [...queryLower.matchAll(aliasRegex)].map(match => match[1] || match[2]); 
+    const hasLabel = aliasMatches.includes("label");
+    const hasId = aliasMatches.includes("id");
+
+    if (!hasLabel || !hasId) {
+        return toast.warning("Your query must contain 'AS label' and 'AS id'.\nExample: SELECT plant AS label, plant AS id FROM tplant");
+    }
+
     const data ={
         DBResource: selecteddbResource.value.name,
         query: txtquerymodel.value,
@@ -2313,19 +2458,24 @@ const  assignNextSequenceOnFieldSelection = (fieldName) => {
 
      // Extract existing sequences
      const formType =SelectedFormType.value.text || '';
+     const userPlant = store.getters['auth/getUserPlant'];
 
      const existingSequences = DynamicFormData.value
-        .filter((item) => item.FormType === formType) 
-        .map((item) => parseInt(item.Sequence, 10))
+        .filter((item) => item.FormType === formType && item.plant == userPlant ) 
+        .map((item) => parseInt(item.Sequence, 10) || 0)
         .filter((seq) => !isNaN(seq))
         .sort((a, b) => a - b); // Sort sequences to find gaps
 
     // Determine the next available sequence
     let nextSequence = 1;
-    for (let i = 0; i < existingSequences.length; i++) {
-        if (existingSequences[i] !== nextSequence) {
-            break; // Found a gap
-        }
+    // for (let i = 0; i < existingSequences.length; i++) {
+    //     if (existingSequences[i] !== nextSequence) {
+    //         break; // Found a gap
+    //     }
+    //     nextSequence++;
+    // }
+    for (let seq of existingSequences) {
+        if (seq !== nextSequence) break;
         nextSequence++;
     }
 
@@ -2416,9 +2566,10 @@ watch(
     },
 );
 
-// watch(h
+// watch(
 //     () => SelectedFormType,async (newVal) => {
 //     if (isAddMode.value) {
+//         initializeDropdownOptionss();
 //     assignNextSequenceOnFieldSelection(newValue.id);
 //         }
 //     }

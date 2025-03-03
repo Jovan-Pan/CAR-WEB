@@ -1150,7 +1150,6 @@ onBeforeMount(async () => {
 onMounted(async () => {
     if(store.getters['auth/getUserPlant']){
         await pageinit();
-        await initializeFormTypeDropdownOptions();
         modalEdit.value = new Modal(document.getElementById('editModal'));
         const StatusOfFindingOption = await getGlobalsetting('StatusOfFindingOption');
         if(StatusOfFindingOption != null){
@@ -1233,6 +1232,8 @@ const pageinit = async () => {
         await getMatType();
     }
 
+    await initializeFormTypeDropdownOptions();
+
     selectedStatus.value = [];
     statusOption.value = [
     { id: 'SUBMITED', text: 'SUBMITED' },
@@ -1283,8 +1284,8 @@ const pageinit = async () => {
     }
 
     if(ReportParam.value){
-        
         const sttsID = ReportParam.value?.paramStatus;
+        const formTypeID = ReportParam.value?.formType;
         debugger;
         if(sttsID){
             if(sttsID === 'SUBMITED' || sttsID === 'SUBMITED-REJECT' || sttsID === 'SUBMITED-APPEAL' || sttsID === 'RE-SUBMIT'){
@@ -1326,6 +1327,12 @@ const pageinit = async () => {
             else if(['COMPLETE','NOT EFFECTIVE'].includes(sttsID)){
                 const mainsttsopt = mainstatusOption.value.filter(option => option.id === 'CLOSED');
                 selectedmainStatus.value = mainsttsopt;
+            }
+
+            // add param Form Type before get data
+            if(formTypeID){
+                const _formType = formTypeOption.value.filter(option => option.id === formTypeID);
+                selectedFormType.value = _formType;
             }
 
             await GetData();
