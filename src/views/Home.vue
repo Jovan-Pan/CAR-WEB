@@ -69,7 +69,7 @@
                     <div class="col-md-12">
                         <div class="row">
                             <div class="col-md-1 d-flex justify-content-center align-items-center">
-                                <h5 class="text-center" v-html="$t('homePage.boxaRowGrpIssueCar') + '<br />' + $t('homePage.boxaRowGrpIssueCarDet')"></h5>
+                                <h5 class="text-center" v-show="hasRaiseCar || hasDisposition || hasCarIssued" v-html="$t('homePage.boxaRowGrpIssueCar') + '<br />' + $t('homePage.boxaRowGrpIssueCarDet')"></h5>
                             </div>
                             <div class="col-md-11">
                                 <div class="row">
@@ -129,7 +129,7 @@
                         </div>
                         <div class="row">
                             <div class="col-md-1 d-flex justify-content-center align-items-center">
-                                <h5 class="text-center" v-html="$t('homePage.boxaRowGrpReceiver') + '<br />' + $t('homePage.boxaRowGrpReceiverDet')"></h5>
+                                <h5 class="text-center" v-show="hasReceiver || hasReceiverApproval" v-html="$t('homePage.boxaRowGrpReceiver') + '<br />' + $t('homePage.boxaRowGrpReceiverDet')"></h5>
                             </div>
                             <div class="col-md-11">
                                 <div class="row">
@@ -187,7 +187,7 @@
                         <div class="row">
                             
                             <div class="col-md-1 d-flex justify-content-center align-items-center">
-                                <h5 class="text-center" v-html="$t('homePage.boxaRowGrpIssueApprove') + '<br />' + $t('homePage.boxaRowGrpIssueApproveDet')"></h5>
+                                <h5 class="text-center" v-show="hasIssuerApproval || hasVerification" v-html="$t('homePage.boxaRowGrpIssueApprove') + '<br />' + $t('homePage.boxaRowGrpIssueApproveDet')"></h5>
                             </div>
                             
                             <div class="col-md-11">

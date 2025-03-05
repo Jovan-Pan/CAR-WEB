@@ -457,8 +457,8 @@
                                                             <div class="col-md-5">
                                                             <label for="txtquery">{{$t('DynamicFormConfiguration.query')}} <span class="text-danger">*</span>
                                                                 <i class="pi pi-info" 
-   v-tooltip="'Available Parameters to Use:<br>@Userid and @Plant<br>Query must include aliases (AS)'"
-   data-pr-tooltip-options='{"escape": false}'></i></label>
+                                                                    v-tooltip="$t('DynamicFormConfiguration.AvaParam')"
+                                                                    data-pr-tooltip-options='{"escape": false}'></i></label>
                                                             </div>
                                                             <div class="col-md-7">
                                                                 <textarea class="form-control form-control-sm text-black" v-model="txtquerymodel" id="txtquery" rows="5"
@@ -2303,6 +2303,8 @@ const initializeDropdownOptionss = async () => {
                 // const formType =SelectedFormType.value || '';
                 const formType =SelectedFormType.value || '';
 
+                const hardcodedDisabledFields = ['FormNo'];
+
                 TableMappingFieldNameOptions.value = TableMappingFieldNameOptions.value.map((option) => {
                 // Check if the current form type has the field
                 // let isDisabled = existingFieldNames.value.some((field) => {
@@ -2311,7 +2313,7 @@ const initializeDropdownOptionss = async () => {
                     const fieldFormType = field.formType || '';
                     // return fieldName === option.id.toUpperCase() && fieldFormType === formType.text;
                     return fieldName === option.text && fieldFormType === formType.text;
-                });
+                }) || hardcodedDisabledFields.includes(option.text.trim());
 debugger
                 return {
                     text: option.text,
@@ -2323,6 +2325,7 @@ debugger
                     };
                 });
             }
+            
 };
 
 
