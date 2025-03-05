@@ -484,15 +484,19 @@
                                                     $t('Masterdata.entries')
                                                 "
                                                     tableStyle="min-width: 100%" :rowClass="rowClass" >
-
-                                            <Column field="Flow" :header="$t('DynamicFlowConfiguration.flow')" sortable  >
-                                                <template #filter>
-                                                    <InputText v-model="invalidDataFilters['Flow'].value" :placeholder="$t('DynamicFlowConfiguration.filterflow')" class="small-input"/>
-                                                </template>
-                                            </Column>
                                             <Column field="Plant" :header="$t('DynamicFlowConfiguration.Plant')" sortable  >
                                                 <template #filter>
                                                     <InputText v-model="invalidDataFilters['Plant'].value" :placeholder="$t('DynamicFlowConfiguration.filterPlant')" class="small-input"/>
+                                                </template>
+                                            </Column>
+                                            <Column field="FormType" :header="$t('DynamicFlowConfiguration.FormType')" sortable  >
+                                                <template #filter>
+                                                    <InputText v-model="invalidDataFilters['FormType'].value" :placeholder="$t('DynamicFlowConfiguration.filterFormType')" class="small-input"/>
+                                                </template>
+                                            </Column>
+                                            <Column field="Flow" :header="$t('DynamicFlowConfiguration.flow')" sortable  >
+                                                <template #filter>
+                                                    <InputText v-model="invalidDataFilters['Flow'].value" :placeholder="$t('DynamicFlowConfiguration.filterflow')" class="small-input"/>
                                                 </template>
                                             </Column>
                                             <Column field="Issue Remark" :header="$t('Masterdata.IssueRemark')" sortable >
@@ -631,6 +635,7 @@
 
     const invalidDataFilters = ref({
         global: { value: null, matchMode: FilterMatchMode.CONTAINS },
+        FormType : { value: null, matchMode: FilterMatchMode.CONTAINS },
         Flow: { value: null, matchMode: FilterMatchMode.CONTAINS },
         Plant: { value: null, matchMode: FilterMatchMode.CONTAINS },
         ['Issue Remark']: { value: null, matchMode: FilterMatchMode.CONTAINS }
@@ -875,6 +880,7 @@ editForm.value.VERIFICATION = flowValues.includes('VERIFICATION');
 
     const getFilterValue = (filter) => (filter?.value ?? '').toString();
     const global = getFilterValue(invalidDataFilters.value.global);
+    const FormType = getFilterValue(invalidDataFilters.value.FormType);
     const Flow = getFilterValue(invalidDataFilters.value.Flow);
     const Plant = getFilterValue(invalidDataFilters.value.Plant);
     const IssueRemark = getFilterValue(invalidDataFilters.value['Issue Remark']);
@@ -890,9 +896,11 @@ editForm.value.VERIFICATION = flowValues.includes('VERIFICATION');
         return (
             includesFilter(val.Flow, Flow) &&
             includesFilter(val.Plant, Plant) &&
+            includesFilter(val.FormType, FormType) &&
             includesFilter(val['Issue Remark'], IssueRemark) &&
             (includesFilter(val.Flow, global) ||
             includesFilter(val.Plant, global) ||
+            includesFilter(val.FormType, global) ||
              includesFilter(val['Issue Remark'], global))
         );
     });
@@ -904,9 +912,10 @@ editForm.value.VERIFICATION = flowValues.includes('VERIFICATION');
         ["(Please Don't Delete Highlighted Row)", "", ""],
         ["Mandatory", "Mandatory", "" ],
         ['int',"nvarchar(100)", ""],
-        ['Plant','Flow', 'Issue Remark'],
+        ['Plant','FormType','Flow', 'Issue Remark'],
         ...rowsToExport.map(row => [
             row['Plant'] || '',
+            row['FormType'] || '',
             row['Flow'] || '',
             row['Issue Remark'] || ''
         ])

@@ -4152,8 +4152,8 @@ const GetData = async () => {
         if(result.success ==true){
             result = result.content;
             if(result.maindata.length > 0){
-                // await GetDynamicFormConfiguration();
                 // await GetTableMappingFieldName();
+                debugger
                 const mainData = result.maindata[0];
 
                 const lowerMainData = {};
@@ -4166,10 +4166,9 @@ const GetData = async () => {
       Object.keys(dynamicModels.value).forEach(FieldNameForModel => {
       
   const lowerFieldName = FieldNameForModel.toLowerCase();
-//   const formtypelower =dynamicModels.value.FormType.tolowercase();
-//   console.log(`Processing field: ${fieldName} | lower: ${lowerFieldName}`, lowerMainData[lowerFieldName]);
-debugger
-  // Cari konfigurasi field berdasarkan FieldName (dengan perbandingan lowercase)
+ 
+  debugger
+  GetDynamicFormConfiguration();
   const fieldConfig = DynamicFormData.value.filter(
     f => f.FieldNameForModel.toLowerCase() === lowerFieldName && f.FormType.toLowerCase() === formTypeLower
   );
@@ -4178,13 +4177,13 @@ debugger
 //   )
 //   const RealFealdname = fieldMapping.FieldName.toLowerCase()
   // Jika konfigurasi ada, assign opsi untuk field (misalnya dropdown)
-  if (fieldConfig.FieldElement == "Dropdown" && fieldConfig.FieldType != "datetime"){
-    dynamicModels.value[FieldNameForModel].options = getOptions(fieldConfig, FieldNameForModel);
+  if (fieldConfig[0].FieldElement == "Dropdown" && fieldConfig[0].FieldType != "datetime"){
+    dynamicModels.value[FieldNameForModel].options = getOptions(fieldConfig[0], FieldNameForModel);
   
 
   if (lowerMainData.hasOwnProperty(lowerFieldName )) {
       const foundOption = dynamicModels.value[FieldNameForModel].options.find(opt => {
-        return opt.label = lowerMainData[lowerFieldName];
+        return opt.id = lowerMainData[lowerFieldName];
       });
     
    if(foundOption != null && foundOption != undefined){
@@ -4852,88 +4851,111 @@ onMounted(async () => {
         await fetchData();
         
         modalReject.value = new Modal(document.getElementById('rejectModal'));
+
+        if(isddlCurrencyEnb){
+            await GetCurrency();
+            const crcy = Modeloptions.value.find(option => option.id === 'SGD');
+            if (!crcy) {
+                const newopt = { id: 'SGD', text: `SGD` };
+                CurrencyOptions.value.push(newopt);
+                CurencySelected.value = newopt;
+            } else {
+                CurencySelected.value = crcy;
+            }
+        }
+
+        if(isddlRootCauseReceiverEnabled){
+            await getRootCauseList();
+        }
+        
+        if(isddlProcessGrpEnb){
+            await getProcessGrp();
+        }
+
     }
 });
 
 
 // watch(
-//   [selectedProduct,selectedModel, selectedMatType, selectedMatCode, selectedSuppOrDept],
-//   async ([newProduct,newModel,newMatType,newMatCode, newSuppOrDept], [oldProduct,oldModel,oldMatType,oldMatCode, oldSuppOrDept]) => {
+// //   [selectedProduct,selectedModel, selectedMatType, selectedMatCode, selectedSuppOrDept],
+//     [selectedSuppOrDept],
+//     async ([newSuppOrDept], [oldSuppOrDept]) => {
+// //   async ([newProduct,newModel,newMatType,newMatCode, newSuppOrDept], [oldProduct,oldModel,oldMatType,oldMatCode, oldSuppOrDept]) => {
 //     if(IssueStatus.value == "NEW"){
         
 //         if (userInteraction.value) {
 //             userInteraction.value = false;
 
-//             if (newProduct !== oldProduct) {
-//                 await ddlProduc_onChange();
-//             }
+            // if (newProduct !== oldProduct) {
+            //     await ddlProduc_onChange();
+            // }
 
-//             if(newMatCode){
-//                 if (newMatCode !== oldMatCode) {
-//                     if (newMatCode?.product !== (selectedProduct.value?.id)) {
-//                         selectedProduct.value = Productoptions.value.find(p => p.id === newMatCode?.product) || '';
-//                     }
+            // if(newMatCode){
+            //     if (newMatCode !== oldMatCode) {
+            //         if (newMatCode?.product !== (selectedProduct.value?.id)) {
+            //             selectedProduct.value = Productoptions.value.find(p => p.id === newMatCode?.product) || '';
+            //         }
 
-//                     await getModel();
-//                     if (newMatCode?.matgrp !== (selectedModel.value?.id)) {
-//                         selectedModel.value = Modeloptions.value.find(p => p.id === newMatCode?.matgrp) || '';
-//                     }
+            //         await getModel();
+            //         if (newMatCode?.matgrp !== (selectedModel.value?.id)) {
+            //             selectedModel.value = Modeloptions.value.find(p => p.id === newMatCode?.matgrp) || '';
+            //         }
 
-//                     selectedMatType.value = MatTypeoptions.value.find(p => p.id === newMatCode?.materialType) || '';
-//                     MatCodeDesc.value = newMatCode?.desc;
-//                 }
-//             }
-//             else{
-//                 MatCodeDesc.value = "";
-//             }
+            //         selectedMatType.value = MatTypeoptions.value.find(p => p.id === newMatCode?.materialType) || '';
+            //         MatCodeDesc.value = newMatCode?.desc;
+            //     }
+            // }
+            // else{
+            //     MatCodeDesc.value = "";
+            // }
 
-//             if (newModel !== oldModel) {
-//                 await ddlModel_onChange();
-//             }
+            // if (newModel !== oldModel) {
+            //     await ddlModel_onChange();
+            // }
 
-//             if (newMatType !== oldMatType) {
-//                 await ddlMatType_onChange();
-//             }
-//         }
+            // if (newMatType !== oldMatType) {
+            //     await ddlMatType_onChange();
+            // }
+    //     }
 
-//         if (newSuppOrDept !== oldSuppOrDept) {
-//             if (newSuppOrDept !== 'VEND') {
-//                 selectedVendor.value = ''; // Clear selectedVendor if selectedSuppOrDept is not 'VEND'
-//             }
-//         }
+    //     if (newSuppOrDept !== oldSuppOrDept) {
+    //         if (newSuppOrDept !== 'VEND') {
+    //             selectedVendor.value = ''; // Clear selectedVendor if selectedSuppOrDept is not 'VEND'
+    //         }
+    //     }
 
         
-//     }
-//     else{
-//         if(['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL','RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value)){
-//             if (newSuppOrDept !== oldSuppOrDept) {
-//             if (newSuppOrDept !== 'VEND') {
-//                 if(newSuppOrDept !== '' && oldSuppOrDept != ''){
-//                     selectedVendor.value = ''; // Clear selectedVendor if selectedSuppOrDept is not 'VEND'   
-//                 }
-//             }
-//         }
+    // }
+    // else{
+    //     if(['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL','RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value)){
+    //         if (newSuppOrDept !== oldSuppOrDept) {
+    //         if (newSuppOrDept !== 'VEND') {
+    //             if(newSuppOrDept !== '' && oldSuppOrDept != ''){
+    //                 selectedVendor.value = ''; // Clear selectedVendor if selectedSuppOrDept is not 'VEND'   
+    //             }
+    //         }
+    //     }
 
-//         }
-//         if(isddlCurrencyEnb){
-//             await GetCurrency();
-//             const crcy = Modeloptions.value.find(option => option.id === 'SGD');
-//             if (!crcy) {
-//                 const newopt = { id: 'SGD', text: `SGD` };
-//                 CurrencyOptions.value.push(newopt);
-//                 CurencySelected.value = newopt;
-//             } else {
-//                 CurencySelected.value = crcy;
-//             }
-//         }
+    //     }
+        // if(isddlCurrencyEnb){
+        //     await GetCurrency();
+        //     const crcy = Modeloptions.value.find(option => option.id === 'SGD');
+        //     if (!crcy) {
+        //         const newopt = { id: 'SGD', text: `SGD` };
+        //         CurrencyOptions.value.push(newopt);
+        //         CurencySelected.value = newopt;
+        //     } else {
+        //         CurencySelected.value = crcy;
+        //     }
+        // }
 
-//         if(isddlRootCauseReceiverEnabled){
-//             await getRootCauseList();
-//         }
+        // if(isddlRootCauseReceiverEnabled){
+        //     await getRootCauseList();
+        // }
         
-//         if(isddlProcessGrpEnb){
-//             await getProcessGrp();
-//         }
+        // if(isddlProcessGrpEnb){
+        //     await getProcessGrp();
+        // }
 //     }
 //   }
 // );
