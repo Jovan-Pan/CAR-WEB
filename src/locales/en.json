@@ -642,7 +642,8 @@
         "RECEIVER" : "RECEIVER (Section C)",
         "RECEIVERAPPROVAL": "RECEIVER APPROVAL (Section C)",
         "ISSUERAPPROVAL" : "ISSUER APPROVAL (Section D)",
-        "VERIFICATION" : "VERIFICATION (Section E)"
+        "VERIFICATION" : "VERIFICATION (Section E)",
+        "viewonly" : "View Only"
     },
     "TableMappingFieldName" :{
         "no" : "No.",
@@ -669,5 +670,9 @@
         "provTextboxUIDisplay":"Please provide UI Display in the text area",
         "provTextboxLanguage":"Please provide Language in the text area",
         "provMandatoryData":"Please provide Mandatory Data Before submit"
+    },
+    "DynamicNewForm" :{
+        "PICIssuerAuthotizeMail" : "PIC Issuer Authotize Mail",
+        "FinalApprovalIssueEmail" : "Final Approval Issue Email"
     }
 }

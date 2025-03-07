@@ -340,6 +340,32 @@ export default {
                 globals.$store.commit('triggerLoading', false)
             }
         },
+        async GetUsr(_, payload) {
+                    try {
+                        globals.$store.commit('triggerLoading', true);
+                        let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/MasterData/GetUsr`;
+            
+                        const response = await globals.$axios.get(url);
+                        if (!response.data.success) {
+                            toast.error(response.data.message)
+                            return;
+                        }
+                        return response.data.content;
+                    }
+                    catch (e) {
+                        if (e.response) {
+                            if (e.response.status === 404) {
+                                toast.warning(`Data Not Found in MDM`);
+                                return false;
+                            }
+                        }
+            
+                        toast.error(e.message)
+                    }
+                    finally {
+                        globals.$store.commit('triggerLoading', false)
+                    }
+                }, 
         async getImmidateActionList(_, payload) {
             try {
                 globals.$store.commit('triggerLoading', true);
