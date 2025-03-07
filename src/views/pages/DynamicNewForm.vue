@@ -73,255 +73,289 @@
                                     </legend>
                                     <div class="row row-space">
                                         <!-- Dynamic Fields -->
-                                        <div
-                                            v-for="selectedField in sortedAndFilteredDynamicFormData" :key="selectedField.ID"
-                                            class="col-md-6">
-                                            <div class="row">
-                                                <div class="col-md-5">
-                                                    <!-- <div :style="{ visibility: selectedField.FieldName === 'Product' ? 'hidden' : 'visible' }">  -->
-                                                        <label :for="selectedField.FieldName">
-                                                            {{ selectedField.FieldName }}
-                                                            <span v-if="selectedField.Mandatory===false" class="text-danger">*</span>
-                                                        </label>
-                                                    <!-- </div> -->
+                                         <div class ="row row-space">
+                                            <div v-for="selectedField in sortedAndFilteredDynamicFormData" :key="selectedField.ID" class="col-md-6">
+                                                <div class="row">
+                                                    <div class="col-md-5">
+                                                        <!-- <div :style="{ visibility: selectedField.FieldName === 'Product' ? 'hidden' : 'visible' }">  -->
+                                                            <label :for="selectedField.FieldName">
+                                                                {{ selectedField.FieldName }}
+                                                                <span v-if="selectedField.Mandatory===false" class="text-danger">*</span>
+                                                            </label>
+                                                        <!-- </div> -->
+                                                    </div>
+                                                    <!-- Field (7 grid spaces) -->
+                                                    <div class="col-md-7">
+                                                        <!-- Render based on the field type -->
+                                                        <!-- <template v-if="selectedField.FieldElement === 'Textbox' && selectedField.FieldType !== 'datetime' && selectedField.FieldNameForModel!=='MaterialDescription'&& selectedField.FieldNameForModel!=='NcRatio'"> -->
+                                                        <template v-if="selectedField.FieldElement === 'Textbox' && selectedField.FieldType !== 'datetime'">
+                                                            <textarea
+                                                                v-model="dynamicModels[selectedField.FieldNameForModel].value"
+                                                                class="form-control form-control-sm text-black"
+                                                                :id="selectedField.Name"
+                                                                rows="1"
+                                                                :maxLength="selectedField.FieldLength"
+                                                                :type="computedFieldType(selectedField.FieldType)"
+                                                                :disabled="!isddlDynamicEnabled"
+                                                                @input="validateInput($event,selectedField.FieldNameForModel)"
+                                                                >
+                                                            </textarea>
+                                                        </template>
+
+                                                        <!-- <template v-if="selectedField.FieldElement === 'Textbox' && selectedField.FieldNameForModel==='MaterialDescription'">
+                                                            <textarea
+                                                                v-model="dynamicModels[selectedField.FieldNameForModel].value"
+                                                                class="form-control form-control-sm text-black"
+                                                                :id="selectedField.Name"
+                                                                rows="1"
+                                                                :maxLength="selectedField.FieldLength"
+                                                                :type="computedFieldType(selectedField.FieldType)"
+                                                                :disabled="!isddlDynamicEnabled"
+                                                                disabled
+                                                                >
+                                                            </textarea>
+                                                        </template>
+
+                                                        <template v-if="selectedField.FieldElement === 'Textbox' && selectedField.FieldNameForModel==='NcRatio'">
+                                                            <textarea
+                                                                v-model="dynamicModels[selectedField.FieldNameForModel].value"
+                                                                class="form-control form-control-sm text-black"
+                                                                :id="selectedField.Name"
+                                                                rows="1"
+                                                                :maxLength="selectedField.FieldLength"
+                                                                :type="computedFieldType(selectedField.FieldType)"
+                                                                @input="validateInput($event,selectedField.FieldNameForModel)"
+                                                                disabled
+                                                                >
+                                                            </textarea>
+                                                        </template> -->
+
+                                                        <template v-if="selectedField.FieldElement === 'Textbox' && selectedField.FieldType === 'datetime'">
+                                                            <VueDatePicker
+                                                                :id="selectedField.FieldNameForModel"
+                                                                auto-apply  
+                                                                :placeholder="$t('global.selectDate')"
+                                                                v-model="dynamicModels[selectedField.FieldNameForModel].value"
+                                                                :enable-time-picker="false"
+                                                                :auto-position="true"
+                                                                :range="false"
+                                                                :clearable="true"
+                                                                :format="dateFormat"
+                                                                :min-date="minPastMonthFormatted"
+                                                                :max-date="todayFormatted"
+                                                                :disabled="!istxtDetectionDateEnabled"
+                                                                :class="{ 'input-dark-mode': isDarkMode }"
+                                                            >
+                                                            </VueDatePicker>
+                                                        </template>
+
+                                                        <!-- <template v-if="selectedField.FieldNameForModel === 'MaterialCode'">
+                                                            <Multiselect id="ddlMatCode"
+                                                                    v-model="dynamicModels[selectedField.FieldNameForModel].value"
+                                                                    :options="getOptions(selectedField, selectedField.FieldNameForModel)"
+                                                                    :multiple="false"
+                                                                    :close-on-select="true"
+                                                                    :preserve-selection="true"
+                                                                    :placeholder="$t('global.selectoptions')"
+                                                                    label="label"
+                                                                    track-by="label"
+                                                                    :disabled="!isddlMatCodeEnabled"
+                                                                    class="custom-multiselect"
+                                                                    @open="onUserInteraction"
+                                                                    @search-change="onSearchMatChange">
+                                                                    <template #noResult>
+                                                                        {{ searchTermMatcode.length === 0 ? '' : (searchTermMatcode.length < 3 ? `${t('issuesubmission.minChar')}` : `${t('global.nomatchingData')}`) }}
+                                                                    </template>
+                                                                    <template #noOptions>
+                                                                        Please enter Min 3 char
+                                                                    </template>
+                                                                    <template #singleLabel="{ option }">
+                                                                        {{ option.label }}
+                                                                    </template>
+                                                                    <template #clear>
+                                                                        <button v-if="isShowclearMatSelection(selectedField).value" type="button" @click="clearMatSelection" class="custom-clear-button">
+                                                                            <span class="bi bi-x-lg" style="color:red"></span>
+                                                                        </button>
+                                                                    </template>
+                                                                </Multiselect>
+                                                        </template>
+
+                                                        <template v-if="selectedField.FieldElement === 'Dropdown' && selectedField.FieldNameForModel === 'VendorCode'">
+                                                            <Multiselect
+                                                                v-model="dynamicModels[selectedField.FieldNameForModel].value"
+                                                                :options="getOptions(selectedField,selectedField.FieldNameForModel)"
+                                                                :multiple="false"
+                                                                :close-on-select="true"
+                                                                :preserve-selection="true"
+                                                                :placeholder="$t('global.selectoptions')"
+                                                                :noOptionsText="$t('global.nooptions')"
+                                                                label="label"
+                                                                track-by="label"
+                                                                :allow-clear="true"
+                                                                :disabled="!isVendorEnabled"
+                                                                class="custom-multiselect"
+                                                                @open="onUserInteraction"
+                                                                >
+                                                                <template #noResult>
+                                                                    {{ $t('global.nomatchingData') }}
+                                                                </template>
+                                                            </Multiselect>
+                                                        </template> -->
+
+                                                        <!-- <template v-if="selectedField.FieldElement === 'Dropdown' && selectedField.FieldNameForModel !== 'MaterialCode' && selectedField.FieldNameForModel !== 'VendorCode'"> -->
+                                                            <template v-if="selectedField.FieldElement === 'Dropdown'">
+                                                            <Multiselect
+                                                                v-model="dynamicModels[selectedField.FieldNameForModel].value"
+                                                                :options="getOptions(selectedField,selectedField.FieldNameForModel)"
+                                                                :multiple="false"
+                                                                :close-on-select="true"
+                                                                :preserve-selection="true"
+                                                                :placeholder="$t('global.selectoptions')"
+                                                                :noOptionsText="$t('global.nooptions')"
+                                                                label="label"
+                                                                track-by="id"
+                                                                :allow-clear="true"
+                                                                class="custom-multiselect"
+                                                                :disabled="!isddlDynamicEnabled"
+                                                                @open="onUserInteraction"
+                                                                >
+                                                                <template #noResult>
+                                                                    {{ $t('global.nomatchingData') }}
+                                                                </template>
+                                                            </Multiselect>
+                                                        </template>
+                                                        
+                                                        <template v-if="selectedField.FieldElement === 'Checkbox'">
+                                                            <div
+                                                                v-for="(option, index) in selectedField.dataOption"
+                                                                :key="index"
+                                                                class="form-check">
+                                                                <input
+                                                                    v-model="dynamicModels[selectedField.FieldNameForModel].value"
+                                                                    :value="option.value"
+                                                                    type="checkbox"
+                                                                    :id="`${selectedField.FieldName}_${index}`"
+                                                                    class="custom-checkbox" 
+                                                                    :disabled="!isddlDynamicEnabled"
+                                                                    />
+                                                                <label :for="`${selectedField.FieldName}_${index}`" class="form-check-label ml-2">
+                                                                    {{ option.label }}
+                                                                </label>
+                                                            </div>
+                                                        </template>
+
+                                                        <template v-if="selectedField.FieldElement === 'Radiobox'">
+                                                            <div
+                                                                v-for="(option, index) in selectedField.dataOption"
+                                                                :key="index"
+                                                                class="form-check">
+                                                                <input
+                                                                    v-model="dynamicModels[selectedField.FieldNameForModel].value"
+                                                                    :value="option.value"
+                                                                    :id="`${selectedField.FieldName}_${index}`"
+                                                                    class="form-check-input"
+                                                                    type="radio" 
+                                                                    :disabled="!isddlDynamicEnabled"
+                                                                    />
+                                                                <label :for="`${selectedField.FieldName}_${index}`" class="form-check-label">
+                                                                    {{ option.label }}
+                                                                </label>
+                                                            </div>
+                                                        </template>
+
+                                                        <!-- Error Message -->
+                                                        <p v-if="selectedField.Mandatory===false && !isFieldSelected(selectedField.FieldNameForModel)" class="error-message">
+                                                            <div v-if="selectedField.FieldElement == 'Dropdown' || selectedField.FieldElement == 'Radiobox' ">
+                                                                {{ t('DynamicFormConfiguration.SlectDropDown') + selectedField.FieldName }}    
+                                                            </div>
+                                                            
+                                                            <div v-if="selectedField.FieldElement == 'Textbox'">
+                                                                {{ t('DynamicFormConfiguration.SlectTextbox') + selectedField.FieldName }}    
+                                                            </div>
+                                                            <!-- {{ t('DynamicFormConfiguration.Slect'+ selectedField.FieldName) }} -->
+                                                            <!-- {{ t('DynamicFormConfiguration.Slect' + selectedField.FieldName) }} -->
+                                                        </p>
+                                                    </div>
                                                 </div>
-                                                <!-- Field (7 grid spaces) -->
-                                            <div class="col-md-7">
-                                                <!-- Render based on the field type -->
-                                                <!-- <template v-if="selectedField.FieldElement === 'Textbox' && selectedField.FieldType !== 'datetime' && selectedField.FieldNameForModel!=='MaterialDescription'&& selectedField.FieldNameForModel!=='NcRatio'"> -->
-                                                <template v-if="selectedField.FieldElement === 'Textbox' && selectedField.FieldType !== 'datetime'">
-                                                    <textarea
-                                                        v-model="dynamicModels[selectedField.FieldNameForModel].value"
-                                                        class="form-control form-control-sm text-black"
-                                                        :id="selectedField.Name"
-                                                        rows="1"
-                                                        :maxLength="selectedField.FieldLength"
-                                                        :type="computedFieldType(selectedField.FieldType)"
-                                                        :disabled="!isddlDynamicEnabled"
-                                                        @input="validateInput($event,selectedField.FieldNameForModel)"
-                                                        >
-                                                    </textarea>
-                                                </template>
-
-                                                <!-- <template v-if="selectedField.FieldElement === 'Textbox' && selectedField.FieldNameForModel==='MaterialDescription'">
-                                                    <textarea
-                                                        v-model="dynamicModels[selectedField.FieldNameForModel].value"
-                                                        class="form-control form-control-sm text-black"
-                                                        :id="selectedField.Name"
-                                                        rows="1"
-                                                        :maxLength="selectedField.FieldLength"
-                                                        :type="computedFieldType(selectedField.FieldType)"
-                                                        :disabled="!isddlDynamicEnabled"
-                                                        disabled
-                                                        >
-                                                    </textarea>
-                                                </template>
-
-                                                <template v-if="selectedField.FieldElement === 'Textbox' && selectedField.FieldNameForModel==='NcRatio'">
-                                                    <textarea
-                                                         v-model="dynamicModels[selectedField.FieldNameForModel].value"
-                                                        class="form-control form-control-sm text-black"
-                                                        :id="selectedField.Name"
-                                                        rows="1"
-                                                        :maxLength="selectedField.FieldLength"
-                                                        :type="computedFieldType(selectedField.FieldType)"
-                                                        @input="validateInput($event,selectedField.FieldNameForModel)"
-                                                        disabled
-                                                        >
-                                                    </textarea>
-                                                </template> -->
-
-                                                <template v-if="selectedField.FieldElement === 'Textbox' && selectedField.FieldType === 'datetime'">
-                                                    <VueDatePicker
-                                                        :id="selectedField.FieldNameForModel"
-                                                        auto-apply  
-                                                        :placeholder="$t('global.selectDate')"
-                                                        v-model="dynamicModels[selectedField.FieldNameForModel].value"
-                                                        :enable-time-picker="false"
-                                                        :auto-position="true"
-                                                        :range="false"
-                                                        :clearable="true"
-                                                        :format="dateFormat"
-                                                        :min-date="minPastMonthFormatted"
-                                                        :max-date="todayFormatted"
-                                                        :disabled="!istxtDetectionDateEnabled"
-                                                        :class="{ 'input-dark-mode': isDarkMode }"
-                                                    >
-                                                    </VueDatePicker>
-                                                </template>
-
-                                                <!-- <template v-if="selectedField.FieldNameForModel === 'MaterialCode'">
-                                                    <Multiselect id="ddlMatCode"
-                                                             v-model="dynamicModels[selectedField.FieldNameForModel].value"
-                                                            :options="getOptions(selectedField, selectedField.FieldNameForModel)"
-                                                            :multiple="false"
+                                            </div>
+                                        </div>
+                                        <div class="row row-space">
+                                            <!-- PICIssuerAuthotizeMail -->
+                                            <div class="col-md-6">
+                                                <div class="row">
+                                                    <div class="col-md-5">
+                                                        <label>{{$t('DynamicNewForm.PICIssuerAuthotizeMail')}} <span class="text-danger">*</span></label>
+                                                    </div>
+                                                    <div class="col-md-7">
+                                                        <Multiselect id="PICIssuerAuthotizeMail"
+                                                            v-model="selectedPICIssuerAuthotizeMail"
+                                                            :options="PICIssuerAuthotizeMailoptions"
+                                                            :multiple="true"
                                                             :close-on-select="true"
                                                             :preserve-selection="true"
                                                             :placeholder="$t('global.selectoptions')"
-                                                            label="label"
-                                                            track-by="label"
-                                                            :disabled="!isddlMatCodeEnabled"
-                                                            class="custom-multiselect"
+                                                            label="text"
+                                                            track-by="id"
+                                                            :disabled="false"
+                                                            class="custom-multiselect flex-grow-1"
                                                             @open="onUserInteraction"
-                                                            @search-change="onSearchMatChange">
+                                                        >
+                                                        <template #noResult>
+                                                            {{$t('global.nomatchingData')}}
+                                                        </template>
+                                                        </Multiselect>
+                                                        <p v-if="!isImmediteActCatPDASelected" class="error-message">
+                                                            {{$t('issuesubmission.SlectImmActCat')}}
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- FinalApprovalIssueEmail -->
+                                            <div class="col-md-6">
+                                                <div class="row">
+                                                    <div class="col-md-5">
+                                                        <label>{{$t('DynamicNewForm.FinalApprovalIssueEmail')}} <span class="text-danger">*</span></label>
+                                                    </div>
+                                                    <div class="col-md-7">
+                                                        <Multiselect id="FinalApprovalIssueEmail"
+                                                            v-model="selectedFinalApprovalIssueEmail"
+                                                            :options="FinalApprovalIssueEmailoptions"
+                                                            :multiple="true"
+                                                            :close-on-select="true"
+                                                            :preserve-selection="true"
+                                                            :placeholder="$t('global.selectoptions')"
+                                                            label="text"
+                                                            track-by="id"
+                                                            :disabled="false"
+                                                            class="custom-multiselect flex-grow-1"
+                                                            @open="onUserInteraction"
+                                                        >
                                                             <template #noResult>
-                                                                {{ searchTermMatcode.length === 0 ? '' : (searchTermMatcode.length < 3 ? `${t('issuesubmission.minChar')}` : `${t('global.nomatchingData')}`) }}
-                                                            </template>
-                                                            <template #noOptions>
-                                                                Please enter Min 3 char
-                                                            </template>
-                                                            <template #singleLabel="{ option }">
-                                                                {{ option.label }}
-                                                            </template>
-                                                            <template #clear>
-                                                                <button v-if="isShowclearMatSelection(selectedField).value" type="button" @click="clearMatSelection" class="custom-clear-button">
-                                                                    <span class="bi bi-x-lg" style="color:red"></span>
-                                                                </button>
+                                                                {{$t('global.nomatchingData')}}
                                                             </template>
                                                         </Multiselect>
-                                                </template>
-
-                                                <template v-if="selectedField.FieldElement === 'Dropdown' && selectedField.FieldNameForModel === 'VendorCode'">
-                                                    <Multiselect
-                                                         v-model="dynamicModels[selectedField.FieldNameForModel].value"
-                                                        :options="getOptions(selectedField,selectedField.FieldNameForModel)"
-                                                        :multiple="false"
-                                                        :close-on-select="true"
-                                                        :preserve-selection="true"
-                                                        :placeholder="$t('global.selectoptions')"
-                                                        :noOptionsText="$t('global.nooptions')"
-                                                        label="label"
-                                                        track-by="label"
-                                                        :allow-clear="true"
-                                                        :disabled="!isVendorEnabled"
-                                                        class="custom-multiselect"
-                                                        @open="onUserInteraction"
-                                                        >
-                                                        <template #noResult>
-                                                            {{ $t('global.nomatchingData') }}
-                                                        </template>
-                                                    </Multiselect>
-                                                </template> -->
-
-                                                <!-- <template v-if="selectedField.FieldElement === 'Dropdown' && selectedField.FieldNameForModel !== 'MaterialCode' && selectedField.FieldNameForModel !== 'VendorCode'"> -->
-                                                    <template v-if="selectedField.FieldElement === 'Dropdown'">
-                                                    <Multiselect
-                                                         v-model="dynamicModels[selectedField.FieldNameForModel].value"
-                                                        :options="getOptions(selectedField,selectedField.FieldNameForModel)"
-                                                        :multiple="false"
-                                                        :close-on-select="true"
-                                                        :preserve-selection="true"
-                                                        :placeholder="$t('global.selectoptions')"
-                                                        :noOptionsText="$t('global.nooptions')"
-                                                        label="label"
-                                                        track-by="id"
-                                                        :allow-clear="true"
-                                                        class="custom-multiselect"
-                                                        :disabled="!isddlDynamicEnabled"
-                                                        @open="onUserInteraction"
-                                                        >
-                                                        <template #noResult>
-                                                            {{ $t('global.nomatchingData') }}
-                                                        </template>
-                                                    </Multiselect>
-                                                </template>
-                                                
-                                                <template v-if="selectedField.FieldElement === 'Checkbox'">
-                                                    <div
-                                                        v-for="(option, index) in selectedField.dataOption"
-                                                        :key="index"
-                                                        class="form-check">
-                                                        <input
-                                                             v-model="dynamicModels[selectedField.FieldNameForModel].value"
-                                                            :value="option.value"
-                                                            type="checkbox"
-                                                            :id="`${selectedField.FieldName}_${index}`"
-                                                            class="custom-checkbox" 
-                                                            :disabled="!isddlDynamicEnabled"
-                                                            />
-                                                        <label :for="`${selectedField.FieldName}_${index}`" class="form-check-label ml-2">
-                                                            {{ option.label }}
-                                                        </label>
+                                                        <p v-if="!isImmediteActCatPDASelected" class="error-message">
+                                                            {{$t('issuesubmission.SlectImmActCat')}}
+                                                        </p>
                                                     </div>
-                                                </template>
-
-                                                <template v-if="selectedField.FieldElement === 'Radiobox'">
-                                                    <div
-                                                        v-for="(option, index) in selectedField.dataOption"
-                                                        :key="index"
-                                                        class="form-check">
-                                                        <input
-                                                             v-model="dynamicModels[selectedField.FieldNameForModel].value"
-                                                            :value="option.value"
-                                                            :id="`${selectedField.FieldName}_${index}`"
-                                                            class="form-check-input"
-                                                            type="radio" 
-                                                            :disabled="!isddlDynamicEnabled"
-                                                            />
-                                                        <label :for="`${selectedField.FieldName}_${index}`" class="form-check-label">
-                                                            {{ option.label }}
-                                                        </label>
-                                                    </div>
-                                                </template>
-
-                                                <!-- Error Message -->
-                                                <p v-if="selectedField.Mandatory===false && !isFieldSelected(selectedField.FieldNameForModel)" class="error-message">
-                                                    <div v-if="selectedField.FieldElement == 'Dropdown' || selectedField.FieldElement == 'Radiobox' ">
-                                                        {{ t('DynamicFormConfiguration.SlectDropDown') + selectedField.FieldName }}    
-                                                    </div>
-                                                    
-                                                    <div v-if="selectedField.FieldElement == 'Textbox'">
-                                                        {{ t('DynamicFormConfiguration.SlectTextbox') + selectedField.FieldName }}    
-                                                    </div>
-                                                    <!-- {{ t('DynamicFormConfiguration.Slect'+ selectedField.FieldName) }} -->
-                                                    <!-- {{ t('DynamicFormConfiguration.Slect' + selectedField.FieldName) }} -->
-                                                </p>
+                                                </div>
                                             </div>
                                         </div>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-md-12 row-space">
-                                            <fieldset class="custom-fieldset">
-                                                <legend><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }">{{$t('issuesubmission.attachment')}} </label> </legend>
-                                                <div class="row">
-                                                    <div class="col-md-6">
-                                                    <div class="row row-space">
-                                                        <div class="col-md-5">
-                                                            <label for="FlissuerFileInput">{{$t('issuesubmission.ncPicture')}}</label>
-                                                        </div>
-                                                        <div class="col-md-7">
-                                                            <input type="file" class="file-wrapper" id="FlissuerFileInput" ref="issuerFileInput" 
-                                                            multiple @change="(event) => handleFilePctrChange('issuer', event)" accept="image/*" 
-                                                            :disabled="!isFlissuerFileInputEnb"/>
-                                                            <p v-if="false && !isHaveIssuerFileNCSelected" class="error-message">
-                                                                {{$t('issuesubmission.Slectattachment')}}
-                                                            </p>
-                                                        </div>
-                                                    </div>
-                                                    <div class="row row-space">
-                                                        <div class="col-md-12">
-                                                            <div class="image-thumbnails">
-                                                                <div v-for="(image, index) in Issuerimages" :key="index" class="thumbnail">
-                                                                    <img :src="image.previewUrl" alt="Image preview" @click="openModalpicture(index, 'issuer')" />
-                                                                    <div class="imgfilename">{{ image.fileName }}</div>
-                                                                    <span v-if="isFlissuerFileInputEnb" @click="removeImage('issuer', index)" style="background-color: white; padding: 0px 2px 0px 2px;">
-                                                                        <b><i class="btn-outline-danger bi bi-x-square-fill" style="color: darkred;"></i></b>
-                                                                    </span>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    </div>
-                                                    <div class="col-md-6">
+                                        <div class="row">
+                                            <div class="col-md-12 row-space">
+                                                <fieldset class="custom-fieldset">
+                                                    <legend><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }">{{$t('issuesubmission.attachment')}} </label> </legend>
+                                                    <div class="row">
+                                                        <div class="col-md-6">
                                                         <div class="row row-space">
                                                             <div class="col-md-5">
-                                                                <label for="FlIssuerNCFile">{{$t('issuesubmission.ncFile')}}</label>
+                                                                <label for="FlissuerFileInput">{{$t('issuesubmission.ncPicture')}}</label>
                                                             </div>
-                                                            <div class="col-md-7 file-wrapper">
-                                                                <input type="file" class="file-wrapper" id="FlIssuerNCFile" ref="IssuerNCFile" 
-                                                                multiple @change="(event) => handleFileNCChange('issuer', event)" accept="*/*" 
-                                                                :disabled="!isFlIssuerNCFileEnb" />
+                                                            <div class="col-md-7">
+                                                                <input type="file" class="file-wrapper" id="FlissuerFileInput" ref="issuerFileInput" 
+                                                                multiple @change="(event) => handleFilePctrChange('issuer', event)" accept="image/*" 
+                                                                :disabled="!isFlissuerFileInputEnb"/>
                                                                 <p v-if="false && !isHaveIssuerFileNCSelected" class="error-message">
                                                                     {{$t('issuesubmission.Slectattachment')}}
                                                                 </p>
@@ -329,72 +363,101 @@
                                                         </div>
                                                         <div class="row row-space">
                                                             <div class="col-md-12">
-                                                                <div v-for="(myfile, index) in IssuerFileNC" :key="index">
-                                                                    <i class="bi bi-file-earmark-fill">{{ myfile.fileName }}</i> &nbsp;
-                                                                    <i v-if="isPreviewableFile(myfile)" @click="previewFile(myfile)" class="bi bi-eye" style="color: darkblue" ></i>
-                                                                    <i @click="downloadFile(myfile)" class="bi bi-download" style="color: darkgreen"></i>
-                                                                    <i v-if="isFlIssuerNCFileEnb" @click="removeFile('issuer', index)" class="bi bi-trash" style="color: darkred"></i>
+                                                                <div class="image-thumbnails">
+                                                                    <div v-for="(image, index) in Issuerimages" :key="index" class="thumbnail">
+                                                                        <img :src="image.previewUrl" alt="Image preview" @click="openModalpicture(index, 'issuer')" />
+                                                                        <div class="imgfilename">{{ image.fileName }}</div>
+                                                                        <span v-if="isFlissuerFileInputEnb" @click="removeImage('issuer', index)" style="background-color: white; padding: 0px 2px 0px 2px;">
+                                                                            <b><i class="btn-outline-danger bi bi-x-square-fill" style="color: darkred;"></i></b>
+                                                                        </span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <div class="row row-space">
+                                                                <div class="col-md-5">
+                                                                    <label for="FlIssuerNCFile">{{$t('issuesubmission.ncFile')}}</label>
+                                                                </div>
+                                                                <div class="col-md-7 file-wrapper">
+                                                                    <input type="file" class="file-wrapper" id="FlIssuerNCFile" ref="IssuerNCFile" 
+                                                                    multiple @change="(event) => handleFileNCChange('issuer', event)" accept="*/*" 
+                                                                    :disabled="!isFlIssuerNCFileEnb" />
+                                                                    <p v-if="false && !isHaveIssuerFileNCSelected" class="error-message">
+                                                                        {{$t('issuesubmission.Slectattachment')}}
+                                                                    </p>
+                                                                </div>
+                                                            </div>
+                                                            <div class="row row-space">
+                                                                <div class="col-md-12">
+                                                                    <div v-for="(myfile, index) in IssuerFileNC" :key="index">
+                                                                        <i class="bi bi-file-earmark-fill">{{ myfile.fileName }}</i> &nbsp;
+                                                                        <i v-if="isPreviewableFile(myfile)" @click="previewFile(myfile)" class="bi bi-eye" style="color: darkblue" ></i>
+                                                                        <i @click="downloadFile(myfile)" class="bi bi-download" style="color: darkgreen"></i>
+                                                                        <i v-if="isFlIssuerNCFileEnb" @click="removeFile('issuer', index)" class="bi bi-trash" style="color: darkred"></i>
+                                                                    </div>
                                                                 </div>
                                                             </div>
                                                         </div>
                                                     </div>
+                                                </fieldset>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="row row-space">
+                                                    <div class="col-md-5">
+                                                        <label for="txtIssueBy">{{IssueerByText}}</label>
+                                                    </div>
+                                                    <div class="col-md-7">
+                                                        <input class="form-control form-control-sm text-black" v-model="IssueBy" id="txtIssueBy" autocomplete="off" readonly/>
+                                                    </div>
                                                 </div>
-                                            </fieldset>
+                                                <div class="row row-space">
+                                                    <div class="col-md-5">
+                                                        <label for="txtIssueOn">{{IssueerOnText}}</label>
+                                                    </div>
+                                                    <div class="col-md-7">
+                                                        <input class="form-control form-control-sm text-black" v-model="IssueOn" id="txtIssueOn" autocomplete="off" readonly/>
+                                                    </div>
+                                                </div>
+                                                <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="txtIssueerComment">{{IssueerCommentText}}</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <textarea class="form-control form-control-sm text-black" v-model="IssueerComment" id="txtIssueerComment" rows="2" 
+                                                    :disabled="!IssueerCommentEnabled" maxlength="150" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
+                                                </div>
+                                            </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="txtIssueBy">{{IssueerByText}}</label>
+                                                    <label for="txtAcknowledgeBy">{{AcknowledgeByText}}</label>
                                                 </div>
                                                 <div class="col-md-7">
-                                                    <input class="form-control form-control-sm text-black" v-model="IssueBy" id="txtIssueBy" autocomplete="off" readonly/>
+                                                    <input class="form-control form-control-sm text-black" v-model="AcknowledgeBy" id="txtAcknowledgeBy" autocomplete="off" readonly/>
                                                 </div>
                                             </div>
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="txtIssueOn">{{IssueerOnText}}</label>
+                                                    <label for="txtAcknowledgeOn">{{AcknowledgeOnText}}</label>
                                                 </div>
                                                 <div class="col-md-7">
-                                                    <input class="form-control form-control-sm text-black" v-model="IssueOn" id="txtIssueOn" autocomplete="off" readonly/>
+                                                    <input class="form-control form-control-sm text-black" v-model="AcknowledgeOn" id="txtAcknowledgeOn" autocomplete="off" readonly/>
                                                 </div>
                                             </div>
                                             <div class="row row-space">
-                                            <div class="col-md-5">
-                                                <label for="txtIssueerComment">{{IssueerCommentText}}</label>
+                                                <div class="col-md-5">
+                                                    <label for="txtAcknowledgeComment">{{AcknowledgeCommentText}}</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <textarea class="form-control form-control-sm text-black" v-model="AcknowledgeComment" id="txtAcknowledgeComment" rows="2" 
+                                                    :disabled="!AcknowledgeCommentEnabled" maxlength="150" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
+                                                </div>
                                             </div>
-                                            <div class="col-md-7">
-                                                <textarea class="form-control form-control-sm text-black" v-model="IssueerComment" id="txtIssueerComment" rows="2" 
-                                                :disabled="!IssueerCommentEnabled" maxlength="150" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
-                                            </div>
+                                        </div>                                    
                                         </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="row row-space">
-                                            <div class="col-md-5">
-                                                <label for="txtAcknowledgeBy">{{AcknowledgeByText}}</label>
-                                            </div>
-                                            <div class="col-md-7">
-                                                <input class="form-control form-control-sm text-black" v-model="AcknowledgeBy" id="txtAcknowledgeBy" autocomplete="off" readonly/>
-                                            </div>
-                                        </div>
-                                        <div class="row row-space">
-                                            <div class="col-md-5">
-                                                <label for="txtAcknowledgeOn">{{AcknowledgeOnText}}</label>
-                                            </div>
-                                            <div class="col-md-7">
-                                                <input class="form-control form-control-sm text-black" v-model="AcknowledgeOn" id="txtAcknowledgeOn" autocomplete="off" readonly/>
-                                            </div>
-                                        </div>
-                                        <div class="row row-space">
-                                            <div class="col-md-5">
-                                                <label for="txtAcknowledgeComment">{{AcknowledgeCommentText}}</label>
-                                            </div>
-                                            <div class="col-md-7">
-                                                <textarea class="form-control form-control-sm text-black" v-model="AcknowledgeComment" id="txtAcknowledgeComment" rows="2" 
-                                                :disabled="!AcknowledgeCommentEnabled" maxlength="150" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
-                                            </div>
-                                        </div>
-                                    </div>                                    
                                     </div>
                                 </fieldset>
                             </div>
@@ -1851,6 +1914,19 @@ const AcknowledgeCommentText = computed(() => {
     return text;
 });
 
+const selectedPICIssuerAuthotizeMail = ref('');
+const PICIssuerAuthotizeMailoptions = ref([]);
+const isPICIssuerAuthotizeMailEnabled = computed(() => {
+  return( ['OPEN', 'OPEN-REJECT', 'OPEN-APPEAL'].includes(IssueStatus.value) && userAction.value === "PDA-DECISION") && isUserStatusAuth.value 
+});
+
+
+const selectedFinalApprovalIssueEmail = ref('');
+const FinalApprovalIssueEmailoptions = ref([]);
+const FinalApprovalIssueEmailEnabled = computed(() => {
+  return( ['OPEN', 'OPEN-REJECT', 'OPEN-APPEAL'].includes(IssueStatus.value) && userAction.value === "PDA-DECISION") && isUserStatusAuth.value 
+});
+
 const selectedImmediteActCatPDA = ref('');
 const ImmediteActCatPDAoptions  = ref([]);
 const isImmediteActCatPDAEnabled = computed(() => {
@@ -2438,6 +2514,14 @@ const isImmediteActCatPDASelected = computed(() => {
     return selectedImmediteActCatPDA.value || (!selectedImmediteActCatPDA.value && isImmediteActCatPDAEnabled.value === false)
 } );
 
+const isPICIssuerAuthotizeMailSelected = computed(() => {
+    return selectedImmediteActCatPDA.value || (!selectedImmediteActCatPDA.value && isImmediteActCatPDAEnabled.value === false)
+} );
+
+const isFinalApprovalIssueEmailSelected = computed(() => {
+    return selectedImmediteActCatPDA.value || (!selectedImmediteActCatPDA.value && isImmediteActCatPDAEnabled.value === false)
+} );
+
 const isHaveImmActRecDetail = computed(() => {
     return ImmActRecDetail.value || (!ImmActRecDetail.value && isImmedieteActReceiverEnabled.value === false)
 } );
@@ -2993,6 +3077,25 @@ const getNCCategory = async () => {
     }
 }
 
+const GetUsr = async () => {
+    
+    const result = await store.dispatch('dnf/GetUsr');
+    if(result != null){
+        PICIssuerAuthotizeMailoptions.value = result.map((item, index) => ({
+            id: item.useID, 
+            text: item.useID + ' - ' + item.useNam,
+            UseNam : item.useNam,
+            UseEmail :item.useEmail
+        }));
+        FinalApprovalIssueEmailoptions.value = result.map((item, index) => ({
+            id: item.useID, 
+            text: item.useID + ' - ' + item.useNam,
+            UseNam : item.useNam,
+            UseEmail :item.useEmail
+        }));
+    }
+}
+
 const GetSystemDeptVsUser = async () => {
     if(store.getters['auth/getUserPlant']){
         const data = {
@@ -3218,7 +3321,7 @@ const ProcessSubmit = async () => {
     }
     
     if(IssueStatus.value === "NEW"){
-        
+        debugger
         url= 'dnf/ProcessSubmit';
         Issuerimages.value.forEach(image => {
             data.append('NCCategoryImgFiles', image.file);
@@ -3227,7 +3330,37 @@ const ProcessSubmit = async () => {
         IssuerFileNC.value.forEach(files => {
             data.append('NCCategoryFiles', files.file);
         });
-        
+
+        const combined = [
+    ...selectedPICIssuerAuthotizeMail.value.map(item => ({
+        ...item,
+        UserLevel: 'PIC'
+    })),
+    ...selectedFinalApprovalIssueEmail.value.map(item => ({
+        ...item,
+        UserLevel: 'Approval'
+    }))
+];
+
+const uniqueData = new Map();
+combined.forEach(item => {
+    const key = `${item.id}-${item.UserLevel}`;  
+    if (!uniqueData.has(key)) {
+        uniqueData.set(key, item);
+    }
+});
+
+// Masukkan ke FormData
+let index = 0;
+uniqueData.forEach(item => {
+    data.append(`IssueFeedBackEmailRecipients[${index}].UseID`, item.id);
+    data.append(`IssueFeedBackEmailRecipients[${index}].UseNam`, item.UseNam);
+    data.append(`IssueFeedBackEmailRecipients[${index}].UseEmail`, item.UseEmail);
+    data.append(`IssueFeedBackEmailRecipients[${index}].UserLevel`, item.UserLevel);
+    console.log(`IssueFeedBackEmailRecipients[${index}]`, item.id, item.UseNam, item.UseEmail, item.UserLevel);
+    index++;
+});
+
         if(hasRaiseCar)
         {
             data.append('IssueStatus', 'SUBMITED');
@@ -4177,6 +4310,8 @@ const GetData = async () => {
 //   )
 //   const RealFealdname = fieldMapping.FieldName.toLowerCase()
   // Jika konfigurasi ada, assign opsi untuk field (misalnya dropdown)
+//   if(fieldConfig !)
+if (fieldConfig?.length) {
   if (fieldConfig[0].FieldElement == "Dropdown" && fieldConfig[0].FieldType != "datetime"){
     dynamicModels.value[FieldNameForModel].options = getOptions(fieldConfig[0], FieldNameForModel);
   
@@ -4200,6 +4335,7 @@ const GetData = async () => {
         // dynamicModels.value[fieldMapping.FieldName].value = lowerMainData[lowerFieldName];
         dynamicModels.value[FieldNameForModel].value = lowerMainData[lowerFieldName];
     }
+}
 });
 
 
@@ -4773,6 +4909,7 @@ onMounted(async () => {
         await GetTableMappingFieldName();
         await GetDynamicFlowConfiguration();
         await initializeFormTypeDropdownOptions();
+        await GetUsr();
         document.addEventListener('keydown', handleKeydown);
         const ImgAtchExt = await getGlobalsetting('ImgAtchExtension');
         if(ImgAtchExt != null){

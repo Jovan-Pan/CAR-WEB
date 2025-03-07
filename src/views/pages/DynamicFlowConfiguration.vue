@@ -28,7 +28,7 @@
                                     >
                                     </button>
                                 </li>
-                                <li class="nav-item">
+                                <li class="nav-item" v-if= false>
                                     <button
                                     class="nav-link pi pi-wrench"
                                     :class="{ active: activeTab === 'edit' }"
@@ -38,7 +38,7 @@
                                 </li>
                             </ul>
                                 <div v-if="activeTab === 'list'">
-                                <Toolbar class="toolbar-custom">
+                                <Toolbar class="toolbar-custom" v-if=false>
                                     <template #start>
                                         <InputText :placeholder="$t('Masterdata.searchindatabase')" v-model="SearchValue" class="small-input-DBsearch" @keydown.enter="handleSearch" />
                                         <Button icon="pi pi-search" severity="info" :label="$t('Masterdata.search')" class="small-button" @click="handleSearch"/>
@@ -68,10 +68,15 @@
                                     <template #start>
                                         <label class="mr-2">{{ $t('Masterdata.show') }} <input class="form-control form-control-sm " v-model="rowsPerPage" @input="updateRowsPerPage" value="100" style="width:80px; display:unset;" type="number" min="1"> {{ $t('Masterdata.entries') }}</label>
                                         <InputText v-model="filters['global'].value" :placeholder="$t('Masterdata.filterallcolumns')"  />
-                                        <label class="ml-2">
+                                        <label class="ml-2" v-if=false>
                                             <input type="checkbox" v-model="ShowAllColumns" @change="handleCheckboxChange">
                                             {{ $t('Masterdata.showallcolumns') }}
                                         </label>
+                                    </template>
+                                    <template #end>
+                                         <!-- Icon View Only + Label -->
+                                         <i class="pi pi-eye mr-2"></i>  <!-- Icon mata buat info view only -->
+                                         <span class="mr-2">{{ $t('DynamicFlowConfiguration.viewonly') }}</span>
                                     </template>
                                 </Toolbar>
                                 <DataTable ref=dt :value="tableData" :filters="filters" filterDisplay="row" paginator :rows="rowsPerPage"
@@ -129,7 +134,7 @@
                                                     <InputText v-model="filters['UpdatedDate'].value" :placeholder="$t('DynamicFlowConfiguration.FilterUpdatedDate')" class="small-input"/>
                                                 </template>
                                             </Column>
-                                            <Column field="Action" :header="$t('Masterdata.Action')" style="width:16rem" class="action-center">
+                                            <Column field="Action" :header="$t('Masterdata.Action')" style="width:16rem" class="action-center" v-if =false>
                                                 <template #body="slotProps">
                                                     <div class="button-container">
                                                     <Button
@@ -569,7 +574,7 @@
     const isSearchADVDialogVisible = ref(false);
     const selectedID =ref(null);
     const isEditMode = ref(false);
-    const ShowAllColumns =ref(false);
+    const ShowAllColumns =ref(true);
     const includeDeleted = ref(false);
     const fileInput = ref(null);
     const file = ref(null);

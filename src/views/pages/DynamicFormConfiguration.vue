@@ -161,7 +161,7 @@
                                             </Column>
                                             <Column field="query" :header="$t('DynamicFormConfiguration.query')" sortable class="auto-width-nowrap" >
                                                 <template #filter>
-                                                    <InputText v-model="filters['Query'].value" :placeholder="$t('DynamicFormConfiguration.filterQuery')" class="small-input"/>
+                                                    <InputText v-model="filters['query'].value" :placeholder="$t('DynamicFormConfiguration.filterQuery')" class="small-input"/>
                                                 </template>
                                             </Column>
                                             <Column field="dataOption" :header="$t('DynamicFormConfiguration.DataOption')" sortable class="auto-width-nowrap" >
@@ -618,7 +618,6 @@
                                                                 track-by="id"
                                                                 :allow-clear="true"
                                                                 class="custom-multiselect"
-                                                                :disabled="isReadOnlyFT"
                                                                 >
                                                                 <template #noResult>
                                                                     {{$t('global.nomatchingData')}}
@@ -645,7 +644,6 @@
                                                                 track-by="id"
                                                                 :allow-clear="true"
                                                                 class="custom-multiselect"
-                                                                :disabled="isReadOnlyFN"
                                                                 >
                                                                 </Multiselect>
                                                             <!-- </div>
@@ -1162,7 +1160,7 @@ const isselectedFields = computed(() => {
         FieldElement: { value: null, matchMode: FilterMatchMode.CONTAINS },
         OptionDataResource: { value: null, matchMode: FilterMatchMode.CONTAINS },
         DBResource: { value: null, matchMode: FilterMatchMode.CONTAINS },
-        Query: { value: null, matchMode: FilterMatchMode.CONTAINS },
+        query: { value: null, matchMode: FilterMatchMode.CONTAINS },
         dataOption: { value: null, matchMode: FilterMatchMode.CONTAINS },
         Sequence: { value: null, matchMode: FilterMatchMode.CONTAINS },
         ['Issue Remark']: { value: null, matchMode: FilterMatchMode.CONTAINS }
@@ -1183,7 +1181,7 @@ const isselectedFields = computed(() => {
         FieldElement: { value: null, matchMode: FilterMatchMode.CONTAINS },
         OptionDataResource: { value: null, matchMode: FilterMatchMode.CONTAINS },
         DBResource: { value: null, matchMode: FilterMatchMode.CONTAINS },
-        Query: { value: null, matchMode: FilterMatchMode.CONTAINS },
+        query: { value: null, matchMode: FilterMatchMode.CONTAINS },
         dataOption: { value: null, matchMode: FilterMatchMode.CONTAINS },
         Sequence: { value: null, matchMode: FilterMatchMode.CONTAINS },
         CreatedBy: { value: null, matchMode: FilterMatchMode.CONTAINS },
@@ -2303,7 +2301,7 @@ const initializeDropdownOptionss = async () => {
                 // const formType =SelectedFormType.value || '';
                 const formType =SelectedFormType.value || '';
 
-                const hardcodedDisabledFields = ['FormNo'];
+                const hardcodedDisabledFields = ['FormNo','PICIssuerAuthotizeMail','FinalApprovalIssueEmail'];
 
                 TableMappingFieldNameOptions.value = TableMappingFieldNameOptions.value.map((option) => {
                 // Check if the current form type has the field
