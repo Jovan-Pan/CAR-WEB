@@ -63,6 +63,16 @@
                         </ul>
                     </div>
 
+                    <!-- Plant selection -->
+                    <div class="dropdown nav-item user-profile-dropdown btn-group" style="margin-right:0px;"> 
+                        <span class="d-flex align-items-center" style="color: white;padding-right: 5px"> Plant </span>   
+                        <select id="ddlplant" name="ddlplant" class="form-select" v-model="selectedPlant" v-on:change="changePlant(selectedPlant)">
+                            <option v-for="option in plantList" :key="option" :value="option">
+                                {{ option }}
+                            </option>
+                        </select>
+                    </div>
+
                     <div class="dropdown nav-item user-profile-dropdown btn-group">
                         <a href="javascript:;" id="ddluser" data-bs-toggle="dropdown" aria-expanded="false"
                             class="btn dropdown-toggle btn-icon-only user nav-link">
@@ -143,10 +153,10 @@ export default {
     computed: {
         userName() {
             if(this.$store.getters['auth/getUserDept'] === "VEND"){
-                return this.$store.getters['auth/getUserName'] + ' | ' + this.$store.getters['auth/getUserPlant'] + ' | ' + this.$store.getters['auth/getUserDept']+ ' | ' + this.$store.getters['auth/getVendorcode']+ ' ( ' + this.$store.getters['auth/getVendorname']+ ' ) ';
+                return this.$store.getters['auth/getUserName'] + ' | ' + this.$store.getters['auth/getUserDept']+ ' | ' + this.$store.getters['auth/getVendorcode']+ ' ( ' + this.$store.getters['auth/getVendorname']+ ' ) ';
             }
             else{
-                return this.$store.getters['auth/getUserName'] + ' | ' + this.$store.getters['auth/getUserPlant'] + ' | ' + this.$store.getters['auth/getUserDept'];
+                return this.$store.getters['auth/getUserName'] + ' | ' + this.$store.getters['auth/getUserDept'];
             }
         },
         navItems() {
@@ -175,10 +185,28 @@ const store = useStore();
 const router = useRouter();
 const selectedLang = ref(store.state.locale);
 const showLanguageToggle = process.env.VUE_APP_SHOW_LANGUAGE_TOGGLE == 'true';
+const selectedPlant = ref(store.getters[`auth/getUserPlant`]);
+const loginUserID = ref(store.getters[`auth/getUserId`]);
+const plantList = ref([]);
+
+const userData = {
+    userId: ref(store.getters[`auth/getUserId`]),
+    userName: ref(store.getters[`auth/getUserName`]),
+    userDep: ref(store.getters[`auth/getUserDept`]),
+    plant: ref(store.getters[`auth/getUserPlant`]),
+    userEmail: ref(store.getters[`auth/getUseremail`]),
+    vendorcode: ref(store.getters[`auth/getVendorcode`]),
+    vendorname: ref(store.getters[`auth/getVendorname`]), 
+}
+
+const getPlantListForCARSystemByUserId = async () => {
+    plantList.value = await store.dispatch('common/getPlantListForCRCUSystemByUserId', loginUserID.value);
+};
 
 const imageSource = window.innerWidth <= 425 ? '@/assets/images/logo_shimano_mobile.svg' : '@/assets/images/logo_shimano.svg';
 
-onMounted(() => {
+onMounted(async () => {
+    await getPlantListForCARSystemByUserId();
     selectedLang.value = window.$appSetting.toggleLanguage();
     toggleMode();
 });
@@ -187,13 +215,22 @@ const toggleMode = (mode) => {
     window.$appSetting.toggleMode(mode);
 };
 
-// const changeLanguage = (item) => {
-//     selectedLang.value = item;
-//     window.$appSetting.toggleLanguage(item);
+const changePlant = (item) => {
+    selectedPlant.value = item;
 
-//     // i18n.locale.value = item.code;
-//     i18n.global.locale = item.code;
-// };
+    const userDataLatest = {
+            userId: userData.userId.value,
+            userName: userData.userName.value,
+            userDep: userData.userDep.value,
+            plant: selectedPlant.value,
+            userEmail: userData.userEmail.value,
+            vendor: userData.vendorcode.value,
+            vendorDescription: userData.vendorname.value, 
+        }
+    
+    store.commit('auth/setUserSession', userDataLatest);
+    window.location.reload();
+};
 
 const changeLanguage = (item) => {
   selectedLang.value = item.code;
