@@ -341,10 +341,10 @@ export default {
             }
         },
         async GetUsr(_, payload) {
-            debugger
+            
                     try {
                         globals.$store.commit('triggerLoading', true);
-                        let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/MasterData/GetUsr?Dept=${payload.Dept}&VendorCode=${payload.VendorCode}&plant=${[payload.plant]}`;
+                        let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/MasterData/GetUsr?Dept=${payload.Dept}&VendorCode=${payload.VendorCode}&Userplant=${[payload.plant]}`;
             
                         const response = await globals.$axios.get(url);
                         if (!response.data.success) {

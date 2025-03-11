@@ -1072,7 +1072,7 @@ const isInvalidDataDialogVisible = ref(false);
 const isTestingQueryDialogVisible = ref(false);
 
 const SequenceOptions = computed(() => {
-    debugger
+    
     if (!DynamicFormData.value || DynamicFormData.value.length === 0) {
         return [];
     }
@@ -1298,7 +1298,7 @@ const isselectedFields = computed(() => {
     };
 
     const editRecord = (record) =>{
-        debugger
+        
         SelectedFormType.value = FormTypeOptions.value.find(option => option.text === record.FormType),
         selectedFieldName.value = TableMappingFieldNameOptions.value.find(option => option.text === record.FieldName),
         fieldType.value = record.FieldType,
@@ -1915,7 +1915,7 @@ const isselectedFields = computed(() => {
 };
 
     const InsertNewData = async () => {
-        debugger
+        
         if(SelectedFormType.value === '' || selectedFieldName.value ==='' || selectedFieldElement.value ===''){
             return toast.warning("Please Select the Mandatory Field First")
         }
@@ -2003,7 +2003,7 @@ const validateQuery = (query) => {
 };
 
     const UpdateData = async () => {
-        debugger
+        
         if(SelectedFormType.value === '' || selectedFieldName.value ==='' || selectedFieldElement.value ===''){
             return toast.warning("Please Select the Mandatory Field First")
         }
@@ -2083,7 +2083,7 @@ const validateQuery = (query) => {
     };
 
     // const DataRecover = async () => {
-    //     debugger
+    //     
     //     if (selectedRecord) {
     //         // await assignNextSequenceOnFieldSelection(selectedRecord.FieldName)
     //         const data = {
@@ -2269,7 +2269,7 @@ const GetTableMappingFieldName = async () => {
 }
 
 const initializeDropdownOptionss = async () => {
-    debugger
+    
     // const allFieldNamesSetting = await getGlobalsetting('CARDynamicFieldOption');
     const data = {
         language : store.state.locale,
@@ -2292,7 +2292,7 @@ const initializeDropdownOptionss = async () => {
     const allFieldNamesSetting = await store.dispatch('dfc/GetDynamicFormConfiguration',data);
     // const allFieldNamesSetting =  await GetDynamicFormConfiguration();
             if (allFieldNamesSetting != null) {
-                debugger
+                
                 const allFieldNames = allFieldNamesSetting.map(item => ({
             fieldName: item.fieldName ? item.fieldName.trim() : '',
             formType: item.formType ? item.formType.trim() : ''
@@ -2312,7 +2312,7 @@ const initializeDropdownOptionss = async () => {
                     // return fieldName === option.id.toUpperCase() && fieldFormType === formType.text;
                     return fieldName === option.text && fieldFormType === formType.text;
                 }) || hardcodedDisabledFields.includes(option.text.trim());
-debugger
+
                 return {
                     text: option.text,
                     id: option.id,
@@ -2533,7 +2533,7 @@ const  assignNextSequenceOnFieldSelection = (fieldName) => {
 watch(
     () => selectedFieldName.value,
     (newValue) => {
-        debugger
+        
         if (newValue && newValue.id) {
             const selectedOption = DynamicFormoptions.value.find(option => option.id === newValue.id);
             if (selectedOption) {
@@ -2618,7 +2618,7 @@ const clearFormFieldElement = () => {
         () => SelectedFormType.value,
         (newValue, oldValue) => {
             if (newValue !== oldValue) {
-                debugger
+                
                 if (isAddMode.value && SelectedFormType.value !='') {
                     assignNextSequenceOnFieldSelection(selectedFieldName.value.id);
                 }

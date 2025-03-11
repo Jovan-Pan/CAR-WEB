@@ -920,7 +920,7 @@ const getUserStatusAuthorize = async () => {
 }
 
 const isbtnActionAuthorize = (data, useraction) => {
-debugger
+
 const userid = store.getters['auth/getUserId'];
     if(isviewOnly.value === false && data.status === 'SUBMITED-REJECT' && UserStatusAuth.value.includes("NEW") && useraction === "EDIT"){
         return true;
@@ -1288,7 +1288,6 @@ const pageinit = async () => {
     if(ReportParam.value){
         const sttsID = ReportParam.value?.paramStatus;
         const formTypeID = ReportParam.value?.formType;
-        debugger;
         if(sttsID){
             if(sttsID === 'SUBMITED' || sttsID === 'SUBMITED-REJECT' || sttsID === 'SUBMITED-APPEAL' || sttsID === 'RE-SUBMIT'){
                 const opt = statusOption.value.filter(option => option.id === 'SUBMITED' || option.id === 'SUBMITED-REJECT' || option.id === 'SUBMITED-APPEAL' || option.id === 'RE-SUBMIT'|| option.id === 'RE-SUBMIT-APPEAL');
