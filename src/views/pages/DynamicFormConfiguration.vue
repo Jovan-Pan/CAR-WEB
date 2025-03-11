@@ -2301,7 +2301,7 @@ const initializeDropdownOptionss = async () => {
                 // const formType =SelectedFormType.value || '';
                 const formType =SelectedFormType.value || '';
 
-                const hardcodedDisabledFields = ['FormNo','PICIssuerAuthotizeMail','FinalApprovalIssueEmail'];
+                const hardcodedDisabledFields = ['FormNo','PICIssuerAuthotizeMail','FinalApprovalIssueEmail','Dept','VendorCode'];
 
                 TableMappingFieldNameOptions.value = TableMappingFieldNameOptions.value.map((option) => {
                 // Check if the current form type has the field

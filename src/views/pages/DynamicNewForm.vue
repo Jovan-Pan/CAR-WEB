@@ -280,6 +280,96 @@
                                             </div>
                                         </div>
                                         <div class="row row-space">
+                                            <div class="col-md-6">
+                                                <div class="row">
+                                                    <div class="col-md-5">
+                                                        <label for="ddlSuppOrDept">{{$t('issuesubmission.issueto')}} {{$t('issueFeedbckRpt.dept')}} <span class="text-danger">*</span> </label>
+                                                    </div>
+                                                    <div class="col-md-7">
+                                                        <Multiselect id="ddlSuppOrDept"
+                                                            v-model="selectedSuppOrDept"
+                                                            :options="SuppOrDeptoptions"
+                                                            :multiple="false"
+                                                            :close-on-select="true"
+                                                            :preserve-selection="true"
+                                                            :placeholder="$t('global.selectoptions')"
+                                                            label="text"
+                                                            track-by="id"
+                                                            :disabled="!isddlSuppOrDeptEnabled"
+                                                            class="custom-multiselect"
+                                                            @open="onUserInteraction"
+                                                            >
+                                                            <template #noResult>
+                                                                {{$t('global.nomatchingData')}}
+                                                            </template>
+                                                        </Multiselect>
+                                                        <p v-if="!isSuppOrDeptSelected" class="error-message">
+                                                            {{$t('issuesubmission.SlectSupplier')}}
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="row">
+                                                    <div class="col-md-5">
+                                                        <label for="ddlVendor">{{$t('issuesubmission.issueto')}} {{$t('issueFeedbckRpt.vendor')}}</label>
+                                                    </div>
+                                                    <div class="col-md-7">
+                                                        <Multiselect id="ddlVendor"
+                                                            v-model="selectedVendor"
+                                                            :options="Vendoroptions"
+                                                            :multiple="false"
+                                                            :close-on-select="true"
+                                                            :preserve-selection="true"
+                                                            :placeholder="$t('global.selectoptions')"
+                                                            label="text"
+                                                            track-by="id"
+                                                            :disabled="!isVendorEnabled"
+                                                            class="custom-multiselect"
+                                                            @open="onUserInteraction"
+                                                            >
+                                                            <template #noResult>
+                                                                {{$t('global.nomatchingData')}}
+                                                            </template>
+                                                        </Multiselect>
+                                                        <p v-if="!isVendorSelected" class="error-message">
+                                                            <!-- Please select Vendor option from the list. -->
+                                                            {{$t('issuesubmission.SlectSuppliervendor')}}
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- IssueUser-->
+                                            <div class="col-md-6">
+                                                <div class="row">
+                                                    <div class="col-md-5">
+                                                        <label>{{$t('DynamicNewForm.Issueuser')}} <span class="text-danger">*</span></label>
+                                                    </div>
+                                                    <div class="col-md-7">
+                                                        <Multiselect id="issueuser "
+                                                            v-model="selectedissueuser"
+                                                            :options="issueuseroptions"
+                                                            :multiple="true"
+                                                            :close-on-select="true"
+                                                            :preserve-selection="true"
+                                                            :placeholder="$t('global.selectoptions')"
+                                                            label="text"
+                                                            track-by="id"
+                                                            :disabled="!isddlIssueUserEnb"
+                                                            class="custom-multiselect flex-grow-1"
+                                                            @open="onUserInteraction"
+                                                        >
+                                                        <template #noResult>
+                                                            {{$t('global.nomatchingData')}}
+                                                        </template>
+                                                        </Multiselect>
+                                                        <p v-if="!isIssueUserSelected" class="error-message">
+                                                            {{$t('issuesubmission.SlectIssueUser')}}
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+
                                             <!-- PICIssuerAuthotizeMail -->
                                             <div class="col-md-6">
                                                 <div class="row">
@@ -296,7 +386,7 @@
                                                             :placeholder="$t('global.selectoptions')"
                                                             label="text"
                                                             track-by="id"
-                                                            :disabled="false"
+                                                            :disabled="!isddlPICIssuerAuthotizeMailEnb"
                                                             class="custom-multiselect flex-grow-1"
                                                             @open="onUserInteraction"
                                                         >
@@ -304,8 +394,8 @@
                                                             {{$t('global.nomatchingData')}}
                                                         </template>
                                                         </Multiselect>
-                                                        <p v-if="!isImmediteActCatPDASelected" class="error-message">
-                                                            {{$t('issuesubmission.SlectImmActCat')}}
+                                                        <p v-if="!isPICIssuerAuthotizeMailSelected" class="error-message">
+                                                            {{$t('issuesubmission.SlectPICIssuerAuthotizeMail')}}
                                                         </p>
                                                     </div>
                                                 </div>
@@ -327,7 +417,7 @@
                                                             :placeholder="$t('global.selectoptions')"
                                                             label="text"
                                                             track-by="id"
-                                                            :disabled="false"
+                                                            :disabled="!isddlFinalApprovalIssueEmailEnb"
                                                             class="custom-multiselect flex-grow-1"
                                                             @open="onUserInteraction"
                                                         >
@@ -335,8 +425,8 @@
                                                                 {{$t('global.nomatchingData')}}
                                                             </template>
                                                         </Multiselect>
-                                                        <p v-if="!isImmediteActCatPDASelected" class="error-message">
-                                                            {{$t('issuesubmission.SlectImmActCat')}}
+                                                        <p v-if="!isFinalApprovalIssueEmailSelected" class="error-message">
+                                                            {{$t('issuesubmission.SlectFinalApprovalIssueEmail')}}
                                                         </p>
                                                     </div>
                                                 </div>
@@ -1466,6 +1556,21 @@ const isddlFormTypeEnb = computed(() => {
   return IssueStatus.value === 'NEW';
 });
 
+const isddlIssueUserEnb = computed(() => {
+    // return  !!selectedSuppOrDept.value?.id ||
+    // (selectedissueuser.value && selectedSuppOrDept.value?.id !== '' && isddlIssueUserEnb.value)
+    return !!selectedSuppOrDept.value?.id && (IssueStatus.value === 'NEW' || (['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value))) ;
+//   return IssueStatus.value === 'NEW';
+});
+
+const isddlPICIssuerAuthotizeMailEnb = computed(() => {
+  return IssueStatus.value === 'NEW';
+});
+
+const isddlFinalApprovalIssueEmailEnb = computed(() => {
+  return IssueStatus.value === 'NEW';
+});
+
 const FormTitle = computed(() => {
     let text = '';
     if (FormType.value?.id === 'NCR') {
@@ -1716,7 +1821,7 @@ const istxtSamplingCheckEnabled = computed(() => {
 const NcRatio = ref(null);
 
 const DeptAuth = ref([]);
-// const selectedSuppOrDept = ref('');
+const selectedSuppOrDept = ref('');
 const SuppOrDeptoptions = ref([]);
 const isddlSuppOrDeptEnabled = computed(() => {
   return IssueStatus.value === 'NEW' || (['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value));
@@ -1725,9 +1830,9 @@ const isddlSuppOrDeptEnabled = computed(() => {
 
 const selectedVendor = ref('');
 const Vendoroptions = ref([]);
-// const isVendorEnabled = computed(() => {
-//   return selectedSuppOrDept.value?.id === 'VEND' && (IssueStatus.value === 'NEW' || (['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value))) ;
-// });
+const isVendorEnabled = computed(() => {
+  return selectedSuppOrDept.value?.id === 'VEND' && (IssueStatus.value === 'NEW' || (['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value))) ;
+});
 
 const TotQty = ref(null);
 const selectedTtlQtyUOM = ref('');
@@ -1924,6 +2029,12 @@ const isPICIssuerAuthotizeMailEnabled = computed(() => {
 const selectedFinalApprovalIssueEmail = ref('');
 const FinalApprovalIssueEmailoptions = ref([]);
 const FinalApprovalIssueEmailEnabled = computed(() => {
+  return( ['OPEN', 'OPEN-REJECT', 'OPEN-APPEAL'].includes(IssueStatus.value) && userAction.value === "PDA-DECISION") && isUserStatusAuth.value 
+});
+
+const selectedissueuser  = ref('');
+const issueuseroptions = ref([]);
+const isissueuserEnabled = computed(() => {
   return( ['OPEN', 'OPEN-REJECT', 'OPEN-APPEAL'].includes(IssueStatus.value) && userAction.value === "PDA-DECISION") && isUserStatusAuth.value 
 });
 
@@ -2499,6 +2610,17 @@ const isVendorSelected = computed(() => {
   return selectedSuppOrDept.value?.id !== 'VEND' 
   || (isSuppOrDeptSelected.value && selectedSuppOrDept.value?.id === 'VEND' && selectedVendor.value)
 });
+const isIssueUserSelected = computed(() => {
+    // return selectedissueuser.value || (!selectedissueuser.value && isddlIssueUserEnb.value === false)
+    return !!selectedSuppOrDept.value?.id 
+  || (isSuppOrDeptSelected.value && !!selectedSuppOrDept.value?.id && selectedissueuser.value)
+});
+// const isPICIssuerAuthotizeMailSelected = computed(() => {
+//     return selectedSuppOrDept.value || (!selectedSuppOrDept.value && isddlSuppOrDeptEnabled.value === false)
+// });
+// const isFinalApprovalIssueEmailSelected = computed(() => {
+//     return selectedSuppOrDept.value || (!selectedSuppOrDept.value && isddlSuppOrDeptEnabled.value === false)
+// });
 const isTotQtySelected = computed(() => {
     return (TotQty.value && selectedTtlQtyUOM.value) || ((!TotQty.value || !selectedTtlQtyUOM.value) && istxtTotQtyEnb.value === false)
 });
@@ -2515,11 +2637,11 @@ const isImmediteActCatPDASelected = computed(() => {
 } );
 
 const isPICIssuerAuthotizeMailSelected = computed(() => {
-    return selectedImmediteActCatPDA.value || (!selectedImmediteActCatPDA.value && isImmediteActCatPDAEnabled.value === false)
+    return selectedPICIssuerAuthotizeMail.value || (!selectedPICIssuerAuthotizeMail.value && isddlPICIssuerAuthotizeMailEnb.value === false)
 } );
 
 const isFinalApprovalIssueEmailSelected = computed(() => {
-    return selectedImmediteActCatPDA.value || (!selectedImmediteActCatPDA.value && isImmediteActCatPDAEnabled.value === false)
+    return selectedFinalApprovalIssueEmail.value || (!selectedFinalApprovalIssueEmail.value && isddlFinalApprovalIssueEmailEnb.value === false)
 } );
 
 const isHaveImmActRecDetail = computed(() => {
@@ -3078,8 +3200,11 @@ const getNCCategory = async () => {
 }
 
 const GetUsr = async () => {
-    
-    const result = await store.dispatch('dnf/GetUsr');
+     const data = {
+            VendorCode: '',
+            Dept: ''
+        }
+    const result = await store.dispatch('dnf/GetUsr',data);
     if(result != null){
         PICIssuerAuthotizeMailoptions.value = result.map((item, index) => ({
             id: item.useID, 
@@ -3088,6 +3213,24 @@ const GetUsr = async () => {
             UseEmail :item.useEmail
         }));
         FinalApprovalIssueEmailoptions.value = result.map((item, index) => ({
+            id: item.useID, 
+            text: item.useID + ' - ' + item.useNam,
+            UseNam : item.useNam,
+            UseEmail :item.useEmail
+        }));
+    }
+}
+
+
+const GetissueUsr = async () => {
+    debugger
+    const data = {
+            VendorCode: selectedVendor.value?.id ||'',
+            Dept: selectedSuppOrDept.value?.id||''
+        }
+    const result = await store.dispatch('dnf/GetUsr',data);
+    if(result != null){
+        issueuseroptions.value = result.map((item, index) => ({
             id: item.useID, 
             text: item.useID + ' - ' + item.useNam,
             UseNam : item.useNam,
@@ -3321,8 +3464,9 @@ const ProcessSubmit = async () => {
     }
     
     if(IssueStatus.value === "NEW"){
-        debugger
         url= 'dnf/ProcessSubmit';
+        data.append('Dept', selectedSuppOrDept.value?.id);
+        data.append('VendorCode', selectedVendor.value !== undefined ? (selectedVendor.value?.id?.toString() || '') : null);
         Issuerimages.value.forEach(image => {
             data.append('NCCategoryImgFiles', image.file);
         });
@@ -3339,7 +3483,11 @@ const ProcessSubmit = async () => {
     ...selectedFinalApprovalIssueEmail.value.map(item => ({
         ...item,
         UserLevel: 'Approval'
-    }))
+    })),
+    ...selectedissueuser.value.map(item => ({
+        ...item,
+        UserLevel: 'IssueUser'
+    })),
 ];
 
 const uniqueData = new Map();
@@ -4080,7 +4228,6 @@ const SubmitRejectOrVoid = async () => {
     }
     else if(['PDA-DECISION', 'PDA-DECISION-APPEAL'].includes(IssueStatus.value) && userAction.value =="PDA-APPROVAL" && RejectOrVoid.value == "REJECT"){
         url = 'dnf/pdaActionReject';
-        debugger
         if(hasDisposition){
             data.append('IssueStatus', 'OPEN-REJECT');
         }else{
@@ -4286,7 +4433,6 @@ const GetData = async () => {
             result = result.content;
             if(result.maindata.length > 0){
                 // await GetTableMappingFieldName();
-                debugger
                 const mainData = result.maindata[0];
 
                 const lowerMainData = {};
@@ -4300,7 +4446,6 @@ const GetData = async () => {
       
   const lowerFieldName = FieldNameForModel.toLowerCase();
  
-  debugger
   GetDynamicFormConfiguration();
   const fieldConfig = DynamicFormData.value.filter(
     f => f.FieldNameForModel.toLowerCase() === lowerFieldName && f.FormType.toLowerCase() === formTypeLower
@@ -4357,123 +4502,123 @@ if (fieldConfig?.length) {
                 FormNumber.value = result.maindata[0].formNo;
                 DetectionDate.value = new Date(result.maindata[0].detectionDate);
                 
-                // const productId = result.maindata[0].product;
-                // const product = Productoptions.value.find(option => option.id === productId);
-                // if (!product) {
-                //     const newProduct = { id: productId, text: `${productId}` };
-                //     Productoptions.value.push(newProduct);
-                //     selectedProduct.value = newProduct;
-                // } else {
-                //     selectedProduct.value = product;
-                // }
+                const productId = result.maindata[0].product;
+                const product = Productoptions.value.find(option => option.id === productId);
+                if (!product) {
+                    const newProduct = { id: productId, text: `${productId}` };
+                    Productoptions.value.push(newProduct);
+                    selectedProduct.value = newProduct;
+                } else {
+                    selectedProduct.value = product;
+                }
 
-                // const cartypeid = result.maindata[0].statusOfFinding;
-                // if(cartypeid){
-                //     const cartype = StatusOfFindingoptions.value.find(option => option.id === cartypeid);
-                //     if (!cartype) {
-                //         const opt = { id: cartypeid, text: `${cartypeid}` };
-                //         StatusOfFindingoptions.value.push(opt);
-                //         selectedStatusOfFinding.value = opt;
-                //     } else {
-                //         selectedStatusOfFinding.value = cartype;
-                //     }
-                // }
-                // else{
-                //     const opt = { id: "", text: "" };
-                //     StatusOfFindingoptions.value.push(opt);
-                //     selectedStatusOfFinding.value = opt;
-                // }
+                const cartypeid = result.maindata[0].statusOfFinding;
+                if(cartypeid){
+                    const cartype = StatusOfFindingoptions.value.find(option => option.id === cartypeid);
+                    if (!cartype) {
+                        const opt = { id: cartypeid, text: `${cartypeid}` };
+                        StatusOfFindingoptions.value.push(opt);
+                        selectedStatusOfFinding.value = opt;
+                    } else {
+                        selectedStatusOfFinding.value = cartype;
+                    }
+                }
+                else{
+                    const opt = { id: "", text: "" };
+                    StatusOfFindingoptions.value.push(opt);
+                    selectedStatusOfFinding.value = opt;
+                }
 
-                // const modelId = result.maindata[0].model;
-                // const model = Modeloptions.value.find(option => option.id === modelId);
-                // if (!model) {
-                //     const newmodel = { id: modelId, text: `${modelId}` };
-                //     Modeloptions.value.push(newmodel);
-                //     selectedModel.value = newmodel;
-                // } else {
-                //     selectedModel.value = model;
-                // }
+                const modelId = result.maindata[0].model;
+                const model = Modeloptions.value.find(option => option.id === modelId);
+                if (!model) {
+                    const newmodel = { id: modelId, text: `${modelId}` };
+                    Modeloptions.value.push(newmodel);
+                    selectedModel.value = newmodel;
+                } else {
+                    selectedModel.value = model;
+                }
 
-                // const materialTypeId = result.maindata[0].materialType;
-                // const MESDesc = result.maindata[0].mesDesc;
-                // const materialType = MatTypeoptions.value.find(option => option.id === materialTypeId);
-                // if (!materialType) {
-                //     const newmaterialType = { id: materialTypeId, text: `${materialTypeId+ ` - ` + MESDesc}` };
-                //     MatTypeoptions.value.push(newmaterialType);
-                //     selectedMatType.value = newmaterialType;
-                // } else {
-                //     selectedMatType.value = materialType;
-                // }
+                const materialTypeId = result.maindata[0].materialType;
+                const MESDesc = result.maindata[0].mesDesc;
+                const materialType = MatTypeoptions.value.find(option => option.id === materialTypeId);
+                if (!materialType) {
+                    const newmaterialType = { id: materialTypeId, text: `${materialTypeId+ ` - ` + MESDesc}` };
+                    MatTypeoptions.value.push(newmaterialType);
+                    selectedMatType.value = newmaterialType;
+                } else {
+                    selectedMatType.value = materialType;
+                }
 
-                // const materialcode = result.maindata[0].materialCode;
-                // const materialdesc = result.maindata[0].materialDesc;
-                // const materialopt = MatCodeoptions.value.find(option => option.id === materialcode);
-                // if (!materialopt) {
-                //     const newmaterialopt = { id: materialcode, text: `${materialcode+ ` - ` + materialdesc}`,desc:materialdesc,product:productId,matgrp:modelId,materialType:materialTypeId };
-                //     MatCodeoptions.value.push(newmaterialopt);
-                //     selectedMatCode.value = newmaterialopt;
-                // } else {
-                //     selectedMatCode.value = materialopt;
-                // }
-                // MatCodeDesc.value = materialdesc;
+                const materialcode = result.maindata[0].materialCode;
+                const materialdesc = result.maindata[0].materialDesc;
+                const materialopt = MatCodeoptions.value.find(option => option.id === materialcode);
+                if (!materialopt) {
+                    const newmaterialopt = { id: materialcode, text: `${materialcode+ ` - ` + materialdesc}`,desc:materialdesc,product:productId,matgrp:modelId,materialType:materialTypeId };
+                    MatCodeoptions.value.push(newmaterialopt);
+                    selectedMatCode.value = newmaterialopt;
+                } else {
+                    selectedMatCode.value = materialopt;
+                }
+                MatCodeDesc.value = materialdesc;
 
-                // NcQty.value = result.maindata[0].ncQty;
-                // SamplingCheck.value = result.maindata[0].samplingCheck;
-                // NcRatio.value = result.maindata[0].ncRatio;
+                NcQty.value = result.maindata[0].ncQty;
+                SamplingCheck.value = result.maindata[0].samplingCheck;
+                NcRatio.value = result.maindata[0].ncRatio;
 
-                // if(['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL','RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value)){
-                //     await GetVendor();
-                // }
-                // const deptId = result.maindata[0].dept;
-                // const deptdesc = result.maindata[0].deptName;
-                // const deptOpt = SuppOrDeptoptions.value.find(option => option.id === deptId);
-                // if (!deptOpt) {
-                //     const newdeptOpt = { id: deptId, text: `${deptId+ ` - ` + deptdesc}` };
-                //     SuppOrDeptoptions.value.push(newdeptOpt);
-                //     selectedSuppOrDept.value = newdeptOpt;
-                // } else {
-                //     selectedSuppOrDept.value = deptOpt;
-                // }
+                if(['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL','RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value)){
+                    await GetVendor();
+                }
+                const deptId = result.maindata[0].dept;
+                const deptdesc = result.maindata[0].deptName;
+                const deptOpt = SuppOrDeptoptions.value.find(option => option.id === deptId);
+                if (!deptOpt) {
+                    const newdeptOpt = { id: deptId, text: `${deptId+ ` - ` + deptdesc}` };
+                    SuppOrDeptoptions.value.push(newdeptOpt);
+                    selectedSuppOrDept.value = newdeptOpt;
+                } else {
+                    selectedSuppOrDept.value = deptOpt;
+                }
 
-                // if(deptId == "VEND"){
-                //     const vendorId = result.maindata[0].vendorCode;
-                //     const vendordesc = result.maindata[0].vendorDesc;
-                //     const vendorOpt = Vendoroptions.value.find(option => option.id === vendorId);
-                //     if (!vendorOpt) {
-                //         const newvendorOpt = { id: vendorId, text: `${vendorId+ ` - ` + vendordesc}`,vendDesc:`${vendordesc}` };
-                //         Vendoroptions.value.push([newvendorOpt]);
-                //         selectedVendor.value = newvendorOpt;
-                //     } else {
-                //         selectedVendor.value = vendorOpt;
-                //     }
-                // }
+                if(deptId == "VEND"){
+                    const vendorId = result.maindata[0].vendorCode;
+                    const vendordesc = result.maindata[0].vendorDesc;
+                    const vendorOpt = Vendoroptions.value.find(option => option.id === vendorId);
+                    if (!vendorOpt) {
+                        const newvendorOpt = { id: vendorId, text: `${vendorId+ ` - ` + vendordesc}`,vendDesc:`${vendordesc}` };
+                        Vendoroptions.value.push([newvendorOpt]);
+                        selectedVendor.value = newvendorOpt;
+                    } else {
+                        selectedVendor.value = vendorOpt;
+                    }
+                }
 
-                // TotQty.value = result.maindata[0].tttlQty;
-                // const ttlQtyUomId = result.maindata[0].tttlQtyUOM;
-                // const ttlQtyUomOpt = TtlQtyUOMoptions.value.find(option => option.id === ttlQtyUomId);
-                // if (!ttlQtyUomOpt) {
-                //     const newttlQtyUomOpt = { id: ttlQtyUomId, text: `${ttlQtyUomId}` };
-                //     TtlQtyUOMoptions.value.push(newttlQtyUomOpt);
-                //     selectedTtlQtyUOM.value = newttlQtyUomOpt;
-                // } else {
-                //     selectedTtlQtyUOM.value = ttlQtyUomOpt;
-                // }
+                TotQty.value = result.maindata[0].tttlQty;
+                const ttlQtyUomId = result.maindata[0].tttlQtyUOM;
+                const ttlQtyUomOpt = TtlQtyUOMoptions.value.find(option => option.id === ttlQtyUomId);
+                if (!ttlQtyUomOpt) {
+                    const newttlQtyUomOpt = { id: ttlQtyUomId, text: `${ttlQtyUomId}` };
+                    TtlQtyUOMoptions.value.push(newttlQtyUomOpt);
+                    selectedTtlQtyUOM.value = newttlQtyUomOpt;
+                } else {
+                    selectedTtlQtyUOM.value = ttlQtyUomOpt;
+                }
 
-                // AffectedCavity.value = result.maindata[0].affectedCavity;
-                // selectedNCStatus.value = result.maindata[0].issueType;
+                AffectedCavity.value = result.maindata[0].affectedCavity;
+                selectedNCStatus.value = result.maindata[0].issueType;
 
-                // const ncCode = result.maindata[0].ncCode;
-                // const ncCategory = result.maindata[0].ncCategory;
-                // const ncReason = result.maindata[0].ncReason;
-                // const ncCatissuerOpt = NCCategoryoptions.value.find(option => option.id === (ncCode+'_'+ncCategory));
-                // if (!ncCatissuerOpt) {
-                //     const newncCatissuerOpt = { id: `${ncCode +`_`+ ncCategory}`, text: `${ncCategory +` - `+ ncReason}`, ncCode: `${ncCode}`, ncCategory: `${ncCategory}`, ncReason: `${ncReason}` };
-                //     NCCategoryoptions.value.push(newncCatissuerOpt);
-                //     selectedNCCategory.value = newncCatissuerOpt;
-                // } else {
-                //     selectedNCCategory.value = ncCatissuerOpt;
-                // }
-                // NCDescription.value = result.maindata[0].ncDescription;
+                const ncCode = result.maindata[0].ncCode;
+                const ncCategory = result.maindata[0].ncCategory;
+                const ncReason = result.maindata[0].ncReason;
+                const ncCatissuerOpt = NCCategoryoptions.value.find(option => option.id === (ncCode+'_'+ncCategory));
+                if (!ncCatissuerOpt) {
+                    const newncCatissuerOpt = { id: `${ncCode +`_`+ ncCategory}`, text: `${ncCategory +` - `+ ncReason}`, ncCode: `${ncCode}`, ncCategory: `${ncCategory}`, ncReason: `${ncReason}` };
+                    NCCategoryoptions.value.push(newncCatissuerOpt);
+                    selectedNCCategory.value = newncCatissuerOpt;
+                } else {
+                    selectedNCCategory.value = ncCatissuerOpt;
+                }
+                NCDescription.value = result.maindata[0].ncDescription;
 
                 IssueBy.value = (result.maindata[0].issueBy + ' - ' + result.maindata[0].issueByName);
                 IssueOn.value = moment(result.maindata[0].issueDate).format('DD-MM-YYYY HH:mm:ss');
@@ -4568,6 +4713,25 @@ if (fieldConfig?.length) {
             else{
                 toast.error("Data Not Found");
             }
+debugger
+              if (result && result.maindata && result.maindata[0] && result.maindata[0].emailRecipientsList) {
+        const emailRecipientsList = result.maindata[0].emailRecipientsList;
+
+         selectedPICIssuerAuthotizeMail.value = PICIssuerAuthotizeMailoptions.value.filter(opt => {
+        const userInMainData = emailRecipientsList.filter(user => user.useID === opt.id);
+        return userInMainData.some(user => user.userLevel === 'PIC');
+        });
+
+        selectedFinalApprovalIssueEmail.value = FinalApprovalIssueEmailoptions.value.filter(opt => {
+            const userInMainData = emailRecipientsList.filter(user => user.useID === opt.id);
+            return userInMainData.some(user => user.userLevel === 'Approval');
+        });
+
+        selectedissueuser.value = issueuseroptions.value.filter(opt => {
+            const userInMainData = emailRecipientsList.filter(user => user.useID === opt.id);
+            return userInMainData.some(user => user.userLevel === 'IssueUser');
+        });
+    }
 
             if (result && result.maindata[0] && result.maindata[0].dataAtch){
                 const NCCatAtch = result.maindata[0].dataAtch.filter(item => item.actionType === "NC Category");
@@ -4989,91 +5153,6 @@ onMounted(async () => {
         
         modalReject.value = new Modal(document.getElementById('rejectModal'));
 
-        if(isddlCurrencyEnb){
-            await GetCurrency();
-            const crcy = Modeloptions.value.find(option => option.id === 'SGD');
-            if (!crcy) {
-                const newopt = { id: 'SGD', text: `SGD` };
-                CurrencyOptions.value.push(newopt);
-                CurencySelected.value = newopt;
-            } else {
-                CurencySelected.value = crcy;
-            }
-        }
-
-        if(isddlRootCauseReceiverEnabled){
-            await getRootCauseList();
-        }
-        
-        if(isddlProcessGrpEnb){
-            await getProcessGrp();
-        }
-
-    }
-});
-
-
-// watch(
-// //   [selectedProduct,selectedModel, selectedMatType, selectedMatCode, selectedSuppOrDept],
-//     [selectedSuppOrDept],
-//     async ([newSuppOrDept], [oldSuppOrDept]) => {
-// //   async ([newProduct,newModel,newMatType,newMatCode, newSuppOrDept], [oldProduct,oldModel,oldMatType,oldMatCode, oldSuppOrDept]) => {
-//     if(IssueStatus.value == "NEW"){
-        
-//         if (userInteraction.value) {
-//             userInteraction.value = false;
-
-            // if (newProduct !== oldProduct) {
-            //     await ddlProduc_onChange();
-            // }
-
-            // if(newMatCode){
-            //     if (newMatCode !== oldMatCode) {
-            //         if (newMatCode?.product !== (selectedProduct.value?.id)) {
-            //             selectedProduct.value = Productoptions.value.find(p => p.id === newMatCode?.product) || '';
-            //         }
-
-            //         await getModel();
-            //         if (newMatCode?.matgrp !== (selectedModel.value?.id)) {
-            //             selectedModel.value = Modeloptions.value.find(p => p.id === newMatCode?.matgrp) || '';
-            //         }
-
-            //         selectedMatType.value = MatTypeoptions.value.find(p => p.id === newMatCode?.materialType) || '';
-            //         MatCodeDesc.value = newMatCode?.desc;
-            //     }
-            // }
-            // else{
-            //     MatCodeDesc.value = "";
-            // }
-
-            // if (newModel !== oldModel) {
-            //     await ddlModel_onChange();
-            // }
-
-            // if (newMatType !== oldMatType) {
-            //     await ddlMatType_onChange();
-            // }
-    //     }
-
-    //     if (newSuppOrDept !== oldSuppOrDept) {
-    //         if (newSuppOrDept !== 'VEND') {
-    //             selectedVendor.value = ''; // Clear selectedVendor if selectedSuppOrDept is not 'VEND'
-    //         }
-    //     }
-
-        
-    // }
-    // else{
-    //     if(['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL','RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value)){
-    //         if (newSuppOrDept !== oldSuppOrDept) {
-    //         if (newSuppOrDept !== 'VEND') {
-    //             if(newSuppOrDept !== '' && oldSuppOrDept != ''){
-    //                 selectedVendor.value = ''; // Clear selectedVendor if selectedSuppOrDept is not 'VEND'   
-    //             }
-    //         }
-    //     }
-
-    //     }
         // if(isddlCurrencyEnb){
         //     await GetCurrency();
         //     const crcy = Modeloptions.value.find(option => option.id === 'SGD');
@@ -5093,6 +5172,90 @@ onMounted(async () => {
         // if(isddlProcessGrpEnb){
         //     await getProcessGrp();
         // }
+
+    }
+});
+
+
+// watch(
+//   [selectedProduct,selectedModel, selectedMatType, selectedMatCode, selectedSuppOrDept],
+//   async ([newProduct,newModel,newMatType,newMatCode, newSuppOrDept], [oldProduct,oldModel,oldMatType,oldMatCode, oldSuppOrDept]) => {
+//     if(IssueStatus.value == "NEW"){
+        
+//         if (userInteraction.value) {
+//             userInteraction.value = false;
+
+//             if (newProduct !== oldProduct) {
+//                 await ddlProduc_onChange();
+//             }
+
+//             if(newMatCode){
+//                 if (newMatCode !== oldMatCode) {
+//                     if (newMatCode?.product !== (selectedProduct.value?.id)) {
+//                         selectedProduct.value = Productoptions.value.find(p => p.id === newMatCode?.product) || '';
+//                     }
+
+//                     await getModel();
+//                     if (newMatCode?.matgrp !== (selectedModel.value?.id)) {
+//                         selectedModel.value = Modeloptions.value.find(p => p.id === newMatCode?.matgrp) || '';
+//                     }
+
+//                     selectedMatType.value = MatTypeoptions.value.find(p => p.id === newMatCode?.materialType) || '';
+//                     MatCodeDesc.value = newMatCode?.desc;
+//                 }
+//             }
+//             else{
+//                 MatCodeDesc.value = "";
+//             }
+
+//             if (newModel !== oldModel) {
+//                 await ddlModel_onChange();
+//             }
+
+//             if (newMatType !== oldMatType) {
+//                 await ddlMatType_onChange();
+//             }
+//         }
+
+//         if (newSuppOrDept !== oldSuppOrDept) {
+//             if (newSuppOrDept !== 'VEND') {
+//                 selectedVendor.value = ''; // Clear selectedVendor if selectedSuppOrDept is not 'VEND'
+//             }
+//             await GetissueUsr();
+//         }
+
+        
+//     }
+//     else{
+//         if(['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL','RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value)){
+//             if (newSuppOrDept !== oldSuppOrDept) {
+//             if (newSuppOrDept !== 'VEND') {
+//                 if(newSuppOrDept !== '' && oldSuppOrDept != ''){
+//                     selectedVendor.value = ''; // Clear selectedVendor if selectedSuppOrDept is not 'VEND'   
+//                 }
+//             }
+//         }
+
+//         }
+//         if(isddlCurrencyEnb){
+//             await GetCurrency();
+//             const crcy = Modeloptions.value.find(option => option.id === 'SGD');
+//             if (!crcy) {
+//                 const newopt = { id: 'SGD', text: `SGD` };
+//                 CurrencyOptions.value.push(newopt);
+//                 CurencySelected.value = newopt;
+//             } else {
+//                 CurencySelected.value = crcy;
+//             }
+//         }
+
+//         if(isddlRootCauseReceiverEnabled){
+//             await getRootCauseList();
+//         }
+        
+//         if(isddlProcessGrpEnb){
+//             await getProcessGrp();
+//         }
 //     }
 //   }
 // );
@@ -5934,9 +6097,9 @@ return IssueStatus.value === 'NEW';
 //     return selectedMatCode.value || (!selectedMatCode.value && isddlMatCodeEnabled.value === false)
 // });
 
-const isVendorEnabled = computed(() => {
-    return IssueStatus.value === 'NEW' ;
-});
+// const isVendorEnabled = computed(() => {
+//     return IssueStatus.value === 'NEW' ;
+// });
 
 // const isFormTypeSelected = computed(() => {
 //     return FormType.value || (!FormType.value && isddlFormTypeEnb.value === false)
@@ -6328,7 +6491,7 @@ const selectedProduct = computed(() => dynamicModels.value['Product']?.value);
 const selectedModel = computed(() => dynamicModels.value['Model']?.value);
 const selectedMatType = computed(() => dynamicModels.value['MaterialType']?.value);
 const selectedMatCode = computed(() => dynamicModels.value['MaterialCode']?.value);
-const selectedSuppOrDept = computed(() => dynamicModels.value['Dept']?.value);
+// const selectedSuppOrDept = computed(() => dynamicModels.value['Dept']?.value);
 const MatCodeDesc = computed(() => dynamicModels.value['MaterialDescription']?.value);
 
 const ddlProduc_onChange = async () => {
@@ -6390,4 +6553,132 @@ const Productoptions = ref([]);
 const Modeloptions = ref([]);
 const MaterialTypeoptions =ref([]);
 
+
+//  watch(
+//     () => selectedSuppOrDept.value,
+//     (newValue) => {
+//          GetissueUsr();
+//     }
+// );
+// watch(
+//     () => selectedVendor.value,
+//     (newValue) => {
+//          GetissueUsr();
+//     }
+// );
+watch(() => selectedSuppOrDept.value, async () => {
+    console.log("Dept changed:", selectedSuppOrDept.value);
+    await GetissueUsr(); 
+});
+watch(() => selectedVendor.value, async () => {
+    await GetissueUsr(); 
+});
+
+
+
+
+watch(
+  [selectedProduct,selectedModel, selectedMatType, selectedMatCode, selectedSuppOrDept],
+  async ([newProduct,newModel,newMatType,newMatCode, newSuppOrDept], [oldProduct,oldModel,oldMatType,oldMatCode, oldSuppOrDept]) => {
+    if(IssueStatus.value == "NEW"){
+        
+        if (userInteraction.value) {
+            userInteraction.value = false;
+
+            if (newProduct !== oldProduct) {
+                await ddlProduc_onChange();
+            }
+            
+            if(newMatCode){
+                if (newMatCode !== oldMatCode) {
+                    if (newMatCode?.product !== (dynamicModels.value['Product'].value) ||'') {
+            
+                        const productField = sortedAndFilteredDynamicFormData.value.find(
+                        field => field.FieldNameForModel === 'Product'
+                        );
+
+                        // Get product options
+                        Productoptions.value = getOptions(productField, 'Product');
+                        dynamicModels.value['Product'].value = Productoptions.value.find(p => p.id === newMatCode?.product) ||'';
+                    };
+
+                    if (newMatCode?.matgrp !== (dynamicModels.value['Model'].value) ||'') {
+            
+                        const ModelField = sortedAndFilteredDynamicFormData.value.find(
+                        field => field.FieldNameForModel === 'Model'
+                        );
+
+                        // Get product options
+                        Modeloptions.value = getOptions(ModelField, 'Model');
+                        dynamicModels.value['Model'].value = Modeloptions.value.find(p => p.id === newMatCode?.matgrp) ||'';
+                    };
+                
+                    const MaterialTypeField = sortedAndFilteredDynamicFormData.value.find(
+                        field => field.FieldNameForModel === 'MaterialType'
+                        );
+
+                    MaterialTypeoptions.value = getOptions(MaterialTypeField,'MaterialType')
+                    dynamicModels.value['MaterialType'].value = MaterialTypeoptions.value.find(p => p.id === newMatCode?.materialtype) || '';
+                    MatCodeDesc.value = newMatCode.desc;
+                    dynamicModels.value['MaterialDescription'].value = newMatCode.desc; // Ensure the dynamicModels is updated
+                }else{
+                // MatCodeDesc.value = "";
+                    if (dynamicModels.value['MaterialDescription']) {
+                        dynamicModels.value['MaterialDescription'].value = ''; // Ensure the dynamicModels is updated
+                    }
+                }
+
+            if (newModel !== oldModel) {
+                await ddlModel_onChange();
+            }
+
+            if (newMatType !== oldMatType) {
+                await ddlMatType_onChange();
+            }
+        }
+
+        if (newSuppOrDept !== oldSuppOrDept) {
+            if (newSuppOrDept !== 'VEND') {
+                // dynamicModels.value['VendorCode'].value = ''; // Clear selectedVendor if selectedSuppOrDept is not 'VEND'
+                selectedVendor.value = '';
+                // await GetissueUsr();
+            }
+        }
+        
+    }
+    else{
+        if(['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL','RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value)){
+            if (newSuppOrDept !== oldSuppOrDept) {
+            if (newSuppOrDept !== 'VEND') {
+                if(newSuppOrDept !== '' && oldSuppOrDept != ''){
+                    // dynamicModels.value['VendorCode'].value = ''; // Clear selectedVendor if selectedSuppOrDept is not 'VEND'   
+                    selectedVendor.value = '';
+                    // await GetissueUsr();
+                }
+            }
+        }
+    }
+        if(isddlCurrencyEnb){
+            await GetCurrency();
+            const crcy = Modeloptions.value.find(option => option.id === 'SGD');
+            if (!crcy) {
+                const newopt = { id: 'SGD', text: `SGD` };
+                CurrencyOptions.value.push(newopt);
+                CurencySelected.value = newopt;
+            } else {
+                CurencySelected.value = crcy;
+            }
+        }
+
+        if(isddlRootCauseReceiverEnabled){
+            await getRootCauseList();
+        }
+        
+        if(isddlProcessGrpEnb){
+            await getProcessGrp();
+        }
+    }
+  }
+}
+);
 </script>
