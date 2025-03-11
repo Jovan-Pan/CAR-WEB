@@ -3224,7 +3224,7 @@ const GetUsr = async () => {
 
 
 const GetissueUsr = async () => {
-    debugger
+    
     const data = {
             VendorCode: selectedVendor.value?.id ||'',
             Dept: selectedSuppOrDept.value?.id||'',
@@ -3363,7 +3363,7 @@ const submitValidation = async () => {
         toast.warning("Please Select Form Type First");
         return false;
     }
-debugger
+
     const isInvalid = sortedAndFilteredDynamicFormData.value.some(selectedField => {
         if ((userAction.value === "NEW" && IssueStatus.value === "NEW") ||
             (userAction.value === "EDIT" && IssueStatus.value === "SUBMITED")) {
@@ -4582,7 +4582,7 @@ if (fieldConfig?.length) {
                 } else {
                     selectedSuppOrDept.value = deptOpt;
                 }
-                debugger
+                
                 if(deptId == "VEND"){
                     const vendorId = result.maindata[0].vendorCode;
                     const vendordesc = result.maindata[0].vendorDesc;
@@ -4716,10 +4716,10 @@ if (fieldConfig?.length) {
             else{
                 toast.error("Data Not Found");
             }
-debugger
+
               if (result && result.maindata && result.maindata[0] && result.maindata[0].emailRecipientsList) {
         const emailRecipientsList = result.maindata[0].emailRecipientsList;
-
+debugger
          selectedPICIssuerAuthotizeMail.value = PICIssuerAuthotizeMailoptions.value.filter(opt => {
         const userInMainData = emailRecipientsList.filter(user => user.useID === opt.id);
         return userInMainData.some(user => user.userLevel === 'PIC');
@@ -6572,10 +6572,12 @@ const MaterialTypeoptions =ref([]);
 // );
 watch(() => selectedSuppOrDept.value, async () => {
     console.log("Dept changed:", selectedSuppOrDept.value);
-    await GetissueUsr(); 
+    await GetissueUsr();
+    //selectedissueuser.value = '';
 });
 watch(() => selectedVendor.value, async () => {
     await GetissueUsr(); 
+    //selectedissueuser.value = '';
 });
 
 
