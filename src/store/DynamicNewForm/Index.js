@@ -344,7 +344,7 @@ export default {
             debugger
                     try {
                         globals.$store.commit('triggerLoading', true);
-                        let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/MasterData/GetUsr?Dept=${payload.Dept}&VendorCode=${payload.VendorCode}`;
+                        let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/MasterData/GetUsr?Dept=${payload.Dept}&VendorCode=${payload.VendorCode}&plant=${[payload.plant]}`;
             
                         const response = await globals.$axios.get(url);
                         if (!response.data.success) {

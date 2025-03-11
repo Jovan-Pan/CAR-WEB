@@ -3202,7 +3202,8 @@ const getNCCategory = async () => {
 const GetUsr = async () => {
      const data = {
             VendorCode: '',
-            Dept: ''
+            Dept: '',
+            plant: store.getters['auth/getUserPlant']
         }
     const result = await store.dispatch('dnf/GetUsr',data);
     if(result != null){
@@ -3226,7 +3227,8 @@ const GetissueUsr = async () => {
     debugger
     const data = {
             VendorCode: selectedVendor.value?.id ||'',
-            Dept: selectedSuppOrDept.value?.id||''
+            Dept: selectedSuppOrDept.value?.id||'',
+            plant: store.getters['auth/getUserPlant']
         }
     const result = await store.dispatch('dnf/GetUsr',data);
     if(result != null){
@@ -3361,12 +3363,12 @@ const submitValidation = async () => {
         toast.warning("Please Select Form Type First");
         return false;
     }
-
+debugger
     const isInvalid = sortedAndFilteredDynamicFormData.value.some(selectedField => {
         if ((userAction.value === "NEW" && IssueStatus.value === "NEW") ||
             (userAction.value === "EDIT" && IssueStatus.value === "SUBMITED")) {
             
-            if (!selectedField.Mandatory && !isFieldSelected(selectedField.FieldNameForModel)) {
+            if (!selectedField.Mandatory && !isFieldSelected(selectedField.FieldNameForModel) && !selectedSuppOrDept.value && (selectedSuppOrDept.value?.id === 'VEND' && !selectedVendor.value) && !selectedissueuser.value && !selectedPICIssuerAuthotizeMail.value && !selectedFinalApprovalIssueEmail.value ) {
                 toast.warning("Please Complete Mandatory Form Info");
                 return true;
             }
@@ -4580,7 +4582,7 @@ if (fieldConfig?.length) {
                 } else {
                     selectedSuppOrDept.value = deptOpt;
                 }
-
+                debugger
                 if(deptId == "VEND"){
                     const vendorId = result.maindata[0].vendorCode;
                     const vendordesc = result.maindata[0].vendorDesc;
