@@ -93,6 +93,10 @@
         "Slectmaterial":"Please select Material Code  option from the list.",
         "SlectNCCategory":"Please select NC Category option from the list.",
         "SlectSupplier":"Please select select Supplier / Dept option from the list.",
+        "SlectSuppliervendor":"Please select Vendor option from the list.", 
+        "SlectIssueUser":"Please select select Issue User option from the list.",
+        "SlectPICIssuerAuthotizeMail":"Please select select PIC Issuer Authotize Mail option from the list.",
+        "SlectFinalApprovalIssueEmail":"Please select select Final Approval Issue Email option from the list.",
         "SlectTtlQty":"Please enter Total Qty & UOM",
         "SlectImmActCat":"Please select Immediate Action Category. ",
         "sectionB":"Section B- Disposition",
@@ -673,6 +677,7 @@
     },
     "DynamicNewForm" :{
         "PICIssuerAuthotizeMail" : "PIC Issuer Authotize Mail",
-        "FinalApprovalIssueEmail" : "Final Approval Issue Email"
+        "FinalApprovalIssueEmail" : "Final Approval Issue Email",
+        "Issueuser": "Issue User" 
     }
 }

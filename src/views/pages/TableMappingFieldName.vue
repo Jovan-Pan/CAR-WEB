@@ -1260,11 +1260,12 @@ console.log(rowsToExport)
                 // const allFieldNames = allFieldNamesSetting.map((item) => item.settingValue.trim());
                 const allFieldNames = allFieldNamesSetting.map((item) => item.columnName.trim());
                 const existingFieldNames = result.map((item) =>  item.fieldName.trim());
+                const hardcodedDisabledFields = ['FormNo','Dept','VendorCode'];
 
                 FieldNameoptions.value = allFieldNames.map((columnName) => ({
                 text: columnName,
                 id: columnName,
-                // $isDisabled : existingFieldNames.includes(columnName)
+                $isDisabled : hardcodedDisabledFields.includes(columnName)
             }));
             }
         };

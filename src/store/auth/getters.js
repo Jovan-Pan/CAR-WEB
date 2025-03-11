@@ -22,5 +22,8 @@ export default {
     },
     getVendorname(state){
         return state.vendorname
+    },
+    getUseremail(state){
+        return state.userEmail
     }
 }

@@ -169,7 +169,7 @@
                                 <div v-if="activeTab === 'edit'">
                                     <div class="edit-form">
                                         <label for="PossibleHazards">{{ $t('PossibleHazards.PossibleHazards') }}</label>
-                                        <InputText id="PossibleHazards" type="text" v-model="editForm.PossibleHazards" class="input-field" />
+                                        <InputText id="PossibleHazards" type="text" v-model="editForm.PossibleHazards" class="input-field" maxlength="100"/>
                                     </div>
                                     <div class="dialog-footer">
                                         <Button :label="$t('Masterdata.cancel')" 
