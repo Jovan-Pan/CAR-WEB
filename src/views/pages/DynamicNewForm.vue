@@ -3467,6 +3467,7 @@ const ProcessSubmit = async () => {
         url= 'dnf/ProcessSubmit';
         data.append('Dept', selectedSuppOrDept.value?.id);
         data.append('VendorCode', selectedVendor.value !== undefined ? (selectedVendor.value?.id?.toString() || '') : null);
+        data.append('VendorDesc', selectedVendor.value !== undefined ? (selectedVendor.value?.vendDesc?.toString() || '') : null);
         Issuerimages.value.forEach(image => {
             data.append('NCCategoryImgFiles', image.file);
         });
@@ -3509,12 +3510,12 @@ uniqueData.forEach(item => {
     index++;
 });
 
-        if(hasRaiseCar)
-        {
-            data.append('IssueStatus', 'SUBMITED');
-            data.append('MainStatus', "CAR RAISE");
-        }
-        else if(hasDisposition)
+        // if(hasRaiseCar)
+        // {
+        //     data.append('IssueStatus', 'SUBMITED');
+        //     data.append('MainStatus', "CAR RAISE");
+        // }
+        if(hasDisposition)
         {
             if(IssueStatus.value == "RE-SUBMIT-APPEAL"){
                 data.append('IssueStatus', 'OPEN-APPEAL');
@@ -5074,6 +5075,7 @@ onMounted(async () => {
         await GetDynamicFlowConfiguration();
         await initializeFormTypeDropdownOptions();
         await GetUsr();
+        await GetissueUsr();
         document.addEventListener('keydown', handleKeydown);
         const ImgAtchExt = await getGlobalsetting('ImgAtchExtension');
         if(ImgAtchExt != null){
