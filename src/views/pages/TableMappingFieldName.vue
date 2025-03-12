@@ -1260,7 +1260,7 @@ console.log(rowsToExport)
                 // const allFieldNames = allFieldNamesSetting.map((item) => item.settingValue.trim());
                 const allFieldNames = allFieldNamesSetting.map((item) => item.columnName.trim());
                 const existingFieldNames = result.map((item) =>  item.fieldName.trim());
-                const hardcodedDisabledFields = ['FormNo','Dept','VendorCode'];
+                const hardcodedDisabledFields = ['FormNo','Dept','VendorCode','VendorDesc'];
 
                 FieldNameoptions.value = allFieldNames.map((columnName) => ({
                 text: columnName,
