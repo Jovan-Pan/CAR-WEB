@@ -427,6 +427,9 @@ const handleInputFormtype = async (newValue) => {
 };
 
 const initializeFormTypeDropdownOptions = async () => {
+    const storedFormType = loadFormData();
+    selectedFormType.value = storedFormType || null; 
+
     const allFieldNamesSetting = await getGlobalsetting('CARDynamicFormTypeOption');
         if (allFieldNamesSetting != null) {
             const allFieldNames = allFieldNamesSetting.map((item) => item.settingValue.trim());
@@ -663,6 +666,30 @@ const AllFlow = async () => {
     hasVerification.value = true;
   }
 };
+
+const localStorageKey = 'HomeFormTypeFilter';
+
+const saveFormData = (formType, data) => {
+    if (formType) {
+        localStorage.setItem(localStorageKey, JSON.stringify(data)); 
+    }
+};
+
+const loadFormData = () => {
+    const storedData = localStorage.getItem(localStorageKey);
+    return storedData ? JSON.parse(storedData) : null; 
+};
+
+watch(
+    selectedFormType,
+    (newValue) => {
+        if (newValue) {
+            saveFormData(newValue.id, newValue); 
+        }
+    },
+    { deep: true }
+)
+
 onBeforeMount(async () => {
     if (!store.getters['auth/isLoggedIn']) return;
     

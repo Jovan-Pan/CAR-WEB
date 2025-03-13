@@ -941,10 +941,10 @@ const userid = store.getters['auth/getUserId'];
         return true;
     }
     else if( isviewOnly.value === false &&  (data.status === 'ISSUED-REJECTED (WA)' || data.status === 'ACTION-ISSUED')
-    && UserStatusAuth.value.includes(data.status) && useraction === "RECEIVER-APPROVAL"){
+    && UserStatusAuth.value.includes(data.status) && useraction === "RECEIVER-APPROVAL" && data.emailRecipientsList.some(recipient => recipient.useID === userid && recipient.userLevel === "PIC")){
         return true;
     }
-    else if(isviewOnly.value === false &&  data.status === 'ANALYZE' && UserStatusAuth.value.includes(data.status) && useraction === "PDA-REVIEW" && (data.emailRecipientsList.some(recipient => recipient.useID === userid && recipient.userLevel === "PIC") || (data.issueBy === userid && data.formType !== "NCR"))) {
+    else if(isviewOnly.value === false &&  data.status === 'ANALYZE' && UserStatusAuth.value.includes(data.status) && useraction === "PDA-REVIEW" && data.issueBy === userid && data.formType !== "NCR") {
         return true;
     }
     else if(isviewOnly.value === false && data.status === 'REVIEW' && UserStatusAuth.value.includes(data.status) && useraction === "REVIEWER-ACTION" && data.emailRecipientsList.some(recipient => recipient.useID === userid && recipient.userLevel === "Approval") && data.formType !== "NCR") {

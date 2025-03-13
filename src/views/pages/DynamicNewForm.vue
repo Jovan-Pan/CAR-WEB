@@ -279,35 +279,65 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="row row-space">
+                                        <div class="row">
                                             <div class="col-md-6">
-                                                <div class="row">
-                                                    <div class="col-md-5">
-                                                        <label for="ddlSuppOrDept">{{$t('issuesubmission.issueto')}} {{$t('issueFeedbckRpt.dept')}} <span class="text-danger">*</span> </label>
+                                                <!-- <div class="row row-space"> -->
+                                                    <div class="row">
+                                                        <div class="col-md-5">
+                                                            <label for="ddlSuppOrDept">{{$t('issuesubmission.issueto')}} {{$t('issueFeedbckRpt.dept')}} <span class="text-danger">*</span> </label>
+                                                        </div>
+                                                        <div class="col-md-7">
+                                                            <Multiselect id="ddlSuppOrDept"
+                                                                v-model="selectedSuppOrDept"
+                                                                :options="SuppOrDeptoptions"
+                                                                :multiple="false"
+                                                                :close-on-select="true"
+                                                                :preserve-selection="true"
+                                                                :placeholder="$t('global.selectoptions')"
+                                                                label="text"
+                                                                track-by="id"
+                                                                :disabled="!isddlSuppOrDeptEnabled"
+                                                                class="custom-multiselect"
+                                                                @open="onUserInteraction"
+                                                                >
+                                                                <template #noResult>
+                                                                    {{$t('global.nomatchingData')}}
+                                                                </template>
+                                                            </Multiselect>
+                                                            <p v-if="!isSuppOrDeptSelected" class="error-message">
+                                                                {{$t('issuesubmission.SlectSupplier')}}
+                                                            </p>
+                                                        </div>
                                                     </div>
-                                                    <div class="col-md-7">
-                                                        <Multiselect id="ddlSuppOrDept"
-                                                            v-model="selectedSuppOrDept"
-                                                            :options="SuppOrDeptoptions"
-                                                            :multiple="false"
-                                                            :close-on-select="true"
-                                                            :preserve-selection="true"
-                                                            :placeholder="$t('global.selectoptions')"
-                                                            label="text"
-                                                            track-by="id"
-                                                            :disabled="!isddlSuppOrDeptEnabled"
-                                                            class="custom-multiselect"
-                                                            @open="onUserInteraction"
+                                                    <!-- FinalApprovalIssueEmail -->
+                                                    <div class="row">
+                                                        <div class="col-md-5">
+                                                            <label>{{$t('DynamicNewForm.FinalApprovalIssueEmail')}} <span class="text-danger">*</span></label>
+                                                        </div>
+                                                        <div class="col-md-7">
+                                                            <Multiselect id="FinalApprovalIssueEmail"
+                                                                v-model="selectedFinalApprovalIssueEmail"
+                                                                :options="FinalApprovalIssueEmailoptions"
+                                                                :multiple="true"
+                                                                :close-on-select="true"
+                                                                :preserve-selection="true"
+                                                                :placeholder="$t('global.selectoptions')"
+                                                                label="text"
+                                                                track-by="id"
+                                                                :disabled="!isddlFinalApprovalIssueEmailEnb"
+                                                                class="custom-multiselect flex-grow-1"
+                                                                @open="onUserInteraction"
                                                             >
-                                                            <template #noResult>
-                                                                {{$t('global.nomatchingData')}}
-                                                            </template>
-                                                        </Multiselect>
-                                                        <p v-if="!isSuppOrDeptSelected" class="error-message">
-                                                            {{$t('issuesubmission.SlectSupplier')}}
-                                                        </p>
+                                                                <template #noResult>
+                                                                    {{$t('global.nomatchingData')}}
+                                                                </template>
+                                                            </Multiselect>
+                                                            <p v-if="!isFinalApprovalIssueEmailSelected" class="error-message">
+                                                                {{$t('issuesubmission.SlectFinalApprovalIssueEmail')}}
+                                                            </p>
+                                                        </div>
                                                     </div>
-                                                </div>
+                                                <!-- </div> -->
                                             </div>
                                             <div class="col-md-6">
                                                 <div class="row">
@@ -338,100 +368,72 @@
                                                         </p>
                                                     </div>
                                                 </div>
-                                            </div>
-                                            <!-- IssueUser-->
-                                            <div class="col-md-6">
-                                                <div class="row">
-                                                    <div class="col-md-5">
-                                                        <label>{{$t('DynamicNewForm.Issueuser')}} <span class="text-danger">*</span></label>
-                                                    </div>
-                                                    <div class="col-md-7">
-                                                        <Multiselect id="issueuser "
-                                                            v-model="selectedissueuser"
-                                                            :options="issueuseroptions"
-                                                            :multiple="true"
-                                                            :close-on-select="true"
-                                                            :preserve-selection="true"
-                                                            :placeholder="$t('global.selectoptions')"
-                                                            label="text"
-                                                            track-by="id"
-                                                            :disabled="!isddlIssueUserEnb"
-                                                            class="custom-multiselect flex-grow-1"
-                                                            @open="onUserInteraction"
-                                                        >
-                                                        <template #noResult>
-                                                            {{$t('global.nomatchingData')}}
-                                                        </template>
-                                                        </Multiselect>
-                                                        <p v-if="!isIssueUserSelected" class="error-message">
-                                                            {{$t('issuesubmission.SlectIssueUser')}}
-                                                        </p>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <!-- PICIssuerAuthotizeMail -->
-                                            <div class="col-md-6">
-                                                <div class="row">
-                                                    <div class="col-md-5">
-                                                        <label>{{$t('DynamicNewForm.PICIssuerAuthotizeMail')}} <span class="text-danger">*</span></label>
-                                                    </div>
-                                                    <div class="col-md-7">
-                                                        <Multiselect id="PICIssuerAuthotizeMail"
-                                                            v-model="selectedPICIssuerAuthotizeMail"
-                                                            :options="PICIssuerAuthotizeMailoptions"
-                                                            :multiple="true"
-                                                            :close-on-select="true"
-                                                            :preserve-selection="true"
-                                                            :placeholder="$t('global.selectoptions')"
-                                                            label="text"
-                                                            track-by="id"
-                                                            :disabled="!isddlPICIssuerAuthotizeMailEnb"
-                                                            class="custom-multiselect flex-grow-1"
-                                                            @open="onUserInteraction"
-                                                        >
-                                                        <template #noResult>
-                                                            {{$t('global.nomatchingData')}}
-                                                        </template>
-                                                        </Multiselect>
-                                                        <p v-if="!isPICIssuerAuthotizeMailSelected" class="error-message">
-                                                            {{$t('issuesubmission.SlectPICIssuerAuthotizeMail')}}
-                                                        </p>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <!-- FinalApprovalIssueEmail -->
-                                            <div class="col-md-6">
-                                                <div class="row">
-                                                    <div class="col-md-5">
-                                                        <label>{{$t('DynamicNewForm.FinalApprovalIssueEmail')}} <span class="text-danger">*</span></label>
-                                                    </div>
-                                                    <div class="col-md-7">
-                                                        <Multiselect id="FinalApprovalIssueEmail"
-                                                            v-model="selectedFinalApprovalIssueEmail"
-                                                            :options="FinalApprovalIssueEmailoptions"
-                                                            :multiple="true"
-                                                            :close-on-select="true"
-                                                            :preserve-selection="true"
-                                                            :placeholder="$t('global.selectoptions')"
-                                                            label="text"
-                                                            track-by="id"
-                                                            :disabled="!isddlFinalApprovalIssueEmailEnb"
-                                                            class="custom-multiselect flex-grow-1"
-                                                            @open="onUserInteraction"
-                                                        >
+                                                <!-- IssueUser-->
+                                                <!-- <div class="col-md-6"> -->
+                                                    <div class="row">
+                                                        <div class="col-md-5">
+                                                            <label>{{$t('DynamicNewForm.Issueuser')}} <span class="text-danger">*</span></label>
+                                                        </div>
+                                                        <div class="col-md-7">
+                                                            <Multiselect id="issueuser "
+                                                                v-model="selectedissueuser"
+                                                                :options="issueuseroptions"
+                                                                :multiple="true"
+                                                                :close-on-select="true"
+                                                                :preserve-selection="true"
+                                                                :placeholder="$t('global.selectoptions')"
+                                                                label="text"
+                                                                track-by="id"
+                                                                :disabled="!isddlIssueUserEnb"
+                                                                class="custom-multiselect flex-grow-1"
+                                                                @open="onUserInteraction"
+                                                            >
                                                             <template #noResult>
                                                                 {{$t('global.nomatchingData')}}
                                                             </template>
-                                                        </Multiselect>
-                                                        <p v-if="!isFinalApprovalIssueEmailSelected" class="error-message">
-                                                            {{$t('issuesubmission.SlectFinalApprovalIssueEmail')}}
-                                                        </p>
+                                                            </Multiselect>
+                                                            <p v-if="!isIssueUserSelected" class="error-message">
+                                                                {{$t('issuesubmission.SlectIssueUser')}}
+                                                            </p>
+                                                        </div>
                                                     </div>
+                                                <!-- </div> -->
+
+                                                <!-- PICIssuerAuthotizeMail -->
+                                                <!-- <div class="col-md-6"> -->
+                                                    <div class="row">
+                                                        <div class="col-md-5">
+                                                            <label>{{$t('DynamicNewForm.PICIssuerAuthotizeMail')}} <span class="text-danger">*</span></label>
+                                                        </div>
+                                                        <div class="col-md-7">
+                                                            <Multiselect id="PICIssuerAuthotizeMail"
+                                                                v-model="selectedPICIssuerAuthotizeMail"
+                                                                :options="PICIssuerAuthotizeMailoptions"
+                                                                :multiple="true"
+                                                                :close-on-select="true"
+                                                                :preserve-selection="true"
+                                                                :placeholder="$t('global.selectoptions')"
+                                                                label="text"
+                                                                track-by="id"
+                                                                :disabled="!isddlPICIssuerAuthotizeMailEnb"
+                                                                class="custom-multiselect flex-grow-1"
+                                                                @open="onUserInteraction"
+                                                            >
+                                                            <template #noResult>
+                                                                {{$t('global.nomatchingData')}}
+                                                            </template>
+                                                            </Multiselect>
+                                                            <p v-if="!isPICIssuerAuthotizeMailSelected" class="error-message">
+                                                                {{$t('issuesubmission.SlectPICIssuerAuthotizeMail')}}
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                <!-- </div> -->
+
+                                                
                                                 </div>
                                             </div>
-                                        </div>
+                                        <!-- </div> -->
                                         <div class="row">
                                             <div class="col-md-12 row-space">
                                                 <fieldset class="custom-fieldset">
