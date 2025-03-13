@@ -60,7 +60,7 @@
                                             <label style="margin-top:0;">{{ $t('Masterdata.Searchresultfor') }} </label>
                                             <a>
                                                 <b v-if="SearchValue.trim()">[{{ SearchValue }}]</b>
-                                                <b v-if="SearchADVFNValue.trim()">{{ $t('TableMappingFieldName.FieldName') }} [{{ SearchADVFNValue }}]</b>
+                                                <b v-if="SearchADVFNValue?.id.trim()">{{ $t('TableMappingFieldName.FieldName') }} [{{ SearchADVFNValue?.id }}]</b>
                                                 <b v-if="SearchADVUIDValue.trim()">{{ $t('TableMappingFieldName.UIDisplay') }} [{{ SearchADVUIDValue }}]</b>
                                                 <b v-if="SearchADVLANGValue?.text?.trim()">{{ $t('TableMappingFieldName.Language') }} [{{ SearchADVLANGValue?.text }}]</b>
                                             </a>
@@ -370,8 +370,36 @@
 
                                 <div class="dialog-content">
                                 
-                                    <label for="FieldNameADV">{{ $t('TableMappingFieldName.FieldName') }}</label>
-                                    <InputText id="FieldNameADV" type="text" v-model="SearchADVFNValue" @keydown.enter="SearchADVValueclick"/>
+                                    <!-- <label for="FieldNameADV">{{ $t('TableMappingFieldName.FieldName') }}</label>
+                                    <InputText id="FieldNameADV" type="text" v-model="SearchADVFNValue" @keydown.enter="SearchADVValueclick"/> -->
+
+                                    <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="ddlFieldName">{{$t('DynamicFormConfiguration.FieldName')}} <span class="text-danger">*</span></label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <Multiselect id="ddlFieldName"
+                                                        v-model="SearchADVFNValue"
+                                                        :options="FieldNameoptionsADV"
+                                                        :multiple="false"
+                                                        :close-on-select="true"
+                                                        :preserve-selection="true"
+                                                        :placeholder="$t('global.selectoptions')"
+                                                        :noOptionsText="$t('global.nooptions')"
+                                                        label="text"
+                                                        track-by="id"
+                                                        :allow-clear="true"
+                                                        class="custom-multiselect"
+                                                        @select="handleSelect"
+                                                        :disabled="isReadOnlyFN"
+                                                        >
+                                                        <template #noResult>
+                                                            {{$t('global.nomatchingData')}}
+                                                        </template>
+                                                    </Multiselect>
+                                                </div>
+                                            </div>
+
                                     <label for="UIDisplay" class="mt-2">{{ $t('TableMappingFieldName.UIDisplay') }}</label>
                                     <InputText id="UIDisplay" type="text" v-model="SearchADVUIDValue" @keydown.enter="SearchADVValueclick" class="mb-3"/>
                                     <div class="col-md-12">
@@ -556,6 +584,7 @@ import TableMappingFieldName from '@/store/TableMappingFieldName';
     });
 
     const FieldNameoptions = ref([]);
+    const FieldNameoptionsADV = ref([]);
     const selectedFieldName = ref(null); 
     const selectedUIDisplay = ref(null);
     const selectedLanguage = ref(null);
@@ -692,7 +721,7 @@ import TableMappingFieldName from '@/store/TableMappingFieldName';
         ? (SearchADVLANGValue.value.text || '') // Ambil text jika ada
         : (SearchADVLANGValue.value || '');
 
-        if ((SearchADVFNValue.value || '').trim() !== '' || 
+        if ((SearchADVFNValue.value?.id || '').trim() !== '' || 
         (SearchADVUIDValue.value || '').trim() !== '' ||
         langText.trim() !== '') {
          searchTriggered.value = true;
@@ -965,7 +994,7 @@ import TableMappingFieldName from '@/store/TableMappingFieldName';
     const UpdatedDate = getFilterValue(filters.value.UpdatedDate);
     const delFlag = getFilterValue(filters.value.delFlag);
     const search = (SearchValue.value ?? '').toString();
-    const SearchADVFN = (SearchADVFNValue.value ?? '').toString();
+    const SearchADVFN = (SearchADVFNValue.value?.id ?? '').toString();
     const SearchADVUID = (SearchADVUIDValue.value ?? '').toString();
     const SearchADVLANG = (SearchADVLANGValue.value?.text ?? '').toString();
 
@@ -1069,7 +1098,7 @@ console.log(rowsToExport)
     const GetTableMappingFieldName = async () => {
         debugger
         const search = SearchValue.value;
-        const SearchADVFN = SearchADVFNValue.value;
+        const SearchADVFN = SearchADVFNValue.value?.id ||'';
         const SearchADVUID = SearchADVUIDValue.value;
         const SearchADVLANG = (SearchADVLANGValue.value && typeof SearchADVLANGValue.value === 'object')
     ? (SearchADVLANGValue.value.text || '')
@@ -1263,9 +1292,13 @@ console.log(rowsToExport)
                 const hardcodedDisabledFields = ['FormNo','Dept','VendorCode','VendorDesc'];
 
                 FieldNameoptions.value = allFieldNames.map((columnName) => ({
-                text: columnName,
-                id: columnName,
-                $isDisabled : hardcodedDisabledFields.includes(columnName)
+                    text: columnName,
+                    id: columnName,
+                    $isDisabled : hardcodedDisabledFields.includes(columnName)
+            }));
+                FieldNameoptionsADV.value = allFieldNames.map((columnName) => ({
+                    text: columnName,
+                    id: columnName
             }));
             }
         };

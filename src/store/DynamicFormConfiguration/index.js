@@ -160,12 +160,12 @@ export default {
                 const response = await globals.$axios.post(url,payload)
                 if (!response.data.success) {
                     toast.error(response.data.message)
-                    return;
+                    return response;
                 }
                 else if(response.data.content == null || response.data.content.length == 0){
                     toast.success(`DynamicFormConfiguration saved successfully`);
                 }
-                return response.data.content;
+                return response;
             }
             catch (e) {
                 if (e.response) {
@@ -190,12 +190,12 @@ export default {
 
                 if (!response.data.success) {
                     toast.error(response.data.message)
-                    return;
+                    return response;
                 }
                 else if(response.data.content == null || response.data.content.length == 0){
                     toast.success('DynamicFormConfiguration Update successfully');
                 }
-                return response.data.content;
+                return response;
             }
             catch (e) {
                 if (e.response) {

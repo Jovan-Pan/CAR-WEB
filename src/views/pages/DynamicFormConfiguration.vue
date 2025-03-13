@@ -634,7 +634,7 @@
                                                             <!-- <div class="col-md-7"> -->
                                                                 <Multiselect id="FieldNameAdv"
                                                                 v-model="FieldNameAdvValue"
-                                                                :options="TableMappingFieldNameOptions"
+                                                                :options="TableMappingFieldNameOptionsForADV"
                                                                 :multiple="false"
                                                                 :close-on-select="true"
                                                                 :preserve-selection="true"
@@ -1639,7 +1639,7 @@ const isselectedFields = computed(() => {
     const FieldElement = getFilterValue(filters.value.FieldElement);
     const OptionDataResource = getFilterValue(filters.value.OptionDataResource);
     const DBResource = getFilterValue(filters.value.DBResource);
-    const Query = getFilterValue(filters.value.Query);
+    const Query = getFilterValue(filters.value.query);
     const DataOption = getFilterValue(filters.value.dataOption);
     const Sequence = getFilterValue(filters.value.Sequence);
     const CreatedBy = getFilterValue(filters.value.CreatedBy);
@@ -1969,11 +1969,14 @@ const isselectedFields = computed(() => {
         }
         if (txtquerymodel.value) {
             // Validate the query
+            debugger
             if (validateQuery(txtquerymodel.value)) {
                 const response = await store.dispatch('dfc/InsertNewData', data);
-                // await GetDynamicFormConfiguration();
-                await GetDynamicFormConfiguration();
+                if(response.data.success)
+                {
+                    await GetDynamicFormConfiguration();
                     activeTab.value = 'list';
+                }
             } else {
                 toast.warning('Cannot insert. Query contains invalid parameters.');
             }
@@ -1981,13 +1984,12 @@ const isselectedFields = computed(() => {
         else
         {
             const response = await store.dispatch('dfc/InsertNewData', data);
-            // if(IsSuccess)
-            //     {
-                    await GetDynamicFormConfiguration();
-                    activeTab.value = 'list';
-                // }
+            if(response.data.success)
+            {
+                await GetDynamicFormConfiguration();
+                activeTab.value = 'list';
+            }
         }
-        // await GetDynamicFormConfiguration();
 };
 const validateQuery = (query) => {
     
@@ -2051,11 +2053,16 @@ const validateQuery = (query) => {
             userid: store.getters['auth/getUserId'],
             plant: store.getters['auth/getUserPlant']
         }
+        debugger
         if (txtquerymodel.value) {
         // Validate the query
         if (validateQuery(txtquerymodel.value)) {
             const response  = await store.dispatch('dfc/UpdateData', data);
-            // await GetDynamicFormConfiguration();
+            if(response.data.success)
+            {
+                await GetDynamicFormConfiguration();
+                activeTab.value = 'list';
+            }
         } else {
             toast.warning('Cannot insert. Query contains invalid parameters.');
         }
@@ -2063,9 +2070,13 @@ const validateQuery = (query) => {
         else
         {
             const response  = await store.dispatch('dfc/UpdateData', data);
+            if(response.data.success)
+            {
+                await GetDynamicFormConfiguration();
+                activeTab.value = 'list';
+            }
+
         }
-        await GetDynamicFormConfiguration();
-        activeTab.value = 'list';
     };
 
     const confirmDelete = async () => {
@@ -2249,6 +2260,7 @@ const DataRecover = async () => {
 // });
 
 const TableMappingFieldNameOptions = ref([]);
+const TableMappingFieldNameOptionsForADV = ref([]);
 const GetTableMappingFieldName = async () => {
     
     const data = {
@@ -2257,6 +2269,15 @@ const GetTableMappingFieldName = async () => {
     const result = await store.dispatch('dfc/TableMappingFieldName', data);
     if(result != null){
         TableMappingFieldNameOptions.value =
+          result
+          .map((item, index) => ({
+           uidisplay : item.uiDisplay,
+           //text : item.fieldNameManipulate,
+           text: item.fieldName,
+           fieldname : item.fieldName,
+           id : item.fieldName,
+        }));
+        TableMappingFieldNameOptionsForADV.value =
           result
           .map((item, index) => ({
            uidisplay : item.uiDisplay,

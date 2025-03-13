@@ -676,8 +676,8 @@
         "provMandatoryData":"Please provide Mandatory Data Before submit"
     },
     "DynamicNewForm" :{
-        "PICIssuerAuthotizeMail" : "PIC Issuer Authotize Mail",
+        "PICIssuerAuthotizeMail" : "Reply Approval",
         "FinalApprovalIssueEmail" : "Final Approval Issue Email",
-        "Issueuser": "Issue User" 
+        "Issueuser": "Issue To User" 
     }
 }
