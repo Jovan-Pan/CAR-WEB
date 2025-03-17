@@ -61,7 +61,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-3 text-end"><label> {{$t('issueFeedbckRpt.status')}} : <b> {{ IssueStatus }} </b></label></div>
+                                <!-- <div class="col-md-3 text-end"><label> {{$t('issueFeedbckRpt.status')}} : <b> {{ IssueStatus }} </b></label></div> -->
                             </div>
                         </div>
                         

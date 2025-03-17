@@ -60,7 +60,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-3 text-end"><label> {{$t('issueFeedbckRpt.status')}} : <b> {{ IssueStatus }} </b></label></div>
+                                <!-- <div class="col-md-3 text-end"><label> {{$t('issueFeedbckRpt.status')}} : <b> {{ IssueStatus }} </b></label></div> -->
                             </div>
                         </div>    
                         <div class="row row-space-section">
@@ -333,7 +333,7 @@
                                                                 </template>
                                                             </Multiselect>
                                                             <p v-if="!isFinalApprovalIssueEmailSelected" class="error-message">
-                                                                {{$t('issuesubmission.SlectFinalApprovalIssueEmail')}}
+                                                                {{$t('DynamicNewForm.SlectFinalApprovalIssueEmail')}}
                                                             </p>
                                                         </div>
                                                     </div>
@@ -393,7 +393,7 @@
                                                             </template>
                                                             </Multiselect>
                                                             <p v-if="!isIssueUserSelected" class="error-message">
-                                                                {{$t('issuesubmission.SlectIssueUser')}}
+                                                                {{$t('DynamicNewForm.SlectIssueUser')}}
                                                             </p>
                                                         </div>
                                                     </div>
@@ -424,7 +424,7 @@
                                                             </template>
                                                             </Multiselect>
                                                             <p v-if="!isPICIssuerAuthotizeMailSelected" class="error-message">
-                                                                {{$t('issuesubmission.SlectPICIssuerAuthotizeMail')}}
+                                                                {{$t('DynamicNewForm.SlectPICIssuerAuthotizeMail')}}
                                                             </p>
                                                         </div>
                                                     </div>
@@ -1561,7 +1561,7 @@ const isddlFormTypeEnb = computed(() => {
 const isddlIssueUserEnb = computed(() => {
     // return  !!selectedSuppOrDept.value?.id ||
     // (selectedissueuser.value && selectedSuppOrDept.value?.id !== '' && isddlIssueUserEnb.value)
-    return !!selectedSuppOrDept.value?.id && (IssueStatus.value === 'NEW' || (['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value))) ;
+    return !!selectedSuppOrDept.value?.id && (IssueStatus.value === 'NEW' || ([ 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value))) ;
 //   return IssueStatus.value === 'NEW';
 });
 
@@ -4072,6 +4072,8 @@ uniqueData.forEach(item => {
             data.append('MainStatus', "CLOSED");
         }
 
+        data.append('Comment', ActionApprComment.value !== undefined && ActionApprComment.value !== null ? ActionApprComment.value : '');
+
         data.append('mailWStatus', "ANALYZE");
         data.append('sendmailUserAction', "Supllier Action Approved");
         data.append('mailactionType', "ReceiverApproval");
@@ -5687,7 +5689,7 @@ const DynamicFlow = ref([]);
                 .split(',')
                 .map((q) => q.trim()) // Trim spaces
                 .filter((q, index, self) => self.indexOf(q) === index) // Remove duplicates
-                .map((q) => ({ label: q, value: q })); // Map to label-value pairs
+                .map((q) => ({ label: q, id: q })); // Map to label-value pairs
         
             return {
                 ...item, // Spread the rest of the item properties
