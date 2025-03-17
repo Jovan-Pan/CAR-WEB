@@ -920,41 +920,78 @@ const getUserStatusAuthorize = async () => {
 }
 
 const isbtnActionAuthorize = (data, useraction) => {
-
-const userid = store.getters['auth/getUserId'];
-    if(isviewOnly.value === false && data.status === 'SUBMITED-REJECT' && UserStatusAuth.value.includes("NEW") && useraction === "EDIT"){
-        return true;
-    }
-    else if(isviewOnly.value === false && data.status === 'SUBMITED-APPEAL' && UserStatusAuth.value.includes("NEW") && useraction === "EDIT" && data.issueBy === userid && data.formType !== "NCR") {
-        return true;
-    }
-    else if(isviewOnly.value === false && ['SUBMITED', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL'].includes(data.status) && UserStatusAuth.value.includes('SUBMITED') && useraction === "ACKNOWLEDGE" ){
-        return true;
-    }
-    else if( (isviewOnly.value === false && ['OPEN', 'OPEN-REJECT',"OPEN-APPEAL"].includes(data.status)) && UserStatusAuth.value.includes("OPEN") && useraction === "PDA-DECISION"){
-        return true;
-    }
-    else if(isviewOnly.value === false && ['PDA-DECISION','PDA-DECISION-APPEAL'].includes(data.status) && UserStatusAuth.value.includes(data.status) && useraction === "PDA-APPROVAL"){
-        return true;
-    }
-    else if( isviewOnly.value === false && ['ISSUED','ISSUED-REJECT','ISSUED-APPEAL'].includes(data.status) && UserStatusAuth.value.includes("ISSUED") && useraction === "RECEIVER-ACT" &&  data.emailRecipientsList.some(recipient => recipient.useID === userid && recipient.userLevel === "IssueUser") && data.formType !== "NCR") {
-        return true;
-    }
-    else if( isviewOnly.value === false &&  (data.status === 'ISSUED-REJECTED (WA)' || data.status === 'ACTION-ISSUED')
-    && UserStatusAuth.value.includes(data.status) && useraction === "RECEIVER-APPROVAL" && data.emailRecipientsList.some(recipient => recipient.useID === userid && recipient.userLevel === "PIC")){
-        return true;
-    }
-    else if(isviewOnly.value === false &&  data.status === 'ANALYZE' && UserStatusAuth.value.includes(data.status) && useraction === "PDA-REVIEW" && data.issueBy === userid && data.formType !== "NCR") {
-        return true;
-    }
-    else if(isviewOnly.value === false && data.status === 'REVIEW' && UserStatusAuth.value.includes(data.status) && useraction === "REVIEWER-ACTION" && data.emailRecipientsList.some(recipient => recipient.useID === userid && recipient.userLevel === "Approval") && data.formType !== "NCR") {
-        return true;
-    }
-    else if(isviewOnly.value === false && isSpAdmin.value === true && useraction === "ADMIN-EDIT"){
-        return true;
-    }
-    else{
-        return false;
+    if(data.formType !== "NCR")
+    {
+        const userid = store.getters['auth/getUserId'];
+        if(isviewOnly.value === false && data.status === 'SUBMITED-REJECT' && UserStatusAuth.value.includes("NEW") && useraction === "EDIT"){
+            return true;
+        }
+        else if(isviewOnly.value === false && data.status === 'SUBMITED-APPEAL' && UserStatusAuth.value.includes("NEW") && useraction === "EDIT" && data.issueBy === userid && data.formType !== "NCR") {
+            return true;
+        }
+        else if(isviewOnly.value === false && ['SUBMITED', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL'].includes(data.status) && UserStatusAuth.value.includes('SUBMITED') && useraction === "ACKNOWLEDGE" ){
+            return true;
+        }
+        else if( (isviewOnly.value === false && ['OPEN', 'OPEN-REJECT',"OPEN-APPEAL"].includes(data.status)) && UserStatusAuth.value.includes("OPEN") && useraction === "PDA-DECISION"){
+            return true;
+        }
+        else if(isviewOnly.value === false && ['PDA-DECISION','PDA-DECISION-APPEAL'].includes(data.status) && UserStatusAuth.value.includes(data.status) && useraction === "PDA-APPROVAL"){
+            return true;
+        }
+        else if( isviewOnly.value === false && ['ISSUED','ISSUED-REJECT','ISSUED-APPEAL'].includes(data.status) && UserStatusAuth.value.includes("ISSUED") && useraction === "RECEIVER-ACT" &&  data.emailRecipientsList.some(recipient => recipient.useID === userid && recipient.userLevel === "IssueUser") && data.formType !== "NCR") {
+            return true;
+        }
+        else if( isviewOnly.value === false &&  (data.status === 'ISSUED-REJECTED (WA)' || data.status === 'ACTION-ISSUED')
+        && UserStatusAuth.value.includes(data.status) && useraction === "RECEIVER-APPROVAL" && data.emailRecipientsList.some(recipient => recipient.useID === userid && recipient.userLevel === "PIC")){
+            return true;
+        }
+        else if(isviewOnly.value === false &&  data.status === 'ANALYZE' && UserStatusAuth.value.includes(data.status) && useraction === "PDA-REVIEW" && data.issueBy === userid && data.formType !== "NCR") {
+            return true;
+        }
+        else if(isviewOnly.value === false && data.status === 'REVIEW' && UserStatusAuth.value.includes(data.status) && useraction === "REVIEWER-ACTION" && data.emailRecipientsList.some(recipient => recipient.useID === userid && recipient.userLevel === "Approval") && data.formType !== "NCR") {
+            return true;
+        }
+        else if(isviewOnly.value === false && isSpAdmin.value === true && useraction === "ADMIN-EDIT"){
+            return true;
+        }
+        else{
+            return false;
+        }
+    }else{
+        if(isviewOnly.value === false && data.status === 'SUBMITED-REJECT' && UserStatusAuth.value.includes("NEW") && useraction === "EDIT"){
+            return true;
+        }
+        else if(isviewOnly.value === false && data.status === 'SUBMITED-APPEAL' && UserStatusAuth.value.includes("NEW") && useraction === "EDIT") {
+            return true;
+        }
+        else if(isviewOnly.value === false && ['SUBMITED', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL'].includes(data.status) && UserStatusAuth.value.includes('SUBMITED') && useraction === "ACKNOWLEDGE" ){
+            return true;
+        }
+        else if( (isviewOnly.value === false && ['OPEN', 'OPEN-REJECT',"OPEN-APPEAL"].includes(data.status)) && UserStatusAuth.value.includes("OPEN") && useraction === "PDA-DECISION"){
+            return true;
+        }
+        else if(isviewOnly.value === false && ['PDA-DECISION','PDA-DECISION-APPEAL'].includes(data.status) && UserStatusAuth.value.includes(data.status) && useraction === "PDA-APPROVAL"){
+            return true;
+        }
+        else if( isviewOnly.value === false && ['ISSUED','ISSUED-REJECT','ISSUED-APPEAL'].includes(data.status) && UserStatusAuth.value.includes("ISSUED") && useraction === "RECEIVER-ACT") {
+            return true;
+        }
+        else if( isviewOnly.value === false &&  (data.status === 'ISSUED-REJECTED (WA)' || data.status === 'ACTION-ISSUED')
+        && UserStatusAuth.value.includes(data.status) && useraction === "RECEIVER-APPROVAL"){
+            return true;
+        }
+        else if(isviewOnly.value === false &&  data.status === 'ANALYZE' && UserStatusAuth.value.includes(data.status) && useraction === "PDA-REVIEW") {
+            return true;
+        }
+        else if(isviewOnly.value === false && data.status === 'REVIEW' && UserStatusAuth.value.includes(data.status) && useraction === "REVIEWER-ACTION") {
+            return true;
+        }
+        else if(isviewOnly.value === false && isSpAdmin.value === true && useraction === "ADMIN-EDIT"){
+            return true;
+        }
+        else{
+            return false;
+        }
     }
 };
 
@@ -1246,8 +1283,8 @@ const pageinit = async () => {
     { id: 'OPEN', text: 'OPEN' },
     { id: 'OPEN-REJECT', text: 'OPEN-REJECT' },
     { id: 'OPEN-APPEAL', text: 'OPEN-APPEAL' },
-    { id: 'PDA-DECISION', text: 'PDA-DECISION' },
-    { id: 'PDA-DECISION-APPEAL', text: 'PDA-DECISION-APPEAL' },
+    { id: 'PDA-DECISION', text: 'DECISION' },
+    { id: 'PDA-DECISION-APPEAL', text: 'DECISION-APPEAL' },
     { id: 'ACTION-ISSUED', text: 'ACTION-ISSUED' },
     { id: 'ISSUED', text: 'ISSUED' },
     { id: 'ISSUED-REJECT', text: 'ISSUED-REJECT' },

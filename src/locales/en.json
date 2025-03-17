@@ -94,9 +94,6 @@
         "SlectNCCategory":"Please select NC Category option from the list.",
         "SlectSupplier":"Please select select Supplier / Dept option from the list.",
         "SlectSuppliervendor":"Please select Vendor option from the list.", 
-        "SlectIssueUser":"Please select select Issue User option from the list.",
-        "SlectPICIssuerAuthotizeMail":"Please select select PIC Issuer Authotize Mail option from the list.",
-        "SlectFinalApprovalIssueEmail":"Please select select Final Approval Issue Email option from the list.",
         "SlectTtlQty":"Please enter Total Qty & UOM",
         "SlectImmActCat":"Please select Immediate Action Category. ",
         "sectionB":"Section B- Disposition",
@@ -110,12 +107,12 @@
         "issueVoidBy":"Issue Void By",
         "issueVoidUpdatedDate":"Issue Void Date",
 
-        "acknowledgeBy":"Acknowledge By",
-        "acknowledgeOn":"Acknowledge On",
-        "acknowledgeRejBy":"Acknowledge Reject By",
-        "acknowledgeRejOn":"Acknowledge Reject On",
-        "acknowledgeVoidBy":"Acknowledge Void By",
-        "acknowledgeVoidOn":"Acknowledge Void On",
+        "acknowledgeBy":"Issued By",
+        "acknowledgeOn":"issued On",
+        "acknowledgeRejBy":"issued Reject By",
+        "acknowledgeRejOn":"issued Reject On",
+        "acknowledgeVoidBy":"issued Void By",
+        "acknowledgeVoidOn":"issued Void On",
         "acknowledgeVoidReason":"Void Reason",
 
         "immedieteAction":"Immediate Action",
@@ -356,11 +353,11 @@
         "columnToshow":"Select Columns To Show",
         "edit":"EDIT",
         "acknowledge":"ACKNOWLEDGE",
-        "pdaDecision":"PDA-DECISION",
-        "pdaApproval":"PDA-APPROVAL",
+        "pdaDecision":"DECISION",
+        "pdaApproval":"APPROVAL",
         "recAction":"RECEIVER-ACT",
         "recApproval":"RECEIVER-APPROVAL",
-        "pdaReview":"PDA-REVIEW",
+        "pdaReview":"REVIEW",
         "revAction":"ISSUER REVIEW",
         "preview":"PREVIEW",
         "adminEdit":"Edit",
@@ -678,6 +675,9 @@
     "DynamicNewForm" :{
         "PICIssuerAuthotizeMail" : "Reply Approval",
         "FinalApprovalIssueEmail" : "Final Approval Issue Email",
-        "Issueuser": "Issue To User" 
+        "Issueuser": "Issue To User",
+        "SlectIssueUser":"Please select select Issue User option from the list.",
+        "SlectPICIssuerAuthotizeMail":"Please select select PIC Issuer Authotize Mail option from the list.",
+        "SlectFinalApprovalIssueEmail":"Please select select Final Approval Issue Email option from the list."
     }
 }

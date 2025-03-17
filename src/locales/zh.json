@@ -658,5 +658,13 @@
         "RECEIVERAPPROVAL": "接收方批准（C 部分）",
         "ISSUERAPPROVAL": "发布方批准（D 部分）",
         "VERIFICATION": "验证（E 部分）"
+    },
+    "DynamicNewForm" :{
+        "PICIssuerAuthotizeMail" : "回复审批",
+        "FinalApprovalIssueEmail" : "最终审批问题邮件",
+        "Issueuser": "分配给用户",
+        "SlectIssueUser": "请从列表中选择问题用户选项。",
+        "SlectPICIssuerAuthotizeMail": "请从列表中选择PIC签发人授权邮件选项。",
+        "SlectFinalApprovalIssueEmail": "请从列表中选择最终审批问题邮件选项。"
     }
 }

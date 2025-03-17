@@ -670,9 +670,7 @@ const AllFlow = async () => {
 const localStorageKey = 'HomeFormTypeFilter';
 
 const saveFormData = (formType, data) => {
-    if (formType) {
-        localStorage.setItem(localStorageKey, JSON.stringify(data)); 
-    }
+    localStorage.setItem(localStorageKey, JSON.stringify(data || null)); 
 };
 
 const loadFormData = () => {
@@ -681,15 +679,17 @@ const loadFormData = () => {
 };
 
 watch(
-    selectedFormType,
-    (newValue) => {
+    () => selectedFormType.value,
+    (newValue, oldValue) => {
+        if (oldValue) {
+            saveFormData(oldValue.id, null); // Save null when deselecting
+        }
         if (newValue) {
-            saveFormData(newValue.id, newValue); 
+            saveFormData(newValue.id, newValue); // Save new value when selecting
         }
     },
     { deep: true }
-)
-
+);
 onBeforeMount(async () => {
     if (!store.getters['auth/isLoggedIn']) return;
     
