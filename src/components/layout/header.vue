@@ -6,7 +6,7 @@
                 <ul class="logo-ul navbar-item theme-brand flex-row text-center">
                     <li class="nav-item theme-logo">
                         <router-link to="/">
-                            <img src="@/assets/images/logo_shimano.svg"
+                            <img src="@/assets/images/logo_shimano_White.svg"
                                 class="navbar-logo shimano-logo" alt="logo" />
                         </router-link>
                     </li>
