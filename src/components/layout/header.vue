@@ -7,7 +7,7 @@
                     <li class="nav-item theme-logo">
                         <router-link to="/">
                             <img src="@/assets/images/logo_shimano.svg"
-                                class="navbar-logo shimano-logo shimano-logo-white" alt="logo" />
+                                class="navbar-logo shimano-logo" alt="logo" />
                         </router-link>
                     </li>
                     <li class="nav-item theme-logo">
