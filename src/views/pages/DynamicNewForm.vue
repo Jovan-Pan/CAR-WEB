@@ -4723,7 +4723,7 @@ if (fieldConfig?.length) {
 
               if (result && result.maindata && result.maindata[0] && result.maindata[0].emailRecipientsList) {
         const emailRecipientsList = result.maindata[0].emailRecipientsList;
-debugger
+
          selectedPICIssuerAuthotizeMail.value = PICIssuerAuthotizeMailoptions.value.filter(opt => {
         const userInMainData = emailRecipientsList.filter(user => user.useID === opt.id);
         return userInMainData.some(user => user.userLevel === 'PIC');

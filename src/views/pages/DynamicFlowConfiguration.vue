@@ -789,7 +789,6 @@ editForm.value.VERIFICATION = flowValues.includes('VERIFICATION');
             if (editForm.value.VERIFICATION) flowItems.value.push('VERIFICATION');
             // editForm.value.flow = flowItems.value.join(', ');
             flowString.value = flowItems.value.join(', ');
-            console.log("FLoWW  "+flowString.value);
         };
 
         const updateFlowADV = () => {
@@ -803,7 +802,6 @@ editForm.value.VERIFICATION = flowValues.includes('VERIFICATION');
             if (editFormADV.value.VERIFICATION) flowItemsADV.value.push('VERIFICATION');
             // editForm.value.flow = flowItemsADV.value.join(', ');
             flowStringADV.value = flowItemsADV.value.join(', ');
-            console.log(flowStringADV.value)
         };
 
     const rowClass = (data) => {

@@ -58,7 +58,6 @@ export default {
     const router = useRouter();
 
     const onMenuClick = (menuId, controllerName) => {
-      console.log('onMenuClick triggered with:', menuId, controllerName);
       if (menuId && controllerName) {
         store.dispatch('updateIssueData', { FormNumber: null, userAction: null });
 

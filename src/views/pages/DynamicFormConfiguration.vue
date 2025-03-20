@@ -1969,7 +1969,7 @@ const isselectedFields = computed(() => {
         }
         if (txtquerymodel.value) {
             // Validate the query
-            debugger
+            
             if (validateQuery(txtquerymodel.value)) {
                 const response = await store.dispatch('dfc/InsertNewData', data);
                 if(response.data.success)
@@ -2053,7 +2053,7 @@ const validateQuery = (query) => {
             userid: store.getters['auth/getUserId'],
             plant: store.getters['auth/getUserPlant']
         }
-        debugger
+        
         if (txtquerymodel.value) {
         // Validate the query
         if (validateQuery(txtquerymodel.value)) {

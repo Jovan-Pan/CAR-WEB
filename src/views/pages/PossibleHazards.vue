@@ -513,7 +513,7 @@
     };
 
     const handleCheckboxChange = () => {
-    debugger
+    
       if (ShowAllColumns.value) {
         store.commit('triggerLoading', true);
 

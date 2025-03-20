@@ -713,7 +713,7 @@ import TableMappingFieldName from '@/store/TableMappingFieldName';
     };
 
     const SearchADVValueclick = () => {
-        debugger
+        
         SearchValue.value='';
         GetTableMappingFieldName();
         
@@ -1096,7 +1096,7 @@ console.log(rowsToExport)
     };
 
     const GetTableMappingFieldName = async () => {
-        debugger
+        
         const search = SearchValue.value;
         const SearchADVFN = SearchADVFNValue.value?.id ||'';
         const SearchADVUID = SearchADVUIDValue.value;
