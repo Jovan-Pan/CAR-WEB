@@ -25,10 +25,12 @@ export default {
         //SAVE USER SESSION IN COOKIE
         window.$cookies.set('carformUserData' + state.userId, JSON.stringify(userData))
         //REDIRECT TO DASHBOARD
+        
         router.push({name:'home'})
     },
     getUserSession(state) {
         //CLEAR OTPUSER LOCALSTORAGE
+        
         var currentUser = globals.$store.getters['auth/getUserId'];
         //GET CURRENT SESSION BASED ON COOKIE
         var userData = window.$cookies.get('carformUserData' + currentUser)
@@ -59,8 +61,10 @@ export default {
         state.userEmail = null
         state.vendorcode = null
         state.vendorname = null
+        
         // //REDIRECT TO LOGIN
         router.push({ name: 'login' })
+        
     },
 
     redirectToLogin(_) {

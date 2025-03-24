@@ -372,7 +372,7 @@
                                                 <!-- <div class="col-md-6"> -->
                                                     <div class="row">
                                                         <div class="col-md-5">
-                                                            <label>{{$t('DynamicNewForm.Issueuser')}} <span class="text-danger">*</span></label>
+                                                            <label>{{$t('DynamicNewForm.Issueuser')}}</label>
                                                         </div>
                                                         <div class="col-md-7">
                                                             <Multiselect id="issueuser "
@@ -1561,7 +1561,7 @@ const isddlFormTypeEnb = computed(() => {
 const isddlIssueUserEnb = computed(() => {
     // return  !!selectedSuppOrDept.value?.id ||
     // (selectedissueuser.value && selectedSuppOrDept.value?.id !== '' && isddlIssueUserEnb.value)
-    return !!selectedSuppOrDept.value?.id && (IssueStatus.value === 'NEW' || ([ 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value))) ;
+    return selectedSuppOrDept.value?.id !== 'VEND' && !!selectedSuppOrDept.value?.id  && (IssueStatus.value === 'NEW' || ([ 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value))) ;
 //   return IssueStatus.value === 'NEW';
 });
 
@@ -2613,9 +2613,10 @@ const isVendorSelected = computed(() => {
   || (isSuppOrDeptSelected.value && selectedSuppOrDept.value?.id === 'VEND' && selectedVendor.value)
 });
 const isIssueUserSelected = computed(() => {
+    if (!selectedSuppOrDept.value) return true;
     // return selectedissueuser.value || (!selectedissueuser.value && isddlIssueUserEnb.value === false)
-    return !!selectedSuppOrDept.value?.id 
-  || (isSuppOrDeptSelected.value && !!selectedSuppOrDept.value?.id && selectedissueuser.value)
+    return selectedSuppOrDept.value?.id === 'VEND' 
+  || (isSuppOrDeptSelected.value && selectedSuppOrDept.value?.id !== 'VEND' && selectedissueuser.value)
 });
 // const isPICIssuerAuthotizeMailSelected = computed(() => {
 //     return selectedSuppOrDept.value || (!selectedSuppOrDept.value && isddlSuppOrDeptEnabled.value === false)
@@ -3489,10 +3490,11 @@ const ProcessSubmit = async () => {
         ...item,
         UserLevel: 'Approval'
     })),
-    ...selectedissueuser.value.map(item => ({
+    ...(selectedissueuser.value ? selectedissueuser.value.map(item => ({
         ...item,
         UserLevel: 'IssueUser'
-    })),
+    })) : []) ,
+
 ];
 
 const uniqueData = new Map();
@@ -4723,7 +4725,7 @@ if (fieldConfig?.length) {
 
               if (result && result.maindata && result.maindata[0] && result.maindata[0].emailRecipientsList) {
         const emailRecipientsList = result.maindata[0].emailRecipientsList;
-debugger
+
          selectedPICIssuerAuthotizeMail.value = PICIssuerAuthotizeMailoptions.value.filter(opt => {
         const userInMainData = emailRecipientsList.filter(user => user.useID === opt.id);
         return userInMainData.some(user => user.userLevel === 'PIC');
@@ -6652,7 +6654,10 @@ watch(
                 // dynamicModels.value['VendorCode'].value = ''; // Clear selectedVendor if selectedSuppOrDept is not 'VEND'
                 selectedVendor.value = '';
                 // await GetissueUsr();
+            }else{
+                selectedissueuser.value = '';
             }
+            selectedissueuser.value = '';
         }
         
     }
@@ -6665,7 +6670,12 @@ watch(
                     selectedVendor.value = '';
                     // await GetissueUsr();
                 }
-            }
+                else{
+                selectedissueuser.value = '';
+                }
+            } else{
+                selectedissueuser.value = '';
+                }
         }
     }
         if(isddlCurrencyEnb){
