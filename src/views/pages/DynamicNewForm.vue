@@ -96,7 +96,7 @@
                                                                 rows="1"
                                                                 :maxLength="selectedField.FieldLength"
                                                                 :type="computedFieldType(selectedField.FieldType)"
-                                                                :disabled="!isddlDynamicEnabled"
+                                                                :disabled="isddlDynamicEnabled(selectedField.FieldNameForModel)"
                                                                 @input="validateInput($event,selectedField.FieldNameForModel)"
                                                                 >
                                                             </textarea>
@@ -110,7 +110,7 @@
                                                                 rows="1"
                                                                 :maxLength="selectedField.FieldLength"
                                                                 :type="computedFieldType(selectedField.FieldType)"
-                                                                :disabled="!isddlDynamicEnabled"
+                                                                :disabled="isddlDynamicEnabled(selectedField.FieldNameForModel)"
                                                                 disabled
                                                                 >
                                                             </textarea>
@@ -216,7 +216,7 @@
                                                                 track-by="id"
                                                                 :allow-clear="true"
                                                                 class="custom-multiselect"
-                                                                :disabled="!isddlDynamicEnabled"
+                                                                :disabled="isddlDynamicEnabled(selectedField.FieldNameForModel)"
                                                                 @open="onUserInteraction"
                                                                 >
                                                                 <template #noResult>
@@ -236,7 +236,7 @@
                                                                     type="checkbox"
                                                                     :id="`${selectedField.FieldName}_${index}`"
                                                                     class="custom-checkbox" 
-                                                                    :disabled="!isddlDynamicEnabled"
+                                                                    :disabled="isddlDynamicEnabled(selectedField.FieldNameForModel)"
                                                                     />
                                                                 <label :for="`${selectedField.FieldName}_${index}`" class="form-check-label ml-2">
                                                                     {{ option.label }}
@@ -255,7 +255,7 @@
                                                                     :id="`${selectedField.FieldName}_${index}`"
                                                                     class="form-check-input"
                                                                     type="radio" 
-                                                                    :disabled="!isddlDynamicEnabled"
+                                                                    :disabled="isddlDynamicEnabled(selectedField.FieldNameForModel)"
                                                                     />
                                                                 <label :for="`${selectedField.FieldName}_${index}`" class="form-check-label">
                                                                     {{ option.label }}
@@ -6099,9 +6099,10 @@ onUnmounted(() => {
 const isddlMatCodeEnabled = computed(() => {
   return IssueStatus.value === 'NEW';
 });
-const isddlDynamicEnabled = computed(() => {
-return IssueStatus.value === 'NEW';
-})
+const isddlDynamicEnabled = (dynamicField) => {
+debugger
+return IssueStatus.value === 'NEW' || (IssueStatus.value === 'NEW' || (['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value)) && ["Product","MaterialCode","MaterialDesc","StatusOfFinding","NCCategory"].includes(dynamicField)) ;
+};
 
 // const isMatCodeSelected = computed(() => {
 //     return selectedMatCode.value || (!selectedMatCode.value && isddlMatCodeEnabled.value === false)
