@@ -6100,8 +6100,7 @@ const isddlMatCodeEnabled = computed(() => {
   return IssueStatus.value === 'NEW';
 });
 const isddlDynamicEnabled = (dynamicField) => {
-debugger
-return IssueStatus.value === 'NEW' || (IssueStatus.value === 'NEW' || (['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value)) && ["Product","MaterialCode","MaterialDesc","StatusOfFinding","NCCategory"].includes(dynamicField)) ;
+return ((['SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value)) && ["Product","MaterialCode","MaterialDesc","StatusOfFinding","NCCategory"].includes(dynamicField)) || ['NEW', 'SUBMITED-APPEAL', 'RE-SUBMIT-APPEAL'].includes(!IssueStatus.value);
 };
 
 // const isMatCodeSelected = computed(() => {
@@ -6588,8 +6587,6 @@ watch(() => selectedVendor.value, async () => {
 });
 
 
-
-
 watch(
   [selectedProduct,selectedModel, selectedMatType, selectedMatCode, selectedSuppOrDept],
   async ([newProduct,newModel,newMatType,newMatCode, newSuppOrDept], [oldProduct,oldModel,oldMatType,oldMatCode, oldSuppOrDept]) => {
@@ -6699,6 +6696,15 @@ watch(
             await getProcessGrp();
         }
     }
+  }
+  else if(IssueStatus.value == "SUBMITED-APPEAL"){
+        if (newSuppOrDept && newSuppOrDept.id !== 'VEND') {
+                // dynamicModels.value['VendorCode'].value = ''; // Clear selectedVendor if selectedSuppOrDept is not 'VEND'
+                selectedVendor.value = '';
+                // await GetissueUsr();
+            }else{
+                selectedissueuser.value = '';
+            }
   }
 }
 );
