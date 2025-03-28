@@ -1973,7 +1973,7 @@ const PDADecionBy = computed(() => {
 const PDADecionOn = computed(() => {
     if(IssueFeedbackdata.value){
         if(IssueFeedbackdata.value.pdaActionBy){
-            return moment(IssueFeedbackdata.value.acknowledgeByDate).format('DD-MM-YYYY HH:mm:ss');
+            return moment(IssueFeedbackdata.value.pdaActionDate).format('DD-MM-YYYY HH:mm:ss');
         }
     }
 });
