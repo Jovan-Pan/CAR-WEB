@@ -558,8 +558,8 @@
     };
 
     const saveEdit = async () => {
-        if (await validateBeforeCRUD())
-        {
+        // if (await validateBeforeCRUD())
+        // {
             if (isEditMode.value) {
                 // await validateBeforeCRUD();
                 await UpdateNewCARCategory();
@@ -575,7 +575,7 @@
                 }
             }
             // activeTab.value = 'list';
-        }
+        // }
     };
 
     const handleSearch = () => {
@@ -831,7 +831,8 @@
         const data = {
             search: search,
             searchADV:searchADV,
-            delflag : delflag
+            delflag : delflag,
+            plant: store.getters['auth/getUserPlant']
         }
 
     const result = await store.dispatch('ccm/GetCARCategory', data);

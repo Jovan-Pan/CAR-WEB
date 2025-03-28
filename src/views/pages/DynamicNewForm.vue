@@ -143,7 +143,7 @@
                                                                 :format="dateFormat"
                                                                 :min-date="minPastMonthFormatted"
                                                                 :max-date="todayFormatted"
-                                                                :disabled="!istxtDetectionDateEnabled"
+                                                                :disabled="isddlDynamicEnabled(selectedField.FieldNameForModel)"
                                                                 :class="{ 'input-dark-mode': isDarkMode }"
                                                             >
                                                             </VueDatePicker>
@@ -1494,7 +1494,7 @@ const isShowcommitMessage = ref(false);
 
 const FormNumber  = ref('');
 const IssueStatus = computed(() => {
-    if(IssueFeedbackdata.value){
+    if(IssueFeedbackdata.value && IssueFeedbackdata.value?.status !== "DRAFT-SUBMIT"){
         return IssueFeedbackdata.value?.status;
     }
     else{
@@ -1505,7 +1505,7 @@ const IssueStatus = computed(() => {
 
 const isShowSectionB = computed(() => {
     let isShow = true;
-    if (['NEW', 'SUBMITED', 'SUBMITED-REJECT', 'RE-SUBMIT'].includes(IssueStatus.value)) {
+    if (['NEW', 'SUBMITED', 'SUBMITED-REJECT', 'RE-SUBMIT','DRAFT-SUBMIT'].includes(IssueStatus.value)) {
         isShow = false;
     }
     return isShow;
@@ -1514,7 +1514,7 @@ const isShowSectionB = computed(() => {
 const isShowSectionC = computed(() => {
     let isShow = true; 
     
-    if (['NEW', 'SUBMITED', 'SUBMITED-REJECT', 'RE-SUBMIT','OPEN','OPEN-REJECT','PDA-DECISION'].includes(IssueStatus.value)) {
+    if (['NEW', 'SUBMITED', 'SUBMITED-REJECT', 'RE-SUBMIT','OPEN','OPEN-REJECT','PDA-DECISION','DRAFT-SUBMIT'].includes(IssueStatus.value)) {
         isShow = false;
     }
     if(IssueStatus.value === 'OPEN-RECEIVER-REJECT'){
@@ -1525,7 +1525,7 @@ const isShowSectionC = computed(() => {
 
 const isShowSectionD = computed(() => {
     let isShow = true; 
-    if (['NEW', 'SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL'
+    if (['NEW', 'SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL','DRAFT-SUBMIT'
     ,'OPEN','OPEN-REJECT','OPEN-APPEAL'
     ,'PDA-DECISION','PDA-DECISION-APPEAL','ISSUED','ISSUED-APPEAL','ACTION-ISSUED','ISSUED-REJECTED (WA)'].includes(IssueStatus.value))
     {
@@ -1542,7 +1542,7 @@ const isShowSectionD = computed(() => {
 const isShowSectionE = computed(() => {
     let isShow = true; 
     if (['NEW'
-    , 'SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL'
+    , 'SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL','DRAFT-SUBMIT'
     ,'OPEN','OPEN-REJECT','OPEN-APPEAL'
     ,'PDA-DECISION','PDA-DECISION-APPEAL','ISSUED','ISSUED-APPEAL','ISSUED-REJECT','ACTION-ISSUED','ISSUED-REJECTED (WA)','ISSUED-REJECT','ANALYZE'].includes(IssueStatus.value))
     {
@@ -1561,16 +1561,16 @@ const isddlFormTypeEnb = computed(() => {
 const isddlIssueUserEnb = computed(() => {
     // return  !!selectedSuppOrDept.value?.id ||
     // (selectedissueuser.value && selectedSuppOrDept.value?.id !== '' && isddlIssueUserEnb.value)
-    return selectedSuppOrDept.value?.id !== 'VEND' && !!selectedSuppOrDept.value?.id  && (IssueStatus.value === 'NEW' || ([ 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value))) ;
+    return selectedSuppOrDept.value?.id !== 'VEND' && !!selectedSuppOrDept.value?.id  && (['NEW', 'DRAFT-SUBMIT'].includes(IssueStatus.value) || ([ 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value))) ;
 //   return IssueStatus.value === 'NEW';
 });
 
 const isddlPICIssuerAuthotizeMailEnb = computed(() => {
-  return IssueStatus.value === 'NEW';
+  return ['NEW', 'DRAFT-SUBMIT'].includes(IssueStatus.value);
 });
 
 const isddlFinalApprovalIssueEmailEnb = computed(() => {
-  return IssueStatus.value === 'NEW';
+  return ['NEW', 'DRAFT-SUBMIT'].includes(IssueStatus.value)
 });
 
 const FormTitle = computed(() => {
@@ -1826,14 +1826,14 @@ const DeptAuth = ref([]);
 const selectedSuppOrDept = ref('');
 const SuppOrDeptoptions = ref([]);
 const isddlSuppOrDeptEnabled = computed(() => {
-  return IssueStatus.value === 'NEW' || (['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value));
+  return ['NEW', 'DRAFT-SUBMIT'].includes(IssueStatus.value) || (['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value));
 });
 
 
 const selectedVendor = ref('');
 const Vendoroptions = ref([]);
 const isVendorEnabled = computed(() => {
-  return selectedSuppOrDept.value?.id === 'VEND' && (IssueStatus.value === 'NEW' || (['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value))) ;
+  return selectedSuppOrDept.value?.id === 'VEND' && (['NEW', 'DRAFT-SUBMIT'].includes(IssueStatus.value) || (['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value))) ;
 });
 
 const TotQty = ref(null);
@@ -2687,7 +2687,7 @@ const isHaveReviewAtch = computed(() => {
 
 const buttonText = computed(() => {
     let text = '';
-    if (userAction.value === 'NEW') {
+    if (['DRAFT-SUBMIT','NEW'].includes(userAction.value)) {
         text = 'Submit';
     } 
     else if (userAction.value === 'EDIT' && ['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL'].includes(IssueStatus.value)) {
@@ -3467,10 +3467,10 @@ const ProcessSubmit = async () => {
     if(!hasRaiseCar && !hasDisposition && !hasCarIssued && !hasReceiver && !hasReceiverApproval && !hasIssuerApproval &&!hasVerification){
         return toast.warning("Please Maintain Dynamic Flow Configuration First")
     }
-    
+    debugger
     if(IssueStatus.value === "NEW"){
         url= 'dnf/ProcessSubmit';
-        data.append('Dept', selectedSuppOrDept.value?.id);
+        data.append('Dept', selectedSuppOrDept.value!== undefined ? (selectedSuppOrDept.value?.id?.toString() || '') : null);
         data.append('VendorCode', selectedVendor.value !== undefined ? (selectedVendor.value?.id?.toString() || '') : null);
         data.append('VendorDesc', selectedVendor.value !== undefined ? (selectedVendor.value?.vendDesc?.toString() || '') : null);
         Issuerimages.value.forEach(image => {
@@ -3482,18 +3482,18 @@ const ProcessSubmit = async () => {
         });
 
         const combined = [
-    ...selectedPICIssuerAuthotizeMail.value.map(item => ({
+    ...(selectedPICIssuerAuthotizeMail.value ? selectedPICIssuerAuthotizeMail.value.map(item => ({
         ...item,
         UserLevel: 'PIC'
-    })),
-    ...selectedFinalApprovalIssueEmail.value.map(item => ({
+    })) : []),
+    ...(selectedFinalApprovalIssueEmail.value ? selectedFinalApprovalIssueEmail.value.map(item => ({
         ...item,
         UserLevel: 'Approval'
-    })),
+    })) : []),
     ...(selectedissueuser.value ? selectedissueuser.value.map(item => ({
         ...item,
         UserLevel: 'IssueUser'
-    })) : []) ,
+    })) : []),
 
 ];
 
@@ -3521,7 +3521,18 @@ uniqueData.forEach(item => {
         //     data.append('IssueStatus', 'SUBMITED');
         //     data.append('MainStatus', "CAR RAISE");
         // }
-        if(hasDisposition)
+debugger
+        if( !selectedPICIssuerAuthotizeMail.value || selectedPICIssuerAuthotizeMail.value.length === 0 ||
+    !selectedFinalApprovalIssueEmail.value || selectedFinalApprovalIssueEmail.value.length === 0 ||
+    !(selectedSuppOrDept.value ||
+    selectedVendor.value) ||
+    !selectedissueuser.value || selectedissueuser.value.length === 0)
+        {
+            issendemail = false;
+            data.append('IssueStatus', 'DRAFT-SUBMIT');
+            data.append('MainStatus', "CAR RAISE");
+        }
+        else if(hasDisposition)
         {
             if(IssueStatus.value == "RE-SUBMIT-APPEAL"){
                 data.append('IssueStatus', 'OPEN-APPEAL');
@@ -3981,16 +3992,17 @@ uniqueData.forEach(item => {
         || !isEffectiveDateSelected.value){
             issendemail = false;
             issuestts =  'ISSUED';
+            data.append('MainStatus', "CAR RAISE");
             if(IssueStatus.value == 'ISSUED-REJECT'){
                 issuestts =  'ISSUED-REJECT';
                 }
             }
             else{
             issuestts =  'ACTION-ISSUED';
+            data.append('MainStatus', "OPEN");
             }
         
         data.append('IssueStatus', issuestts);
-            data.append('MainStatus', "OPEN");
         }  
         else if(hasIssuerApproval)
         {
@@ -4574,31 +4586,33 @@ if (fieldConfig?.length) {
                 NcQty.value = result.maindata[0].ncQty;
                 SamplingCheck.value = result.maindata[0].samplingCheck;
                 NcRatio.value = result.maindata[0].ncRatio;
-
-                if(['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL','RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value)){
+                debugger
+                if(['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL','RE-SUBMIT-APPEAL','NEW'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE","DRAFT-SUBMIT"].includes(userAction.value)){
                     await GetVendor();
                 }
                 const deptId = result.maindata[0].dept;
                 const deptdesc = result.maindata[0].deptName;
                 const deptOpt = SuppOrDeptoptions.value.find(option => option.id === deptId);
                 if (!deptOpt) {
-                    const newdeptOpt = { id: deptId, text: `${deptId+ ` - ` + deptdesc}` };
-                    SuppOrDeptoptions.value.push(newdeptOpt);
-                    selectedSuppOrDept.value = newdeptOpt;
+                    // const newdeptOpt = { id: deptId, text: `${deptId+ ` - ` + deptdesc}` };
+                    // SuppOrDeptoptions.value.push(newdeptOpt);
+                    // selectedSuppOrDept.value = newdeptOpt;
                 } else {
                     selectedSuppOrDept.value = deptOpt;
                 }
-                
                 if(deptId == "VEND"){
                     const vendorId = result.maindata[0].vendorCode;
                     const vendordesc = result.maindata[0].vendorDesc;
-                    const vendorOpt = Vendoroptions.value.find(option => option.id === vendorId);
-                    if (!vendorOpt) {
-                        const newvendorOpt = { id: vendorId, text: `${vendorId+ ` - ` + vendordesc}`,vendDesc:`${vendordesc}` };
-                        Vendoroptions.value.push([newvendorOpt]);
-                        selectedVendor.value = newvendorOpt;
-                    } else {
-                        selectedVendor.value = vendorOpt;
+                    if(vendorId && vendordesc)
+                    {
+                        const vendorOpt = Vendoroptions.value.find(option => option.id === vendorId);
+                        if (!vendorOpt) {
+                            const newvendorOpt = { id: vendorId, text: `${vendorId+ ` - ` + vendordesc}`,vendDesc:`${vendordesc}` };
+                            Vendoroptions.value.push([newvendorOpt]);
+                            selectedVendor.value = newvendorOpt;
+                        } else {
+                            selectedVendor.value = vendorOpt;
+                        }
                     }
                 }
 
@@ -4999,6 +5013,7 @@ if (fieldConfig?.length) {
                     }
                 }
             }
+            
         }
         else{
             toast.success(result.message);

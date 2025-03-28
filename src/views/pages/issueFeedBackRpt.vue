@@ -119,6 +119,7 @@
                                                 <template #body="slotProps">
                                                     <div class="btn-group" role="group" aria-label="Basic example">
                                                     <button type="button" class="btn btn-outline-primary btn-sm" @click="onClickAction(slotProps.data.formNo, slotProps.data.formType, 'PREVIEW')" ><i class="bi bi-eye" style="color: blue;"></i> {{$t('issueFeedbckRpt.preview')}}</button>
+                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'DRAFT-SUBMIT')" @click="onClickAction(slotProps.data.formNo, slotProps.data.formType, 'DRAFT-SUBMIT')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.draft') }}</button>
                                                     <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'EDIT',)" @click="onClickAction(slotProps.data.formNo, slotProps.data.formType, 'EDIT')"><i class="bi bi-pencil-square" style="color: orangered;"></i> {{ $t('issueFeedbckRpt.edit') }}</button>
                                                     <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'ACKNOWLEDGE')" @click="onClickAction(slotProps.data.formNo, slotProps.data.formType, 'ACKNOWLEDGE')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.acknowledge') }}</button>
                                                     <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'PDA-DECISION')" @click="onClickAction(slotProps.data.formNo, slotProps.data.formType, 'PDA-DECISION')"><i class="bi bi-pencil-square" style="color: orangered;"></i> {{ $t('issueFeedbckRpt.pdaDecision') }}</button>
@@ -923,7 +924,10 @@ const isbtnActionAuthorize = (data, useraction) => {
     if(data.formType !== "NCR")
     {
         const userid = store.getters['auth/getUserId'];
-        if(isviewOnly.value === false && data.status === 'SUBMITED-REJECT' && UserStatusAuth.value.includes("NEW") && useraction === "EDIT"){
+        if(isviewOnly.value === false && data.status === 'DRAFT-SUBMIT' && UserStatusAuth.value.includes("SUBMITED") && useraction === "DRAFT-SUBMIT" && data.issueBy === userid){
+            return true;
+        }
+        else if(isviewOnly.value === false && data.status === 'SUBMITED-REJECT' && UserStatusAuth.value.includes("NEW") && useraction === "EDIT"){
             return true;
         }
         else if(isviewOnly.value === false && data.status === 'SUBMITED-APPEAL' && UserStatusAuth.value.includes("NEW") && useraction === "EDIT" && data.issueBy === userid && data.formType !== "NCR") {
@@ -1275,6 +1279,7 @@ const pageinit = async () => {
 
     selectedStatus.value = [];
     statusOption.value = [
+    { id: 'DRAFT-SUBMIT', text: 'DRAFT-SUBMIT'},
     { id: 'SUBMITED', text: 'SUBMITED' },
     { id: 'SUBMITED-APPEAL', text: 'SUBMITED-APPEAL' },
     { id: 'SUBMITED-REJECT', text: 'SUBMITED-REJECT' },
@@ -1326,8 +1331,8 @@ const pageinit = async () => {
         const sttsID = ReportParam.value?.paramStatus;
         const formTypeID = ReportParam.value?.formType;
         if(sttsID){
-            if(sttsID === 'SUBMITED' || sttsID === 'SUBMITED-REJECT' || sttsID === 'SUBMITED-APPEAL' || sttsID === 'RE-SUBMIT'){
-                const opt = statusOption.value.filter(option => option.id === 'SUBMITED' || option.id === 'SUBMITED-REJECT' || option.id === 'SUBMITED-APPEAL' || option.id === 'RE-SUBMIT'|| option.id === 'RE-SUBMIT-APPEAL');
+            if(sttsID === 'SUBMITED' || sttsID === 'SUBMITED-REJECT' || sttsID === 'SUBMITED-APPEAL' || sttsID === 'RE-SUBMIT' || sttsID ==='DRAFT-SUBMIT'){
+                const opt = statusOption.value.filter(option => option.id === 'SUBMITED' || option.id === 'SUBMITED-REJECT' || option.id === 'SUBMITED-APPEAL' || option.id === 'RE-SUBMIT'|| option.id === 'RE-SUBMIT-APPEAL'|| option.id === 'DRAFT-SUBMIT');
                 selectedStatus.value = opt;
             }
             else if(['OPEN','OPEN-REJECT','OPEN-APPEAL'].includes(sttsID)){

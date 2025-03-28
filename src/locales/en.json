@@ -352,6 +352,7 @@
         "chooseAction":"Choose Action",
         "columnToshow":"Select Columns To Show",
         "edit":"EDIT",
+        "draft":"DRAFT",
         "acknowledge":"ACKNOWLEDGE",
         "pdaDecision":"DECISION",
         "pdaApproval":"APPROVAL",
