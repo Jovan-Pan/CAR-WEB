@@ -1566,11 +1566,11 @@ const isddlIssueUserEnb = computed(() => {
 });
 
 const isddlPICIssuerAuthotizeMailEnb = computed(() => {
-  return ['NEW', 'DRAFT-SUBMIT'].includes(IssueStatus.value);
+  return ['NEW', 'DRAFT-SUBMIT','SUBMITED-APPEAL'].includes(IssueStatus.value);
 });
 
 const isddlFinalApprovalIssueEmailEnb = computed(() => {
-  return ['NEW', 'DRAFT-SUBMIT'].includes(IssueStatus.value)
+  return ['NEW', 'DRAFT-SUBMIT','SUBMITED-APPEAL'].includes(IssueStatus.value)
 });
 
 const FormTitle = computed(() => {
@@ -3210,12 +3210,6 @@ const GetUsr = async () => {
         }
     const result = await store.dispatch('dnf/GetUsr',data);
     if(result != null){
-        PICIssuerAuthotizeMailoptions.value = result.map((item, index) => ({
-            id: item.useID, 
-            text: item.useID + ' - ' + item.useNam,
-            UseNam : item.useNam,
-            UseEmail :item.useEmail
-        }));
         FinalApprovalIssueEmailoptions.value = result.map((item, index) => ({
             id: item.useID, 
             text: item.useID + ' - ' + item.useNam,
@@ -3236,6 +3230,12 @@ const GetissueUsr = async () => {
     const result = await store.dispatch('dnf/GetUsr',data);
     if(result != null){
         issueuseroptions.value = result.map((item, index) => ({
+            id: item.useID, 
+            text: item.useID + ' - ' + item.useNam,
+            UseNam : item.useNam,
+            UseEmail :item.useEmail
+        }));
+        PICIssuerAuthotizeMailoptions.value = result.map((item, index) => ({
             id: item.useID, 
             text: item.useID + ' - ' + item.useNam,
             UseNam : item.useNam,
@@ -6115,7 +6115,7 @@ const isddlMatCodeEnabled = computed(() => {
   return IssueStatus.value === 'NEW';
 });
 const isddlDynamicEnabled = (dynamicField) => {
-return ((['SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value)) && ["Product","MaterialCode","MaterialDesc","StatusOfFinding","NCCategory"].includes(dynamicField)) || ['NEW', 'SUBMITED-APPEAL', 'RE-SUBMIT-APPEAL'].includes(!IssueStatus.value);
+return ((['SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value)) && ["Product","MaterialCode","MaterialDesc","StatusOfFinding","NCCategory"].includes(dynamicField)) || !['NEW', 'SUBMITED-APPEAL', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value);
 };
 
 // const isMatCodeSelected = computed(() => {
