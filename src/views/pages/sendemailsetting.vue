@@ -920,7 +920,8 @@ try {
         search: search,
         ATsearchADV:ATsearchADV,
         ATDsearchADV:ATDsearchADV,
-        DelFlag : delflag
+        DelFlag : delflag,
+        plant: store.getters['auth/getUserPlant']
     }
     const result = await store.dispatch('sms/GetSendMailSetting', data);
     if (result != null) {

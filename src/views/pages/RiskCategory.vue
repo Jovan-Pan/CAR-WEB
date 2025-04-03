@@ -327,14 +327,14 @@
                                                     $t('Masterdata.entries')
                                                 "
                                                     tableStyle="min-width: 100%" :rowClass="rowClass" >
-                                            <Column field="RiskCategory" :header="$t('RiskCategory.RiskCategory')" sortable  >
-                                                <template #filter>
-                                                    <InputText v-model="invalidDataFilters['RiskCategory'].value" :placeholder="$t('RiskCategory.RiskCategory')" class="small-input"/>
-                                                </template>
-                                            </Column>
                                             <Column field="Plant" :header="$t('RiskCategory.Plant')" sortable  >
                                                 <template #filter>
                                                     <InputText v-model="invalidDataFilters['Plant'].value" :placeholder="$t('RiskCategory.Plant')" class="small-input"/>
+                                                </template>
+                                            </Column>
+                                            <Column field="RiskCategory" :header="$t('RiskCategory.RiskCategory')" sortable  >
+                                                <template #filter>
+                                                    <InputText v-model="invalidDataFilters['RiskCategory'].value" :placeholder="$t('RiskCategory.RiskCategory')" class="small-input"/>
                                                 </template>
                                             </Column>
                                             <Column field="Issue Remark" :header="$t('Masterdata.IssueRemark')" sortable >
@@ -727,6 +727,7 @@
 
     const getFilterValue = (filter) => (filter.value ?? '').toString();
     const global = getFilterValue(filters.value.global);
+    const Plant = getFilterValue(filters.value.Plant);
     const RiskCategory = getFilterValue(filters.value.RiskCategory);
     const CreatedBy = getFilterValue(filters.value.CreatedBy);
     const CreatedByName = getFilterValue(filters.value.CreatedByName);
@@ -747,6 +748,7 @@
 
     var filteredData = tableData.value.filter(val => {
         return (
+            includesFilter(val.Plant, Plant) &&
             includesFilter(val.RiskCategory, RiskCategory) &&
             includesFilter(val.CreatedBy, CreatedBy) &&
             includesFilter(val.CreatedByName, CreatedByName) &&
@@ -756,7 +758,8 @@
             includesFilter(val.UpdatedDate, UpdatedDate) &&
             includesFilter(val.RiskCategory, search) &&
             includesFilter(val.RiskCategory, SearchADV) &&
-            (includesFilter(val.RiskCategory, global) ||
+            (includesFilter(val.Plant, global) ||
+                includesFilter(val.RiskCategory, global) ||
                 includesFilter(val.CreatedBy, global) ||
                 includesFilter(val.CreatedByName, global) ||
                 includesFilter(val.CreatedDate, global) ||
@@ -770,9 +773,10 @@
 
     // Prepare data rows
     const excelRows = [
-        ['NO', 'RiskCategory', 'CreatedBy','CreatedByName','CreatedDate','UpdatedBy','UpdatedByName','UpdatedDate' ],
+        ['NO','Plant', 'RiskCategory', 'CreatedBy','CreatedByName','CreatedDate','UpdatedBy','UpdatedByName','UpdatedDate' ],
         ...rowsToExport.map(row => [
             row['NO'] || '',
+            row['Plant'] || '',
             row['RiskCategory'] || '',
             row['CreatedBy'] || '',
             row['CreatedByName'] || '',
@@ -827,7 +831,8 @@
         const data = {
             search: search,
             searchADV:searchADV,
-            delflag : delflag
+            delflag : delflag,
+            plant: store.getters['auth/getUserPlant']
         }
 
     const result = await store.dispatch('rcm/GetRiskCategory', data);

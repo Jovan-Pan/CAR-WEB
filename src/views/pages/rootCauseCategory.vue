@@ -817,7 +817,8 @@ const exportInvalidDataXLSX = async () => {
     const data = {
         search: search,
         searchADV:searchADV,
-        delflag:delflag
+        delflag:delflag,
+        plant: store.getters['auth/getUserPlant']
     }
     const result = await store.dispatch('msd/GetRootCauseCategory', data);
     if (result != null) {
