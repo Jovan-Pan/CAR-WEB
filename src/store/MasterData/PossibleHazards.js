@@ -22,7 +22,7 @@ export default {
         async GetPossibleHazards(_, payload) {
             try {
                 globals.$store.commit('triggerLoading', true);
-                let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/PossibleHazards/GetPossibleHazards?search=${payload.search}&searchADV=${payload.searchADV}&delflag=${payload.delflag}`;
+                let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/PossibleHazards/GetPossibleHazards?search=${payload.search}&searchADV=${payload.searchADV}&delflag=${payload.delflag}&plant=${[payload.plant]}`;
     
                 const response = await globals.$axios.get(url);
                 if (!response.data.success) {

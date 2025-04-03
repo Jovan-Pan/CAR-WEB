@@ -350,7 +350,7 @@
                                 <Button
                                     :label="$t('Masterdata.close')"
                                     icon="pi pi-times"
-                                    calss="p-button-text p-button-outlined p-button-danger"
+                                    class="p-button-text p-button-outlined p-button-danger"
                                     @click="hideInvalidDataDialog"
                                 />
                             </div>
