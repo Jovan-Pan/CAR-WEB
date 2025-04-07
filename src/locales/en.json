@@ -44,8 +44,8 @@
     "export_to_excel_raw": "Export to Excel (Raw)",
     "en":"English",
     "zh":"中文",
-    "username":"USER NAME",
-    "input_username":"Please input username",
+    "username":"USER ID",
+    "input_username":"Please input userid",
     "password":"PASSWORD",
     "input_password":"Please input password",
     "version":"Version",
@@ -677,8 +677,9 @@
         "PICIssuerAuthotizeMail" : "Reply Approval",
         "FinalApprovalIssueEmail" : "Final Approval Issue Email",
         "Issueuser": "Issue To User",
-        "SlectIssueUser":"Please select select Issue User option from the list.",
-        "SlectPICIssuerAuthotizeMail":"Please select select PIC Issuer Authotize Mail option from the list.",
-        "SlectFinalApprovalIssueEmail":"Please select select Final Approval Issue Email option from the list."
+        "SlectIssueUser":"Please select Issue To User option from the list.",
+        "SlectPICIssuerAuthotizeMail":"Please select Reply Approval option from the list.",
+        "SlectFinalApprovalIssueEmail":"Please select Final Approval Issue Email option from the list.",
+        "SlectFormType":"Please select Form Type option from the list."
     }
 }
