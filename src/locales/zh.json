@@ -665,6 +665,8 @@
         "Issueuser": "分配给用户",
         "SlectIssueUser": "请从列表中选择问题用户选项。",
         "SlectPICIssuerAuthotizeMail": "请从列表中选择PIC签发人授权邮件选项。",
-        "SlectFinalApprovalIssueEmail": "请从列表中选择最终审批问题邮件选项。"
+        "SlectFinalApprovalIssueEmail": "请从列表中选择最终审批问题邮件选项。",
+        "SlectFormType": "请选择列表中的表单类型选项。"
+
     }
 }

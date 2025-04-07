@@ -50,7 +50,7 @@
                                                     </template>
                                                     </Multiselect>
                                                     <p v-if="!isFormTypeSelected" class="error-message">
-                                                        Please select Form Type option from the list.
+                                                        {{$t('DynamicNewForm.SlectFormType')}}
                                                     </p>
                                                 </div>
                                             </div>
@@ -1567,10 +1567,12 @@ const isddlIssueUserEnb = computed(() => {
 
 const isddlPICIssuerAuthotizeMailEnb = computed(() => {
   return ['NEW', 'DRAFT-SUBMIT','SUBMITED-APPEAL'].includes(IssueStatus.value);
+// return ['NEW', 'DRAFT-SUBMIT'].includes(IssueStatus.value) || (['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value));
 });
 
 const isddlFinalApprovalIssueEmailEnb = computed(() => {
   return ['NEW', 'DRAFT-SUBMIT','SUBMITED-APPEAL'].includes(IssueStatus.value)
+//   return ['NEW', 'DRAFT-SUBMIT'].includes(IssueStatus.value) || (['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value));
 });
 
 const FormTitle = computed(() => {
@@ -2606,6 +2608,7 @@ const isMatCodeSelected = computed(() => {
     return selectedMatCode.value || (!selectedMatCode.value && isddlMatCodeEnabled.value === false)
 });
 const isSuppOrDeptSelected = computed(() => {
+
     return selectedSuppOrDept.value || (!selectedSuppOrDept.value && isddlSuppOrDeptEnabled.value === false)
 });
 const isVendorSelected = computed(() => {
@@ -2616,7 +2619,7 @@ const isIssueUserSelected = computed(() => {
     if (!selectedSuppOrDept.value) return true;
     // return selectedissueuser.value || (!selectedissueuser.value && isddlIssueUserEnb.value === false)
     return selectedSuppOrDept.value?.id === 'VEND' 
-  || (isSuppOrDeptSelected.value && selectedSuppOrDept.value?.id !== 'VEND' && selectedissueuser.value)
+  || !(isSuppOrDeptSelected.value && selectedSuppOrDept.value?.id !== 'VEND' && (!selectedissueuser.value || selectedissueuser.value.length === 0))
 });
 // const isPICIssuerAuthotizeMailSelected = computed(() => {
 //     return selectedSuppOrDept.value || (!selectedSuppOrDept.value && isddlSuppOrDeptEnabled.value === false)
@@ -2640,11 +2643,13 @@ const isImmediteActCatPDASelected = computed(() => {
 } );
 
 const isPICIssuerAuthotizeMailSelected = computed(() => {
-    return selectedPICIssuerAuthotizeMail.value || (!selectedPICIssuerAuthotizeMail.value && isddlPICIssuerAuthotizeMailEnb.value === false)
+    return !(isddlPICIssuerAuthotizeMailEnb.value && (!selectedPICIssuerAuthotizeMail.value || selectedPICIssuerAuthotizeMail.value.length === 0))
 } );
 
 const isFinalApprovalIssueEmailSelected = computed(() => {
-    return selectedFinalApprovalIssueEmail.value || (!selectedFinalApprovalIssueEmail.value && isddlFinalApprovalIssueEmailEnb.value === false)
+
+  return !(isddlFinalApprovalIssueEmailEnb.value && (!selectedFinalApprovalIssueEmail.value || selectedFinalApprovalIssueEmail.value.length === 0));
+    // return selectedFinalApprovalIssueEmail.value || (!selectedFinalApprovalIssueEmail.value && isddlFinalApprovalIssueEmailEnb.value === false)
 } );
 
 const isHaveImmActRecDetail = computed(() => {
@@ -3467,7 +3472,7 @@ const ProcessSubmit = async () => {
     if(!hasRaiseCar && !hasDisposition && !hasCarIssued && !hasReceiver && !hasReceiverApproval && !hasIssuerApproval &&!hasVerification){
         return toast.warning("Please Maintain Dynamic Flow Configuration First")
     }
-    debugger
+    
     if(IssueStatus.value === "NEW"){
         url= 'dnf/ProcessSubmit';
         data.append('Dept', selectedSuppOrDept.value!== undefined ? (selectedSuppOrDept.value?.id?.toString() || '') : null);
@@ -3521,7 +3526,7 @@ uniqueData.forEach(item => {
         //     data.append('IssueStatus', 'SUBMITED');
         //     data.append('MainStatus', "CAR RAISE");
         // }
-debugger
+
         if( !selectedPICIssuerAuthotizeMail.value || selectedPICIssuerAuthotizeMail.value.length === 0 ||
     !selectedFinalApprovalIssueEmail.value || selectedFinalApprovalIssueEmail.value.length === 0 ||
     !(selectedSuppOrDept.value ||
@@ -4468,6 +4473,7 @@ const GetData = async () => {
   const lowerFieldName = FieldNameForModel.toLowerCase();
  
   GetDynamicFormConfiguration();
+  
   const fieldConfig = DynamicFormData.value.filter(
     f => f.FieldNameForModel.toLowerCase() === lowerFieldName && f.FormType.toLowerCase() === formTypeLower
   );
@@ -4586,7 +4592,7 @@ if (fieldConfig?.length) {
                 NcQty.value = result.maindata[0].ncQty;
                 SamplingCheck.value = result.maindata[0].samplingCheck;
                 NcRatio.value = result.maindata[0].ncRatio;
-                debugger
+                
                 if(['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL','RE-SUBMIT-APPEAL','NEW'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE","DRAFT-SUBMIT"].includes(userAction.value)){
                     await GetVendor();
                 }
@@ -6671,6 +6677,7 @@ watch(
                 selectedissueuser.value = '';
             }
             selectedissueuser.value = '';
+            selectedPICIssuerAuthotizeMail.value ='';
         }
         
     }
@@ -6688,6 +6695,7 @@ watch(
                 }
             } else{
                 selectedissueuser.value = '';
+                selectedPICIssuerAuthotizeMail.value = '';
                 }
         }
     }
@@ -6719,6 +6727,7 @@ watch(
                 // await GetissueUsr();
             }else{
                 selectedissueuser.value = '';
+                selectedPICIssuerAuthotizeMail.value = '';
             }
   }
 }
