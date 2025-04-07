@@ -4484,7 +4484,7 @@ if (fieldConfig?.length) {
 
   if (lowerMainData.hasOwnProperty(lowerFieldName )) {
       const foundOption = dynamicModels.value[FieldNameForModel].options.find(opt => {
-        return opt.id = lowerMainData[lowerFieldName];
+        return opt.id === lowerMainData[lowerFieldName];
       });
     
    if(foundOption != null && foundOption != undefined){
