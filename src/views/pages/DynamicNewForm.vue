@@ -3435,6 +3435,9 @@ const ProcessSubmit = async () => {
     data.append('UserName', store.getters['auth/getUserName']);
     data.append('UserPlant', store.getters['auth/getUserPlant']);
     data.append('IssueType', selectedNCStatus.value);
+    data.append('Dept', selectedSuppOrDept.value!== undefined ? (selectedSuppOrDept.value?.id?.toString() || '') : null);
+    data.append('VendorCode', selectedVendor.value !== undefined ? (selectedVendor.value?.id?.toString() || '') : null);
+    data.append('VendorDesc', selectedVendor.value !== undefined ? (selectedVendor.value?.vendDesc?.toString() || '') : null);
     let dynamicIndex = 0;
     Object.entries(dynamicModels.value).forEach(([key, { value, fieldType }]) => {
     let fieldValue = value;
@@ -3475,9 +3478,9 @@ const ProcessSubmit = async () => {
     
     if(IssueStatus.value === "NEW"){
         url= 'dnf/ProcessSubmit';
-        data.append('Dept', selectedSuppOrDept.value!== undefined ? (selectedSuppOrDept.value?.id?.toString() || '') : null);
-        data.append('VendorCode', selectedVendor.value !== undefined ? (selectedVendor.value?.id?.toString() || '') : null);
-        data.append('VendorDesc', selectedVendor.value !== undefined ? (selectedVendor.value?.vendDesc?.toString() || '') : null);
+        // data.append('Dept', selectedSuppOrDept.value!== undefined ? (selectedSuppOrDept.value?.id?.toString() || '') : null);
+        // data.append('VendorCode', selectedVendor.value !== undefined ? (selectedVendor.value?.id?.toString() || '') : null);
+        // data.append('VendorDesc', selectedVendor.value !== undefined ? (selectedVendor.value?.vendDesc?.toString() || '') : null);
         Issuerimages.value.forEach(image => {
             data.append('NCCategoryImgFiles', image.file);
         });
@@ -3616,6 +3619,41 @@ uniqueData.forEach(item => {
             data.append('NCCategoryFiles', files.file);
         });
         
+        const combined = [
+    ...(selectedPICIssuerAuthotizeMail.value ? selectedPICIssuerAuthotizeMail.value.map(item => ({
+        ...item,
+        UserLevel: 'PIC'
+    })) : []),
+    ...(selectedFinalApprovalIssueEmail.value ? selectedFinalApprovalIssueEmail.value.map(item => ({
+        ...item,
+        UserLevel: 'Approval'
+    })) : []),
+    ...(selectedissueuser.value ? selectedissueuser.value.map(item => ({
+        ...item,
+        UserLevel: 'IssueUser'
+    })) : []),
+
+];
+
+const uniqueData = new Map();
+combined.forEach(item => {
+    const key = `${item.id}-${item.UserLevel}`;  
+    if (!uniqueData.has(key)) {
+        uniqueData.set(key, item);
+    }
+});
+
+// Masukkan ke FormData
+let index = 0;
+uniqueData.forEach(item => {
+    data.append(`IssueFeedBackEmailRecipients[${index}].UseID`, item.id);
+    data.append(`IssueFeedBackEmailRecipients[${index}].UseNam`, item.UseNam);
+    data.append(`IssueFeedBackEmailRecipients[${index}].UseEmail`, item.UseEmail);
+    data.append(`IssueFeedBackEmailRecipients[${index}].UserLevel`, item.UserLevel);
+    console.log(`IssueFeedBackEmailRecipients[${index}]`, item.id, item.UseNam, item.UseEmail, item.UserLevel);
+    index++;
+});
+
         if(hasDisposition)
         {
             if(IssueStatus.value == "RE-SUBMIT-APPEAL"){
