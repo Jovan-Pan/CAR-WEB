@@ -3632,7 +3632,6 @@ uniqueData.forEach(item => {
         ...item,
         UserLevel: 'IssueUser'
     })) : []),
-
 ];
 
 const uniqueData = new Map();
