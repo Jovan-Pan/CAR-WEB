@@ -6758,11 +6758,17 @@ watch(
     }
   }
   else if(IssueStatus.value == "SUBMITED-APPEAL"){
-        if (newSuppOrDept && newSuppOrDept.id !== 'VEND') {
+        if (newSuppOrDept !== oldSuppOrDept) {
+            if (newSuppOrDept.id !== 'VEND') {
+                if(newSuppOrDept !== '' && oldSuppOrDept != ''){
                 // dynamicModels.value['VendorCode'].value = ''; // Clear selectedVendor if selectedSuppOrDept is not 'VEND'
                 selectedVendor.value = '';
+                selectedissueuser.value = '';
+                selectedPICIssuerAuthotizeMail.value = '';
                 // await GetissueUsr();
-            }else{
+                }}
+             }
+            else{
                 selectedissueuser.value = '';
                 selectedPICIssuerAuthotizeMail.value = '';
             }
