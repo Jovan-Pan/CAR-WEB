@@ -24,7 +24,7 @@
                                     <Multiselect id="ddlFormType" v-model="selectedFormType" 
                                         :options="formTypeOption" 
                                         :hideDisabled="false"
-                                        :multiple="true"
+                                        :multiple="false"
                                         :close-on-select="true"
                                         :preserve-selection="true"
                                         :noOptionsText="$t('global.nooptions')"
@@ -69,16 +69,16 @@
                     <div class="col-md-12">
                         <div class="row">
                             <div class="col-md-1 d-flex justify-content-center align-items-center">
-                                <h5 class="text-center" v-html="$t('homePage.boxaRowGrpIssueCar') + '<br />' + $t('homePage.boxaRowGrpIssueCarDet')"></h5>
+                                <h5 class="text-center" v-show="hasRaiseCar || hasDisposition || hasCarIssued" v-html="$t('homePage.boxaRowGrpIssueCar') + '<br />' + $t('homePage.boxaRowGrpIssueCarDet')"></h5>
                             </div>
                             <div class="col-md-11">
                                 <div class="row">
                                     <!-- SUBMITED -->
-                                    <div class="col-md-3 row-space" @click="onClickAction('SUBMITED')">
+                                    <div class="col-md-3 row-space" @click="onClickAction('SUBMITED')" v-show="hasRaiseCar" >
                                         <div class="card custom-shadow">
                                             <div class="d-flex flex-column cb-home1">
                                                 <div class="card-title d-flex align-items-center justify-content-between w-100">
-                                                    <h5 class="card-title-font mb-0 me-2">1</h5>
+                                                    <h5 class="card-title-font mb-0 me-2">{{ RaiseCarSeqNo }}</h5>
                                                     <h5 class="card-title-font mb-0 flex-grow-1 text-center">{{ $t('homePage.boxSubmittedTitle') }}</h5>
                                                 </div>
 
@@ -92,11 +92,11 @@
                                     </div>
 
                                     <!-- OPEN -->
-                                    <div class="col-md-3 row-space" @click="onClickAction('OPEN')">
+                                    <div class="col-md-3 row-space" @click="onClickAction('OPEN')" v-show="hasDisposition">
                                         <div class="card custom-shadow">
                                             <div class="d-flex flex-column cb-home1">
                                                 <div class="card-title d-flex align-items-center justify-content-between w-100">
-                                                    <h5 class="card-title-font mb-0 me-2">2</h5>
+                                                    <h5 class="card-title-font mb-0 me-2">{{ DispositionSeqNo }}</h5>
                                                     <h5 class="card-title-font mb-0 flex-grow-1 text-center">{{ $t('homePage.boxOpenTitle') }}</h5>
                                                 </div>
                                                 <hr class="glowing-hr"/>
@@ -109,11 +109,11 @@
                                     </div>
 
                                     <!-- PDA-DECISION -->
-                                    <div class="col-md-3 row-space" @click="onClickAction('PDA-DECISION')">
+                                    <div class="col-md-3 row-space" @click="onClickAction('PDA-DECISION')" v-show="hasCarIssued">
                                         <div class="card custom-shadow">
                                             <div class="d-flex flex-column cb-home1">
                                                 <div class="card-title d-flex align-items-center justify-content-between w-100">
-                                                    <h5 class="card-title-font mb-0 me-2">3</h5>
+                                                    <h5 class="card-title-font mb-0 me-2">{{ CarIssuedSeqNo }}</h5>
                                                     <h5 class="card-title-font mb-0 flex-grow-1 text-center">{{ $t('homePage.boxPdaDecisionTitle') }}</h5>
                                                 </div>
                                                 <hr class="glowing-hr"/>
@@ -129,16 +129,16 @@
                         </div>
                         <div class="row">
                             <div class="col-md-1 d-flex justify-content-center align-items-center">
-                                <h5 class="text-center" v-html="$t('homePage.boxaRowGrpReceiver') + '<br />' + $t('homePage.boxaRowGrpReceiverDet')"></h5>
+                                <h5 class="text-center" v-show="hasReceiver || hasReceiverApproval" v-html="$t('homePage.boxaRowGrpReceiver') + '<br />' + $t('homePage.boxaRowGrpReceiverDet')"></h5>
                             </div>
                             <div class="col-md-11">
                                 <div class="row">
                                     <!-- ISSUED -->
-                                    <div class="col-md-3 row-space" @click="onClickAction('ISSUED')">
+                                    <div class="col-md-3 row-space" @click="onClickAction('ISSUED')" v-show="hasReceiver">
                                         <div class="card custom-shadow">
                                             <div class="d-flex flex-column cb-home2">
                                                 <div class="card-title d-flex align-items-center justify-content-between w-100">
-                                                    <h5 class="card-title-font mb-0 me-2">4</h5>
+                                                    <h5 class="card-title-font mb-0 me-2">{{ ReceiverSeqNo }}</h5>
                                                     <h5 class="card-title-font mb-0 flex-grow-1 text-center">{{ $t('homePage.boxissuedTitle') }}</h5>
                                                 </div>
                                                 <hr class="glowing-hr"/>
@@ -151,11 +151,11 @@
                                     </div>
 
                                     <!-- ACTION-ISSUED	 -->
-                                    <div class="col-md-3 row-space" @click="onClickAction('ACTION-ISSUED')">
+                                    <div class="col-md-3 row-space" @click="onClickAction('ACTION-ISSUED')" v-show="hasReceiverApproval">
                                         <div class="card custom-shadow">
                                             <div class="d-flex flex-column cb-home2">
                                                 <div class="card-title d-flex align-items-center justify-content-between w-100">
-                                                    <h5 class="card-title-font mb-0 me-2">5</h5>
+                                                    <h5 class="card-title-font mb-0 me-2">{{ ReceiverApprovalSeqNo }}</h5>
                                                     <h5 class="card-title-font mb-0 flex-grow-1 text-center">{{ $t('homePage.boxActIssuedTitle') }}</h5>
                                                 </div>
                                                 <hr class="glowing-hr"/>
@@ -187,17 +187,17 @@
                         <div class="row">
                             
                             <div class="col-md-1 d-flex justify-content-center align-items-center">
-                                <h5 class="text-center" v-html="$t('homePage.boxaRowGrpIssueApprove') + '<br />' + $t('homePage.boxaRowGrpIssueApproveDet')"></h5>
+                                <h5 class="text-center" v-show="hasIssuerApproval || hasVerification" v-html="$t('homePage.boxaRowGrpIssueApprove') + '<br />' + $t('homePage.boxaRowGrpIssueApproveDet')"></h5>
                             </div>
                             
                             <div class="col-md-11">
                                 <div class="row">
                                     <!-- ANALYZE	 -->
-                                    <div class="col-md-3 row-space" @click="onClickAction('ANALYZE')">
+                                    <div class="col-md-3 row-space" @click="onClickAction('ANALYZE')" v-show ="hasIssuerApproval">
                                         <div class="card custom-shadow">
                                             <div class="d-flex flex-column cb-home3">
                                                 <div class="card-title d-flex align-items-center justify-content-between w-100">
-                                                    <h5 class="card-title-font mb-0 me-2">6</h5>
+                                                    <h5 class="card-title-font mb-0 me-2">{{ IssuerApprovalSeqNo }}</h5>
                                                     <h5 class="card-title-font mb-0 flex-grow-1 text-center">{{ $t('homePage.boxanalizeTitle') }}</h5>
                                                 </div>
                                                 <hr class="glowing-hr"/>
@@ -210,11 +210,11 @@
                                     </div>
 
                                     <!-- REVIEW	 -->
-                                    <div class="col-md-3 row-space" @click="onClickAction('REVIEW')">
+                                    <div class="col-md-3 row-space" @click="onClickAction('REVIEW')" v-show ="hasVerification">
                                         <div class="card custom-shadow">
                                             <div class="d-flex flex-column cb-home3">
                                                 <div class="card-title d-flex align-items-center justify-content-between w-100">
-                                                    <h5 class="card-title-font mb-0 me-2">7</h5>
+                                                    <h5 class="card-title-font mb-0 me-2">{{ VerificationSeqNo }}</h5>
                                                     <h5 class="card-title-font mb-0 flex-grow-1 text-center">{{ $t('homePage.boxreviewTitle') }}</h5>
                                                 </div>
                                                 <hr class="glowing-hr"/>
@@ -423,6 +423,22 @@ const formTypeOption = ref([
 const handleInputFormtype = async (newValue) => {
     selectedFormType.value = newValue;
     await GetTotalRecordForEachStts();
+    await AllFlow();
+};
+
+const initializeFormTypeDropdownOptions = async () => {
+    const storedFormType = loadFormData();
+    selectedFormType.value = storedFormType || null; 
+
+    const allFieldNamesSetting = await getGlobalsetting('CARDynamicFormTypeOption');
+        if (allFieldNamesSetting != null) {
+            const allFieldNames = allFieldNamesSetting.map((item) => item.settingValue.trim());
+
+            formTypeOption.value = allFieldNames.map((settingValue) => ({
+            text: settingValue,
+            id: settingValue
+        }));
+    }
 };
 
 const GetSystemDeptVsUser = async () => {
@@ -461,7 +477,7 @@ const GetTotalRecordForEachStts = async () => {
             DeptList: SuppOrDeptoptions.value,
             ProductList : Productoptions.value,
             defDataShow:setDefDataShow.value,
-            formtype:selectedFormType.value?.map(item => item.id),
+            formtype:selectedFormType.value?.id,
         }
 
         const result = await store.dispatch('ifbr/GetTotalRecordForEachStts', data);
@@ -480,7 +496,7 @@ const GetTotalRecordForEachStts = async () => {
 }
 
 const onClickAction = async (status) => {
-    store.dispatch('sendParamDashboardToReport', { paramStatus: status });
+    store.dispatch('sendParamDashboardToReport', { paramStatus: status, formType: selectedFormType.value?.id });
     router.push({ name: 'issueFeedBackRpt' });
 };
 
@@ -509,6 +525,171 @@ const getGlobalsetting = async (settingid) => {
     
 }
 
+const DynamicFlow = ref([]);
+    const GetDynamicFlowConfiguration = async () => {
+
+        const data = {
+            search: '',
+            searchADV: '',
+            searchFTADV : '',
+            delflag : false
+        }
+
+    const result = await store.dispatch('dfl/GetDynamicFlowConfiguration', data);
+
+    if (result != null) {
+        DynamicFlow.value = result.map((item) => ({
+                ID: item.id,
+                FormType : item.formType,
+                Plant : item.plant,
+                flow: item.flow ? item.flow.split(',') : [] 
+            }))
+        }
+    };
+
+    const hasRaiseCar = ref(true);
+    const hasDisposition = ref(true);
+    const hasCarIssued = ref(true);
+    const hasReceiver = ref(true);
+    const hasReceiverApproval = ref(true);
+    const hasIssuerApproval = ref(true);
+    const hasVerification = ref(true);
+
+    const RaiseCarSeqNo = ref(1);
+    const DispositionSeqNo = ref(2);
+    const CarIssuedSeqNo = ref(3);
+    const ReceiverSeqNo = ref(4);
+    const ReceiverApprovalSeqNo = ref(5);
+    const IssuerApprovalSeqNo = ref(6);
+    const VerificationSeqNo = ref(7);
+
+const AllFlow = async () => {
+  await GetDynamicFlowConfiguration();
+  if (selectedFormType.value && selectedFormType.value?.id.length > 0) {
+    hasRaiseCar.value = DynamicFlow.value.some(item =>
+        selectedFormType.value && item.FormType === selectedFormType.value.id && item.flow.map(f => f.trim()).includes("RAISE CAR")
+    );
+    hasDisposition.value = DynamicFlow.value.some(item =>
+      selectedFormType.value && item.FormType === selectedFormType.value.id && item.flow.map(f => f.trim()).includes("DISPOSITION")
+    );
+    hasCarIssued.value = DynamicFlow.value.some(item =>
+      selectedFormType.value && item.FormType === selectedFormType.value.id && item.flow.map(f => f.trim()).includes("CAR ISSUED")
+    );
+    hasReceiver.value = DynamicFlow.value.some(item =>
+      selectedFormType.value && item.FormType === selectedFormType.value.id && item.flow.map(f => f.trim()).includes("RECEIVER")
+    );
+    hasReceiverApproval.value = DynamicFlow.value.some(item =>
+      selectedFormType.value && item.FormType === selectedFormType.value.id && item.flow.map(f => f.trim()).includes("RECEIVER APPROVAL")
+    );
+    hasIssuerApproval.value = DynamicFlow.value.some(item =>
+      selectedFormType.value && item.FormType === selectedFormType.value.id && item.flow.map(f => f.trim()).includes("ISSUER APPROVAL")
+    );
+    hasVerification.value = DynamicFlow.value.some(item =>
+      selectedFormType.value && item.FormType === selectedFormType.value.id && item.flow.map(f => f.trim()).includes("VERIFICATION")
+    );
+
+    // dynamic dashboard menu numbering based on flow
+    const dynamicFlowBasedOnFormType = DynamicFlow.value.filter(item => item.FormType == selectedFormType.value.id);
+    let dynamicFlowSeq = [];
+
+    if(dynamicFlowBasedOnFormType != null && dynamicFlowBasedOnFormType.length > 0){
+        for (let index = 0; index < dynamicFlowBasedOnFormType[0].flow.length; index++) {
+            let flow = dynamicFlowBasedOnFormType[0].flow[index];
+
+            dynamicFlowSeq.push({"id" : (index + 1), "flow" : flow.trim()});
+        }
+
+        if(hasRaiseCar.value){
+            const menuData = dynamicFlowSeq.filter(item => item.flow.includes("RAISE CAR"));
+            if(menuData.length > 0)
+            {
+                RaiseCarSeqNo.value = menuData[0].id;
+            }
+        }
+
+        if(hasDisposition.value){
+            const menuData = dynamicFlowSeq.filter(item => item.flow.includes("DISPOSITION"));
+            if(menuData.length > 0)
+            {
+                DispositionSeqNo.value = menuData[0].id;
+            }
+        }
+
+        if(hasCarIssued.value){
+            const menuData = dynamicFlowSeq.filter(item => item.flow.includes("CAR ISSUED"));
+            if(menuData.length > 0)
+            {
+                CarIssuedSeqNo.value = menuData[0].id;
+            }
+        }
+
+        if(hasReceiver.value){
+            const menuData = dynamicFlowSeq.filter(item => item.flow.includes("RECEIVER"));
+            if(menuData.length > 0)
+            {
+                ReceiverSeqNo.value = menuData[0].id;
+            }
+        }
+
+        if(hasReceiverApproval.value){
+            const menuData = dynamicFlowSeq.filter(item => item.flow.includes("RECEIVER APPROVAL"));
+            if(menuData.length > 0)
+            {
+                ReceiverApprovalSeqNo.value = menuData[0].id;
+            }
+        }
+
+        if(hasIssuerApproval.value){
+            const menuData = dynamicFlowSeq.filter(item => item.flow.includes("ISSUER APPROVAL"));
+            if(menuData.length > 0)
+            {
+                IssuerApprovalSeqNo.value = menuData[0].id;
+            }
+        }
+
+        if(hasVerification.value){
+            const menuData = dynamicFlowSeq.filter(item => item.flow.includes("VERIFICATION"));
+            if(menuData.length > 0)
+            {
+                VerificationSeqNo.value = menuData[0].id;
+            }
+        }
+    }  
+
+  }else{
+    hasRaiseCar.value = true;
+    hasDisposition.value = true;
+    hasCarIssued.value = true;
+    hasReceiver.value = true;
+    hasReceiverApproval.value = true;
+    hasIssuerApproval.value = true;
+    hasVerification.value = true;
+  }
+};
+
+const localStorageKey = 'HomeFormTypeFilter';
+
+const saveFormData = (formType, data) => {
+    localStorage.setItem(localStorageKey, JSON.stringify(data || null)); 
+};
+
+const loadFormData = () => {
+    const storedData = localStorage.getItem(localStorageKey);
+    return storedData ? JSON.parse(storedData) : null; 
+};
+
+watch(
+    () => selectedFormType.value,
+    (newValue, oldValue) => {
+        if (oldValue) {
+            saveFormData(oldValue.id, null); // Save null when deselecting
+        }
+        if (newValue) {
+            saveFormData(newValue.id, newValue); // Save new value when selecting
+        }
+    },
+    { deep: true }
+);
 onBeforeMount(async () => {
     if (!store.getters['auth/isLoggedIn']) return;
     
@@ -517,6 +698,8 @@ onBeforeMount(async () => {
 onMounted(async () => {
     if(store.getters['auth/getUserPlant']){
         await GetFormAuthorize();
+        await initializeFormTypeDropdownOptions();
+        await AllFlow();
         const usrSttsAuth= await getUserStatusAuthorize();
         if(usrSttsAuth){
             if (usrSttsAuth.includes('ACTION-ISSUED')) {
@@ -556,6 +739,13 @@ watch(() => store.getters['auth/getUserPlant'], (newVal) => {
         router.push({ name: 'login' });
     }
 });
+
+// watch(
+//     () => selectedFormType.value,
+//     (newFields) => {
+//         GetTotalRecordForEachStts
+//     }
+// );
 
 onUnmounted(() => {
 });

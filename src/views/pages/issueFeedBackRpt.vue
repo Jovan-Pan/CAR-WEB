@@ -118,16 +118,17 @@
                                             <Column field="status" :header="$t('issueFeedbckRpt.action')" :frozen="true">
                                                 <template #body="slotProps">
                                                     <div class="btn-group" role="group" aria-label="Basic example">
-                                                    <button type="button" class="btn btn-outline-primary btn-sm" @click="onClickAction(slotProps.data.formNo, 'PREVIEW')" ><i class="bi bi-eye" style="color: blue;"></i> {{$t('issueFeedbckRpt.preview')}}</button>
-                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'EDIT',)" @click="onClickAction(slotProps.data.formNo, 'EDIT')"><i class="bi bi-pencil-square" style="color: orangered;"></i> {{ $t('issueFeedbckRpt.edit') }}</button>
-                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'ACKNOWLEDGE')" @click="onClickAction(slotProps.data.formNo, 'ACKNOWLEDGE')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.acknowledge') }}</button>
-                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'PDA-DECISION')" @click="onClickAction(slotProps.data.formNo, 'PDA-DECISION')"><i class="bi bi-pencil-square" style="color: orangered;"></i> {{ $t('issueFeedbckRpt.pdaDecision') }}</button>
-                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'PDA-APPROVAL')" @click="onClickAction(slotProps.data.formNo, 'PDA-APPROVAL')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.pdaApproval') }}</button>
-                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'RECEIVER-ACT')" @click="onClickAction(slotProps.data.formNo, 'RECEIVER-ACT')"><i class="bi bi-pencil-square" style="color: orangered;"></i> {{ $t('issueFeedbckRpt.recAction') }}</button>
-                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'RECEIVER-APPROVAL')" @click="onClickAction(slotProps.data.formNo, 'RECEIVER-APPROVAL')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.recApproval') }}</button>
-                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'PDA-REVIEW')" @click="onClickAction(slotProps.data.formNo, 'PDA-REVIEW')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.pdaReview') }}</button>
-                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'REVIEWER-ACTION')" @click="onClickAction(slotProps.data.formNo, 'REVIEWER-ACTION')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.revAction') }}</button>
-                                                    <button type="button" class="btn btn-outline-warning btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'ADMIN-EDIT')" @click="onClicEditSpAdmin(slotProps.data.formNo, 'ADMIN-EDIT')"><i class="bi bi-pencil-square" style="color: coral;"></i> {{ $t('issueFeedbckRpt.adminEdit') }}</button>
+                                                    <button type="button" class="btn btn-outline-primary btn-sm" @click="onClickAction(slotProps.data.formNo, slotProps.data.formType, 'PREVIEW')" ><i class="bi bi-eye" style="color: blue;"></i> {{$t('issueFeedbckRpt.preview')}}</button>
+                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'DRAFT-SUBMIT')" @click="onClickAction(slotProps.data.formNo, slotProps.data.formType, 'DRAFT-SUBMIT')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.draft') }}</button>
+                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'EDIT',)" @click="onClickAction(slotProps.data.formNo, slotProps.data.formType, 'EDIT')"><i class="bi bi-pencil-square" style="color: orangered;"></i> {{ $t('issueFeedbckRpt.edit') }}</button>
+                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'ACKNOWLEDGE')" @click="onClickAction(slotProps.data.formNo, slotProps.data.formType, 'ACKNOWLEDGE')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.acknowledge') }}</button>
+                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'PDA-DECISION')" @click="onClickAction(slotProps.data.formNo, slotProps.data.formType, 'PDA-DECISION')"><i class="bi bi-pencil-square" style="color: orangered;"></i> {{ $t('issueFeedbckRpt.pdaDecision') }}</button>
+                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'PDA-APPROVAL')" @click="onClickAction(slotProps.data.formNo, slotProps.data.formType, 'PDA-APPROVAL')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.pdaApproval') }}</button>
+                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'RECEIVER-ACT')" @click="onClickAction(slotProps.data.formNo, slotProps.data.formType, 'RECEIVER-ACT')"><i class="bi bi-pencil-square" style="color: orangered;"></i> {{ $t('issueFeedbckRpt.recAction') }}</button>
+                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'RECEIVER-APPROVAL')" @click="onClickAction(slotProps.data.formNo, slotProps.data.formType, 'RECEIVER-APPROVAL')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.recApproval') }}</button>
+                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'PDA-REVIEW')" @click="onClickAction(slotProps.data.formNo, slotProps.data.formType, 'PDA-REVIEW')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.pdaReview') }}</button>
+                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'REVIEWER-ACTION')" @click="onClickAction(slotProps.data.formNo, slotProps.data.formType, 'REVIEWER-ACTION')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.revAction') }}</button>
+                                                    <button type="button" class="btn btn-outline-warning btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'ADMIN-EDIT')" @click="onClicEditSpAdmin(slotProps.data.formNo, slotProps.data.formType, 'ADMIN-EDIT')"><i class="bi bi-pencil-square" style="color: coral;"></i> {{ $t('issueFeedbckRpt.adminEdit') }}</button>
                                                     </div>
                                                 </template>
                                             </Column>
@@ -672,17 +673,30 @@ const isUserVendor = computed(() => {
 });
 
 const UserStatusAuth = ref([]);
-const formTypeOption = ref([
-    { id: 'NCR', text: 'NCR' },
-    { id: 'QFR', text: 'QFR' },
-    { id: 'SSN', text: 'SSN' , $isDisabled: true},
-    { id: 'Warranty', text: 'Warranty', $isDisabled: true },
-    { id: 'Audits', text: 'Audits', $isDisabled: true },
-    { id: '5S', text: '5S' , $isDisabled: true},
-    { id: 'Safety', text: 'Safety' , $isDisabled: true},
-    { id: 'IFMS', text: 'IFMS' , $isDisabled: true},
-    { id: 'General', text: 'General', $isDisabled: true }
-]);
+// const formTypeOption = ref([
+//     { id: 'NCR', text: 'NCR' },
+//     { id: 'QFR', text: 'QFR' },
+//     { id: 'SSN', text: 'SSN' , $isDisabled: true},
+//     { id: 'Warranty', text: 'Warranty', $isDisabled: true },
+//     { id: 'Audits', text: 'Audits', $isDisabled: true },
+//     { id: '5S', text: '5S' , $isDisabled: true},
+//     { id: 'Safety', text: 'Safety' , $isDisabled: true},
+//     { id: 'IFMS', text: 'IFMS' , $isDisabled: true},
+//     { id: 'General', text: 'General', $isDisabled: true }
+// ]);
+const formTypeOption = ref([]);
+const initializeFormTypeDropdownOptions = async () => {
+
+const allFieldNamesSetting = await getGlobalsetting('CARDynamicFormTypeOption');
+    if (allFieldNamesSetting != null) {
+        const allFieldNames = allFieldNamesSetting.map((item) => item.settingValue.trim());
+
+        formTypeOption.value = allFieldNames.map((settingValue) => ({
+        text: settingValue,
+        id: settingValue
+        }));
+    }
+};
 const selectedFormType = ref(null);
 
 const FormNumberOption = ref([]);
@@ -907,39 +921,81 @@ const getUserStatusAuthorize = async () => {
 }
 
 const isbtnActionAuthorize = (data, useraction) => {
-    if(isviewOnly.value === false && data.status === 'SUBMITED-REJECT' && UserStatusAuth.value.includes("NEW") && useraction === "EDIT"){
-        return true;
-    }
-    else if(isviewOnly.value === false && data.status === 'SUBMITED-APPEAL' && UserStatusAuth.value.includes("NEW") && useraction === "EDIT"){
-        return true;
-    }
-    else if(isviewOnly.value === false && ['SUBMITED', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL'].includes(data.status) && UserStatusAuth.value.includes('SUBMITED') && useraction === "ACKNOWLEDGE" ){
-        return true;
-    }
-    else if( (isviewOnly.value === false && ['OPEN', 'OPEN-REJECT',"OPEN-APPEAL"].includes(data.status)) && UserStatusAuth.value.includes("OPEN") && useraction === "PDA-DECISION"){
-        return true;
-    }
-    else if(isviewOnly.value === false && ['PDA-DECISION','PDA-DECISION-APPEAL'].includes(data.status) && UserStatusAuth.value.includes(data.status) && useraction === "PDA-APPROVAL"){
-        return true;
-    }
-    else if( isviewOnly.value === false && ['ISSUED','ISSUED-REJECT','ISSUED-APPEAL'].includes(data.status) && UserStatusAuth.value.includes("ISSUED") && useraction === "RECEIVER-ACT"){
-        return true;
-    }
-    else if( isviewOnly.value === false &&  (data.status === 'ISSUED-REJECTED (WA)' || data.status === 'ACTION-ISSUED') 
-    && UserStatusAuth.value.includes(data.status) && useraction === "RECEIVER-APPROVAL"){
-        return true;
-    }
-    else if(isviewOnly.value === false &&  data.status === 'ANALYZE' && UserStatusAuth.value.includes(data.status) && useraction === "PDA-REVIEW"){
-        return true;
-    }
-    else if(isviewOnly.value === false && data.status === 'REVIEW' && UserStatusAuth.value.includes(data.status) && useraction === "REVIEWER-ACTION"){
-        return true;
-    }
-    else if(isviewOnly.value === false && isSpAdmin.value === true && useraction === "ADMIN-EDIT"){
-        return true;
-    }
-    else{
-        return false;
+    if(data.formType !== "NCR")
+    {
+        const userid = store.getters['auth/getUserId'];
+        if(isviewOnly.value === false && data.status === 'DRAFT-SUBMIT' && UserStatusAuth.value.includes("SUBMITED") && useraction === "DRAFT-SUBMIT" && data.issueBy === userid){
+            return true;
+        }
+        else if(isviewOnly.value === false && data.status === 'SUBMITED-REJECT' && UserStatusAuth.value.includes("NEW") && useraction === "EDIT"){
+            return true;
+        }
+        else if(isviewOnly.value === false && data.status === 'SUBMITED-APPEAL' && UserStatusAuth.value.includes("NEW") && useraction === "EDIT" && data.issueBy === userid && data.formType !== "NCR") {
+            return true;
+        }
+        else if(isviewOnly.value === false && ['SUBMITED', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL'].includes(data.status) && UserStatusAuth.value.includes('SUBMITED') && useraction === "ACKNOWLEDGE" ){
+            return true;
+        }
+        else if( (isviewOnly.value === false && ['OPEN', 'OPEN-REJECT',"OPEN-APPEAL"].includes(data.status)) && UserStatusAuth.value.includes("OPEN") && useraction === "PDA-DECISION"){
+            return true;
+        }
+        else if(isviewOnly.value === false && ['PDA-DECISION','PDA-DECISION-APPEAL'].includes(data.status) && UserStatusAuth.value.includes(data.status) && useraction === "PDA-APPROVAL"){
+            return true;
+        }
+        else if( isviewOnly.value === false && ['ISSUED','ISSUED-REJECT','ISSUED-APPEAL'].includes(data.status) && UserStatusAuth.value.includes("ISSUED") && useraction === "RECEIVER-ACT" &&  data.emailRecipientsList.some(recipient => recipient.useID === userid && ["IssueUser", "IssueUserVendor"].includes(recipient.userLevel)) && data.formType !== "NCR") {
+            return true;
+        }
+        else if( isviewOnly.value === false &&  (data.status === 'ISSUED-REJECTED (WA)' || data.status === 'ACTION-ISSUED')
+        && UserStatusAuth.value.includes(data.status) && useraction === "RECEIVER-APPROVAL" && data.emailRecipientsList.some(recipient => recipient.useID === userid && recipient.userLevel === "PIC")){
+            return true;
+        }
+        else if(isviewOnly.value === false &&  data.status === 'ANALYZE' && UserStatusAuth.value.includes(data.status) && useraction === "PDA-REVIEW" && data.issueBy === userid && data.formType !== "NCR") {
+            return true;
+        }
+        else if(isviewOnly.value === false && data.status === 'REVIEW' && UserStatusAuth.value.includes(data.status) && useraction === "REVIEWER-ACTION" && data.emailRecipientsList.some(recipient => recipient.useID === userid && recipient.userLevel === "Approval") && data.formType !== "NCR") {
+            return true;
+        }
+        else if(isviewOnly.value === false && isSpAdmin.value === true && useraction === "ADMIN-EDIT"){
+            return true;
+        }
+        else{
+            return false;
+        }
+    }else{
+        if(isviewOnly.value === false && data.status === 'SUBMITED-REJECT' && UserStatusAuth.value.includes("NEW") && useraction === "EDIT"){
+            return true;
+        }
+        else if(isviewOnly.value === false && data.status === 'SUBMITED-APPEAL' && UserStatusAuth.value.includes("NEW") && useraction === "EDIT") {
+            return true;
+        }
+        else if(isviewOnly.value === false && ['SUBMITED', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL'].includes(data.status) && UserStatusAuth.value.includes('SUBMITED') && useraction === "ACKNOWLEDGE" ){
+            return true;
+        }
+        else if( (isviewOnly.value === false && ['OPEN', 'OPEN-REJECT',"OPEN-APPEAL"].includes(data.status)) && UserStatusAuth.value.includes("OPEN") && useraction === "PDA-DECISION"){
+            return true;
+        }
+        else if(isviewOnly.value === false && ['PDA-DECISION','PDA-DECISION-APPEAL'].includes(data.status) && UserStatusAuth.value.includes(data.status) && useraction === "PDA-APPROVAL"){
+            return true;
+        }
+        else if( isviewOnly.value === false && ['ISSUED','ISSUED-REJECT','ISSUED-APPEAL'].includes(data.status) && UserStatusAuth.value.includes("ISSUED") && useraction === "RECEIVER-ACT") {
+            return true;
+        }
+        else if( isviewOnly.value === false &&  (data.status === 'ISSUED-REJECTED (WA)' || data.status === 'ACTION-ISSUED')
+        && UserStatusAuth.value.includes(data.status) && useraction === "RECEIVER-APPROVAL"){
+            return true;
+        }
+        else if(isviewOnly.value === false &&  data.status === 'ANALYZE' && UserStatusAuth.value.includes(data.status) && useraction === "PDA-REVIEW") {
+            return true;
+        }
+        else if(isviewOnly.value === false && data.status === 'REVIEW' && UserStatusAuth.value.includes(data.status) && useraction === "REVIEWER-ACTION") {
+            return true;
+        }
+        else if(isviewOnly.value === false && isSpAdmin.value === true && useraction === "ADMIN-EDIT"){
+            return true;
+        }
+        else{
+            return false;
+        }
     }
 };
 
@@ -961,9 +1017,15 @@ const onClicEditSpAdmin = async (formNumber,useraction) => {
     }
     modalEdit.value.show();
 };
-const onClickAction = async (formNumber,useraction) => {
+const onClickAction = async (formNumber,formType,useraction) => {
     store.dispatch('updateIssueData', { FormNumber: formNumber, userAction: useraction });
+    if(formType == "NCR" || formType == "QFR")
+    {
     router.push({ name: 'issueSubmission' });
+    }
+    else{
+    router.push({ name: 'DynamicNewForm' });
+    }
 };
 
 const formatDate = (date) => {
@@ -1213,8 +1275,11 @@ const pageinit = async () => {
         await getMatType();
     }
 
+    await initializeFormTypeDropdownOptions();
+
     selectedStatus.value = [];
     statusOption.value = [
+    { id: 'DRAFT-SUBMIT', text: 'DRAFT-SUBMIT'},
     { id: 'SUBMITED', text: 'SUBMITED' },
     { id: 'SUBMITED-APPEAL', text: 'SUBMITED-APPEAL' },
     { id: 'SUBMITED-REJECT', text: 'SUBMITED-REJECT' },
@@ -1223,8 +1288,8 @@ const pageinit = async () => {
     { id: 'OPEN', text: 'OPEN' },
     { id: 'OPEN-REJECT', text: 'OPEN-REJECT' },
     { id: 'OPEN-APPEAL', text: 'OPEN-APPEAL' },
-    { id: 'PDA-DECISION', text: 'PDA-DECISION' },
-    { id: 'PDA-DECISION-APPEAL', text: 'PDA-DECISION-APPEAL' },
+    { id: 'PDA-DECISION', text: 'DECISION' },
+    { id: 'PDA-DECISION-APPEAL', text: 'DECISION-APPEAL' },
     { id: 'ACTION-ISSUED', text: 'ACTION-ISSUED' },
     { id: 'ISSUED', text: 'ISSUED' },
     { id: 'ISSUED-REJECT', text: 'ISSUED-REJECT' },
@@ -1263,12 +1328,11 @@ const pageinit = async () => {
     }
 
     if(ReportParam.value){
-        
         const sttsID = ReportParam.value?.paramStatus;
-        debugger;
+        const formTypeID = ReportParam.value?.formType;
         if(sttsID){
-            if(sttsID === 'SUBMITED' || sttsID === 'SUBMITED-REJECT' || sttsID === 'SUBMITED-APPEAL' || sttsID === 'RE-SUBMIT'){
-                const opt = statusOption.value.filter(option => option.id === 'SUBMITED' || option.id === 'SUBMITED-REJECT' || option.id === 'SUBMITED-APPEAL' || option.id === 'RE-SUBMIT'|| option.id === 'RE-SUBMIT-APPEAL');
+            if(sttsID === 'SUBMITED' || sttsID === 'SUBMITED-REJECT' || sttsID === 'SUBMITED-APPEAL' || sttsID === 'RE-SUBMIT' || sttsID ==='DRAFT-SUBMIT'){
+                const opt = statusOption.value.filter(option => option.id === 'SUBMITED' || option.id === 'SUBMITED-REJECT' || option.id === 'SUBMITED-APPEAL' || option.id === 'RE-SUBMIT'|| option.id === 'RE-SUBMIT-APPEAL'|| option.id === 'DRAFT-SUBMIT');
                 selectedStatus.value = opt;
             }
             else if(['OPEN','OPEN-REJECT','OPEN-APPEAL'].includes(sttsID)){
@@ -1306,6 +1370,12 @@ const pageinit = async () => {
             else if(['COMPLETE','NOT EFFECTIVE'].includes(sttsID)){
                 const mainsttsopt = mainstatusOption.value.filter(option => option.id === 'CLOSED');
                 selectedmainStatus.value = mainsttsopt;
+            }
+
+            // add param Form Type before get data
+            if(formTypeID){
+                const _formType = formTypeOption.value.filter(option => option.id === formTypeID);
+                selectedFormType.value = _formType;
             }
 
             await GetData();

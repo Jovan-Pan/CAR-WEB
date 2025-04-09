@@ -61,7 +61,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-3 text-end"><label> {{$t('issueFeedbckRpt.status')}} : <b> {{ IssueStatus }} </b></label></div>
+                                <!-- <div class="col-md-3 text-end"><label> {{$t('issueFeedbckRpt.status')}} : <b> {{ IssueStatus }} </b></label></div> -->
                             </div>
                         </div>
                         
@@ -1973,7 +1973,7 @@ const PDADecionBy = computed(() => {
 const PDADecionOn = computed(() => {
     if(IssueFeedbackdata.value){
         if(IssueFeedbackdata.value.pdaActionBy){
-            return moment(IssueFeedbackdata.value.acknowledgeByDate).format('DD-MM-YYYY HH:mm:ss');
+            return moment(IssueFeedbackdata.value.pdaActionDate).format('DD-MM-YYYY HH:mm:ss');
         }
     }
 });
@@ -3571,7 +3571,7 @@ const SubmitRejectOrVoid = async () => {
     data.append('UserId', store.getters['auth/getUserId']);
     data.append('UserName', store.getters['auth/getUserName']);
     data.append('UserPlant', store.getters['auth/getUserPlant']);
-    const formattedDetectionDate = DetectionDate.value.toISOString();
+    const formattedDetectionDate = DetectionDate.value.ToLocalTime();
     data.append('DetectionDate', formattedDetectionDate);
     data.append('Product', selectedProduct.value?.id);
     data.append('Model', selectedModel.value?.id);

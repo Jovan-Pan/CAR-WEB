@@ -33,6 +33,52 @@
                                             <p class="log-version text-primary mb-0">Version 1.0.2</p>
                                         </div>
                                         <div class="d-sm-flex justify-content-between mb-2">
+                                            <span class="log-relese-date">03 12, 2025</span>
+                                        </div>
+                                        <div class="log mb-2">
+                                            <div class="log-change d-flex align-items-start mb-2">
+                                                <span class="badge badge-pills outline-badge-info me-3">update</span>
+                                                <p class="change d-inline-block">Dynamic Flow Configuration Flow View Only</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="log mb-2">
+                                            <div class="log-change d-flex align-items-start mb-2">
+                                                <span class="badge badge-pills outline-badge-info me-3">update</span>
+                                                <p class="change d-inline-block">The Dynamic New Form for All FormType Except NCR Default Flow Is only (RaiseCar,Receiver,Issue Approval,Verification) </p>
+                                            </div>
+                                        </div>
+
+                                        <div class="log mb-2">
+                                            <div class="log-change d-flex align-items-start mb-2">
+                                                <span class="badge badge-pills outline-badge-info me-3">update</span>
+                                                <p class="change d-inline-block">Dynamic New Form Default Showing Dept, Vendor, Issue User, PIC Issuer Authorize Mail And Final Approval Issue Email</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="log-change d-flex align-items-start mb-2">
+                                                <span class="badge badge-pills outline-badge-primary me-3">new</span>
+                                                <p class="change d-inline-block">Added 3 New Columns (Issue User, PIC Issuer Authorize Mail, Final Approval Issue Email) in Dynamic New Form</p>
+                                        </div>
+
+                                        <div class="d-sm-flex justify-content-between mb-2">
+                                            <span class="log-relese-date">03 03, 2025</span>
+                                        </div>
+                                        <div class="log mb-2">
+                                            <div class="log-change d-flex align-items-start mb-2">
+                                                <span class="badge badge-pills outline-badge-info me-3">update</span>
+                                                <p class="change d-inline-block">The box number in dashboard will populated based on dynamic flow data</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="log mb-2">
+                                            <div class="log-change d-flex align-items-start mb-2">
+                                                <span class="badge badge-pills outline-badge-danger me-3">bug</span>
+                                                <p class="change d-inline-block">Fix issue data not filter by Form Type before load data for Issue Feedback Report when redirect from the dashboard menu</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="d-sm-flex justify-content-between mb-2">
                                             <span class="log-relese-date">07 01, 2025</span>
                                         </div>
                                         <div class="log mb-2">

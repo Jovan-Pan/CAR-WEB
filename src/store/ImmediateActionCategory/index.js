@@ -22,7 +22,7 @@ export default {
         async GetImmidateAction(_, payload) {
             try {
                 globals.$store.commit('triggerLoading', true);
-                let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/ImmidateAction/GetImmidateAction?search=${payload.search}&searchADV=${payload.searchADV}&delflag=${payload.delflag}`;
+                let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/ImmidateAction/GetImmidateAction?search=${payload.search}&searchADV=${payload.searchADV}&delflag=${payload.delflag}&plant=${payload.plant}`;
     
                 const response = await globals.$axios.get(url);
                 if (!response.data.success) {
@@ -231,7 +231,7 @@ export default {
                 const downloadUrl = window.URL.createObjectURL(blob);
                 const link = document.createElement('a');
                 link.href = downloadUrl;
-                link.setAttribute('download', 'Immedate Action.xlsx'); 
+                link.setAttribute('download', 'Immidate Action.xlsx'); 
                 document.body.appendChild(link);
                 link.click();
                 link.remove();
