@@ -3531,10 +3531,8 @@ uniqueData.forEach(item => {
         // }
 
         if( !selectedPICIssuerAuthotizeMail.value || selectedPICIssuerAuthotizeMail.value.length === 0 ||
-    !selectedFinalApprovalIssueEmail.value || selectedFinalApprovalIssueEmail.value.length === 0 ||
-    !(selectedSuppOrDept.value ||
-    selectedVendor.value) ||
-    !selectedissueuser.value || selectedissueuser.value.length === 0)
+            !selectedFinalApprovalIssueEmail.value || selectedFinalApprovalIssueEmail.value.length === 0 ||
+            !selectedSuppOrDept.value || !(selectedVendor.value || !selectedissueuser.value || selectedissueuser.value.length === 0))
         {
             issendemail = false;
             data.append('IssueStatus', 'DRAFT-SUBMIT');
@@ -3557,13 +3555,18 @@ uniqueData.forEach(item => {
         }
         else if(hasReceiver)
         {
-             if(IssueStatus.value == "PDA-DECISION-APPEAL"){
+            if(IssueStatus.value == "PDA-DECISION-APPEAL"){
                 data.append('IssueStatus', 'ISSUED-APPEAL');
             }
             else{
                 data.append('IssueStatus', 'ISSUED');
+
+                data.append('mailWStatus', "ISSUED");
+                data.append('mailactionType', "pdaDecisionApprove");
+                data.append('sendmailUserAction', "PDA Decision Approved");
             }
                 data.append('MainStatus', "CAR RAISE");
+                
         }
         else if(hasReceiverApproval)
         {
@@ -3605,9 +3608,9 @@ uniqueData.forEach(item => {
         }
         data.append('Comment', IssueerComment.value !== undefined && IssueerComment.value !== null ? IssueerComment.value : '');
 
-        data.append('mailWStatus', "SUBMITED");
-        data.append('mailactionType', "ProcessSubmit");
-        data.append('sendmailUserAction', "Submitted");
+        // data.append('mailWStatus', "SUBMITED");
+        // data.append('mailactionType', "ProcessSubmit");
+        // data.append('sendmailUserAction', "Submitted");
     }
     else if (userAction.value === 'EDIT' && ['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL'].includes(IssueStatus.value) && buttonText.value == 'Update'){
         url= 'dnf/issuerUpdate';
@@ -3670,13 +3673,17 @@ uniqueData.forEach(item => {
         }
         else if(hasReceiver)
         {
-             if(IssueStatus.value == "PDA-DECISION-APPEAL"){
+             if(IssueStatus.value == "SUBMITED-APPEAL"){
                 data.append('IssueStatus', 'ISSUED-APPEAL');
             }
             else{
                 data.append('IssueStatus', 'ISSUED');
             }
                 data.append('MainStatus', "CAR RAISE");
+
+                 data.append('mailWStatus', "ISSUED");
+                data.append('mailactionType', "pdaDecisionApprove");
+                data.append('sendmailUserAction', "PDA Decision Approved");
         }
         else if(hasReceiverApproval)
         {
