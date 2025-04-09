@@ -3571,7 +3571,10 @@ const SubmitRejectOrVoid = async () => {
     data.append('UserId', store.getters['auth/getUserId']);
     data.append('UserName', store.getters['auth/getUserName']);
     data.append('UserPlant', store.getters['auth/getUserPlant']);
-    const formattedDetectionDate = DetectionDate.value.ToLocalTime();
+    // const formattedDetectionDate = DetectionDate.value.ToLocalTime();
+    // data.append('DetectionDate', formattedDetectionDate);
+    const dateObj = new Date(DetectionDate.value);
+    const formattedDetectionDate = dateObj.toISOString().slice(0, 10);
     data.append('DetectionDate', formattedDetectionDate);
     data.append('Product', selectedProduct.value?.id);
     data.append('Model', selectedModel.value?.id);
