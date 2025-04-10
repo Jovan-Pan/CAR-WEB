@@ -3532,7 +3532,7 @@ uniqueData.forEach(item => {
 
         if( !selectedPICIssuerAuthotizeMail.value || selectedPICIssuerAuthotizeMail.value.length === 0 ||
             !selectedFinalApprovalIssueEmail.value || selectedFinalApprovalIssueEmail.value.length === 0 ||
-            !selectedSuppOrDept.value || !(selectedVendor.value || !selectedissueuser.value || selectedissueuser.value.length === 0))
+            !selectedSuppOrDept.value || !(selectedVendor.value || selectedissueuser.value || selectedissueuser.value.length === 0))
         {
             issendemail = false;
             data.append('IssueStatus', 'DRAFT-SUBMIT');
@@ -3562,7 +3562,7 @@ uniqueData.forEach(item => {
                 data.append('IssueStatus', 'ISSUED');
 
                 data.append('mailWStatus', "ISSUED");
-                data.append('mailactionType', "pdaDecisionApprove");
+                data.append('mailactionType', "ProcessSubmit");
                 data.append('sendmailUserAction', "PDA Decision Approved");
             }
                 data.append('MainStatus', "CAR RAISE");
