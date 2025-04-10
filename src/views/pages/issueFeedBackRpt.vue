@@ -921,7 +921,7 @@ const getUserStatusAuthorize = async () => {
 }
 
 const isbtnActionAuthorize = (data, useraction) => {
-    if(data.formType !== "NCR")
+    if(data.formType !== "NCR" || data.formType !== "QFR")
     {
         const userid = store.getters['auth/getUserId'];
         if(isviewOnly.value === false && data.status === 'DRAFT-SUBMIT' && UserStatusAuth.value.includes("SUBMITED") && useraction === "DRAFT-SUBMIT" && data.issueBy === userid){
