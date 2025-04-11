@@ -114,6 +114,7 @@
         "acknowledgeVoidBy":"issued Void By",
         "acknowledgeVoidOn":"issued Void On",
         "acknowledgeVoidReason":"Void Reason",
+        "sectionC" :"Section C- CAR ISSUED", 
 
         "immedieteAction":"Immediate Action",
         "immedieteActionDetail":"Immediate Action Detail",
@@ -149,7 +150,7 @@
         "actionApprToRejOn":"Action Reject On",
         "rootCause":"Root Cause",
         "correctiveAction":"Corrective Action",
-        "sectionC":"Section C- Reply (Correction)",
+        "sectionD":"Section D- Reply (Correction)",
 
         "reviewDate":"Review Date",
         "reviewReviewVoidReason":"Review Void Reason",
@@ -163,13 +164,13 @@
         "reviewRejectDate":"Review Reject Date",
         "reviewSubmitDate":"Review Submit Date",
         "reviewVoidDate":"Review Void Date",
-        "sectionD":"Section D- Approval",
+        "sectionE":"Section E- Approval",
 
         "reviewMethod":"Review Method",
         "issuerReviewComent":"Review Comment",
         "issuerReviewBy":"Review By",
         "issuerReviewDate":"Review Date",
-        "sectionE":"Section E- Verify effectiveness (Prevention)",
+        "sectionF":"Section F- Verify effectiveness (Prevention)",
 
         "rejectBy":"Reject By",
         "rejecton":"Reject On",
@@ -355,7 +356,7 @@
         "draft":"DRAFT",
         "acknowledge":"ACKNOWLEDGE",
         "pdaDecision":"DECISION",
-        "pdaApproval":"APPROVAL",
+        "pdaApproval":"CAR ISSUED",
         "recAction":"RECEIVER-ACT",
         "recApproval":"RECEIVER-APPROVAL",
         "pdaReview":"REVIEW",
@@ -467,6 +468,7 @@
     },
     "NcTextSentence":{
         "no" : "No",
+        "Plant" : "Plant",
         "NcTextSentence" : "NcTextSentence",
         "TextSentence" : "TextSentence",
         "isFirstSentence" : "isFirstSentence",
@@ -483,7 +485,8 @@
         "FilterUpdatedBy" :"Filter Updated By",
         "filterupdatedByName" : "Filter updatedByName",
         "FilterUpdatedDate" : "Filter Updated Date",
-        "filterTextSentence": "Filter TextSentence"
+        "filterTextSentence": "Filter TextSentence",
+        "filterPlant" :"Filter Plant"
     },
 "CARCategory":{
         "no" : "No.",

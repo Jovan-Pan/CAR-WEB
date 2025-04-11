@@ -114,6 +114,14 @@
                                                 <template v-if="col.format" #body="slotProps">
                                                     {{slotProps.data[col.field] !== null ? (col.format === 'formatDate' ? formatDate(slotProps.data[col.field]) : formatDatefull(slotProps.data[col.field])):'' }} 
                                                 </template>
+
+                                                <template v-else #body="slotProps">
+                                                    {{
+                                                        col.header === 'Status Detail' && slotProps.data[col.field] === 'PDA-DECISION'
+                                                            ? 'CAR ISSUING'
+                                                            : slotProps.data[col.field]
+                                                    }}
+                                                </template>
                                             </Column>
                                             <Column field="status" :header="$t('issueFeedbckRpt.action')" :frozen="true">
                                                 <template #body="slotProps">
@@ -921,7 +929,8 @@ const getUserStatusAuthorize = async () => {
 }
 
 const isbtnActionAuthorize = (data, useraction) => {
-    if(data.formType !== "NCR" || data.formType !== "QFR")
+    debugger
+    if(data.formType !== "NCR" && data.formType !== "QFR")
     {
         const userid = store.getters['auth/getUserId'];
         if(isviewOnly.value === false && data.status === 'DRAFT-SUBMIT' && UserStatusAuth.value.includes("SUBMITED") && useraction === "DRAFT-SUBMIT" && data.issueBy === userid){
@@ -1288,7 +1297,7 @@ const pageinit = async () => {
     { id: 'OPEN', text: 'OPEN' },
     { id: 'OPEN-REJECT', text: 'OPEN-REJECT' },
     { id: 'OPEN-APPEAL', text: 'OPEN-APPEAL' },
-    { id: 'PDA-DECISION', text: 'DECISION' },
+    { id: 'PDA-DECISION', text: 'CAR ISSUING' },
     { id: 'PDA-DECISION-APPEAL', text: 'DECISION-APPEAL' },
     { id: 'ACTION-ISSUED', text: 'ACTION-ISSUED' },
     { id: 'ISSUED', text: 'ISSUED' },
