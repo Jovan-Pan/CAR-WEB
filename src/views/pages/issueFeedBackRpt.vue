@@ -1456,6 +1456,8 @@ const GetData = async () => {
     }
     var payload = {
         Plant: store.getters['auth/getUserPlant'],
+        UserDept : store.getters['auth/getUserDept'],
+        UserVendor : store.getters['auth/getVendorcode'],
         formType: _formType,
         formNumber: _formNumber,
         status: _status,
