@@ -598,33 +598,47 @@
                                             <label for="txtPDADecionOn">{{$t('issuesubmission.decisionOn')}}</label>
                                             <input class="form-control form-control-sm text-black" v-model="PDADecionOn" id="txtPDADecionOn" autocomplete="off" readonly/>
                                         </div>
-                                        <div class="col-md-12 row-space">
-                                            <div class="col-md-12" style="border-bottom: 1px dotted gray;" >
-                                            </div>
-                                        </div>
-                                        <div class="col-md-12">
-                                            <label for="txtPDADecionAckBy">{{PDADecionAckText}}</label>
-                                            <input class="form-control form-control-sm text-black" v-model="PDADecionAckBy" id="txtPDADecionAckBy" autocomplete="off" readonly/>
-                                        </div>
-                                        <div class="col-md-12">
-                                            <label for="txtPDADecionAckOn">{{PDADecionAckOnText}}</label>
-                                            <input class="form-control form-control-sm text-black" v-model="PDADecionAckOn" id="txtPDADecionAckOn" autocomplete="off" readonly/>
-                                        </div>
-                                        <div class="col-md-12">
-                                            <label for="txtPDADecionAckComment">{{PDADecionAckComentText}}</label>
-                                            <textarea class="form-control form-control-sm text-black" 
-                                            v-model="PDAAprovalComment" id="txtPDADecionAckComment" rows="2" :disabled="!isPDADecionAckCommentEnabled"
-                                            maxlength="150" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
+                                        <div v-if="isShowSectionBCARIssued">
+                                            <fieldset class="custom-fieldset">
+                                                    <legend><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }"><h5> {{$t('issuesubmission.sectionC')}}</h5> </label></legend>
+                                                    <div class="row">
+                                                        <div class="col-md-12 row-space">
+                                                            <div class="col-md-12" style="border-bottom: 1px dotted gray;" >
+                                                                <label >{{$t('issuesubmission.decisionForNCDeposition')}} </label>
+                                                            </div>
+                                                        </div>
+                                                    <div class="col-md-12 row-space">
+                                                        <div class="col-md-12" style="border-bottom: 1px dotted gray;" >
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-12">
+                                                        <label for="txtPDADecionAckBy">{{PDADecionAckText}}</label>
+                                                        <input class="form-control form-control-sm text-black" v-model="PDADecionAckBy" id="txtPDADecionAckBy" autocomplete="off" readonly/>
+                                                    </div>
+                                                    <div class="col-md-12">
+                                                        <label for="txtPDADecionAckOn">{{PDADecionAckOnText}}</label>
+                                                        <input class="form-control form-control-sm text-black" v-model="PDADecionAckOn" id="txtPDADecionAckOn" autocomplete="off" readonly/>
+                                                    </div>
+                                                    <div class="col-md-12">
+                                                        <label for="txtPDADecionAckComment">{{PDADecionAckComentText}}</label>
+                                                        <textarea class="form-control form-control-sm text-black" 
+                                                        v-model="PDAAprovalComment" id="txtPDADecionAckComment" rows="2" :disabled="!isPDADecionAckCommentEnabled"
+                                                        maxlength="150" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
+                                                    </div>
+                                                </div>
+                                            </fieldset>
                                         </div>
                                     </div>
                                 </fieldset>
                             </div>
                         </div>
 
+                        
+
                         <div class="row row-space-section" v-if="isShowSectionC">
                             <div class="col-md-12">
                                 <fieldset class="custom-fieldset">
-                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }"><h5>{{$t('issuesubmission.sectionC')}}</h5></label> </legend>
+                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }"><h5>{{$t('issuesubmission.sectionD')}}</h5></label> </legend>
                                     <div class="row row-space-section">
                                         <div class="col-md-12 row-space-section">
                                             <div class="col-md-12 line-border-task">
@@ -1172,7 +1186,7 @@
                         <div class="row row-space-section" v-if="isShowSectionD">
                             <div class="col-md-12">
                                 <fieldset class="custom-fieldset">
-                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }"><h5>{{$t('issuesubmission.sectionD')}}</h5></label> </legend>
+                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }"><h5>{{$t('issuesubmission.sectionE')}}</h5></label> </legend>
                                     <div class="row row-space-section">
                                         <div class="col-md-6">
                                             <div class="row row-space">
@@ -1224,7 +1238,7 @@
                         <div class="row row-space-section" v-if="isShowSectionE">
                             <div class="col-md-12">
                                 <fieldset class="custom-fieldset">
-                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }"><h5>{{$t('issuesubmission.sectionE')}}</h5></label> </legend>
+                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }"><h5>{{$t('issuesubmission.sectionF')}}</h5></label> </legend>
                                     <div class="row row-space-section">
                                         <div class="col-md-6">
                                             <div class="row row-space">
@@ -1506,6 +1520,14 @@ const IssueStatus = computed(() => {
 const isShowSectionB = computed(() => {
     let isShow = true;
     if (['NEW', 'SUBMITED', 'SUBMITED-REJECT', 'RE-SUBMIT','DRAFT-SUBMIT'].includes(IssueStatus.value)) {
+        isShow = false;
+    }
+    return isShow;
+});
+
+const isShowSectionBCARIssued = computed(() => {
+    let isShow = true;
+    if (['NEW', 'SUBMITED', 'SUBMITED-REJECT', 'RE-SUBMIT','DRAFT-SUBMIT','OPEN','OPEN-REJECT','OPEN-APPEAL'].includes(IssueStatus.value)) {
         isShow = false;
     }
     return isShow;
