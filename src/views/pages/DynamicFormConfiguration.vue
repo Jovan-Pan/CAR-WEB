@@ -2463,18 +2463,19 @@ const initializeFormTypeDropdownOptions = async () => {
 
     const allFieldNamesSetting = await getGlobalsetting('CARDynamicFormTypeOption');
         if (allFieldNamesSetting != null) {
-            const allFieldNames = allFieldNamesSetting.map((item) => item.settingValue.trim());
-            // console.log('All Field Names:', allFieldNames);
-            // console.log('Existing Field Names:', existingFieldNames.value);
+            const allFieldNames = allFieldNamesSetting
+            .map((item) => item.settingValue.trim())
+            .filter((settingValue) => !['NCR', 'QFR'].includes(settingValue));
 
             FormTypeOptions.value = allFieldNames.map((settingValue) => ({
             text: settingValue,
-            id: settingValue
+            id: settingValue,
+            $isDisabled: ['NCR', 'QFR'].includes(settingValue)
         }));
     }
 };
 
-const  assignNextSequenceOnFieldSelection = (fieldName) => {
+const assignNextSequenceOnFieldSelection = (fieldName) => {
         
     if (!fieldName) return;
 

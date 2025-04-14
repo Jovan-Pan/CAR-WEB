@@ -3014,14 +3014,14 @@ const getGlobalsetting = async (settingid) => {
 const getFormType = async () => {
     FormTypeoptions.value = [
     { id: 'NCR', text: 'NCR' },
-    { id: 'QFR', text: 'QFR' },
-    { id: 'SSN', text: 'SSN' , $isDisabled: true},
-    { id: 'Warranty', text: 'Warranty' , $isDisabled: true},
-    { id: 'Audits', text: 'Audits' , $isDisabled: true},
-    { id: '5S', text: '5S' , $isDisabled: true},
-    { id: 'Safety', text: 'Safety' , $isDisabled: true},
-    { id: 'IFMS', text: 'IFMS' , $isDisabled: true},
-    { id: 'General', text: 'General' , $isDisabled: true}
+    // { id: 'QFR', text: 'QFR' },
+    // { id: 'SSN', text: 'SSN' , $isDisabled: true},
+    // { id: 'Warranty', text: 'Warranty' , $isDisabled: true},
+    // { id: 'Audits', text: 'Audits' , $isDisabled: true},
+    // { id: '5S', text: '5S' , $isDisabled: true},
+    // { id: 'Safety', text: 'Safety' , $isDisabled: true},
+    // { id: 'IFMS', text: 'IFMS' , $isDisabled: true},
+    // { id: 'General', text: 'General' , $isDisabled: true}
     ];
 }
 
@@ -3566,7 +3566,7 @@ const ProcessSubmit = async () => {
                     if(sendmailresult){
                         if(sendmailresult.success ==true){
                             if(!sendmailresult.message){
-                                toast.success("Mail notif Sended");
+                                toast.success("Mail notif Sented");
                             }
                             else{
                                 toast.warning(sendmailresult.message);
@@ -3703,12 +3703,22 @@ const SubmitRejectOrVoid = async () => {
         data.append('sendmailUserAction', "REJECT (Issue Reviewer)");
     } 
     else if( ['SUBMITED-APPEAL', 'SUBMITED-REJECT'].includes(IssueStatus.value) && userAction.value =="EDIT" && RejectOrVoid.value == "VOID"){
+        if(store.getters['auth/getUserId'] != IssueBy.value)
+        {
         url= 'ism/issuerVoid';
-        data.append('IssueStatus', 'VOID');
+            data.append('IssueStatus', 'VOID');
 
-        data.append('mailWStatus', "ISSUER-VOID");
-        data.append('mailactionType', "issuerUpdate");
-        data.append('sendmailUserAction', "VOID (ISSUER)");
+            data.append('mailWStatus', "ISSUER-VOID");
+            data.append('mailactionType', "issuerUpdate");
+            data.append('sendmailUserAction', "VOID (ISSUER)");
+        }else{
+        url = 'ism/issuerMgrVoid';
+            data.append('IssueStatus', 'VOID');
+
+            data.append('mailWStatus', "ISSUER-MGR-VOID");
+            data.append('mailactionType', "IssuerMgrVoid");
+            data.append('sendmailUserAction', "VOID (ISSUER MGR)");
+        }
     } 
 
     if( selectedRejectReason.value?.id !== "OTHERS"){
@@ -3729,7 +3739,7 @@ const SubmitRejectOrVoid = async () => {
             if(sendmailresult){
                 if(sendmailresult.success ==true){
                     if(!sendmailresult.message){
-                        toast.success("Mail notif Sended");
+                        toast.success("Mail notif Sented");
                     }
                     else{
                         toast.warning(sendmailresult.message);
