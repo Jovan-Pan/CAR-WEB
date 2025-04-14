@@ -422,6 +422,16 @@
                                                     :disabled="!istxtAffectedCavityEnabled"  min="0" @input="validateInput($event, 'AffectedCavity')" @keydown="restrictNegativeInput"/>
                                                 </div>
                                             </div>
+
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="txtAffectedCavityNo">{{$t('issueFeedbckRpt.AffectedCavityNo')}}</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <textarea class="form-control form-control-sm text-black" v-model="AffectedCavityNO" id="txtAffectedCavityNo"
+                                                    :disabled="!istxtAffectedCavityNOEnabled" maxlength="50" :placeholder="$t('issuesubmission.PHCavityNumber')"></textarea>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
 
@@ -1799,6 +1809,12 @@ const AffectedCavity = ref(null);
 const istxtAffectedCavityEnabled = computed(() => {
     return IssueStatus.value === 'NEW' || (userAction.value === "EDIT" && ['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value);
 });
+
+const AffectedCavityNO = ref(null);
+const istxtAffectedCavityNOEnabled = computed(() => {
+    return IssueStatus.value === 'NEW' || (userAction.value === "EDIT" && ['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value);
+});
+
 
 const selectedNCStatus = ref('New');
 const isNCR_QFRStatusREnb = computed(() => {
@@ -3312,6 +3328,7 @@ const ProcessSubmit = async () => {
     data.append('TttlQty', TotQty.value !== undefined ? (TotQty.value?.toString() || '') :null );
     data.append('TttlQtyUOM', selectedTtlQtyUOM.value !== undefined ? selectedTtlQtyUOM.value?.id :null);
     data.append('AffectedCavity', AffectedCavity.value !== undefined ? (AffectedCavity.value?.toString() || '') : null);
+    data.append('AffectedCavityNO', AffectedCavityNO.value !== undefined ? (AffectedCavityNO.value?.toString() || '') : null);
     data.append('IssueType', selectedNCStatus.value);
     data.append('NCCode', selectedNCCategory.value?.ncCode);
     data.append('NCCategory', selectedNCCategory.value?.ncCategory);
@@ -3607,6 +3624,7 @@ const SubmitRejectOrVoid = async () => {
     data.append('TttlQty', TotQty.value !== undefined ? (TotQty.value?.toString() || '') :null );
     data.append('TttlQtyUOM', selectedTtlQtyUOM.value !== undefined ? selectedTtlQtyUOM.value?.id :null);
     data.append('AffectedCavity', AffectedCavity.value !== undefined ? (AffectedCavity.value?.toString() || '') : null);
+    data.append('AffectedCavityNO', AffectedCavityNO.value !== undefined ? (AffectedCavityNO.value?.toString() || '') : null);
     data.append('IssueType', selectedNCStatus.value);
     data.append('NCCode', selectedNCCategory.value?.ncCode);
     data.append('NCCategory', selectedNCCategory.value?.ncCategory);
@@ -3928,6 +3946,7 @@ const GetData = async () => {
                 }
 
                 AffectedCavity.value = result.maindata[0].affectedCavity;
+                AffectedCavityNO.value = result.maindata[0].affectedCavityNO;
                 selectedNCStatus.value = result.maindata[0].issueType;
 
                 const ncCode = result.maindata[0].ncCode;

@@ -178,6 +178,7 @@
 
         "validateTotQtyMsg" :"The total quantity cannot be greater than the sampling inspection quantity.",
         "maxInputComment" :"Enter your Reason /Comment here... (maximum 150 Char)",
+        "PHCavityNumber" :"Enter Cavity Number Here",
         "commitMessage" :"I commit this NC will not repeat",
         "rejectDueOn":"Previously Reject Due On : ",
         "Whys":" Whys",
@@ -291,6 +292,7 @@
         "tttlQty":"Total Qty",
         "tttlQtyUOM":"Total Qty UOM",
         "affectedCavity":"Affected Cavity",
+        "AffectedCavityNo":"Cavity Number",
         "issueType":"Issue Type",
         "nCCategory":"NC Category",
         "nCReason":"NC Reason",
