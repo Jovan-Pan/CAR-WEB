@@ -35,7 +35,7 @@ export default {
             if (menuId && controllerName) {
                 store.dispatch('updateIssueData', { FormNumber: null, userAction: null });
 
-                if (controllerName === 'issueSubmission') {
+                if (controllerName === 'issueSubmission' || controllerName === 'DynamicNewForm') {
                     router.push({
                         name: controllerName,
                         query: { forceReload: new Date().getTime() } // Add a unique timestamp

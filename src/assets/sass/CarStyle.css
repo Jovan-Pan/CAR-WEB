@@ -331,16 +331,21 @@ right: 10px; /* Distance from the right edge of the modal */
         justify-content: flex-end; /* Align buttons to the right for a cleaner look */
         gap: 1rem;
         padding: 1rem;
-        background-color: #f8f9fa; /* Match footer with header for consistency */
-        border-top: 1px solid #dee2e6; /* Add border for separation */
+        /* background-color: #f8f9fa; Match footer with header for consistency */
+        /* border-top: 1px solid #dee2e6; Add border for separation */
     }
 
 .p-button {
     transition: background-color 0.3s, color 0.3s; /* Smooth transition for button hover */
 }
 
-.p-button:hover {
-    background-color: #5d6865; /* Change color on hover */
+.p-button-danger:hover {
+    background-color: #ff0000; /* Change color on hover */
+    color: white; /* Change text color for contrast */
+}
+
+.p-button-success:hover {
+    background-color: #22c55e; /* Change color on hover */
     color: white; /* Change text color for contrast */
 }
 
@@ -393,9 +398,26 @@ right: 10px; /* Distance from the right edge of the modal */
     border: 1px solid #ddd;
 }
 
+.edit-form-flow {
+    background-color: #f9f9f9;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    padding: 15px;
+}
+
 .edit-form label {
     margin-bottom: 5px;
 }
+
+/* .edit-form .left-container {
+    flex: 1;
+}
+
+.edit-form .right-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+} */
 
 .field {
     display: flex;
@@ -406,12 +428,12 @@ right: 10px; /* Distance from the right edge of the modal */
 .field label {
     margin-bottom: 5px;
 }
-#RootCauseName {
+/* #RootCauseName {
     width: 25%;
     padding: 8px;
     border-radius: 4px;
     border: 1px solid #ccc;
-}
+} */
 
 .action-center .button-container {
     display: flex;
@@ -431,3 +453,106 @@ right: 10px; /* Distance from the right edge of the modal */
 background-color: rgba(250, 25, 25, 0.377);
 }
 
+/* Tabs Master Data */
+.custom-nav-tabs {
+    display: flex; 
+    justify-content: flex-start; 
+    border-bottom: 1px solid grey; 
+    margin-top: 5px;
+}
+
+/* Style for the individual tab buttons */
+.custom-nav-tabs .nav-item .nav-link {
+    font-size: 1.2rem; /* Adjust text size */
+    padding: 0.5rem 1rem; /* Adjust padding to increase button size */
+    border: none; /* Remove default border */
+    border-radius: 50px;
+    background-color: transparent; /* Transparent background */
+    color: #5CA6D3; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+/* Style for the active tab */
+.custom-nav-tabs .nav-item .nav-link.active {
+    font-size: 1.4rem; /* Slightly larger font for active tab */
+    padding: 0.6rem 1.2rem; /* Adjust padding for active tab */
+    color: black; /* White text color for active tab */
+    background-color: #fff;
+    border-radius: 5px; /* Rounded corners for active tab */
+    box-shadow: 0 2px 6px rgba(0, 123, 255, 0.3); /* Shadow effect for active tab */
+}
+
+/* Optional: Adjust icon size */
+.custom-nav-tabs .nav-item .nav-link .pi {
+    font-size: 1.4rem; /* Adjust icon size */
+    margin-right: 0.5rem; /* Space between icon and text */
+}
+
+/* Hover effect */
+.custom-nav-tabs .nav-item .nav-link:hover {
+    background-color: #e9ecef; /* Light background on hover */
+    color: #007bff; /* Blue text color on hover */
+}
+
+.Custom-Dialog{
+    width: 50vw; 
+    border-radius: 8px;
+    overflow-y: auto;
+    overflow-x: auto;
+}
+
+.input-field {
+    width: 100%; /* Make sure input takes up full width */
+    padding: 10px;
+    font-size: 14px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    background-color: #fff;
+    box-sizing: border-box; /* Include padding in width */
+}
+
+/* SendEmailSettings MD Edit resizing size */
+.large-checkbox-label {
+    font-size: 15px; /* Font size of the label */
+    display: flex; /* Use flexbox for alignment */
+    align-items: center; /* Vertically align checkbox and text */
+    gap: 10px; /* Space between the checkbox and the label text */
+    margin-top: 5px; /* Add margin to the top */
+}
+
+.large-checkbox {
+    width: 20px; /* Size of the checkbox */
+    height: 20px; /* Size of the checkbox */
+    margin-top: 0; /* Adjust to align with the text vertically */
+}
+
+
+/* dynamicFormConfig */
+.custom-checkbox{
+    transform: scale(1.5); /* Resize the checkbox */
+    width: auto;        
+    height: auto;  
+}
+
+
+.disabled-option {
+    color: #ccc;
+    cursor: not-allowed;
+}
+
+.auto-width-nowrap {
+    width: auto;
+    white-space: nowrap;
+}
+
+.pi-info::after {
+  white-space: pre-line;
+}
+
+\\for Query info 
+.tooltip-content {
+    white-space: pre-line;
+}

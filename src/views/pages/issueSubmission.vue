@@ -61,7 +61,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-3 text-end"><label> {{$t('issueFeedbckRpt.status')}} : <b> {{ IssueStatus }} </b></label></div>
+                                <!-- <div class="col-md-3 text-end"><label> {{$t('issueFeedbckRpt.status')}} : <b> {{ IssueStatus }} </b></label></div> -->
                             </div>
                         </div>
                         
@@ -422,6 +422,16 @@
                                                     :disabled="!istxtAffectedCavityEnabled"  min="0" @input="validateInput($event, 'AffectedCavity')" @keydown="restrictNegativeInput"/>
                                                 </div>
                                             </div>
+
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="txtAffectedCavityNo">{{$t('issueFeedbckRpt.AffectedCavityNo')}}</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <textarea class="form-control form-control-sm text-black" v-model="AffectedCavityNO" id="txtAffectedCavityNo"
+                                                    :disabled="!istxtAffectedCavityNOEnabled" maxlength="50" :placeholder="$t('issuesubmission.PHCavityNumber')"></textarea>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
 
@@ -545,7 +555,7 @@
                             </div>
 
                             <div class="col-md-3" v-if="isShowSectionB">
-                                <fieldset class="custom-fieldset">
+                                <fieldset class="custom-fieldset mb-4">
                                     <legend><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }"><h5> {{$t('issuesubmission.sectionB')}}</h5> </label></legend>
                                     <div class="row">
                                         <div class="col-md-12 row-space">
@@ -589,33 +599,42 @@
                                             <label for="txtPDADecionOn">{{$t('issuesubmission.decisionOn')}}</label>
                                             <input class="form-control form-control-sm text-black" v-model="PDADecionOn" id="txtPDADecionOn" autocomplete="off" readonly/>
                                         </div>
-                                        <div class="col-md-12 row-space">
-                                            <div class="col-md-12" style="border-bottom: 1px dotted gray;" >
-                                            </div>
-                                        </div>
-                                        <div class="col-md-12">
-                                            <label for="txtPDADecionAckBy">{{PDADecionAckText}}</label>
-                                            <input class="form-control form-control-sm text-black" v-model="PDADecionAckBy" id="txtPDADecionAckBy" autocomplete="off" readonly/>
-                                        </div>
-                                        <div class="col-md-12">
-                                            <label for="txtPDADecionAckOn">{{PDADecionAckOnText}}</label>
-                                            <input class="form-control form-control-sm text-black" v-model="PDADecionAckOn" id="txtPDADecionAckOn" autocomplete="off" readonly/>
-                                        </div>
-                                        <div class="col-md-12">
-                                            <label for="txtPDADecionAckComment">{{PDADecionAckComentText}}</label>
-                                            <textarea class="form-control form-control-sm text-black" 
-                                            v-model="PDAAprovalComment" id="txtPDADecionAckComment" rows="2" :disabled="!isPDADecionAckCommentEnabled"
-                                            maxlength="150" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
-                                        </div>
                                     </div>
                                 </fieldset>
+
+                                <div v-if="isShowSectionBCARIssued">
+                                    <fieldset class="custom-fieldset">
+                                        <legend><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }"><h5> {{$t('issuesubmission.sectionC')}}</h5> </label></legend>
+                                        <div class="row">
+                                            <!-- <div class="col-md-12 row-space">
+                                                <div class="col-md-12" style="border-bottom: 1px dotted gray;" >
+                                                    <label >{{$t('issuesubmission.decisionForNCDeposition')}} </label>
+                                                </div>
+                                            </div> -->
+                                            <div class="col-md-12">
+                                                <label for="txtPDADecionAckBy">{{PDADecionAckText}}</label>
+                                                <input class="form-control form-control-sm text-black" v-model="PDADecionAckBy" id="txtPDADecionAckBy" autocomplete="off" readonly/>
+                                            </div>
+                                            <div class="col-md-12">
+                                                <label for="txtPDADecionAckOn">{{PDADecionAckOnText}}</label>
+                                                <input class="form-control form-control-sm text-black" v-model="PDADecionAckOn" id="txtPDADecionAckOn" autocomplete="off" readonly/>
+                                            </div>
+                                            <div class="col-md-12">
+                                                <label for="txtPDADecionAckComment">{{PDADecionAckComentText}}</label>
+                                                <textarea class="form-control form-control-sm text-black" 
+                                                v-model="PDAAprovalComment" id="txtPDADecionAckComment" rows="2" :disabled="!isPDADecionAckCommentEnabled"
+                                                maxlength="150" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
+                                            </div>
+                                        </div>
+                                    </fieldset>
+                                </div>
                             </div>
                         </div>
 
                         <div class="row row-space-section" v-if="isShowSectionC">
                             <div class="col-md-12">
                                 <fieldset class="custom-fieldset">
-                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }"><h5>{{$t('issuesubmission.sectionC')}}</h5></label> </legend>
+                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }"><h5>{{$t('issuesubmission.sectionD')}}</h5></label> </legend>
                                     <div class="row row-space-section">
                                         <div class="col-md-12 row-space-section">
                                             <div class="col-md-12 line-border-task">
@@ -1163,7 +1182,7 @@
                         <div class="row row-space-section" v-if="isShowSectionD">
                             <div class="col-md-12">
                                 <fieldset class="custom-fieldset">
-                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }"><h5>{{$t('issuesubmission.sectionD')}}</h5></label> </legend>
+                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }"><h5>{{$t('issuesubmission.sectionE')}}</h5></label> </legend>
                                     <div class="row row-space-section">
                                         <div class="col-md-6">
                                             <div class="row row-space">
@@ -1215,7 +1234,7 @@
                         <div class="row row-space-section" v-if="isShowSectionE">
                             <div class="col-md-12">
                                 <fieldset class="custom-fieldset">
-                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }"><h5>{{$t('issuesubmission.sectionE')}}</h5></label> </legend>
+                                    <legend ><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }"><h5>{{$t('issuesubmission.sectionF')}}</h5></label> </legend>
                                     <div class="row row-space-section">
                                         <div class="col-md-6">
                                             <div class="row row-space">
@@ -1503,6 +1522,14 @@ const isShowSectionB = computed(() => {
     return isShow;
 });
 
+const isShowSectionBCARIssued = computed(() => {
+    let isShow = true;
+    if (['NEW', 'SUBMITED', 'SUBMITED-REJECT', 'RE-SUBMIT','DRAFT-SUBMIT','OPEN','OPEN-REJECT','OPEN-APPEAL'].includes(IssueStatus.value)) {
+        isShow = false;
+    }
+    return isShow;
+});
+
 const isShowSectionC = computed(() => {
     let isShow = true; 
     
@@ -1783,6 +1810,12 @@ const istxtAffectedCavityEnabled = computed(() => {
     return IssueStatus.value === 'NEW' || (userAction.value === "EDIT" && ['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value);
 });
 
+const AffectedCavityNO = ref(null);
+const istxtAffectedCavityNOEnabled = computed(() => {
+    return IssueStatus.value === 'NEW' || (userAction.value === "EDIT" && ['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value);
+});
+
+
 const selectedNCStatus = ref('New');
 const isNCR_QFRStatusREnb = computed(() => {
 //   return IssueStatus.value === 'NEW';
@@ -1973,7 +2006,7 @@ const PDADecionBy = computed(() => {
 const PDADecionOn = computed(() => {
     if(IssueFeedbackdata.value){
         if(IssueFeedbackdata.value.pdaActionBy){
-            return moment(IssueFeedbackdata.value.acknowledgeByDate).format('DD-MM-YYYY HH:mm:ss');
+            return moment(IssueFeedbackdata.value.pdaActionDate).format('DD-MM-YYYY HH:mm:ss');
         }
     }
 });
@@ -3295,6 +3328,7 @@ const ProcessSubmit = async () => {
     data.append('TttlQty', TotQty.value !== undefined ? (TotQty.value?.toString() || '') :null );
     data.append('TttlQtyUOM', selectedTtlQtyUOM.value !== undefined ? selectedTtlQtyUOM.value?.id :null);
     data.append('AffectedCavity', AffectedCavity.value !== undefined ? (AffectedCavity.value?.toString() || '') : null);
+    data.append('AffectedCavityNO', AffectedCavityNO.value !== undefined ? (AffectedCavityNO.value?.toString() || '') : null);
     data.append('IssueType', selectedNCStatus.value);
     data.append('NCCode', selectedNCCategory.value?.ncCode);
     data.append('NCCategory', selectedNCCategory.value?.ncCategory);
@@ -3571,7 +3605,10 @@ const SubmitRejectOrVoid = async () => {
     data.append('UserId', store.getters['auth/getUserId']);
     data.append('UserName', store.getters['auth/getUserName']);
     data.append('UserPlant', store.getters['auth/getUserPlant']);
-    const formattedDetectionDate = DetectionDate.value.toISOString();
+    // const formattedDetectionDate = DetectionDate.value.ToLocalTime();
+    // data.append('DetectionDate', formattedDetectionDate);
+    const dateObj = new Date(DetectionDate.value);
+    const formattedDetectionDate = dateObj.toISOString().slice(0, 10);
     data.append('DetectionDate', formattedDetectionDate);
     data.append('Product', selectedProduct.value?.id);
     data.append('Model', selectedModel.value?.id);
@@ -3587,6 +3624,7 @@ const SubmitRejectOrVoid = async () => {
     data.append('TttlQty', TotQty.value !== undefined ? (TotQty.value?.toString() || '') :null );
     data.append('TttlQtyUOM', selectedTtlQtyUOM.value !== undefined ? selectedTtlQtyUOM.value?.id :null);
     data.append('AffectedCavity', AffectedCavity.value !== undefined ? (AffectedCavity.value?.toString() || '') : null);
+    data.append('AffectedCavityNO', AffectedCavityNO.value !== undefined ? (AffectedCavityNO.value?.toString() || '') : null);
     data.append('IssueType', selectedNCStatus.value);
     data.append('NCCode', selectedNCCategory.value?.ncCode);
     data.append('NCCategory', selectedNCCategory.value?.ncCategory);
@@ -3908,6 +3946,7 @@ const GetData = async () => {
                 }
 
                 AffectedCavity.value = result.maindata[0].affectedCavity;
+                AffectedCavityNO.value = result.maindata[0].affectedCavityNO;
                 selectedNCStatus.value = result.maindata[0].issueType;
 
                 const ncCode = result.maindata[0].ncCode;

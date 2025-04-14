@@ -6,8 +6,8 @@
                 <ul class="logo-ul navbar-item theme-brand flex-row text-center">
                     <li class="nav-item theme-logo">
                         <router-link to="/">
-                            <img src="@/assets/images/logo_shimano.svg"
-                                class="navbar-logo shimano-logo shimano-logo-white" alt="logo" />
+                            <img src="@/assets/images/logo_shimano_White.svg"
+                                class="navbar-logo shimano-logo" alt="logo" />
                         </router-link>
                     </li>
                     <li class="nav-item theme-logo">
@@ -38,15 +38,39 @@
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="ddllang">
                             <perfect-scrollbar>
-                                <li v-for="item in countryList" :key="item.code">
+                                <!-- <li v-for="item in countryList" :key="item.code">
                                     <a href="javascript:;" class="dropdown-item d-flex align-items-center"
                                         :class="{ active: $i18n.locale === item.code }"
                                         @click.prevent="changeLanguage(item)">
                                         <span>{{ $t(`${item.code}`) }}</span>
                                     </a>
+                                </li> -->
+                                <!-- <li v-for="item in store.getters.countryList" :key="item.code">
+                                    <a href="javascript:;" class="dropdown-item d-flex align-items-center"
+                                    :class="{ active: i18n.locale.value === item.code }"
+                                    @click.prevent="changeLanguage(item)">
+                                    <span>{{ item.code }}</span>
+                                    </a>
+                                </li> -->
+                                <li v-for="item in countryList" :key="item.code">
+                                    <a href="javascript:;" class="dropdown-item d-flex align-items-center"
+                                    :class="{ active: $i18n.locale === item.code }"
+                                    @click.prevent="changeLanguage(item)">
+                                    <span>{{ $t(`${item.code}`) }}</span>
+                                    </a>
                                 </li>
                             </perfect-scrollbar>
                         </ul>
+                    </div>
+
+                    <!-- Plant selection -->
+                    <div class="dropdown nav-item user-profile-dropdown btn-group" style="margin-right:0px;"> 
+                        <span class="d-flex align-items-center" style="color: white;padding-right: 5px"> Plant </span>   
+                        <select id="ddlplant" name="ddlplant" class="form-select" v-model="selectedPlant" v-on:change="changePlant(selectedPlant)">
+                            <option v-for="option in plantList" :key="option" :value="option">
+                                {{ option }}
+                            </option>
+                        </select>
                     </div>
 
                     <div class="dropdown nav-item user-profile-dropdown btn-group">
@@ -129,10 +153,10 @@ export default {
     computed: {
         userName() {
             if(this.$store.getters['auth/getUserDept'] === "VEND"){
-                return this.$store.getters['auth/getUserName'] + ' | ' + this.$store.getters['auth/getUserPlant'] + ' | ' + this.$store.getters['auth/getUserDept']+ ' | ' + this.$store.getters['auth/getVendorcode']+ ' ( ' + this.$store.getters['auth/getVendorname']+ ' ) ';
+                return this.$store.getters['auth/getUserName'] + ' | ' + this.$store.getters['auth/getUserDept']+ ' | ' + this.$store.getters['auth/getVendorcode']+ ' ( ' + this.$store.getters['auth/getVendorname']+ ' ) ';
             }
             else{
-                return this.$store.getters['auth/getUserName'] + ' | ' + this.$store.getters['auth/getUserPlant'] + ' | ' + this.$store.getters['auth/getUserDept'];
+                return this.$store.getters['auth/getUserName'] + ' | ' + this.$store.getters['auth/getUserDept'];
             }
         },
         navItems() {
@@ -155,16 +179,34 @@ import { useStore } from 'vuex';
 import { useRouter } from 'vue-router';
 
 const i18n = useI18n();
-const selectedLang = ref(null);
+// const selectedLang = ref(null);
 
 const store = useStore();
 const router = useRouter();
-
+const selectedLang = ref(store.state.locale);
 const showLanguageToggle = process.env.VUE_APP_SHOW_LANGUAGE_TOGGLE == 'true';
+const selectedPlant = ref(store.getters[`auth/getUserPlant`]);
+const loginUserID = ref(store.getters[`auth/getUserId`]);
+const plantList = ref([]);
+
+const userData = {
+    userId: ref(store.getters[`auth/getUserId`]),
+    userName: ref(store.getters[`auth/getUserName`]),
+    userDep: ref(store.getters[`auth/getUserDept`]),
+    plant: ref(store.getters[`auth/getUserPlant`]),
+    userEmail: ref(store.getters[`auth/getUseremail`]),
+    vendorcode: ref(store.getters[`auth/getVendorcode`]),
+    vendorname: ref(store.getters[`auth/getVendorname`]), 
+}
+
+const getPlantListForCARSystemByUserId = async () => {
+    plantList.value = await store.dispatch('common/getPlantListForCRCUSystemByUserId', loginUserID.value);
+};
 
 const imageSource = window.innerWidth <= 425 ? '@/assets/images/logo_shimano_mobile.svg' : '@/assets/images/logo_shimano.svg';
 
-onMounted(() => {
+onMounted(async () => {
+    await getPlantListForCARSystemByUserId();
     selectedLang.value = window.$appSetting.toggleLanguage();
     toggleMode();
 });
@@ -173,15 +215,31 @@ const toggleMode = (mode) => {
     window.$appSetting.toggleMode(mode);
 };
 
-const changeLanguage = (item) => {
-    selectedLang.value = item;
-    window.$appSetting.toggleLanguage(item);
+const changePlant = (item) => {
+    selectedPlant.value = item;
 
-    i18n.locale.value = item.code;
+    const userDataLatest = {
+            userId: userData.userId.value,
+            userName: userData.userName.value,
+            userDep: userData.userDep.value,
+            plant: selectedPlant.value,
+            userEmail: userData.userEmail.value,
+            vendor: userData.vendorcode.value,
+            vendorDescription: userData.vendorname.value, 
+        }
+    
+    store.commit('auth/setUserSession', userDataLatest);
+    window.location.reload();
+};
+
+const changeLanguage = (item) => {
+  selectedLang.value = item.code;
+  store.commit('toggleLocale', item.code);
+  i18n.locale.value = item.code;
 };
 
 const onMenuClick = (menuId,controllerName) => {
-    if(controllerName === 'issueSubmission'){
+    if(controllerName === 'issueSubmission'|| controllerName === 'DynamicNewForm'){
         store.dispatch('updateIssueData', { FormNumber: null, userAction: null }); 
         router.push({
             name: controllerName,

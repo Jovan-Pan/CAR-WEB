@@ -14,8 +14,80 @@ import NotFound from '../views/pages/error/notfound';
 import Unauthorized from '../views/pages/error/unauthorized';
 import About from '../views/pages/common/about';
 import Personalization from '../views/pages/common/personalization';
+import CARCategory from '../views/pages/CARCategory';
+import RiskCategory from '../views/pages/RiskCategory';
+import Typeofcontravention from '../views/pages/Typeofcontravention';
+import PossibleHazards from '../views/pages/PossibleHazards';
+import DynamicFormConfiguration from '../views/pages/DynamicFormConfiguration'
+import DynamicNewForm from '../views/pages/DynamicNewForm.vue';
+import DynamicFlowConfiguration from '../views/pages/DynamicFlowConfiguration'
+import TableMappingFieldName from '../views/pages/TableMappingFieldName'
 
 const routes = [
+    //TableMappingFieldName
+    {
+        path: '/pages/TableMappingFieldName', name: 'TableMappingFieldName',
+        component: TableMappingFieldName,
+        meta: {
+            requiresAuth: true
+        }
+    },
+    //DynamicFlowConfiguration
+    {
+        path: '/pages/DynamicFlowConfiguration', name: 'DynamicFlowConfiguration',
+        component: DynamicFlowConfiguration,
+        meta: {
+            requiresAuth: true
+        }
+    },
+    // DynamicNewForm
+    {
+        path: '/pages/DynamicNewForm', name: 'DynamicNewForm',
+        component: DynamicNewForm,
+        meta: {
+            requiresAuth: true
+        }
+    },
+   // DynamicFormConfiguration
+    {
+        path: '/pages/DynamicFormConfiguration', name: 'DynamicFormConfiguration',
+        component: DynamicFormConfiguration,
+        meta: {
+            requiresAuth: true
+        }
+    },
+    //PossibleHazards
+    {
+        path: '/pages/PossibleHazards', name: 'PossibleHazards',
+        component: PossibleHazards,
+        meta: {
+            requiresAuth: true
+        }
+    },
+    //Typeofcontravention
+    {
+        path: '/pages/Typeofcontravention', name: 'Typeofcontravention',
+        component: Typeofcontravention,
+        meta: {
+            requiresAuth: true
+        }
+    },
+    //RiskCategory
+    {
+        path: '/pages/RiskCategory', name: 'RiskCategory',
+        component: RiskCategory,
+        meta: {
+            requiresAuth: true
+        }
+    },
+     //CARCategory
+     {
+        path: '/pages/CARCategory', name: 'CARCategory',
+        component: CARCategory,
+        meta: {
+            requiresAuth: true
+        }
+    },
     //Login
     {
         path: '/auth/login', name: 'login',
