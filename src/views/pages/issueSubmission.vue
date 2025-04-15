@@ -292,6 +292,16 @@
                                                     maxlength="150" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
                                                 </div>
                                             </div>
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="txtDetectedby">{{$t('issueFeedbckRpt.Detectedby')}}</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <textarea class="form-control form-control-sm text-black" v-model="Detectedby" id="txtDetectedby" rows="2" 
+                                                    :disabled="!istxtDetectedbyEnb"
+                                                    maxlength="100" :placeholder="$t('issuesubmission.Detectedby')"></textarea>
+                                                </div>
+                                            </div>
                                         </div>
 
                                         <div class="col-md-6">
@@ -1833,6 +1843,11 @@ const istxtNCDescriptionEnb = computed(() => {
     return IssueStatus.value === 'NEW' || (userAction.value === "EDIT" && ['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value);
 });
 
+const Detectedby = ref('');
+const istxtDetectedbyEnb = computed(() => {
+    return IssueStatus.value === 'NEW' || (userAction.value === "EDIT" && ['SUBMITED', 'SUBMITED-REJECT', 'SUBFMITED-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value);
+});
+
 
 const isFlissuerFileInputEnb = computed(() => {
     return IssueStatus.value === 'NEW' || (userAction.value === "EDIT" && ['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value);
@@ -1947,6 +1962,9 @@ const AcknowledgeByText = computed(() => {
     else if (['SUBMITED-REJECT', 'RE-SUBMIT'].includes(IssueStatus.value)) {
         text = t('issuesubmission.acknowledgeRejBy');
     } 
+    else if (!['DRAFT-SUBMIT','SUBMITED','SUBMITED-REJECT', 'RE-SUBMIT'].includes(IssueStatus.value)) {
+        text = t('issuesubmission.acknowledgeApprBy');
+    } 
     else{
         text = t('issuesubmission.acknowledgeBy');
     }
@@ -1965,6 +1983,9 @@ const AcknowledgeOnText = computed(() => {
     else if (['SUBMITED-REJECT', 'RE-SUBMIT'].includes(IssueStatus.value)) {
         text = t('issuesubmission.acknowledgeRejOn');
     } 
+    else if (!['DRAFT-SUBMIT','SUBMITED','SUBMITED-REJECT', 'RE-SUBMIT'].includes(IssueStatus.value)) {
+        text = t('issuesubmission.acknowledgeApprOn');
+    } 
     else{
         text = t('issuesubmission.acknowledgeOn');
     }
@@ -1982,6 +2003,9 @@ const AcknowledgeCommentText = computed(() => {
     } 
     else if (['SUBMITED-REJECT', 'RE-SUBMIT'].includes(IssueStatus.value)) {
         text = t('issuesubmission.rejectReason');
+    } 
+    else if (!['DRAFT-SUBMIT','SUBMITED','SUBMITED-REJECT', 'RE-SUBMIT'].includes(IssueStatus.value)) {
+        text = t('issuesubmission.ApprComment');
     } 
     else{
         text = t('issuesubmission.Comment');
@@ -3014,7 +3038,7 @@ const getGlobalsetting = async (settingid) => {
 const getFormType = async () => {
     FormTypeoptions.value = [
     { id: 'NCR', text: 'NCR' },
-    // { id: 'QFR', text: 'QFR' },
+    { id: 'QFR', text: 'QFR' },
     // { id: 'SSN', text: 'SSN' , $isDisabled: true},
     // { id: 'Warranty', text: 'Warranty' , $isDisabled: true},
     // { id: 'Audits', text: 'Audits' , $isDisabled: true},
@@ -3334,7 +3358,8 @@ const ProcessSubmit = async () => {
     data.append('NCCategory', selectedNCCategory.value?.ncCategory);
     data.append('NCReason', selectedNCCategory.value?.ncReason);
     data.append('NCDescription', NCDescription.value !== undefined && NCDescription.value !== null ? NCDescription.value : '');
-    
+    data.append('Detectedby', Detectedby.value !== undefined && Detectedby.value !== null ? Detectedby.value : '');
+
     if(IssueStatus.value === "NEW"){
         url= 'ism/ProcessSubmit';
         Issuerimages.value.forEach(image => {
@@ -3630,6 +3655,8 @@ const SubmitRejectOrVoid = async () => {
     data.append('NCCategory', selectedNCCategory.value?.ncCategory);
     data.append('NCReason', selectedNCCategory.value?.ncReason);
     data.append('NCDescription', NCDescription.value !== undefined && NCDescription.value !== null ? NCDescription.value : '');
+    data.append('Detectedby', Detectedby.value !== undefined && Detectedby.value !== null ? Detectedby.value : '');
+
     if (['SUBMITED', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && userAction.value === 'ACKNOWLEDGE' && RejectOrVoid.value == "REJECT"){
         url = 'ism/issuerMgrReject';
         data.append('IssueStatus', 'OPEN');
@@ -3971,6 +3998,7 @@ const GetData = async () => {
                     selectedNCCategory.value = ncCatissuerOpt;
                 }
                 NCDescription.value = result.maindata[0].ncDescription;
+                Detectedby.value = result.maindata[0].detectedby;
 
                 IssueBy.value = (result.maindata[0].issueBy + ' - ' + result.maindata[0].issueByName);
                 IssueOn.value = moment(result.maindata[0].issueDate).format('DD-MM-YYYY HH:mm:ss');
