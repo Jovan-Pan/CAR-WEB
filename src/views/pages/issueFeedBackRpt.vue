@@ -1455,6 +1455,7 @@ const GetData = async () => {
         _todate = formattedDate;
     }
     var payload = {
+        Userid : store.getters['auth/getUserId'],
         Plant: store.getters['auth/getUserPlant'],
         UserDept : store.getters['auth/getUserDept'],
         UserVendor : store.getters['auth/getVendorcode'],
