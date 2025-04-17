@@ -472,6 +472,7 @@ const getProduct = async () => {
 const GetTotalRecordForEachStts = async () => {
     if(store.getters['auth/getUserPlant']){
         const data = {
+            Userid: store.getters['auth/getUserId'],
             plant: store.getters['auth/getUserPlant'],
             vendorcode: store.getters['auth/getVendorcode'],
             DeptList: SuppOrDeptoptions.value,
