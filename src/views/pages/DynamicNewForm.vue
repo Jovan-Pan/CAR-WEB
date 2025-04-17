@@ -4227,7 +4227,7 @@ uniqueData.forEach(item => {
                     if(sendmailresult){
                         if(sendmailresult.success ==true){
                             if(!sendmailresult.message){
-                                toast.success("Mail notif Sended");
+                                toast.success("Mail notif Sented");
                             }
                             else{
                                 toast.warning(sendmailresult.message);
@@ -4428,7 +4428,7 @@ const SubmitRejectOrVoid = async () => {
             if(sendmailresult){
                 if(sendmailresult.success ==true){
                     if(!sendmailresult.message){
-                        toast.success("Mail notif Sended");
+                        toast.success("Mail notif Sented");
                     }
                     else{
                         toast.warning(sendmailresult.message);
@@ -5168,7 +5168,7 @@ onMounted(async () => {
         await GetDynamicFormConfiguration();
         await GetTableMappingFieldName();
         await GetDynamicFlowConfiguration();
-        await initializeFormTypeDropdownOptions();
+        // await initializeFormTypeDropdownOptions();
         await GetUsr();
         await GetissueUsr();
         document.addEventListener('keydown', handleKeydown);
@@ -5574,6 +5574,16 @@ const GetDynamicFormConfiguration = async () => {
             delFlag: item.delFlag,
             ExecutedQueryResult : item.executedQueryResult
         }));
+        
+            const uniqueFormTypes = Array.from(
+                new Set(result.map(item => item.formType))
+            );
+
+            FormTypeoptions.value = uniqueFormTypes.map((formType) => ({
+            text: formType,
+            id: formType
+            }));
+
         modifyqueryField();
          // Initialize `dynamicModels` with default values
         DynamicFormData.value.forEach((field) => {
@@ -5628,17 +5638,17 @@ const GetTableMappingFieldName = async () => {
         }
     };
     
-const initializeFormTypeDropdownOptions = async () => {
-    const allFieldNamesSetting = await getGlobalsetting('CARDynamicFormTypeOption');
-        if (allFieldNamesSetting != null) {
-            const allFieldNames = allFieldNamesSetting.map((item) => item.settingValue.trim());
+// const initializeFormTypeDropdownOptions = async () => {
+//     const allFieldNamesSetting = await getGlobalsetting('CARDynamicFormTypeOption');
+//         if (allFieldNamesSetting != null) {
+//             const allFieldNames = allFieldNamesSetting.map((item) => item.settingValue.trim());
 
-            FormTypeoptions.value = allFieldNames.map((settingValue) => ({
-            text: settingValue,
-            id: settingValue
-        }));
-    }
-};
+//             FormTypeoptions.value = allFieldNames.map((settingValue) => ({
+//             text: settingValue,
+//             id: settingValue
+//         }));
+//     }
+// };
 
 const DynamicFlow = ref([]);
     const GetDynamicFlowConfiguration = async () => {
