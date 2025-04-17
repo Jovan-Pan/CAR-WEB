@@ -718,19 +718,19 @@ onMounted(async () => {
             UserStatusAuth.value = usrSttsAuth;
         }
 
-        if(store.getters['auth/getUserDept'] !== "VEND"){
+        // if(store.getters['auth/getUserDept'] !== "VEND"){
             await GetSystemDeptVsUser();
             await getProduct();
-        }
+        // }
 
         const DefDataShow = await getGlobalsetting('DefDataShow'); 
         if(DefDataShow != null){
             setDefDataShow.value = DefDataShow[0].settingValue;
         }
         
-        if(SuppOrDeptoptions.value && Productoptions.value){
+        // if(SuppOrDeptoptions.value && Productoptions.value){
             await GetTotalRecordForEachStts();
-        }
+        // }
     }
 });
 
