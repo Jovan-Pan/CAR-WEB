@@ -994,7 +994,7 @@
                                                     :disabled="!isTxtCorrectvActEnb"
                                                     :placeholder="$t('issuesubmission.correctiveActionDetailPlaceHolder')"
                                                     v-tooltip="{ content: $t('issuesubmission.correctiveActionDetailInfo'), placement: 'right', delay: { show: 100, hide: 2000 }, html: true }"
-                                                    maxlength="150"
+                                                    maxlength="500"
                                                     ></textarea>
                                                     <p v-if="!isHaveCorrectiveAct" class="error-message">
                                                         Please Enter Corrective Action Detail.
