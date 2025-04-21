@@ -337,6 +337,31 @@
                                                             </p>
                                                         </div>
                                                     </div>
+                                                    <!-- MailToCC -->
+                                                    <div class="row">
+                                                        <div class="col-md-5">
+                                                            <label>{{$t('DynamicNewForm.MailTocc')}}</label>
+                                                        </div>
+                                                        <div class="col-md-7">
+                                                            <Multiselect id="MailTocc"
+                                                                v-model="selectedMailTocc"
+                                                                :options="MailToccoptions"
+                                                                :multiple="true"
+                                                                :close-on-select="true"
+                                                                :preserve-selection="true"
+                                                                :placeholder="$t('global.selectoptions')"
+                                                                label="text"
+                                                                track-by="id"
+                                                                :disabled="!isddlMailToccEnb"
+                                                                class="custom-multiselect flex-grow-1"
+                                                                @open="onUserInteraction"
+                                                            >
+                                                                <template #noResult>
+                                                                    {{$t('global.nomatchingData')}}
+                                                                </template>
+                                                            </Multiselect>
+                                                        </div>
+                                                    </div>
                                                 <!-- </div> -->
                                             </div>
                                             <div class="col-md-6">
@@ -1597,6 +1622,11 @@ const isddlFinalApprovalIssueEmailEnb = computed(() => {
 //   return ['NEW', 'DRAFT-SUBMIT'].includes(IssueStatus.value) || (['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value));
 });
 
+const isddlMailToccEnb = computed(() => {
+  return ['NEW', 'DRAFT-SUBMIT','SUBMITED-APPEAL'].includes(IssueStatus.value)
+//   return ['NEW', 'DRAFT-SUBMIT'].includes(IssueStatus.value) || (['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value));
+});
+
 const FormTitle = computed(() => {
     let text = '';
     if (FormType.value?.id === 'NCR') {
@@ -2069,6 +2099,13 @@ const ImmediteActCatPDAoptions  = ref([]);
 const isImmediteActCatPDAEnabled = computed(() => {
   return( ['OPEN', 'OPEN-REJECT', 'OPEN-APPEAL'].includes(IssueStatus.value) && userAction.value === "PDA-DECISION") && isUserStatusAuth.value 
 });
+
+const selectedMailTocc = ref('');
+const MailToccoptions = ref([]);
+const MailToccEnabled = computed(() => {
+  return( ['OPEN', 'OPEN-REJECT', 'OPEN-APPEAL'].includes(IssueStatus.value) && userAction.value === "PDA-DECISION") && isUserStatusAuth.value 
+});
+
 
 const PDADecComment = ref('');
 const PDADecionBy = computed(() => {
@@ -2674,6 +2711,11 @@ const isFinalApprovalIssueEmailSelected = computed(() => {
     // return selectedFinalApprovalIssueEmail.value || (!selectedFinalApprovalIssueEmail.value && isddlFinalApprovalIssueEmailEnb.value === false)
 } );
 
+const isMailToccSelected = computed(() => {
+return !(isddlMailToccEnb.value && (!selectedMailTocc.value || selectedMailTocc.value.length === 0));
+  // return selectedFinalApprovalIssueEmail.value || (!selectedFinalApprovalIssueEmail.value && isddlFinalApprovalIssueEmailEnb.value === false)
+} );
+
 const isHaveImmActRecDetail = computed(() => {
     return ImmActRecDetail.value || (!ImmActRecDetail.value && isImmedieteActReceiverEnabled.value === false)
 } );
@@ -3243,6 +3285,12 @@ const GetUsr = async () => {
             UseNam : item.useNam,
             UseEmail :item.useEmail
         }));
+        MailToccoptions.value = result.map((item, index) => ({
+            id: item.useID, 
+            text: item.useID + ' - ' + item.useNam,
+            UseNam : item.useNam,
+            UseEmail :item.useEmail
+        }));
     }
 }
 
@@ -3524,6 +3572,10 @@ const ProcessSubmit = async () => {
         ...item,
         UserLevel: 'IssueUser'
     })) : []),
+    ...(selectedMailTocc.value ? selectedMailTocc.value.map(item => ({
+        ...item,
+        UserLevel: 'MailToCC'
+    })) : []),
 
 ];
 
@@ -3657,6 +3709,10 @@ uniqueData.forEach(item => {
         ...item,
         UserLevel: 'IssueUser'
     })) : []),
+    ...(selectedMailTocc.value ? selectedMailTocc.value.map(item => ({
+        ...item,
+        UserLevel: 'MailToCC'
+    })) : [])
 ];
 
 const uniqueData = new Map();
@@ -4825,6 +4881,11 @@ if (fieldConfig?.length) {
         selectedissueuser.value = issueuseroptions.value.filter(opt => {
             const userInMainData = emailRecipientsList.filter(user => user.useID === opt.id);
             return userInMainData.some(user => user.userLevel === 'IssueUser');
+        });
+
+        selectedMailTocc.value = MailToccoptions.value.filter(opt => {
+            const userInMainData = emailRecipientsList.filter(user => user.useID === opt.id);
+            return userInMainData.some(user => user.userLevel === 'MailToCC');
         });
     }
 
