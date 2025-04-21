@@ -3494,9 +3494,34 @@ const ProcessSubmit = async () => {
         data.append('Curency', CurencySelected.value !== undefined ? (CurencySelected.value?.id?.toString() || '') : null);
         data.append('ActionResult', ActionResult.value !== undefined ? (ActionResult.value?.toString() || '') :null );
         data.append('rootcause', SelectedRootCause.value !== undefined ? (SelectedRootCause.value?.id?.toString() || '') : null);
-        data.append('RootCauseDetail', RootCauseDet.value !== undefined && RootCauseDet.value !== null ? RootCauseDet.value : '');
+
+        function getAdjustedLength(str) {
+            if (!str) return 0;
+            const extraCR = (str.match(/\n/g) || []).length;
+            return str.length + extraCR;
+        }
+
+        let cleanRootCause = RootCauseDet.value ?? '';
+        cleanRootCause = cleanRootCause.replace(/\u200B/g, '').trim();
+
+        const adjustedRootCauseLength = getAdjustedLength(cleanRootCause);
+        if (adjustedRootCauseLength > 500) {
+            toast.error("Root Cause Detail currently over the limit.");
+            return;
+        }
+        data.append('RootCauseDetail', cleanRootCause !== undefined && cleanRootCause !== null ? cleanRootCause : '');
         data.append('procecessGrpCode', ProcessGroupSelected.value !== undefined ? (ProcessGroupSelected.value?.id?.toString() || '') : null);
-        data.append('correctiveAct', CorrectiveAct.value !== undefined && CorrectiveAct.value !== null ? CorrectiveAct.value : '');
+        
+        let cleancorrectiveAct = CorrectiveAct.value ?? '';
+        cleancorrectiveAct = cleancorrectiveAct.replace(/\u200B/g, '').trim();
+
+        const adjustedcorrectiveActLength = getAdjustedLength(cleancorrectiveAct);
+        if (adjustedcorrectiveActLength > 500) {
+            toast.error("Corrective Action Detail currently over the limit.");
+            return;
+        }
+
+        data.append('correctiveAct', cleancorrectiveAct !== undefined && cleancorrectiveAct !== null ? cleancorrectiveAct : '');
         let formattedDate = EffectiveDate.value;
         if(formattedDate){
             formattedDate = EffectiveDate.value?.toISOString();
