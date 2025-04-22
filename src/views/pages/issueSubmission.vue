@@ -2264,19 +2264,19 @@ const isFlrecieverFlCorrectiveActEnabled = computed(() => {
 
 const ActionBy = computed(() => {
     if(IssueFeedbackdata.value){
-        if(IssueFeedbackdata.value.receiveActionBy && userAction.value === 'ISSUED'){
+        if(IssueFeedbackdata.value.receiveActionBy && !IssueFeedbackdata.value.receiveActionUpdatedBy ){
             return IssueFeedbackdata.value.receiveActionBy + '-' + IssueFeedbackdata.value.receiveActionByName;
         }else{
-            return IssueFeedbackdata.value.ReceiveActionUpdatedBy + '-' + IssueFeedbackdata.value.ReceiveActionUpdatedByName;
+            return IssueFeedbackdata.value.receiveActionUpdatedBy + '-' + IssueFeedbackdata.value.receiveActionUpdatedByName;
         }
     }
 });
 const ActionOn = computed(() => {
     if(IssueFeedbackdata.value){
-        if(IssueFeedbackdata.value.receiveActionBy && userAction.value === 'ISSUED'){
+        if(IssueFeedbackdata.value.receiveActionBy && !IssueFeedbackdata.value.receiveActionUpdatedDate){
             return moment(IssueFeedbackdata.value.receiveActionDate).format('DD-MM-YYYY HH:mm:ss');
         }else{
-            return moment(IssueFeedbackdata.value.ReceiveActionUpdatedDate).format('DD-MM-YYYY HH:mm:ss');
+            return moment(IssueFeedbackdata.value.receiveActionUpdatedDate).format('DD-MM-YYYY HH:mm:ss');
         }
     }
 });
