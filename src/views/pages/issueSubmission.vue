@@ -675,9 +675,9 @@
                                                             {{$t('global.nomatchingData')}}
                                                         </template>
                                                     </Multiselect>
-                                                    <textarea class="form-control form-control-sm text-black" v-model="ImmActRecDetail" id="txtImmActRecDetail" maxlength="150"
+                                                    <textarea class="form-control form-control-sm text-black" v-model="ImmActRecDetail" id="txtImmActRecDetail" maxlength="500"
                                                     rows="2" :disabled="!istxtImmActRecDetailEnb" 
-                                                    :placeholder="$t('issuesubmission.maxInputComment')"
+                                                    :placeholder="$t('issuesubmission.maxInputComment500')"
                                                     v-tooltip="{ content: $t('issuesubmission.immedieteActionDetailInfo'), placement: 'right', delay: { show: 100, hide: 2000 }, html: true }"
                                                     ></textarea>
                                                     <p v-if="!isHaveImmActRecDetail" class="error-message">
@@ -3505,7 +3505,7 @@ const ProcessSubmit = async () => {
         cleanRootCause = cleanRootCause.replace(/\u200B/g, '').trim();
 
         const adjustedRootCauseLength = getAdjustedLength(cleanRootCause);
-        if (adjustedRootCauseLength > 500) {
+        if (adjustedRootCauseLength > 600) {
             toast.error("Root Cause Detail currently over the limit.");
             return;
         }
@@ -3516,7 +3516,7 @@ const ProcessSubmit = async () => {
         cleancorrectiveAct = cleancorrectiveAct.replace(/\u200B/g, '').trim();
 
         const adjustedcorrectiveActLength = getAdjustedLength(cleancorrectiveAct);
-        if (adjustedcorrectiveActLength > 500) {
+        if (adjustedcorrectiveActLength > 600) {
             toast.error("Corrective Action Detail currently over the limit.");
             return;
         }
