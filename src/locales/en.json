@@ -190,7 +190,9 @@
         "whyDesc":"Description",
         "genRootCauseText":"Generate Text Root Cause Detail Sentence",
     
-        "Detectedby" : "Enter Detected By here...(maximum 100 char)"
+        "Detectedby" : "Enter Detected By here...(maximum 100 char)",
+        "Rejectreason" : "Please Select RejectReason.",
+        "inputRejectreason" : "Please Enter Reason."
     },
 
     "menu":{
