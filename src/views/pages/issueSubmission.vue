@@ -2264,15 +2264,19 @@ const isFlrecieverFlCorrectiveActEnabled = computed(() => {
 
 const ActionBy = computed(() => {
     if(IssueFeedbackdata.value){
-        if(IssueFeedbackdata.value.receiveActionBy){
+        if(IssueFeedbackdata.value.receiveActionBy && userAction.value === 'ISSUED'){
             return IssueFeedbackdata.value.receiveActionBy + '-' + IssueFeedbackdata.value.receiveActionByName;
+        }else{
+            return IssueFeedbackdata.value.ReceiveActionUpdatedBy + '-' + IssueFeedbackdata.value.ReceiveActionUpdatedByName;
         }
     }
 });
 const ActionOn = computed(() => {
     if(IssueFeedbackdata.value){
-        if(IssueFeedbackdata.value.receiveActionBy){
-            return moment(IssueFeedbackdata.value.receiveActionDate).format('YYYY-MM-DD HH:mm:ss');
+        if(IssueFeedbackdata.value.receiveActionBy && userAction.value === 'ISSUED'){
+            return moment(IssueFeedbackdata.value.receiveActionDate).format('DD-MM-YYYY HH:mm:ss');
+        }else{
+            return moment(IssueFeedbackdata.value.ReceiveActionUpdatedDate).format('DD-MM-YYYY HH:mm:ss');
         }
     }
 });
@@ -3662,7 +3666,7 @@ const SubmitRejectOrVoid = async () => {
     if(selectedRejectReason.value?.id == null ){
         return toast.warning('Please Selected Reason')
     }
-    else if(RejectRemark.value == null || '' && isRejectRemarkVisible){
+    else if(RejectRemark.value == "" && isRejectRemarkVisible){
         return toast.warning('Please Enter Your Reason')
     }
 
