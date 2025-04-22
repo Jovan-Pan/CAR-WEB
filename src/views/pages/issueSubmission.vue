@@ -1438,7 +1438,7 @@
                     id="txtRejectReasonRemark" rows="2" v-if="isRejectRemarkVisible" 
                     maxlength="150" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
 
-                    <p v-if="isRejectRemarkVisible" class="error-message">
+                    <p v-if="!isHaveRejectRemark && isRejectRemarkVisible" class="error-message">
                         {{$t('issuesubmission.inputRejectreason')}}
                     </p>
                 </div>
@@ -2642,6 +2642,7 @@ const isHaveReviewAtch = computed(() => {
 });
 
 const isHaveRejectReason = computed(() => selectedRejectReason.value);
+const isHaveRejectRemark = computed(() => RejectRemark.value);
 
 const buttonText = computed(() => {
     let text = '';
@@ -3657,10 +3658,11 @@ const ProcessSubmit = async () => {
 }
 
 const SubmitRejectOrVoid = async () => {
+    debugger
     if(selectedRejectReason.value?.id == null ){
         return toast.warning('Please Selected Reason')
     }
-    else if(isRejectRemarkVisible && RejectRemark.value !== null || '' ){
+    else if(RejectRemark.value == null || '' && isRejectRemarkVisible){
         return toast.warning('Please Enter Your Reason')
     }
 
