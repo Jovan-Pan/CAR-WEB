@@ -1409,7 +1409,7 @@
             
             <!-- Modal Body -->
             <div class="modal-body">
-                Select Reason
+                Select Reason <span class="text-danger">*</span>
                 <div class="col-md-12 row-space">
                     <Multiselect id="ddlRejectReason"
                     v-model="selectedRejectReason"
@@ -1429,11 +1429,18 @@
                         {{$t('global.nomatchingData')}}
                     </template>
                     </Multiselect>
+                    <p v-if="!isHaveRejectReason" class="error-message">
+                        {{$t('issuesubmission.Rejectreason')}}
+                    </p>
                 </div>
                 <div class="col-md-12">
                     <textarea class="form-control form-control-sm text-black" v-model="RejectRemark" 
                     id="txtRejectReasonRemark" rows="2" v-if="isRejectRemarkVisible" 
                     maxlength="150" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
+
+                    <p v-if="isRejectRemarkVisible" class="error-message">
+                        {{$t('issuesubmission.inputRejectreason')}}
+                    </p>
                 </div>
             </div>
             
@@ -2634,6 +2641,8 @@ const isHaveReviewAtch = computed(() => {
     || ( (Reviewerimages.value.length == 0 || ReviewerFiles.value.length == 0) && (isFlImgReviewEnabled.value === false || isFlReviewFileEnabled.value === false))
 });
 
+const isHaveRejectReason = computed(() => selectedRejectReason.value);
+
 const buttonText = computed(() => {
     let text = '';
     if (userAction.value === 'NEW') {
@@ -3648,6 +3657,13 @@ const ProcessSubmit = async () => {
 }
 
 const SubmitRejectOrVoid = async () => {
+    if(selectedRejectReason.value?.id == null ){
+        return toast.warning('Please Selected Reason')
+    }
+    else if(isRejectRemarkVisible && RejectRemark.value !== null || '' ){
+        return toast.warning('Please Enter Your Reason')
+    }
+
     const data = new FormData();
     let url = '';
     data.append('FormType', FormType.value?.id);
