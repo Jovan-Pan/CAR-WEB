@@ -933,6 +933,8 @@ const isbtnActionAuthorize = (data, useraction) => {
     if(data.formType !== "NCR" && data.formType !== "QFR")
     {
         const userid = store.getters['auth/getUserId'];
+        if(!data.emailRecipientsList.some(recipient => recipient.useID === userid && recipient.userLevel === "MailToCC")){
+
         if(isviewOnly.value === false && data.status === 'DRAFT-SUBMIT' && UserStatusAuth.value.includes("SUBMITED") && useraction === "DRAFT-SUBMIT" && data.issueBy === userid){
             return true;
         }
@@ -969,6 +971,9 @@ const isbtnActionAuthorize = (data, useraction) => {
         }
         else{
             return false;
+        }
+        }else{
+            return false
         }
     }else{
         if(isviewOnly.value === false && data.status === 'SUBMITED-REJECT' && UserStatusAuth.value.includes("NEW") && useraction === "EDIT"){

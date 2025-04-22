@@ -688,6 +688,7 @@
     "DynamicNewForm" :{
         "PICIssuerAuthotizeMail" : "Reply Approval",
         "FinalApprovalIssueEmail" : "Final Approval Issue Email",
+        "MailTocc": "Mail To CC",
         "Issueuser": "Issue To User",
         "SlectIssueUser":"Please select Issue To User option from the list.",
         "SlectPICIssuerAuthotizeMail":"Please select Reply Approval option from the list.",
