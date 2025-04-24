@@ -531,6 +531,14 @@
                                                     {{$t('global.nomatchingData')}}
                                                 </template>
                                             </Multiselect>
+
+                                            <draggable v-model="filteredColumns" item-key="field" class="mt-2" tag="ul">
+                                                <template #item="{ element, index }">
+                                                    <li class="p-2 border mb-1 bg-light">
+                                                    {{ element.header }}
+                                                    </li>
+                                                </template>
+                                            </draggable>
                                         </div>
                                     </div>
                                 </div>
@@ -613,6 +621,7 @@ import VueDatePicker from '@vuepic/vue-datepicker';
 import '@vuepic/vue-datepicker/dist/main.css';
 import Swal from 'sweetalert2';
 import { Modal } from 'bootstrap';
+import draggable from 'vuedraggable'
 
 // import MultiselectPrime from 'primevue/multiselect';
 // import FloatLabel from 'primevue/floatlabel';
@@ -1226,13 +1235,9 @@ onMounted(async () => {
 });
 
 
-watch(
-  [selectedColumns],
-  async ([newSelection], [oldSelection]) => {
-
-    
-  }
-);
+watch(filteredColumns, (newVal) => {
+  localStorage.setItem('ColToShow', JSON.stringify(newVal))
+}, { deep: true })
 
 
 onUnmounted(() => {
