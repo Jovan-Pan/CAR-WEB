@@ -532,11 +532,11 @@
                                                 </template>
                                             </Multiselect>
 
-                                            <draggable v-model="filteredColumns" item-key="field" class="mt-2" tag="ul">
+                                            <draggable v-model="filteredColumns" item-key="field" class="mt-2">
                                                 <template #item="{ element, index }">
-                                                    <li class="p-2 border mb-1 bg-light">
-                                                    {{ element.header }}
-                                                    </li>
+                                                    <div class="p-2 border mb-1 bg-light">
+                                                        {{ index + 1 }}.{{ element.header }}
+                                                    </div>
                                                 </template>
                                             </draggable>
                                         </div>
