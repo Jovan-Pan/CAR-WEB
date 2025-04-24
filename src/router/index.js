@@ -22,8 +22,17 @@ import DynamicFormConfiguration from '../views/pages/DynamicFormConfiguration'
 import DynamicNewForm from '../views/pages/DynamicNewForm.vue';
 import DynamicFlowConfiguration from '../views/pages/DynamicFlowConfiguration'
 import TableMappingFieldName from '../views/pages/TableMappingFieldName'
+import WorkFlowHistory from '../views/pages/WorkFlowHistory'
 
 const routes = [
+    // WorkFlowHistory
+    {
+        path: '/pages/WorkFlowHistory', name: 'WorkFlowHistory',
+        component: WorkFlowHistory,
+        meta: {
+            requiresAuth: true
+        }
+    },
     //TableMappingFieldName
     {
         path: '/pages/TableMappingFieldName', name: 'TableMappingFieldName',

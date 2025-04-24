@@ -198,7 +198,7 @@
     "menu":{
         "menu_about":"About",
         "menu_home":"HOME",
-        "menu_issueSubmission":"NCR",
+        "menu_issueSubmission":"NCR/QFR",
         "menu_Report":"Report",
         "menu_issueFeedBackRpt":"Issue Feed Back Report",
         "menu_masterData":"Master Data",
@@ -216,7 +216,8 @@
         "menu_DynamicNewForm" : "Dynamic New Form",
         "menu_DynamicFlowConfiguration" : "Dynamic Flow Configuration",
         "menu_TableMappingFieldName" : "TableMappingFieldName",
-        "menu_RaiseCAR" : "Raise CAR"
+        "menu_RaiseCAR" : "Raise CAR",
+        "menu_WorkFlowHistory" : "WorkFlow History"
     },
 
     "homePage":{
@@ -697,5 +698,24 @@
         "SlectPICIssuerAuthotizeMail":"Please select Reply Approval option from the list.",
         "SlectFinalApprovalIssueEmail":"Please select Final Approval Issue Email option from the list.",
         "SlectFormType":"Please select Form Type option from the list."
+    },
+    "WorkFlowHistory" :{
+        "no" : "No.",
+        "plant" :"Plant",
+        "status" :"Status",
+        "formno" : "FormNo",
+        "performedBy" : "PerformedBy",
+        "performedOn" : "PerformedOn",
+        "Decision" : "Decision",
+        "Comment" : "Comment",
+        "role" : "Role",
+        "filterPlant" :"Filter Plant",
+        "filterstatus" : "Filter Status",
+        "filterformno" : "Filter FormNo",
+        "filterperformedBy" : "Filter PerformedBy",
+        "filterperformedon" : "Filter PerformedOn",
+        "filterdecision" : "Filter Decision",
+        "filtercomment" : "Filter Comment",
+        "filterrole" : "Filter Role"
     }
 }
