@@ -237,7 +237,7 @@ router.beforeEach((to, from, next) => {
         // this route requires auth, check if logged in
         // if not, redirect to login page.
         if (!store.getters['auth/isLoggedIn']) {
-            next({ name: 'login' })
+            next({ name: 'login' , query: { redirect: to.fullPath } });
             return;
         }
 

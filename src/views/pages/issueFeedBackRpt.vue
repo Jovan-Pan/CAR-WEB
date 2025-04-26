@@ -121,6 +121,11 @@
                                                             ? 'CAR ISSUING'
                                                             : slotProps.data[col.field]
                                                     }}
+                                                    {{
+                                                     col.header === 'Status Detail' && slotProps.data[col.field] === 'PDA-DECISION-APPEAL'
+                                                        ? 'DECISION-APPEAL'
+                                                        : slotProps.data[col.field]
+                                                    }}
                                                 </template>
                                             </Column>
                                             <Column field="status" :header="$t('issueFeedbckRpt.action')" :frozen="true">
