@@ -117,13 +117,12 @@
 
                                                 <template v-else #body="slotProps">
                                                     {{
-                                                        col.header === 'Status Detail' && slotProps.data[col.field] === 'PDA-DECISION'
+                                                        col.header === 'Status Detail'
+                                                        ? slotProps.data[col.field] === 'PDA-DECISION'
                                                             ? 'CAR ISSUING'
+                                                            : slotProps.data[col.field] === 'PDA-DECISION-APPEAL'
+                                                            ? 'DECISION-APPEAL'
                                                             : slotProps.data[col.field]
-                                                    }}
-                                                    {{
-                                                     col.header === 'Status Detail' && slotProps.data[col.field] === 'PDA-DECISION-APPEAL'
-                                                        ? 'DECISION-APPEAL'
                                                         : slotProps.data[col.field]
                                                     }}
                                                 </template>
