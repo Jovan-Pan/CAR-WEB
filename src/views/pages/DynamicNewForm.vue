@@ -1499,6 +1499,7 @@ import '@suadelabs/vue3-multiselect/dist/vue3-multiselect.css';
 
 import { useStore } from 'vuex';
 import { useRouter } from 'vue-router'; // Correct import
+import { useRoute } from 'vue-router';
 
 import { debounce } from 'lodash';
 import moment from 'moment';
@@ -1512,6 +1513,7 @@ const components = {
     VueDatePicker
 };
 
+const route = useRoute()
 const store = useStore()
 const toast = useToast();
 const router = useRouter();
@@ -5324,6 +5326,10 @@ onMounted(async () => {
         await GetDataNcTextSentence();
 
         UserStatusAuth.value = usrSttsAuth;
+        if (route.query.formnumber) {
+            FormNumber.value = route.query.formnumber
+            issueData.value.FormNumber = FormNumber.value
+        }
         await fetchData();
         
         modalReject.value = new Modal(document.getElementById('rejectModal'));
@@ -5447,7 +5453,7 @@ onUnmounted(() => {
 });
 
 const fetchData = async () => {
-    userAction.value = issueData.value.userAction || 'NEW';
+        userAction.value = issueData.value.userAction || 'NEW';
 
     if ((issueData.value.FormNumber || '') !== '') {
         FormNumber.value = issueData.value.FormNumber || '';
