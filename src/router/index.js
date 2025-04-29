@@ -22,8 +22,17 @@ import DynamicFormConfiguration from '../views/pages/DynamicFormConfiguration'
 import DynamicNewForm from '../views/pages/DynamicNewForm.vue';
 import DynamicFlowConfiguration from '../views/pages/DynamicFlowConfiguration'
 import TableMappingFieldName from '../views/pages/TableMappingFieldName'
+import WorkFlowHistory from '../views/pages/WorkFlowHistory'
 
 const routes = [
+    // WorkFlowHistory
+    {
+        path: '/pages/WorkFlowHistory', name: 'WorkFlowHistory',
+        component: WorkFlowHistory,
+        meta: {
+            requiresAuth: true
+        }
+    },
     //TableMappingFieldName
     {
         path: '/pages/TableMappingFieldName', name: 'TableMappingFieldName',
@@ -228,7 +237,7 @@ router.beforeEach((to, from, next) => {
         // this route requires auth, check if logged in
         // if not, redirect to login page.
         if (!store.getters['auth/isLoggedIn']) {
-            next({ name: 'login' })
+            next({ name: 'login' , query: { redirect: to.fullPath } });
             return;
         }
 

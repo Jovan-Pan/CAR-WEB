@@ -675,9 +675,9 @@
                                                             {{$t('global.nomatchingData')}}
                                                         </template>
                                                     </Multiselect>
-                                                    <textarea class="form-control form-control-sm text-black" v-model="ImmActRecDetail" id="txtImmActRecDetail" maxlength="150"
+                                                    <textarea class="form-control form-control-sm text-black" v-model="ImmActRecDetail" id="txtImmActRecDetail" maxlength="500"
                                                     rows="2" :disabled="!istxtImmActRecDetailEnb" 
-                                                    :placeholder="$t('issuesubmission.maxInputComment')"
+                                                    :placeholder="$t('issuesubmission.maxInputComment500')"
                                                     v-tooltip="{ content: $t('issuesubmission.immedieteActionDetailInfo'), placement: 'right', delay: { show: 100, hide: 2000 }, html: true }"
                                                     ></textarea>
                                                     <p v-if="!isHaveImmActRecDetail" class="error-message">
@@ -1365,6 +1365,51 @@
                             </div>
                         </div>
 
+                        <div class="row row-space-section" v-if="isShowWorkFlowHistory">
+                            <div class="col-md-12">
+                                <DataTable ref=dt :value="tableData" :filters="filters" filterDisplay="row" paginator :rows="rowsPerPage"
+                                            :paginatorTemplate="customPaginatorTemplate" class="small-input" dataKey="id"
+                                            :currentPageReportTemplate="
+                                             $t('showing') + ' {first} ' +
+                                             $t('to') + ' {last} ' +
+                                             $t('of') + ' {totalRecords} ' +
+                                             $t('Masterdata.entries')
+                                           "
+                                            tableStyle="min-width: 100%" >
+                                            <Column field="status" :header="$t('WorkFlowHistory.status')" sortable  >
+                                                <template #filter>
+                                                    <InputText v-model="filters['status'].value" :placeholder="$t('DynamicFlowConfiguration.filterFormType')" class="small-input"/>
+                                                </template>
+                                            </Column>
+                                            <Column field="role" :header="$t('WorkFlowHistory.role')" sortable  >
+                                                <template #filter>
+                                                    <InputText v-model="filters['role'].value" :placeholder="$t('DynamicFlowConfiguration.filterFormType')" class="small-input"/>
+                                                </template>
+                                            </Column>
+                                            <Column field="performedBy" :header="$t('WorkFlowHistory.performedBy')" sortable  >
+                                                <template #filter>
+                                                    <InputText v-model="filters['performedBy'].value" :placeholder="$t('DynamicFlowConfiguration.filterFormType')" class="small-input"/>
+                                                </template>
+                                            </Column>
+                                            <Column field="performedon" :header="$t('WorkFlowHistory.performedOn')" sortable  >
+                                                <template #filter>
+                                                    <InputText v-model="filters['performedon'].value" :placeholder="$t('DynamicFlowConfiguration.filterFormType')" class="small-input"/>
+                                                </template>
+                                            </Column>
+                                            <Column field="decision" :header="$t('WorkFlowHistory.Decision')" sortable  >
+                                                <template #filter>
+                                                    <InputText v-model="filters['decision'].value" :placeholder="$t('DynamicFlowConfiguration.filterFormType')" class="small-input"/>
+                                                </template>
+                                            </Column> 
+                                            <Column field="comment" :header="$t('WorkFlowHistory.Comment')" sortable  >
+                                                <template #filter>
+                                                    <InputText v-model="filters['comment'].value" :placeholder="$t('DynamicFlowConfiguration.filterFormType')" class="small-input"/>
+                                                </template>
+                                            </Column>
+                                </DataTable>
+                            </div>
+                        </div>
+
                         <div class="row">
                             <div class="col-md-12">
                                 <button type="button" v-if="isUserStatusAuth" class="btn btn-primary float-end" @click="onClickSubmit">{{ buttonText }}</button>
@@ -1409,7 +1454,7 @@
             
             <!-- Modal Body -->
             <div class="modal-body">
-                Select Reason
+                Select Reason <span class="text-danger">*</span>
                 <div class="col-md-12 row-space">
                     <Multiselect id="ddlRejectReason"
                     v-model="selectedRejectReason"
@@ -1429,11 +1474,18 @@
                         {{$t('global.nomatchingData')}}
                     </template>
                     </Multiselect>
+                    <p v-if="!isHaveRejectReason" class="error-message">
+                        {{$t('issuesubmission.Rejectreason')}}
+                    </p>
                 </div>
                 <div class="col-md-12">
                     <textarea class="form-control form-control-sm text-black" v-model="RejectRemark" 
                     id="txtRejectReasonRemark" rows="2" v-if="isRejectRemarkVisible" 
                     maxlength="150" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
+
+                    <p v-if="!isHaveRejectRemark && isRejectRemarkVisible" class="error-message">
+                        {{$t('issuesubmission.inputRejectreason')}}
+                    </p>
                 </div>
             </div>
             
@@ -1476,6 +1528,7 @@ import '@suadelabs/vue3-multiselect/dist/vue3-multiselect.css';
 
 import { useStore } from 'vuex';
 import { useRouter } from 'vue-router'; // Correct import
+import { useRoute } from 'vue-router';
 
 import { debounce } from 'lodash';
 import moment from 'moment';
@@ -1483,11 +1536,14 @@ import VueDatePicker from '@vuepic/vue-datepicker';
 import '@vuepic/vue-datepicker/dist/main.css';
 import Swal from 'sweetalert2';
 import { Modal } from 'bootstrap';
+import { FilterMatchMode } from 'primevue/api';
+import { format } from 'date-fns';
 
 const components = {
     VueDatePicker
 };
 
+const route = useRoute()
 const store = useStore()
 const toast = useToast();
 const router = useRouter();
@@ -1534,7 +1590,7 @@ const isShowSectionB = computed(() => {
 
 const isShowSectionBCARIssued = computed(() => {
     let isShow = true;
-    if (['NEW', 'SUBMITED', 'SUBMITED-REJECT', 'RE-SUBMIT','DRAFT-SUBMIT','OPEN','OPEN-REJECT','OPEN-APPEAL'].includes(IssueStatus.value)) {
+    if (['NEW', 'SUBMITED', 'SUBMITED-REJECT', 'RE-SUBMIT','DRAFT-SUBMIT','OPEN'].includes(IssueStatus.value)) {
         isShow = false;
     }
     return isShow;
@@ -1573,6 +1629,14 @@ const isShowSectionE = computed(() => {
     , 'SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL'
     ,'OPEN','OPEN-REJECT','OPEN-APPEAL'
     ,'PDA-DECISION','PDA-DECISION-APPEAL','ISSUED','ISSUED-APPEAL','ISSUED-REJECT','ACTION-ISSUED','ISSUED-REJECTED (WA)','ISSUED-REJECT','ANALYZE'].includes(IssueStatus.value))
+    {
+        isShow = false;
+    }
+    return isShow;
+});
+const isShowWorkFlowHistory = computed(() => {
+    let isShow = true; 
+    if (['NEW'].includes(IssueStatus.value))
     {
         isShow = false;
     }
@@ -2257,15 +2321,19 @@ const isFlrecieverFlCorrectiveActEnabled = computed(() => {
 
 const ActionBy = computed(() => {
     if(IssueFeedbackdata.value){
-        if(IssueFeedbackdata.value.receiveActionBy){
+        if(IssueFeedbackdata.value.receiveActionBy && !IssueFeedbackdata.value.receiveActionUpdatedBy ){
             return IssueFeedbackdata.value.receiveActionBy + '-' + IssueFeedbackdata.value.receiveActionByName;
+        }else{
+            return IssueFeedbackdata.value.receiveActionUpdatedBy + '-' + IssueFeedbackdata.value.receiveActionUpdatedByName;
         }
     }
 });
 const ActionOn = computed(() => {
     if(IssueFeedbackdata.value){
-        if(IssueFeedbackdata.value.receiveActionBy){
-            return moment(IssueFeedbackdata.value.receiveActionDate).format('YYYY-MM-DD HH:mm:ss');
+        if(IssueFeedbackdata.value.receiveActionBy && !IssueFeedbackdata.value.receiveActionUpdatedDate){
+            return moment(IssueFeedbackdata.value.receiveActionDate).format('DD-MM-YYYY HH:mm:ss');
+        }else{
+            return moment(IssueFeedbackdata.value.receiveActionUpdatedDate).format('DD-MM-YYYY HH:mm:ss');
         }
     }
 });
@@ -2633,6 +2701,9 @@ const isHaveReviewAtch = computed(() => {
     return (Reviewerimages.value.length > 0 || ReviewerFiles.value.length > 0) 
     || ( (Reviewerimages.value.length == 0 || ReviewerFiles.value.length == 0) && (isFlImgReviewEnabled.value === false || isFlReviewFileEnabled.value === false))
 });
+
+const isHaveRejectReason = computed(() => selectedRejectReason.value);
+const isHaveRejectRemark = computed(() => RejectRemark.value);
 
 const buttonText = computed(() => {
     let text = '';
@@ -3359,7 +3430,7 @@ const ProcessSubmit = async () => {
     data.append('NCReason', selectedNCCategory.value?.ncReason);
     data.append('NCDescription', NCDescription.value !== undefined && NCDescription.value !== null ? NCDescription.value : '');
     data.append('Detectedby', Detectedby.value !== undefined && Detectedby.value !== null ? Detectedby.value : '');
-
+    data.set('buttonText',buttonText.value !==undefined && buttonText.value !== null ? buttonText.value : '');
     if(IssueStatus.value === "NEW"){
         url= 'ism/ProcessSubmit';
         Issuerimages.value.forEach(image => {
@@ -3375,6 +3446,8 @@ const ProcessSubmit = async () => {
         data.append('mailWStatus', "SUBMITED");
         data.append('mailactionType', "ProcessSubmit");
         data.append('sendmailUserAction', "Submitted");
+        data.append('FlowStatus', "RAISE CAR");
+        data.append('useraction', "ACKNOWLEDGE");
     }
     else if (userAction.value === 'EDIT' && ['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL'].includes(IssueStatus.value) && buttonText.value == 'Update'){
         url= 'ism/issuerUpdate';
@@ -3397,6 +3470,8 @@ const ProcessSubmit = async () => {
         data.append('mailWStatus', "RE-SUBMIT");
         data.append('mailactionType', "issuerUpdate");
         data.append('sendmailUserAction', "Re-Submit");
+        data.append('FlowStatus', "RAISE CAR");
+        data.append('useraction', "ACKNOWLEDGE");
     }
     else if (userAction.value === 'ACKNOWLEDGE' && ['SUBMITED', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && buttonText.value == 'Approve'){
         url= 'ism/issuerMngUpdate';
@@ -3412,6 +3487,8 @@ const ProcessSubmit = async () => {
         data.append('mailWStatus', "OPEN");
         data.append('mailactionType', "issuerMngUpdate");
         data.append('sendmailUserAction', "Updated");
+        data.append('FlowStatus', "RAISE CAR");
+        data.append('useraction', "PDA-DECISION");
     }
     else if (userAction.value === 'PDA-DECISION' && IssueStatus.value === 'OPEN' && buttonText.value == 'Submit'){
         url= 'ism/pdaDecision';
@@ -3423,6 +3500,8 @@ const ProcessSubmit = async () => {
         data.append('mailWStatus', "PDA-DECISION");
         data.append('mailactionType', "pdaDecision");
         data.append('sendmailUserAction', "Submit The PDA Decision ");
+        data.append('FlowStatus', "Disposition");
+        data.append('useraction', "PDA-APPROVAL");
     }
     else if (userAction.value === 'PDA-DECISION' && ['OPEN-REJECT', 'OPEN-APPEAL'].includes(IssueStatus.value) && buttonText.value == 'Update'){
         url= 'ism/pdaDecisionUpdate';
@@ -3438,6 +3517,8 @@ const ProcessSubmit = async () => {
         data.append('mailWStatus', "PDA-DECISION");
         data.append('mailactionType', "pdaDecisionUpdate");
         data.append('sendmailUserAction', "PDA Decision Update");
+        data.append('FlowStatus', "Disposition");
+        data.append('useraction', "PDA-APPROVAL");
     }
     else if (userAction.value === 'PDA-APPROVAL' && ['PDA-DECISION', 'PDA-DECISION-APPEAL'].includes(IssueStatus.value) && buttonText.value == 'Approve'){
         url= 'ism/pdaApproval';
@@ -3453,6 +3534,8 @@ const ProcessSubmit = async () => {
         data.append('mailWStatus', "ISSUED");
         data.append('mailactionType', "pdaDecisionApprove");
         data.append('sendmailUserAction', "PDA Decision Approved");
+        data.append('FlowStatus', "CAR ISSUED");
+        data.append('useraction', "RECEIVER-ACT");
     }
     else if (userAction.value === 'RECEIVER-ACT' && ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) 
     && (buttonText.value == 'Submit' || buttonText.value == 'Update')){
@@ -3467,6 +3550,7 @@ const ProcessSubmit = async () => {
         || !isEffectiveDateSelected.value){
             issendemail = false;
             issuestts =  'ISSUED';
+            data.set('buttonText','Save as Draft');
             if(IssueStatus.value == 'ISSUED-REJECT'){
                 issuestts =  'ISSUED-REJECT';
             }
@@ -3488,6 +3572,8 @@ const ProcessSubmit = async () => {
             data.append('mailactionType', "ReceiverActionUpdate");
         }
 
+        data.append('useraction', "RECEIVER-APPROVAL");
+        data.append('FlowStatus', "RECEIVER");
         data.append('IssueStatus', issuestts);
         data.append('ImmActRecDetail', ImmActRecDetail.value !== undefined && ImmActRecDetail.value !== null ? ImmActRecDetail.value : '');
         data.append('CostPC', CostPC.value !== undefined ? (CostPC.value?.toString() || '') :null );
@@ -3505,7 +3591,7 @@ const ProcessSubmit = async () => {
         cleanRootCause = cleanRootCause.replace(/\u200B/g, '').trim();
 
         const adjustedRootCauseLength = getAdjustedLength(cleanRootCause);
-        if (adjustedRootCauseLength > 500) {
+        if (adjustedRootCauseLength > 600) {
             toast.error("Root Cause Detail currently over the limit.");
             return;
         }
@@ -3516,7 +3602,7 @@ const ProcessSubmit = async () => {
         cleancorrectiveAct = cleancorrectiveAct.replace(/\u200B/g, '').trim();
 
         const adjustedcorrectiveActLength = getAdjustedLength(cleancorrectiveAct);
-        if (adjustedcorrectiveActLength > 500) {
+        if (adjustedcorrectiveActLength > 600) {
             toast.error("Corrective Action Detail currently over the limit.");
             return;
         }
@@ -3559,6 +3645,8 @@ const ProcessSubmit = async () => {
         data.append('mailWStatus', "ANALYZE");
         data.append('sendmailUserAction', "Supllier Action Approved");
         data.append('mailactionType', "ReceiverApproval");
+        data.append('FlowStatus', "RECEIVER APPROVAL");
+        data.append('useraction', "PDA-REVIEW");
     }
     else if (userAction.value === 'RECEIVER-APPROVAL' && IssueStatus.value === 'ISSUED-REJECTED (WA)' && buttonText.value == 'Approve To Reject'){
         url= 'ism/ReceiverApprovalToReject';
@@ -3567,6 +3655,7 @@ const ProcessSubmit = async () => {
         data.append('mailWStatus', "ANALYZE");
         data.append('sendmailUserAction', "Supllier Approve To Rejec");
         data.append('mailactionType', "ReceiverApprovalToReject");
+        data.append('FlowStatus', "RECEIVER APPROVAL");
     }
     else if (userAction.value === 'PDA-REVIEW' && IssueStatus.value === 'ANALYZE' && buttonText.value == 'Approve'){
         url= 'ism/PDAReviewerAprove';
@@ -3583,6 +3672,8 @@ const ProcessSubmit = async () => {
         data.append('mailWStatus', "REVIEW");
         data.append('sendmailUserAction', "PDA Review & Approved");
         data.append('mailactionType', "PDAReviewerAprove");
+        data.append('FlowStatus', "ISSUER APPROVAL");
+        data.append('useraction', "REVIEWER-ACTION");
     }
     else if (userAction.value === 'REVIEWER-ACTION' && IssueStatus.value === 'REVIEW' && buttonText.value == 'Approve'){
         url= 'ism/ReviewerSubmit';
@@ -3601,6 +3692,8 @@ const ProcessSubmit = async () => {
         data.append('mailWStatus', "COMPLETE");
         data.append('sendmailUserAction', "Issue Approve To Complete");
         data.append('mailactionType', "ReviewerSubmit");
+        data.append('FlowStatus', "VERIFICATION");
+        data.append('useraction', "PREVIEW");
     }
 
     if(url != ''){
@@ -3648,6 +3741,14 @@ const ProcessSubmit = async () => {
 }
 
 const SubmitRejectOrVoid = async () => {
+    debugger
+    if(selectedRejectReason.value?.id == null ){
+        return toast.warning('Please Selected Reason')
+    }
+    else if(RejectRemark.value == "" && isRejectRemarkVisible){
+        return toast.warning('Please Enter Your Reason')
+    }
+
     const data = new FormData();
     let url = '';
     data.append('FormType', FormType.value?.id);
@@ -3681,6 +3782,7 @@ const SubmitRejectOrVoid = async () => {
     data.append('NCReason', selectedNCCategory.value?.ncReason);
     data.append('NCDescription', NCDescription.value !== undefined && NCDescription.value !== null ? NCDescription.value : '');
     data.append('Detectedby', Detectedby.value !== undefined && Detectedby.value !== null ? Detectedby.value : '');
+    data.append('buttonText',RejectOrVoid.value !==undefined && RejectOrVoid.value !== null ? RejectOrVoid.value : '');
 
     if (['SUBMITED', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && userAction.value === 'ACKNOWLEDGE' && RejectOrVoid.value == "REJECT"){
         url = 'ism/issuerMgrReject';
@@ -3689,6 +3791,8 @@ const SubmitRejectOrVoid = async () => {
         data.append('mailWStatus', "ISSUER-MGR-REJECT");
         data.append('mailactionType', "IssuerMgrReject");
         data.append('sendmailUserAction', "Reject (ISSUER MGR)");
+        data.append('FlowStatus', "RAISE CAR");
+        data.append('useraction', "EDIT");
     }
     else if (['SUBMITED', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && userAction.value === 'ACKNOWLEDGE' && RejectOrVoid.value == "VOID"){
         url = 'ism/issuerMgrVoid';
@@ -3697,6 +3801,8 @@ const SubmitRejectOrVoid = async () => {
         data.append('mailWStatus', "ISSUER-MGR-VOID");
         data.append('mailactionType', "IssuerMgrVoid");
         data.append('sendmailUserAction', "VOID (ISSUER MGR)");
+        data.append('FlowStatus', "RAISE CAR");
+        data.append('useraction', "PREVIEW");
     }
     else if(['PDA-DECISION', 'PDA-DECISION-APPEAL'].includes(IssueStatus.value) && userAction.value =="PDA-APPROVAL" && RejectOrVoid.value == "REJECT"){
         url = 'ism/pdaActionReject';
@@ -3705,6 +3811,8 @@ const SubmitRejectOrVoid = async () => {
         data.append('mailWStatus', "PDA-REJECT");
         data.append('mailactionType', "pdaIssueReject");
         data.append('sendmailUserAction', "Reject (PDA)");
+        data.append('FlowStatus', "CAR ISSUED");
+        data.append('useraction', "PDA-DECISION");
     }
     else if(['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) && userAction.value =="RECEIVER-ACT" && RejectOrVoid.value == "APPEAL"){
         url = 'ism/ReceiverActionAppeal';
@@ -3713,6 +3821,8 @@ const SubmitRejectOrVoid = async () => {
         data.append('mailWStatus', "RECEIVER-PIC-APPEAL");
         data.append('mailactionType', "ReceiverIssueAppeal");
         data.append('sendmailUserAction', "Appeal (Supplier)");
+        data.append('FlowStatus', "RECEIVER");
+        data.append('useraction', "EDIT");
     }
     else if(IssueStatus.value === 'ISSUED' && userAction.value =="RECEIVER-ACT" && RejectOrVoid.value == "REJECT"){
         url = 'ism/ReceiverActionReject';
@@ -3721,6 +3831,7 @@ const SubmitRejectOrVoid = async () => {
         data.append('mailWStatus', "RECEIVER-PIC-REJECT");
         data.append('mailactionType', "ReceiverIssueReject");
         data.append('sendmailUserAction', "Reject (Supplier)");
+        data.append('FlowStatus', "RECEIVER");
     }
     else if(IssueStatus.value === 'ACTION-ISSUED' && userAction.value =="RECEIVER-APPROVAL" && RejectOrVoid.value == "REJECT"){
         url = 'ism/ReceiverMngReject';
@@ -3729,6 +3840,8 @@ const SubmitRejectOrVoid = async () => {
         data.append('mailWStatus', "RECEIVER-MNG-REJECT");
         data.append('mailactionType', "ReceiverMngReject");
         data.append('sendmailUserAction', "Reject (Supplier)");
+        data.append('FlowStatus', "RECEIVER APPROVAL");
+        data.append('useraction', "RECEIVER-ACT");
     }
     else if( IssueStatus.value === 'ANALYZE' && userAction.value =="PDA-REVIEW" && RejectOrVoid.value == "REJECT"){
         url = 'ism/PDAReviewerReject';
@@ -3737,6 +3850,8 @@ const SubmitRejectOrVoid = async () => {
         data.append('mailWStatus', "PDA-REVIEW-REJECT");
         data.append('mailactionType', "PDAReviewerReject");
         data.append('sendmailUserAction', "Reject (PDA Review)");
+        data.append('FlowStatus', "ISSUER APPROVAL");
+        data.append('useraction', "RECEIVER-ACT");
     } 
     else if( IssueStatus.value === 'ANALYZE' && userAction.value =="PDA-REVIEW" && RejectOrVoid.value == "VOID"){
         url = 'ism/PDAReviewerVoid';
@@ -3745,6 +3860,7 @@ const SubmitRejectOrVoid = async () => {
         data.append('mailWStatus', "PDA-REVIEW-REJECT");
         data.append('mailactionType', "PDAReviewerVoid");
         data.append('sendmailUserAction', "VOID (PDA Review)");
+        data.append('FlowStatus', "ISSUER APPROVAL");
     } 
     else if( IssueStatus.value === 'REVIEW' && userAction.value =="REVIEWER-ACTION" && RejectOrVoid.value == "REJECT"){
         url = 'ism/ReviewerReject';
@@ -3753,6 +3869,8 @@ const SubmitRejectOrVoid = async () => {
         data.append('mailWStatus', "ISSUER-REVIEW-REJECT");
         data.append('mailactionType', "ReviewerReject");
         data.append('sendmailUserAction', "REJECT (Issue Reviewer)");
+        data.append('FlowStatus', "VERIFICATION");
+        data.append('useraction', "PDA-DECISION");
     } 
     else if( ['SUBMITED-APPEAL', 'SUBMITED-REJECT'].includes(IssueStatus.value) && userAction.value =="EDIT" && RejectOrVoid.value == "VOID"){
         if(store.getters['auth/getUserId'] != IssueBy.value)
@@ -3771,6 +3889,8 @@ const SubmitRejectOrVoid = async () => {
             data.append('mailactionType', "IssuerMgrVoid");
             data.append('sendmailUserAction', "VOID (ISSUER MGR)");
         }
+        data.append('FlowStatus', "RAISE CAR");
+        data.append('useraction', "PREVIEW");
     } 
 
     if( selectedRejectReason.value?.id !== "OTHERS"){
@@ -4114,6 +4234,7 @@ const GetData = async () => {
 
                 ReviewComment.value = result.maindata[0].reviewComment;
                 ReviewMethod.value = result.maindata[0].reviewMethod;
+                await GetWorkFlowHistory(FormNumber.value);
             }
             else{
                 toast.error("Data Not Found");
@@ -4448,6 +4569,50 @@ const GetFormAuthorize = async () => {
     }
 }
 
+const rowsPerPage = ref(100);
+const tableData = ref([]);
+const customPaginatorTemplate = ref(`
+        FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink
+        <span class="p-mx-3">Rows per page: </span>
+        <InputText v-model="rowsPerPage" @input="updateRowsPerPage" class="p-ml-2" style="width: 50px;" />
+        CurrentPageReport
+    `);
+
+  const GetWorkFlowHistory = async (formno) => {
+    debugger
+        const data = {
+            plant: store.getters['auth/getUserPlant'],
+            formno : formno
+        }
+
+    const result = await store.dispatch('wlh/GetWorkFlowHistory', data);
+    if (result != null) {
+        tableData.value = result.map((item) => ({
+                ID: item.id,
+                role: item.role,
+                status: item.status,
+                formno: item.formNo,
+                performedBy:item.performedBy,
+                performedon: item.performedOn
+                    ? format(new Date(item.performedOn), 'dd-MM-yyyy HH:mm:ss')
+                    : null,
+                decision: item.decision,
+                comment: item.comment
+            }))
+        }
+    };
+
+    const filters = ref({
+            plant: { value: null, matchMode: FilterMatchMode.CONTAINS },
+            formno : { value: null, matchMode: FilterMatchMode.CONTAINS },
+            status: { value: null, matchMode: FilterMatchMode.CONTAINS },
+            role: { value: null, matchMode: FilterMatchMode.CONTAINS },
+            performedBy: { value: null, matchMode: FilterMatchMode.CONTAINS },
+            performedon: { value: null, matchMode: FilterMatchMode.CONTAINS },
+            decision: { value: null, matchMode: FilterMatchMode.CONTAINS },
+            comment: { value: null, matchMode: FilterMatchMode.CONTAINS }
+        });
+
 onBeforeMount(async () => {
     if (!store.getters['auth/isLoggedIn']) return;
     await GetFormAuthorize();
@@ -4529,8 +4694,14 @@ onMounted(async () => {
         }
 
         await GetDataNcTextSentence();
-
+        debugger
         UserStatusAuth.value = usrSttsAuth;
+        if (route.query.formnumber) {
+            FormNumber.value = route.query.formnumber
+            issueData.value.FormNumber = FormNumber.value
+            userAction.value = route.query.useraction
+            issueData.value.userAction = userAction.value
+        }
         await fetchData();
         
         modalReject.value = new Modal(document.getElementById('rejectModal'));
@@ -4632,8 +4803,9 @@ onUnmounted(() => {
 });
 
 const fetchData = async () => {
+    // if(route.params.useraction){
     userAction.value = issueData.value.userAction || 'NEW';
-
+    // }
     if ((issueData.value.FormNumber || '') !== '') {
         FormNumber.value = issueData.value.FormNumber || '';
 
