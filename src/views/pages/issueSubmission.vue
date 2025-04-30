@@ -1692,6 +1692,7 @@ const isUserStatusAuthVoid = computed(() => {
     && (
         (userAction.value === 'EDIT' && ['SUBMITED', 'SUBMITED-APPEAL', 'SUBMITED-REJECT'].includes(IssueStatus.value) )
         || (userAction.value === 'ACKNOWLEDGE'  && ['SUBMITED', 'SUBMITED-REJECT'].includes(IssueStatus.value) ) 
+        || (userAction.value === 'PDA-DECISION'  && ['PDA-DECISION', 'PDA-DECISION-APPEAL'].includes(IssueStatus.value) ) 
         //|| (userAction.value === 'PDA-REVIEW'  && IssueStatus.value === 'ANALYZE')
     )
      ;
@@ -3204,22 +3205,22 @@ const GetMaterial = async () => {
     }
 }
 
-const getNCCategory = async () => {
-    const data = {
-        plant: store.getters['auth/getUserPlant']
-    }
+// const getNCCategory = async () => {
+//     const data = {
+//         plant: store.getters['auth/getUserPlant']
+//     }
 
-    const result = await store.dispatch('ism/GetNCCategory', data);
-    if(result != null){
-        NCCategoryoptions.value = result.map((item, index) => ({
-            id: item.id, 
-            text: item.ncReason,
-            ncCode: item.ncCode,
-            ncCategory: item.ncCategory, 
-            ncReason: item.ncReason, 
-        }));
-    }
-}
+//     const result = await store.dispatch('ism/GetNCCategory', data);
+//     if(result != null){
+//         NCCategoryoptions.value = result.map((item, index) => ({
+//             id: item.id, 
+//             text: item.ncReason,
+//             ncCode: item.ncCode,
+//             ncCategory: item.ncCategory, 
+//             ncReason: item.ncReason, 
+//         }));
+//     }
+// }
 
 const GetSystemDeptVsUser = async () => {
     if(store.getters['auth/getUserPlant']){
@@ -3425,9 +3426,9 @@ const ProcessSubmit = async () => {
     data.append('AffectedCavity', AffectedCavity.value !== undefined ? (AffectedCavity.value?.toString() || '') : null);
     data.append('AffectedCavityNO', AffectedCavityNO.value !== undefined ? (AffectedCavityNO.value?.toString() || '') : null);
     data.append('IssueType', selectedNCStatus.value);
-    data.append('NCCode', selectedNCCategory.value?.ncCode);
+    // data.append('NCCode', selectedNCCategory.value?.ncCode);
     data.append('NCCategory', selectedNCCategory.value?.ncCategory);
-    data.append('NCReason', selectedNCCategory.value?.ncReason);
+    // data.append('NCReason', selectedNCCategory.value?.ncReason);
     data.append('NCDescription', NCDescription.value !== undefined && NCDescription.value !== null ? NCDescription.value : '');
     data.append('Detectedby', Detectedby.value !== undefined && Detectedby.value !== null ? Detectedby.value : '');
     data.set('buttonText',buttonText.value !==undefined && buttonText.value !== null ? buttonText.value : '');
@@ -3777,9 +3778,9 @@ const SubmitRejectOrVoid = async () => {
     data.append('AffectedCavity', AffectedCavity.value !== undefined ? (AffectedCavity.value?.toString() || '') : null);
     data.append('AffectedCavityNO', AffectedCavityNO.value !== undefined ? (AffectedCavityNO.value?.toString() || '') : null);
     data.append('IssueType', selectedNCStatus.value);
-    data.append('NCCode', selectedNCCategory.value?.ncCode);
+    // data.append('NCCode', selectedNCCategory.value?.ncCode);
     data.append('NCCategory', selectedNCCategory.value?.ncCategory);
-    data.append('NCReason', selectedNCCategory.value?.ncReason);
+    // data.append('NCReason', selectedNCCategory.value?.ncReason);
     data.append('NCDescription', NCDescription.value !== undefined && NCDescription.value !== null ? NCDescription.value : '');
     data.append('Detectedby', Detectedby.value !== undefined && Detectedby.value !== null ? Detectedby.value : '');
     data.append('buttonText',RejectOrVoid.value !==undefined && RejectOrVoid.value !== null ? RejectOrVoid.value : '');
@@ -3814,6 +3815,15 @@ const SubmitRejectOrVoid = async () => {
         data.append('FlowStatus', "CAR ISSUED");
         data.append('useraction', "PDA-DECISION");
     }
+    else if(['PDA-DECISION', 'PDA-DECISION-APPEAL'].includes(IssueStatus.value) && userAction.value =="PDA-APPROVAL" && RejectOrVoid.value == "VOID"){
+        url = 'ism/PDAReviewerVoid';
+        data.append('IssueStatus', 'VOID');
+
+        data.append('mailWStatus', "PDA-REVIEW-REJECT");
+        data.append('mailactionType', "PDAReviewerVoid");
+        data.append('sendmailUserAction', "VOID (PDA Review)");
+        data.append('FlowStatus', "ISSUER APPROVAL");
+    } 
     else if(['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) && userAction.value =="RECEIVER-ACT" && RejectOrVoid.value == "APPEAL"){
         url = 'ism/ReceiverActionAppeal';
         data.append('IssueStatus', 'SUBMITED-APPEAL');
@@ -4131,12 +4141,20 @@ const GetData = async () => {
                 AffectedCavityNO.value = result.maindata[0].affectedCavityNO;
                 selectedNCStatus.value = result.maindata[0].issueType;
 
-                const ncCode = result.maindata[0].ncCode;
+                // const ncCode = result.maindata[0].ncCode;
                 const ncCategory = result.maindata[0].ncCategory;
-                const ncReason = result.maindata[0].ncReason;
-                const ncCatissuerOpt = NCCategoryoptions.value.find(option => option.id === (ncCode+'_'+ncCategory));
+                // const ncReason = result.maindata[0].ncReason;
+                // const ncCatissuerOpt = NCCategoryoptions.value.find(option => option.id === (ncCode+'_'+ncCategory));
+                // if (!ncCatissuerOpt) {
+                //     const newncCatissuerOpt = { id: `${ncCode +`_`+ ncCategory}`, text: `${ncCategory +` - `+ ncReason}`, ncCode: `${ncCode}`, ncCategory: `${ncCategory}`, ncReason: `${ncReason}` };
+                //     NCCategoryoptions.value.push(newncCatissuerOpt);
+                //     selectedNCCategory.value = newncCatissuerOpt;
+                // } else {
+                //     selectedNCCategory.value = ncCatissuerOpt;
+                // }
+                const ncCatissuerOpt = NCCategoryoptions.value.find(option => option.id === ncCategory);
                 if (!ncCatissuerOpt) {
-                    const newncCatissuerOpt = { id: `${ncCode +`_`+ ncCategory}`, text: `${ncCategory +` - `+ ncReason}`, ncCode: `${ncCode}`, ncCategory: `${ncCategory}`, ncReason: `${ncReason}` };
+                    const newncCatissuerOpt = { id: `${ncCategory}`, text: `${ncCategory}`, ncCategory: `${ncCategory}` };
                     NCCategoryoptions.value.push(newncCatissuerOpt);
                     selectedNCCategory.value = newncCatissuerOpt;
                 } else {
@@ -4870,7 +4888,14 @@ const fetchData = async () => {
             await getProduct();
             await getModel();
             await getMatType();
-            await getNCCategory();
+            // await getNCCategory();
+            const NCCategoryList = await getGlobalsetting('NCCategoryList');
+            if(NCCategoryList != null){
+                NCCategoryoptions.value = NCCategoryList.map((item, index) => ({
+                    id: item.settingValue, 
+                    text: item.settingValue
+                }));
+            }
             await GetSystemDeptVsUser();
             await GetVendor();
         }
