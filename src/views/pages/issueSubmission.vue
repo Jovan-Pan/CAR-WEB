@@ -3742,7 +3742,6 @@ const ProcessSubmit = async () => {
 }
 
 const SubmitRejectOrVoid = async () => {
-    debugger
     if(selectedRejectReason.value?.id == null ){
         return toast.warning('Please Selected Reason')
     }
@@ -4597,7 +4596,6 @@ const customPaginatorTemplate = ref(`
     `);
 
   const GetWorkFlowHistory = async (formno) => {
-    debugger
         const data = {
             plant: store.getters['auth/getUserPlant'],
             formno : formno
@@ -4712,7 +4710,6 @@ onMounted(async () => {
         }
 
         await GetDataNcTextSentence();
-        debugger
         UserStatusAuth.value = usrSttsAuth;
         if (route.query.formnumber) {
             FormNumber.value = route.query.formnumber
@@ -4893,7 +4890,9 @@ const fetchData = async () => {
             if(NCCategoryList != null){
                 NCCategoryoptions.value = NCCategoryList.map((item, index) => ({
                     id: item.settingValue, 
-                    text: item.settingValue
+                    text: item.settingValue,
+                    ncCategory : item.settingValue
+
                 }));
             }
             await GetSystemDeptVsUser();

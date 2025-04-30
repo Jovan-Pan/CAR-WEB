@@ -498,7 +498,6 @@ const GetTotalRecordForEachStts = async () => {
 }
 
 const IsvendorAllowAllDataToAcc = async () => {
-    debugger
     if(store.getters['auth/getUserPlant']){
         const data = {
             Userid: store.getters['auth/getUserId']
