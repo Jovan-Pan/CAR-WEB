@@ -942,7 +942,6 @@ const getUserStatusAuthorize = async () => {
 }
 
 const isbtnActionAuthorize = (data, useraction) => {
-    debugger
     if(data.formType !== "NCR" && data.formType !== "QFR")
     {
         const userid = store.getters['auth/getUserId'];
