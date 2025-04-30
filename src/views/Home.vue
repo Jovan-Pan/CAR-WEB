@@ -69,12 +69,12 @@
                     <div class="col-md-12">
                         <div class="row">
                             <div class="col-md-1 d-flex justify-content-center align-items-center">
-                                <h5 class="text-center" v-show="hasRaiseCar || hasDisposition || hasCarIssued" v-html="$t('homePage.boxaRowGrpIssueCar') + '<br />' + $t('homePage.boxaRowGrpIssueCarDet')"></h5>
+                                <h5 class="text-center" v-show="hasRaiseCar || hasDisposition || hasCarIssued && vendorAllowAllDataToAcc" v-html="$t('homePage.boxaRowGrpIssueCar') + '<br />' + $t('homePage.boxaRowGrpIssueCarDet')"></h5>
                             </div>
                             <div class="col-md-11">
                                 <div class="row">
                                     <!-- SUBMITED -->
-                                    <div class="col-md-3 row-space" @click="onClickAction('SUBMITED')" v-show="hasRaiseCar" >
+                                    <div class="col-md-3 row-space" @click="onClickAction('SUBMITED')" v-show="hasRaiseCar && vendorAllowAllDataToAcc" >
                                         <div class="card custom-shadow">
                                             <div class="d-flex flex-column cb-home1">
                                                 <div class="card-title d-flex align-items-center justify-content-between w-100">
@@ -92,7 +92,7 @@
                                     </div>
 
                                     <!-- OPEN -->
-                                    <div class="col-md-3 row-space" @click="onClickAction('OPEN')" v-show="hasDisposition">
+                                    <div class="col-md-3 row-space" @click="onClickAction('OPEN')" v-show="hasDisposition && vendorAllowAllDataToAcc">
                                         <div class="card custom-shadow">
                                             <div class="d-flex flex-column cb-home1">
                                                 <div class="card-title d-flex align-items-center justify-content-between w-100">
@@ -109,7 +109,7 @@
                                     </div>
 
                                     <!-- PDA-DECISION -->
-                                    <div class="col-md-3 row-space" @click="onClickAction('PDA-DECISION')" v-show="hasCarIssued">
+                                    <div class="col-md-3 row-space" @click="onClickAction('PDA-DECISION')" v-show="hasCarIssued && vendorAllowAllDataToAcc">
                                         <div class="card custom-shadow">
                                             <div class="d-flex flex-column cb-home1">
                                                 <div class="card-title d-flex align-items-center justify-content-between w-100">
@@ -393,6 +393,7 @@ const getUserStatusAuthorize = async () => {
     }
 }
 
+const vendorAllowAllDataToAcc =ref(true)
 const SuppOrDeptoptions = ref([]);
 const Productoptions = ref([]);
 const ttlSubmitted = ref(0);
@@ -493,6 +494,20 @@ const GetTotalRecordForEachStts = async () => {
             ttlreview.value = result.review;
             ttlComplete.value = result.complete;
         }   
+    }
+}
+
+const IsvendorAllowAllDataToAcc = async () => {
+    debugger
+    if(store.getters['auth/getUserPlant']){
+        const data = {
+            Userid: store.getters['auth/getUserId']
+        }
+
+        const result = await store.dispatch('ifbr/AllowAllDataToAcc', data);
+        if(result != null){
+            vendorAllowAllDataToAcc.value = result.content
+        }
     }
 }
 
@@ -701,6 +716,10 @@ onMounted(async () => {
         await GetFormAuthorize();
         await initializeFormTypeDropdownOptions();
         await AllFlow();
+        if(store.getters['auth/getUserDept'] === 'VEND')
+        {
+        await IsvendorAllowAllDataToAcc();
+        }
         const usrSttsAuth= await getUserStatusAuthorize();
         if(usrSttsAuth){
             if (usrSttsAuth.includes('ACTION-ISSUED')) {
