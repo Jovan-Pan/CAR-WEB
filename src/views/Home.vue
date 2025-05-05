@@ -69,7 +69,7 @@
                     <div class="col-md-12">
                         <div class="row">
                             <div class="col-md-1 d-flex justify-content-center align-items-center">
-                                <h5 class="text-center" v-show="hasRaiseCar || hasDisposition || hasCarIssued && vendorAllowAllDataToAcc" v-html="$t('homePage.boxaRowGrpIssueCar') + '<br />' + $t('homePage.boxaRowGrpIssueCarDet')"></h5>
+                                <h5 class="text-center" v-show=" (hasRaiseCar || hasDisposition || hasCarIssued) && vendorAllowAllDataToAcc" v-html="$t('homePage.boxaRowGrpIssueCar') + '<br />' + $t('homePage.boxaRowGrpIssueCarDet')"></h5>
                             </div>
                             <div class="col-md-11">
                                 <div class="row">

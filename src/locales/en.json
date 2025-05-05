@@ -92,6 +92,7 @@
         "SlectModel":"Please select Model option from the list",
         "Slectmaterial":"Please select Material Code  option from the list.",
         "SlectNCCategory":"Please select NC Category option from the list.",
+        "FreeTextNCDesc":"Please Input NC Description",
         "SlectSupplier":"Please select Supplier / Dept option from the list.",
         "SlectSuppliervendor":"Please select Vendor option from the list.", 
         "SlectTtlQty":"Please enter Total Qty & UOM",

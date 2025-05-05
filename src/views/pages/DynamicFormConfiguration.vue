@@ -799,7 +799,7 @@
                                                     $t('Masterdata.entries')
                                                 "
                                                     tableStyle="min-width: 100%" >
-                                            <Column field="plant" :header="$t('DynamicFormConfiguration.plant')" sortable class="auto-width-nowrap">
+                                            <Column field="Plant" :header="$t('DynamicFormConfiguration.plant')" sortable class="auto-width-nowrap">
                                                 <template #filter>
                                                     <InputText v-model="invalidDataFilters['plant'].value" :placeholder="$t('DynamicFormConfiguration.filterplant')" class="small-input"/>
                                                 </template>

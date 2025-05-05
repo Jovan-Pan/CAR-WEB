@@ -284,12 +284,16 @@
                                             </div>
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="txtNCDescription">{{$t('issueFeedbckRpt.nCDescription')}}</label>
+                                                    <label for="txtNCDescription">{{$t('issueFeedbckRpt.nCDescription')}}<span class="text-danger">*</span></label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <textarea class="form-control form-control-sm text-black" v-model="NCDescription" id="txtNCDescription" rows="3" 
                                                     :disabled="!istxtNCDescriptionEnb"
                                                     maxlength="150" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
+                                                    
+                                                    <p v-if="!isNCDescInput" class="error-message">
+                                                        {{$t('issuesubmission.FreeTextNCDesc')}}
+                                                    </p>
                                                 </div>
                                             </div>
                                             <div class="row row-space">
@@ -2109,14 +2113,18 @@ const PDADecionAckBy = computed(() => {
     if(IssueFeedbackdata.value){
         if(IssueFeedbackdata.value.pdaAprovalBy){
             return IssueFeedbackdata.value.pdaAprovalBy+ ' - ' + IssueFeedbackdata.value.pdaAprovalByName;
+        }else if(IssueFeedbackdata.value.pdaVoidBy){
+            return IssueFeedbackdata.value.pdaVoidBy+ ' - ' + IssueFeedbackdata.value.pdaVoidByName;
         }
     }
 });
 const PDADecionAckOn = computed(() => {
     if(IssueFeedbackdata.value){
         if(IssueFeedbackdata.value.pdaAprovalBy){
-            if(IssueFeedbackdata.value.acknowledgeBy){
+            if(IssueFeedbackdata.value.acknowledgeBy && IssueStatus.value != 'VOID'){
                 return moment(IssueFeedbackdata.value.pdaAprovalDate).format('DD-MM-YYYY HH:mm:ss');
+            }else if(IssueFeedbackdata.value.pdaVoidBy){
+                return moment(IssueFeedbackdata.value.pdaVoidDate).format('DD-MM-YYYY HH:mm:ss');
             }
         }
     }
@@ -2129,6 +2137,10 @@ const PDADecionAckText = computed(() => {
     if (IssueStatus.value === 'OPEN-REJECT') {
         text = t('issuesubmission.rejectBy');
     } 
+    else if (IssueStatus.value === 'VOID')
+    {
+        text = t('issuesubmission.acknowledgeVoidBy');
+    }
     else{
         text = t('issuesubmission.acknowledgeBy');
     }
@@ -2139,6 +2151,10 @@ const PDADecionAckOnText = computed(() => {
     if (IssueStatus.value === 'OPEN-REJECT') {
         text = t('issuesubmission.rejecton');
     } 
+    else if (IssueStatus.value === 'VOID')
+    {
+        text = t('issuesubmission.acknowledgeVoidOn');
+    }
     else{
         text = t('issuesubmission.acknowledgeOn');
     }
@@ -2149,6 +2165,10 @@ const PDADecionAckComentText = computed(() => {
     if (IssueStatus.value === 'OPEN-REJECT') {
         text = t('issuesubmission.rejectReason');
     } 
+    else if (IssueStatus.value === 'VOID')
+    {
+        text = t('issuesubmission.acknowledgeVoidReason');
+    }
     else{
         text = t('issuesubmission.Comment');
     }
@@ -2655,6 +2675,9 @@ const isTotQtySelected = computed(() => {
 });
 const isNCCategorySelected = computed(() => {
     return selectedNCCategory.value || (!selectedNCCategory.value && isddlNCCategoryEnb.value === false)
+} );
+const isNCDescInput = computed(() => {
+    return NCDescription.value || (!NCDescription.value && istxtNCDescriptionEnb.value === false)
 } );
 const isHaveIssuerFileNCSelected = computed(() => {
   return (IssuerFileNC.value.length > 0 || Issuerimages.value.length > 0) 
@@ -3348,7 +3371,7 @@ const submitValidation = async () => {
     let valid= true;
     if((userAction.value == "NEW" && IssueStatus.value == "NEW")  || (userAction.value == "EDIT" && IssueStatus.value == 'SUBMITED') ){
         if(!isFormTypeSelected.value || !isDetectionDateSelected.value || !isProductSelected.value ||!isStatusOfFindingSelected.value || !isModelSelected.value|| !isMatTypeSelected.value|| !isMatCodeSelected.value
-        || !isSuppOrDeptSelected.value|| !isVendorSelected.value|| !isTotQtySelected.value|| !isNCCategorySelected.value
+        || !isSuppOrDeptSelected.value|| !isVendorSelected.value|| !isTotQtySelected.value|| !isNCCategorySelected.value ||!isNCDescInput.value
         //|| !isHaveIssuerFileNCSelected.value
         ){
             valid= false;
@@ -3815,13 +3838,14 @@ const SubmitRejectOrVoid = async () => {
         data.append('useraction', "PDA-DECISION");
     }
     else if(['PDA-DECISION', 'PDA-DECISION-APPEAL'].includes(IssueStatus.value) && userAction.value =="PDA-APPROVAL" && RejectOrVoid.value == "VOID"){
-        url = 'ism/PDAReviewerVoid';
+        url = 'ism/pdaActionVoid';
         data.append('IssueStatus', 'VOID');
 
-        data.append('mailWStatus', "PDA-REVIEW-REJECT");
-        data.append('mailactionType', "PDAReviewerVoid");
-        data.append('sendmailUserAction', "VOID (PDA Review)");
-        data.append('FlowStatus', "ISSUER APPROVAL");
+        data.append('mailWStatus', "CAR-ISSUING-VOID");
+        data.append('mailactionType', "CARISSUINGVOID");
+        data.append('sendmailUserAction', "VOID (CAR ISSUED)");
+        data.append('FlowStatus', "CAR ISSUED");
+        data.append('useraction', "PDA-DECISION");
     } 
     else if(['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) && userAction.value =="RECEIVER-ACT" && RejectOrVoid.value == "APPEAL"){
         url = 'ism/ReceiverActionAppeal';
@@ -4186,7 +4210,12 @@ const GetData = async () => {
                     }
                 }
                 PDADecComment.value = result.maindata[0].pdaActionComment;
+                if(result.maindata[0].status != 'VOID')
+                {
                 PDAAprovalComment.value = result.maindata[0].pdaAprovalComment;
+                }else{
+                    PDAAprovalComment.value = result.maindata[0].pdaVoidComment;
+                }
                 if(['PDA-DECISION', 'PDA-DECISION-APPEAL'].includes(IssueStatus.value) && userAction.value === "PDA-APPROVAL"){
                     PDAAprovalComment.value = '';
                 }
