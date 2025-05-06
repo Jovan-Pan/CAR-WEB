@@ -736,10 +736,10 @@ onMounted(async () => {
             UserStatusAuth.value = usrSttsAuth;
         }
 
-        // if(store.getters['auth/getUserDept'] !== "VEND"){
+        if(vendorAllowAllDataToAcc.value && store.getters['auth/getUserDept'] !== 'VEND'){
             await GetSystemDeptVsUser();
             await getProduct();
-        // }
+        }
 
         const DefDataShow = await getGlobalsetting('DefDataShow'); 
         if(DefDataShow != null){
