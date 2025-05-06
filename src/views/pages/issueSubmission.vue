@@ -4966,7 +4966,12 @@ const fetchData = async () => {
             pastDate.setMonth(currentDate.getMonth() - SettDetectionDt.value);
             minPastMonth.value = pastDate;
 
+            await IsvendorAllowAllDataToAcc()
+            if(vendorAllowAllDataToAcc.value)
+            {
             await getProduct();
+            await GetSystemDeptVsUser();
+            }
             await getModel();
             await getMatType();
             // await getNCCategory();
@@ -4979,10 +4984,24 @@ const fetchData = async () => {
 
                 }));
             }
-            await GetSystemDeptVsUser();
             await GetVendor();
         }
     }
 };
+
+
+const vendorAllowAllDataToAcc =ref(false)
+const IsvendorAllowAllDataToAcc = async () => {
+    if(store.getters['auth/getUserPlant']){
+        const data = {
+            Userid: store.getters['auth/getUserId']
+        }
+
+        const result = await store.dispatch('ifbr/AllowAllDataToAcc', data);
+        if(result != null){
+            vendorAllowAllDataToAcc.value = result.content
+        }
+    }
+}
 
 </script>
