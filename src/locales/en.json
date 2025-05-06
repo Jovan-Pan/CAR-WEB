@@ -377,6 +377,10 @@
         "adminEdit":"Edit",
 
         "Detectedby" : "Detected By",
+        "PlatingLineNo/Name" : "Plating Line No/Name",
+        "CheckingMethod" : "Checking Method",
+        "AQL" : "AQL",
+        "Normal" : "Normal",
 
         "actionType":"Attachment Of",
         "fileName":"File Name",
