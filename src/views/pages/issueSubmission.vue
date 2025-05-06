@@ -446,6 +446,37 @@
                                                     :disabled="!istxtAffectedCavityNOEnabled" maxlength="50" :placeholder="$t('issuesubmission.PHCavityNumber')"></textarea>
                                                 </div>
                                             </div>
+
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="txtPlatingLineNoName">{{$t('issueFeedbckRpt.PlatingLineNo/Name')}}</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <textarea class="form-control form-control-sm text-black" v-model="PlatingLineNoName" id="txtPlatingLineNoName"
+                                                    :disabled="!istxtPlatingLineNoNameEnabled" maxlength="50" :placeholder="$t('issuesubmission.PHCavityNumber')"></textarea>
+                                                </div>
+                                            </div>
+
+                                            <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label>{{$t('issueFeedbckRpt.CheckingMethod')}}</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <div class="flex flex-wrap gap-2">
+                                                        <div class="flex items-center gap-2">
+                                                            <input  type="radio" v-model="CheckingMethod" id="rdoAql" name="checkingMethod" :value= "false" :disabled="!istxtCheckingMethodEnabled"/>
+                                                            <label for="rdoAql">{{$t('issueFeedbckRpt.AQL')}}</label>
+                                                        </div>
+                                                        <div class="flex items-center gap-2">
+                                                            <input  type="radio" v-model="CheckingMethod" id="rdoNormal" name="checkingMethod" :value= "true" :disabled="!istxtCheckingMethodEnabled"/>
+                                                            <label for="rdoNormal">{{$t('issueFeedbckRpt.Normal')}} </label>
+                                                        </div>
+                                                    </div>
+                                                    <p v-if="!isCheckingMethod" class="error-message">
+                                                        {{$t('issuesubmission.FreeTextNCDesc')}}
+                                                        </p>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
 
@@ -1894,6 +1925,15 @@ const istxtAffectedCavityNOEnabled = computed(() => {
     return IssueStatus.value === 'NEW' || (userAction.value === "EDIT" && ['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value);
 });
 
+const PlatingLineNoName =ref(null)
+const istxtPlatingLineNoNameEnabled = computed(() => {
+    return IssueStatus.value === 'NEW' || (userAction.value === "EDIT" && ['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value);
+});
+
+const CheckingMethod = ref('');
+const istxtCheckingMethodEnabled= computed(() => {
+    return IssueStatus.value === 'NEW' || (userAction.value === "EDIT" && ['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value);
+});
 
 const selectedNCStatus = ref('New');
 const isNCR_QFRStatusREnb = computed(() => {
@@ -2679,6 +2719,12 @@ const isNCCategorySelected = computed(() => {
 const isNCDescInput = computed(() => {
     return NCDescription.value || (!NCDescription.value && istxtNCDescriptionEnb.value === false)
 } );
+
+const trytochecking=ref('')
+const isCheckingMethod = computed(() => {
+    return trytochecking.value || (!trytochecking.value && istxtCheckingMethodEnabled.value === false)
+} );
+
 const isHaveIssuerFileNCSelected = computed(() => {
   return (IssuerFileNC.value.length > 0 || Issuerimages.value.length > 0) 
   || ((IssuerFileNC.value.length === 0 || Issuerimages.value.length === 0) && isFlissuerFileInputEnb.value === false)
@@ -3371,7 +3417,7 @@ const submitValidation = async () => {
     let valid= true;
     if((userAction.value == "NEW" && IssueStatus.value == "NEW")  || (userAction.value == "EDIT" && IssueStatus.value == 'SUBMITED') ){
         if(!isFormTypeSelected.value || !isDetectionDateSelected.value || !isProductSelected.value ||!isStatusOfFindingSelected.value || !isModelSelected.value|| !isMatTypeSelected.value|| !isMatCodeSelected.value
-        || !isSuppOrDeptSelected.value|| !isVendorSelected.value|| !isTotQtySelected.value|| !isNCCategorySelected.value ||!isNCDescInput.value
+        || !isSuppOrDeptSelected.value|| !isVendorSelected.value|| !isTotQtySelected.value|| !isNCCategorySelected.value ||!isNCDescInput.value ||!isCheckingMethod.value
         //|| !isHaveIssuerFileNCSelected.value
         ){
             valid= false;
@@ -3448,6 +3494,8 @@ const ProcessSubmit = async () => {
     data.append('TttlQtyUOM', selectedTtlQtyUOM.value !== undefined ? selectedTtlQtyUOM.value?.id :null);
     data.append('AffectedCavity', AffectedCavity.value !== undefined ? (AffectedCavity.value?.toString() || '') : null);
     data.append('AffectedCavityNO', AffectedCavityNO.value !== undefined ? (AffectedCavityNO.value?.toString() || '') : null);
+    data.append('PlatingLineNoName', PlatingLineNoName.value !== undefined ? (PlatingLineNoName.value?.toString() || '') : null);
+    data.append('CheckingMethod', CheckingMethod.value !== undefined ? (CheckingMethod.value?.toString() || '') : null);
     data.append('IssueType', selectedNCStatus.value);
     // data.append('NCCode', selectedNCCategory.value?.ncCode);
     data.append('NCCategory', selectedNCCategory.value?.ncCategory);
@@ -3799,6 +3847,8 @@ const SubmitRejectOrVoid = async () => {
     data.append('TttlQtyUOM', selectedTtlQtyUOM.value !== undefined ? selectedTtlQtyUOM.value?.id :null);
     data.append('AffectedCavity', AffectedCavity.value !== undefined ? (AffectedCavity.value?.toString() || '') : null);
     data.append('AffectedCavityNO', AffectedCavityNO.value !== undefined ? (AffectedCavityNO.value?.toString() || '') : null);
+    data.append('PlatingLineNoName', PlatingLineNoName.value !== undefined ? (PlatingLineNoName.value?.toString() || '') : null);
+    data.append('CheckingMethod', CheckingMethod.value !== undefined ? (CheckingMethod.value?.toString() || '') : null);
     data.append('IssueType', selectedNCStatus.value);
     // data.append('NCCode', selectedNCCategory.value?.ncCode);
     data.append('NCCategory', selectedNCCategory.value?.ncCategory);
@@ -4162,6 +4212,8 @@ const GetData = async () => {
 
                 AffectedCavity.value = result.maindata[0].affectedCavity;
                 AffectedCavityNO.value = result.maindata[0].affectedCavityNO;
+                PlatingLineNoName.value = result.maindata[0].platingLineNoName;
+                CheckingMethod.value = result.maindata[0].checkingMethod;
                 selectedNCStatus.value = result.maindata[0].issueType;
 
                 // const ncCode = result.maindata[0].ncCode;
@@ -4841,6 +4893,9 @@ watch(IssueFeedbackdata, (newValue) => {
 //   console.log(UserStatusAuth.value)
 });
 
+watch(CheckingMethod, (newVal) => {
+    trytochecking.value = newVal !== '';
+});
 
 onUnmounted(() => {
     document.removeEventListener('keydown', handleKeydown);
