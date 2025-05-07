@@ -4967,7 +4967,7 @@ const fetchData = async () => {
             minPastMonth.value = pastDate;
 
             await IsvendorAllowAllDataToAcc()
-            if(!vendorAllowAllDataToAcc.value)
+            if(!vendorAllowAllDataToAcc.value && store.getters['auth/getUserDept'] !== "VEND")
             {
             await getProduct();
             await GetSystemDeptVsUser();
