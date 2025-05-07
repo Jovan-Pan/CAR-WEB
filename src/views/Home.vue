@@ -69,7 +69,7 @@
                     <div class="col-md-12">
                         <div class="row">
                             <div class="col-md-1 d-flex justify-content-center align-items-center">
-                                <h5 class="text-center" v-show="hasRaiseCar || hasDisposition || hasCarIssued && vendorAllowAllDataToAcc" v-html="$t('homePage.boxaRowGrpIssueCar') + '<br />' + $t('homePage.boxaRowGrpIssueCarDet')"></h5>
+                                <h5 class="text-center" v-show=" (hasRaiseCar || hasDisposition || hasCarIssued) && vendorAllowAllDataToAcc" v-html="$t('homePage.boxaRowGrpIssueCar') + '<br />' + $t('homePage.boxaRowGrpIssueCarDet')"></h5>
                             </div>
                             <div class="col-md-11">
                                 <div class="row">
@@ -498,7 +498,6 @@ const GetTotalRecordForEachStts = async () => {
 }
 
 const IsvendorAllowAllDataToAcc = async () => {
-    debugger
     if(store.getters['auth/getUserPlant']){
         const data = {
             Userid: store.getters['auth/getUserId']
@@ -737,10 +736,10 @@ onMounted(async () => {
             UserStatusAuth.value = usrSttsAuth;
         }
 
-        // if(store.getters['auth/getUserDept'] !== "VEND"){
+        if(vendorAllowAllDataToAcc.value && store.getters['auth/getUserDept'] !== 'VEND'){
             await GetSystemDeptVsUser();
             await getProduct();
-        // }
+        }
 
         const DefDataShow = await getGlobalsetting('DefDataShow'); 
         if(DefDataShow != null){
