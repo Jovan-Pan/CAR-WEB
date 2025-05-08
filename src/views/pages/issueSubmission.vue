@@ -1416,11 +1416,11 @@
                                                     <InputText v-model="filters['status'].value" :placeholder="$t('DynamicFlowConfiguration.filterFormType')" class="small-input"/>
                                                 </template>
                                             </Column>
-                                            <Column field="role" :header="$t('WorkFlowHistory.role')" sortable  >
+                                            <!-- <Column field="role" :header="$t('WorkFlowHistory.role')" sortable  >
                                                 <template #filter>
                                                     <InputText v-model="filters['role'].value" :placeholder="$t('DynamicFlowConfiguration.filterFormType')" class="small-input"/>
                                                 </template>
-                                            </Column>
+                                            </Column> -->
                                             <Column field="performedBy" :header="$t('WorkFlowHistory.performedBy')" sortable  >
                                                 <template #filter>
                                                     <InputText v-model="filters['performedBy'].value" :placeholder="$t('DynamicFlowConfiguration.filterFormType')" class="small-input"/>
@@ -4967,7 +4967,7 @@ const fetchData = async () => {
             minPastMonth.value = pastDate;
 
             await IsvendorAllowAllDataToAcc()
-            if(vendorAllowAllDataToAcc.value)
+            if(!vendorAllowAllDataToAcc.value || store.getters['auth/getUserDept'] !== "VEND")
             {
             await getProduct();
             await GetSystemDeptVsUser();
