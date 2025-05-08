@@ -102,11 +102,11 @@
                                                     <InputText v-model="filters['status'].value" :placeholder="$t('WorkFlowHistory.filterstatus')" class="small-input"/>
                                                 </template>
                                             </Column>
-                                            <Column field="role" :header="$t('WorkFlowHistory.role')" sortable  >
+                                            <!-- <Column field="role" :header="$t('WorkFlowHistory.role')" sortable  >
                                                 <template #filter>
                                                     <InputText v-model="filters['role'].value" :placeholder="$t('WorkFlowHistory.filterrole')" class="small-input"/>
                                                 </template>
-                                            </Column>
+                                            </Column> -->
                                             <Column field="performedBy" :header="$t('WorkFlowHistory.performedBy')" sortable  >
                                                 <template #filter>
                                                     <InputText v-model="filters['performedBy'].value" :placeholder="$t('WorkFlowHistory.filterperformedBy')" class="small-input"/>
