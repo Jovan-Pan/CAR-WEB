@@ -547,7 +547,8 @@ const DynamicFlow = ref([]);
             search: '',
             searchADV: '',
             searchFTADV : '',
-            delflag : false
+            delflag : false,
+            plant: store.getters['auth/getUserPlant']
         }
 
     const result = await store.dispatch('dfl/GetDynamicFlowConfiguration', data);

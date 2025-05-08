@@ -1101,7 +1101,8 @@ editForm.value.VERIFICATION = flowValues.includes('VERIFICATION');
             searchADV:searchADV,
             searchFTADV : searchFTADV,
             // searchFLADV : searchFLADV,
-            delflag : delflag
+            delflag : delflag,
+            plant: store.getters['auth/getUserPlant']
         }
 
     const result = await store.dispatch('dfl/GetDynamicFlowConfiguration', data);
