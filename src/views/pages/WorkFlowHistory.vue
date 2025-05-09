@@ -268,13 +268,12 @@
 
     // Prepare data rows
     const excelRows = [
-        ['NO','Plant','FormNo', 'Status', 'Role','PerformedBy','PerformedOn','Decision','Comment'],
+        ['NO','Plant','FormNo', 'Status', 'PerformedBy','PerformedOn','Decision','Comment'],
         ...rowsToExport.map(row => [
             row['NO'] || '',
             row['plant'] || '',
             row['formno'] || '',
             row['status'] || '',
-            row['role'] || '',
             row['performedBy'] || '',
             row['performedon'] || '',
             row['decision'] || '',
