@@ -73,7 +73,7 @@
                                         <div class="col-md-6">
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="txtDetectionDate">{{$t('issueFeedbckRpt.detectionDate')}}</label>
+                                                    <label for="txtDetectionDate">{{$t('issueFeedbckRpt.detectionDate')}} <span class="text-danger">*</span></label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <VueDatePicker
@@ -459,7 +459,7 @@
 
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label>{{$t('issueFeedbckRpt.CheckingMethod')}}</label>
+                                                    <label>{{$t('issueFeedbckRpt.CheckingMethod')}} <span class="text-danger">*</span></label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <div class="flex flex-wrap gap-2">

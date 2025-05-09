@@ -737,7 +737,7 @@ onMounted(async () => {
             UserStatusAuth.value = usrSttsAuth;
         }
 
-        if(vendorAllowAllDataToAcc.value && store.getters['auth/getUserDept'] !== 'VEND'){
+        if(vendorAllowAllDataToAcc.value || store.getters['auth/getUserDept'] !== 'VEND'){
             await GetSystemDeptVsUser();
             await getProduct();
         }
