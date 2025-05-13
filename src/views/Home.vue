@@ -547,7 +547,8 @@ const DynamicFlow = ref([]);
             search: '',
             searchADV: '',
             searchFTADV : '',
-            delflag : false
+            delflag : false,
+            plant: store.getters['auth/getUserPlant']
         }
 
     const result = await store.dispatch('dfl/GetDynamicFlowConfiguration', data);
@@ -736,7 +737,7 @@ onMounted(async () => {
             UserStatusAuth.value = usrSttsAuth;
         }
 
-        if(vendorAllowAllDataToAcc.value && store.getters['auth/getUserDept'] !== 'VEND'){
+        if(vendorAllowAllDataToAcc.value || store.getters['auth/getUserDept'] !== 'VEND'){
             await GetSystemDeptVsUser();
             await getProduct();
         }
