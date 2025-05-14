@@ -1451,6 +1451,7 @@
                                 <button type="button" v-if="isUserStatusAuthReject" class="btn btn-danger float-end me-3" @click="openModalreject('Reject')">Reject</button>
                                 <button type="button" v-if="isUserStatusAuthVoid" class="btn btn-dark float-end me-3" @click="openModalreject('Void')">Void</button>
                                 <button type="button" v-if="isUserStatusAuthAppeal" class="btn btn-dark float-end me-3" @click="openModalreject('Appeal')">Appeal</button>
+                                <button type="button" v-if="isUserStatusAuthSaveAsDraft" class="btn btn-warning float-end me-3" @click="onClickSubmit">{{ buttonTextSaveAsDraft }}</button>
                             </div>
                         </div>
                     </div>
@@ -1733,6 +1734,11 @@ const isUserStatusAuthVoid = computed(() => {
      ;
 });
 const isUserStatusAuthAppeal = computed(() => {
+    return UserStatusAuth.value.includes(IssueStatus.value) 
+    && (userAction.value === 'RECEIVER-ACT' && isUserStatusAuth.value && ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) );
+});
+
+const isUserStatusAuthSaveAsDraft = computed(() => {
     return UserStatusAuth.value.includes(IssueStatus.value) 
     && (userAction.value === 'RECEIVER-ACT' && isUserStatusAuth.value && ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) );
 });
@@ -2775,6 +2781,11 @@ const isHaveReviewAtch = computed(() => {
 const isHaveRejectReason = computed(() => selectedRejectReason.value);
 const isHaveRejectRemark = computed(() => RejectRemark.value);
 
+const buttonTextSaveAsDraft = computed(() => {
+    let text = 'Save As Draft';
+    return text;
+});
+
 const buttonText = computed(() => {
     let text = '';
     if (userAction.value === 'NEW') {
@@ -3431,9 +3442,9 @@ const submitValidation = async () => {
     }
     else if((userAction.value == "RECEIVER-ACT" && IssueStatus.value == "ISSUED")  || (userAction.value == "RECEIVER-ACT" && IssueStatus.value == 'ACTION-ISSUED') )
     {
-        // if(!isHaveImmActRecDetail.value || !isHaveCostPerPc.value|| !isHaveActionResult.value|| !isHaveImmActAtch.value|| !isRootCauseSelected.value|| !isHaveRootCauseDet.value|| !isProcessGroupSelected.value|| !isHaveRootCauseAtch.value|| !isHaveCorrectiveAct.value|| !isHaveCorrectiveActAtch.value|| !isEffectiveDateSelected.value){
-        //     valid= false;
-        // }
+        if(!isHaveImmActRecDetail.value || !isHaveCostPerPc.value|| !isHaveActionResult.value|| !isHaveImmActAtch.value|| !isRootCauseSelected.value|| !isHaveRootCauseDet.value|| !isProcessGroupSelected.value|| !isHaveRootCauseAtch.value|| !isHaveCorrectiveAct.value|| !isHaveCorrectiveActAtch.value|| !isEffectiveDateSelected.value){
+            valid= false;
+        }
     }
     else if(userAction.value === 'RECEIVER-APPROVAL' && IssueStatus.value === 'ACTION-ISSUED' && buttonText.value == 'Approve')
     {
@@ -3638,6 +3649,107 @@ const ProcessSubmit = async () => {
             data.append('mailactionType', "ReceiverAction");
         } 
         else if(buttonText.value == 'Update' && ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value)){
+            url= 'ism/ReceiverActionUpdate';
+            data.append('mailWStatus', "ISSUED");
+            data.append('sendmailUserAction', "Supllier Action Update");
+            data.append('mailactionType', "ReceiverActionUpdate");
+        }
+
+        data.append('useraction', "RECEIVER-APPROVAL");
+        data.append('FlowStatus', "RECEIVER");
+        data.append('IssueStatus', issuestts);
+        data.append('ImmActRecDetail', ImmActRecDetail.value !== undefined && ImmActRecDetail.value !== null ? ImmActRecDetail.value : '');
+        data.append('CostPC', CostPC.value !== undefined ? (CostPC.value?.toString() || '') :null );
+        data.append('Curency', CurencySelected.value !== undefined ? (CurencySelected.value?.id?.toString() || '') : null);
+        data.append('ActionResult', ActionResult.value !== undefined ? (ActionResult.value?.toString() || '') :null );
+        data.append('rootcause', SelectedRootCause.value !== undefined ? (SelectedRootCause.value?.id?.toString() || '') : null);
+
+        function getAdjustedLength(str) {
+            if (!str) return 0;
+            const extraCR = (str.match(/\n/g) || []).length;
+            return str.length + extraCR;
+        }
+
+        let cleanRootCause = RootCauseDet.value ?? '';
+        cleanRootCause = cleanRootCause.replace(/\u200B/g, '').trim();
+
+        const adjustedRootCauseLength = getAdjustedLength(cleanRootCause);
+        if (adjustedRootCauseLength > 600) {
+            toast.error("Root Cause Detail currently over the limit.");
+            return;
+        }
+        data.append('RootCauseDetail', cleanRootCause !== undefined && cleanRootCause !== null ? cleanRootCause : '');
+        data.append('procecessGrpCode', ProcessGroupSelected.value !== undefined ? (ProcessGroupSelected.value?.id?.toString() || '') : null);
+        
+        let cleancorrectiveAct = CorrectiveAct.value ?? '';
+        cleancorrectiveAct = cleancorrectiveAct.replace(/\u200B/g, '').trim();
+
+        const adjustedcorrectiveActLength = getAdjustedLength(cleancorrectiveAct);
+        if (adjustedcorrectiveActLength > 600) {
+            toast.error("Corrective Action Detail currently over the limit.");
+            return;
+        }
+
+        data.append('correctiveAct', cleancorrectiveAct !== undefined && cleancorrectiveAct !== null ? cleancorrectiveAct : '');
+        let formattedDate = EffectiveDate.value;
+        if(formattedDate){
+            formattedDate = EffectiveDate.value?.toISOString();
+            data.append('EffectiveDate', formattedDate);
+        }
+        
+        data.append('Comment', ActionComment.value !== undefined && ActionComment.value !== null ? ActionComment.value : '');
+        ReceveiverImmediteActimages.value.forEach(image => {
+            data.append('immediteActReceiverImgFiles', image.file);
+        });
+        ReceiverFileImmedieteAct.value.forEach(files => {
+            data.append('immediteActReceiverFiles', files.file);
+        });
+
+        ReceveiverRootCauseimages.value.forEach(image => {
+            data.append('rootCauseReceiverImgFiles', image.file);
+        });
+        ReceiverFileRootCause.value.forEach(files => {
+            data.append('rootCauseReceiverFiles', files.file);
+        });
+
+        ReceveiverCorrectiveActimages.value.forEach(image => {
+            data.append('correctiveActReceiverImgFiles', image.file);
+        });
+        ReceiverFileCorrectiveAct.value.forEach(files => {
+            data.append('correctiveActReceiverFiles', files.file);
+        });
+
+       
+    }
+    else if (userAction.value === 'RECEIVER-ACT' && ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) 
+    && (buttonTextSaveAsDraft.value == 'Save As Draft')){
+        
+        let issuestts = "";
+        // if(!isHaveImmActRecDetail.value || !isHaveCostPerPc.value|| !isHaveActionResult.value
+        // //|| !isHaveImmActAtch.value
+        // || !isRootCauseSelected.value|| !isHaveRootCauseDet.value|| !isProcessGroupSelected.value
+        // //|| !isHaveRootCauseAtch.value
+        // || !isHaveCorrectiveAct.value
+        // //|| !isHaveCorrectiveActAtch.value
+        // || !isEffectiveDateSelected.value){
+            issendemail = false;
+            issuestts =  'ISSUED';
+            data.set('buttonText','Save as Draft');
+            if(IssueStatus.value == 'ISSUED-REJECT'){
+                issuestts =  'ISSUED-REJECT';
+            }
+        // }
+        // else{
+        //     issuestts =  'ACTION-ISSUED';
+        // }
+
+        // if(buttonTextSaveAsDraft.value == 'Save As Draft' && IssueStatus.value === 'ISSUED'){
+        //     url= 'ism/ReceiverAction';
+        //     data.append('mailWStatus', "ACTION-ISSUED");
+        //     data.append('sendmailUserAction', "Supllier Submited");
+        //     data.append('mailactionType', "ReceiverAction");
+        // } 
+        else if(buttonTextSaveAsDraft.value == 'Save As Draft' && ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value)){
             url= 'ism/ReceiverActionUpdate';
             data.append('mailWStatus', "ISSUED");
             data.append('sendmailUserAction', "Supllier Action Update");
