@@ -2387,22 +2387,25 @@ const isFlrecieverFlCorrectiveActEnabled = computed(() => {
 });
 
 const ActionBy = computed(() => {
-    if(IssueFeedbackdata.value){
-        if(IssueFeedbackdata.value.receiveActionBy && !IssueFeedbackdata.value.receiveActionUpdatedBy ){
+    if (IssueFeedbackdata.value) {
+        if (IssueFeedbackdata.value.receiveActionBy && !IssueFeedbackdata.value.receiveActionUpdatedBy) {
             return IssueFeedbackdata.value.receiveActionBy + '-' + IssueFeedbackdata.value.receiveActionByName;
-        }else{
+        } else if (IssueFeedbackdata.value.receiveActionUpdatedBy) {
             return IssueFeedbackdata.value.receiveActionUpdatedBy + '-' + IssueFeedbackdata.value.receiveActionUpdatedByName;
         }
     }
+    return ''; 
 });
+
 const ActionOn = computed(() => {
-    if(IssueFeedbackdata.value){
-        if(IssueFeedbackdata.value.receiveActionBy && !IssueFeedbackdata.value.receiveActionUpdatedDate){
+    if (IssueFeedbackdata.value) {
+        if (IssueFeedbackdata.value.receiveActionBy && !IssueFeedbackdata.value.receiveActionUpdatedDate) {
             return moment(IssueFeedbackdata.value.receiveActionDate).format('DD-MM-YYYY HH:mm:ss');
-        }else{
+        } else if (IssueFeedbackdata.value.receiveActionUpdatedDate) {
             return moment(IssueFeedbackdata.value.receiveActionUpdatedDate).format('DD-MM-YYYY HH:mm:ss');
         }
     }
+    return '';
 });
 const ActionComment  = ref('');
 const EffectiveDate  = ref('');
@@ -3442,7 +3445,17 @@ const submitValidation = async () => {
     }
     else if((userAction.value == "RECEIVER-ACT" && IssueStatus.value == "ISSUED")  || (userAction.value == "RECEIVER-ACT" && IssueStatus.value == 'ACTION-ISSUED') || (userAction.value == "RECEIVER-ACT" && IssueStatus.value == 'ISSUED-REJECT'))
     {   
-        if(!isHaveImmActRecDetail.value || !isHaveCostPerPc.value|| !isHaveActionResult.value|| !isHaveImmActAtch.value|| !isRootCauseSelected.value|| !isHaveRootCauseDet.value|| !isProcessGroupSelected.value|| !isHaveRootCauseAtch.value|| !isHaveCorrectiveAct.value|| !isHaveCorrectiveActAtch.value|| !isEffectiveDateSelected.value){
+        if(!isHaveImmActRecDetail.value || 
+         !isHaveCostPerPc.value||
+         !isHaveActionResult.value|| 
+        //  !isHaveImmActAtch.value|| 
+         !isRootCauseSelected.value|| 
+         !isHaveRootCauseDet.value|| 
+         !isProcessGroupSelected.value|| 
+        //  !isHaveRootCauseAtch.value|| 
+        //  !isHaveCorrectiveAct.value|| 
+        //  !isHaveCorrectiveActAtch.value|| 
+         !isEffectiveDateSelected.value){
             valid= false;
         }
     }

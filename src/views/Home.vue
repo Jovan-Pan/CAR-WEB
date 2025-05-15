@@ -429,15 +429,34 @@ const handleInputFormtype = async (newValue) => {
 
 const initializeFormTypeDropdownOptions = async () => {
     const storedFormType = loadFormData();
-    selectedFormType.value = storedFormType || null; 
+    selectedFormType.value = storedFormType || null;
 
-    const allFieldNamesSetting = await getGlobalsetting('CARDynamicFormTypeOption');
-        if (allFieldNamesSetting != null) {
-            const allFieldNames = allFieldNamesSetting.map((item) => item.settingValue.trim());
+    // Ambil konfigurasi Dynamic Flow
+    const data = {
+        search: '',
+        searchADV: '',
+        searchFTADV: '',
+        delflag: false,
+        plant: store.getters['auth/getUserPlant']
+    };
 
-            formTypeOption.value = allFieldNames.map((settingValue) => ({
-            text: settingValue,
-            id: settingValue
+    const result = await store.dispatch('dfl/GetDynamicFlowConfiguration', data);
+
+    if (result != null) {
+        DynamicFlow.value = result.map((item) => ({
+            ID: item.id,
+            FormType: item.formType,
+            Plant: item.plant,
+            flow: item.flow ? item.flow.split(',') : []
+        }));
+
+        // Ambil daftar unik FormType dari hasil konfigurasi
+        const uniqueFormTypes = [...new Set(result.map(item => item.formType))];
+
+        // Buat dropdown option dari FormType
+        formTypeOption.value = uniqueFormTypes.map(ft => ({
+            text: ft,
+            id: ft
         }));
     }
 };
