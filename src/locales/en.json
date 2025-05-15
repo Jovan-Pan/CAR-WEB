@@ -192,7 +192,7 @@
         "genRootCauseText":"Generate Text Root Cause Detail Sentence",
     
         "Detectedby" : "Enter Detected By here...(maximum 100 char)",
-        "Rejectreason" : "Please Select RejectReason.",
+        "Rejectreason" : "Please Select Reason.",
         "inputRejectreason" : "Please Enter Reason."
     },
 
