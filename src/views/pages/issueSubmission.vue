@@ -4478,6 +4478,7 @@ const GetData = async () => {
                     PDAAprovalComment.value = '';
                 }
 
+                if(['SUBMITED-APPEAL','OPEN-APPEAL','PDA-DECISION-APPEAL','ISSUED-APPEAL'].includes(!IssueStatus.value)){
                 ImmActRecDetail.value = result.maindata[0].immActRecDetail;
                 CostPC.value = result.maindata[0].costPC;
                 const curencyid = result.maindata[0].curency;
@@ -4528,7 +4529,7 @@ const GetData = async () => {
                 if(IssueStatus.value === 'ACTION-ISSUED' && userAction.value === "RECEIVER-APPROVAL"){
                     ActionApprComment.value = '';
                 }
-
+            }
                 if(IssueStatus.value === 'ANALYZE' && userAction.value === "PDA-REVIEW"){
                     PDAReviewComment.value = '';
                 }
@@ -4546,9 +4547,11 @@ const GetData = async () => {
 
             if (result && result.maindata[0] && result.maindata[0].dataAtch){
                 const NCCatAtch = result.maindata[0].dataAtch.filter(item => item.actionType === "NC Category");
+                 if(['SUBMITED-APPEAL','OPEN-APPEAL','PDA-DECISION-APPEAL','ISSUED-APPEAL'].includes(!IssueStatus.value)){
                 const RecImActAtch = result.maindata[0].dataAtch.filter(item => item.actionType === "RECEIVER IMMIDIATE ACTION");
                 const RootCauseAtch = result.maindata[0].dataAtch.filter(item => item.actionType === "ROOT CAUSE");
                 const CorrectvActAtch = result.maindata[0].dataAtch.filter(item => item.actionType === "CORRECTIVE ACTION");
+                 }
                 const ReviewAtch = result.maindata[0].dataAtch.filter(item => item.actionType === "REVIEW");
                 
                 if(NCCatAtch){
