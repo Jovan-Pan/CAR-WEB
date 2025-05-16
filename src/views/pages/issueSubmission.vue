@@ -2388,7 +2388,7 @@ const isFlrecieverFlCorrectiveActEnabled = computed(() => {
 
 const ActionBy = computed(() => {
     if (IssueFeedbackdata.value) {
-        if(['SUBMITED-APPEAL','OPEN-APPEAL','PDA-DECISION-APPEAL','ISSUED-APPEAL'].includes(!IssueStatus.value))
+        if(!['SUBMITED-APPEAL','OPEN-APPEAL','PDA-DECISION-APPEAL','ISSUED-APPEAL'].includes(IssueStatus.value))
         {
             if (IssueFeedbackdata.value.receiveActionBy && !IssueFeedbackdata.value.receiveActionUpdatedBy) {
                 return IssueFeedbackdata.value.receiveActionBy + '-' + IssueFeedbackdata.value.receiveActionByName;
@@ -2402,7 +2402,7 @@ const ActionBy = computed(() => {
 
 const ActionOn = computed(() => {
     if (IssueFeedbackdata.value) {
-        if(['SUBMITED-APPEAL','OPEN-APPEAL','PDA-DECISION-APPEAL','ISSUED-APPEAL'].includes(!IssueStatus.value))
+        if(!['SUBMITED-APPEAL','OPEN-APPEAL','PDA-DECISION-APPEAL','ISSUED-APPEAL'].includes(IssueStatus.value))
         {
             if (IssueFeedbackdata.value.receiveActionBy && !IssueFeedbackdata.value.receiveActionUpdatedDate) {
                 return moment(IssueFeedbackdata.value.receiveActionDate).format('DD-MM-YYYY HH:mm:ss');
@@ -2485,7 +2485,7 @@ const ActionApprComentText = computed(() => {
 });
 const ActionApprBy = computed(() => {
     if(IssueFeedbackdata.value){
-        if(['SUBMITED-APPEAL','OPEN-APPEAL','PDA-DECISION-APPEAL','ISSUED-APPEAL'].includes(!IssueStatus.value))
+        if(!['SUBMITED-APPEAL','OPEN-APPEAL','PDA-DECISION-APPEAL','ISSUED-APPEAL'].includes(IssueStatus.value))
         {
             if(IssueFeedbackdata.value.receiveAprovalBy){
                 return IssueFeedbackdata.value.receiveAprovalBy + '-' + IssueFeedbackdata.value.receiveAprovalByName;
@@ -2495,7 +2495,7 @@ const ActionApprBy = computed(() => {
 });
 const ActionApprOn = computed(() => {
     if(IssueFeedbackdata.value){
-        if(['SUBMITED-APPEAL','OPEN-APPEAL','PDA-DECISION-APPEAL','ISSUED-APPEAL'].includes(!IssueStatus.value))
+        if(!['SUBMITED-APPEAL','OPEN-APPEAL','PDA-DECISION-APPEAL','ISSUED-APPEAL'].includes(IssueStatus.value))
         {
             if(IssueFeedbackdata.value.receiveAprovalBy){
                 return moment(IssueFeedbackdata.value.receiveAprovalDate).format('DD-MM-YYYY HH:mm:ss');
@@ -4489,8 +4489,8 @@ const GetData = async () => {
                 if(['PDA-DECISION', 'PDA-DECISION-APPEAL'].includes(IssueStatus.value) && userAction.value === "PDA-APPROVAL"){
                     PDAAprovalComment.value = '';
                 }
-
-                if(['SUBMITED-APPEAL','OPEN-APPEAL','PDA-DECISION-APPEAL','ISSUED-APPEAL'].includes(!IssueStatus.value)){
+                debugger
+                if(!['SUBMITED-APPEAL','OPEN-APPEAL','PDA-DECISION-APPEAL','ISSUED-APPEAL'].includes(IssueStatus.value)){
                 ImmActRecDetail.value = result.maindata[0].immActRecDetail;
                 CostPC.value = result.maindata[0].costPC;
                 const curencyid = result.maindata[0].curency;
@@ -4559,10 +4559,10 @@ const GetData = async () => {
 
             if (result && result.maindata[0] && result.maindata[0].dataAtch){
                 const NCCatAtch = result.maindata[0].dataAtch.filter(item => item.actionType === "NC Category");
-                const RecImActAtch = '';
-                const RootCauseAtch = '';
-                const CorrectvActAtch = '';
-                 if(['SUBMITED-APPEAL','OPEN-APPEAL','PDA-DECISION-APPEAL','ISSUED-APPEAL'].includes(!IssueStatus.value)){
+                let RecImActAtch = [];
+                let RootCauseAtch = [];
+                let CorrectvActAtch = [];
+                 if(!['SUBMITED-APPEAL','OPEN-APPEAL','PDA-DECISION-APPEAL','ISSUED-APPEAL'].includes(IssueStatus.value)){
                  RecImActAtch = result.maindata[0].dataAtch.filter(item => item.actionType === "RECEIVER IMMIDIATE ACTION");
                  RootCauseAtch = result.maindata[0].dataAtch.filter(item => item.actionType === "ROOT CAUSE");
                  CorrectvActAtch = result.maindata[0].dataAtch.filter(item => item.actionType === "CORRECTIVE ACTION");
