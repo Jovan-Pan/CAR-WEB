@@ -117,9 +117,13 @@
 
                                                 <template v-else #body="slotProps">
                                                     {{
-                                                        col.header === 'Status Detail' && slotProps.data[col.field] === 'PDA-DECISION'
+                                                        col.header === 'Status Detail'
+                                                        ? slotProps.data[col.field] === 'PDA-DECISION'
                                                             ? 'CAR ISSUING'
+                                                            : slotProps.data[col.field] === 'PDA-DECISION-APPEAL'
+                                                            ? 'DECISION-APPEAL'
                                                             : slotProps.data[col.field]
+                                                        : slotProps.data[col.field]
                                                     }}
                                                 </template>
                                             </Column>
@@ -531,6 +535,14 @@
                                                     {{$t('global.nomatchingData')}}
                                                 </template>
                                             </Multiselect>
+
+                                            <draggable v-model="filteredColumns" item-key="field" class="mt-2">
+                                                <template #item="{ element, index }">
+                                                    <div class="p-2 border mb-1 bg-light">
+                                                        {{ index + 1 }}.{{ element.header }}
+                                                    </div>
+                                                </template>
+                                            </draggable>
                                         </div>
                                     </div>
                                 </div>
@@ -613,6 +625,7 @@ import VueDatePicker from '@vuepic/vue-datepicker';
 import '@vuepic/vue-datepicker/dist/main.css';
 import Swal from 'sweetalert2';
 import { Modal } from 'bootstrap';
+import draggable from 'vuedraggable'
 
 // import MultiselectPrime from 'primevue/multiselect';
 // import FloatLabel from 'primevue/floatlabel';
@@ -929,7 +942,6 @@ const getUserStatusAuthorize = async () => {
 }
 
 const isbtnActionAuthorize = (data, useraction) => {
-    debugger
     if(data.formType !== "NCR" && data.formType !== "QFR")
     {
         const userid = store.getters['auth/getUserId'];
@@ -1226,13 +1238,9 @@ onMounted(async () => {
 });
 
 
-watch(
-  [selectedColumns],
-  async ([newSelection], [oldSelection]) => {
-
-    
-  }
-);
+watch(filteredColumns, (newVal) => {
+  localStorage.setItem('ColToShow', JSON.stringify(newVal))
+}, { deep: true })
 
 
 onUnmounted(() => {

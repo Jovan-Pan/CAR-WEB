@@ -20,6 +20,7 @@ import DynamicFormConfigurationModule from './DynamicFormConfiguration/index'
 import DynamicNewFormModule from './DynamicNewForm/Index';
 import DynamicFlowConfigurationModule from './DynamicFlowConfiguration/index';
 import TableMappingFieldNameModule from './TableMappingFieldName/index';
+import WorkFlowHistoryModule from './WorkFlowHistory/index';
 
 import createPersistedState from "vuex-persistedstate";
 import packageInfo from "../../package.json";
@@ -44,7 +45,8 @@ export default new createStore({
         dfc:DynamicFormConfigurationModule,
         dnf:DynamicNewFormModule,
         dfl:DynamicFlowConfigurationModule,
-        tmf:TableMappingFieldNameModule
+        tmf:TableMappingFieldNameModule,
+        wlh:WorkFlowHistoryModule
     },
     state: {
         packageVersion: packageInfo.version,

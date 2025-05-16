@@ -92,6 +92,7 @@
         "SlectModel":"Please select Model option from the list",
         "Slectmaterial":"Please select Material Code  option from the list.",
         "SlectNCCategory":"Please select NC Category option from the list.",
+        "FreeTextNCDesc":"Please Input NC Description",
         "SlectSupplier":"Please select Supplier / Dept option from the list.",
         "SlectSuppliervendor":"Please select Vendor option from the list.", 
         "SlectTtlQty":"Please enter Total Qty & UOM",
@@ -108,8 +109,8 @@
         "issueVoidBy":"Issue Void By",
         "issueVoidUpdatedDate":"Issue Void Date",
 
-        "acknowledgeBy":"Acknowledge By",
-        "acknowledgeOn":"Acknowledge On",
+        "acknowledgeBy":"Issue By",
+        "acknowledgeOn":"Issue On",
         "acknowledgeApprBy":"Approved By",
         "acknowledgeApprOn":"Approved On",
         "acknowledgeRejBy":"Rejected By",
@@ -181,6 +182,7 @@
 
         "validateTotQtyMsg" :"The total quantity cannot be greater than the sampling inspection quantity.",
         "maxInputComment" :"Enter your Reason /Comment here... (maximum 150 Char)",
+        "maxInputComment500" :"Enter your Reason /Comment here... (maximum 500 Char)",
         "PHCavityNumber" :"Enter Cavity Number Here",
         "commitMessage" :"I commit this NC will not repeat",
         "rejectDueOn":"Previously Reject Due On : ",
@@ -189,13 +191,15 @@
         "whyDesc":"Description",
         "genRootCauseText":"Generate Text Root Cause Detail Sentence",
     
-        "Detectedby" : "Enter Detected By here...(maximum 100 char)"
+        "Detectedby" : "Enter Detected By here...(maximum 100 char)",
+        "Rejectreason" : "Please Select Reason.",
+        "inputRejectreason" : "Please Enter Reason."
     },
 
     "menu":{
         "menu_about":"About",
         "menu_home":"HOME",
-        "menu_issueSubmission":"NCR",
+        "menu_issueSubmission":"NCR/QFR",
         "menu_Report":"Report",
         "menu_issueFeedBackRpt":"Issue Feed Back Report",
         "menu_masterData":"Master Data",
@@ -213,7 +217,8 @@
         "menu_DynamicNewForm" : "Dynamic New Form",
         "menu_DynamicFlowConfiguration" : "Dynamic Flow Configuration",
         "menu_TableMappingFieldName" : "TableMappingFieldName",
-        "menu_RaiseCAR" : "Raise CAR"
+        "menu_RaiseCAR" : "Raise CAR",
+        "menu_WorkFlowHistory" : "WorkFlow History"
     },
 
     "homePage":{
@@ -372,6 +377,10 @@
         "adminEdit":"Edit",
 
         "Detectedby" : "Detected By",
+        "PlatingLineNo/Name" : "Plating Line No/Name",
+        "CheckingMethod" : "Checking Method",
+        "AQL" : "AQL",
+        "Normal" : "Normal",
 
         "actionType":"Attachment Of",
         "fileName":"File Name",
@@ -694,5 +703,24 @@
         "SlectPICIssuerAuthotizeMail":"Please select Reply Approval option from the list.",
         "SlectFinalApprovalIssueEmail":"Please select Final Approval Issue Email option from the list.",
         "SlectFormType":"Please select Form Type option from the list."
+    },
+    "WorkFlowHistory" :{
+        "no" : "No.",
+        "plant" :"Plant",
+        "status" :"Status",
+        "formno" : "FormNo",
+        "performedBy" : "PerformedBy",
+        "performedOn" : "PerformedOn",
+        "Decision" : "Decision",
+        "Comment" : "Comment",
+        "role" : "Role",
+        "filterPlant" :"Filter Plant",
+        "filterstatus" : "Filter Status",
+        "filterformno" : "Filter FormNo",
+        "filterperformedBy" : "Filter PerformedBy",
+        "filterperformedon" : "Filter PerformedOn",
+        "filterdecision" : "Filter Decision",
+        "filtercomment" : "Filter Comment",
+        "filterrole" : "Filter Role"
     }
 }

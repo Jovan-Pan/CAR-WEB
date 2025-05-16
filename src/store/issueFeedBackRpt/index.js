@@ -327,6 +327,21 @@ export default {
             finally {
                 globals.$store.commit('triggerLoading', false)
             }
+        },
+        async AllowAllDataToAcc(_, payload) {
+            try {
+                globals.$store.commit('triggerLoading', true);
+                var url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/MasterData/AllowAllDataToAcc?userid=${payload.Userid}`
+                const response = await globals.$axios.get(url)
+                
+                return response.data;
+            }
+            catch (e) {
+                toast.error(e.message)
+            }
+            finally {
+                globals.$store.commit('triggerLoading', false)
+            }
         }
     }
 }

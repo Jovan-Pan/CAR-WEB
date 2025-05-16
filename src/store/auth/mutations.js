@@ -26,7 +26,11 @@ export default {
         window.$cookies.set('carformUserData' + state.userId, JSON.stringify(userData))
         //REDIRECT TO DASHBOARD
         
-        router.push({name:'home'})
+        // router.push({name:'home'})
+        const queryString = window.location.search;
+        const urlParams = new URLSearchParams(queryString);
+        const redirectPath = urlParams.get('redirect') || '/';
+        router.push(redirectPath);
     },
     getUserSession(state) {
         //CLEAR OTPUSER LOCALSTORAGE

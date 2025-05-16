@@ -69,12 +69,12 @@
                     <div class="col-md-12">
                         <div class="row">
                             <div class="col-md-1 d-flex justify-content-center align-items-center">
-                                <h5 class="text-center" v-show="hasRaiseCar || hasDisposition || hasCarIssued" v-html="$t('homePage.boxaRowGrpIssueCar') + '<br />' + $t('homePage.boxaRowGrpIssueCarDet')"></h5>
+                                <h5 class="text-center" v-show=" (hasRaiseCar || hasDisposition || hasCarIssued) && vendorAllowAllDataToAcc" v-html="$t('homePage.boxaRowGrpIssueCar') + '<br />' + $t('homePage.boxaRowGrpIssueCarDet')"></h5>
                             </div>
                             <div class="col-md-11">
                                 <div class="row">
                                     <!-- SUBMITED -->
-                                    <div class="col-md-3 row-space" @click="onClickAction('SUBMITED')" v-show="hasRaiseCar" >
+                                    <div class="col-md-3 row-space" @click="onClickAction('SUBMITED')" v-show="hasRaiseCar && vendorAllowAllDataToAcc" >
                                         <div class="card custom-shadow">
                                             <div class="d-flex flex-column cb-home1">
                                                 <div class="card-title d-flex align-items-center justify-content-between w-100">
@@ -92,7 +92,7 @@
                                     </div>
 
                                     <!-- OPEN -->
-                                    <div class="col-md-3 row-space" @click="onClickAction('OPEN')" v-show="hasDisposition">
+                                    <div class="col-md-3 row-space" @click="onClickAction('OPEN')" v-show="hasDisposition && vendorAllowAllDataToAcc">
                                         <div class="card custom-shadow">
                                             <div class="d-flex flex-column cb-home1">
                                                 <div class="card-title d-flex align-items-center justify-content-between w-100">
@@ -109,7 +109,7 @@
                                     </div>
 
                                     <!-- PDA-DECISION -->
-                                    <div class="col-md-3 row-space" @click="onClickAction('PDA-DECISION')" v-show="hasCarIssued">
+                                    <div class="col-md-3 row-space" @click="onClickAction('PDA-DECISION')" v-show="hasCarIssued && vendorAllowAllDataToAcc">
                                         <div class="card custom-shadow">
                                             <div class="d-flex flex-column cb-home1">
                                                 <div class="card-title d-flex align-items-center justify-content-between w-100">
@@ -393,6 +393,7 @@ const getUserStatusAuthorize = async () => {
     }
 }
 
+const vendorAllowAllDataToAcc =ref(true)
 const SuppOrDeptoptions = ref([]);
 const Productoptions = ref([]);
 const ttlSubmitted = ref(0);
@@ -428,15 +429,34 @@ const handleInputFormtype = async (newValue) => {
 
 const initializeFormTypeDropdownOptions = async () => {
     const storedFormType = loadFormData();
-    selectedFormType.value = storedFormType || null; 
+    selectedFormType.value = storedFormType || null;
 
-    const allFieldNamesSetting = await getGlobalsetting('CARDynamicFormTypeOption');
-        if (allFieldNamesSetting != null) {
-            const allFieldNames = allFieldNamesSetting.map((item) => item.settingValue.trim());
+    // Ambil konfigurasi Dynamic Flow
+    const data = {
+        search: '',
+        searchADV: '',
+        searchFTADV: '',
+        delflag: false,
+        plant: store.getters['auth/getUserPlant']
+    };
 
-            formTypeOption.value = allFieldNames.map((settingValue) => ({
-            text: settingValue,
-            id: settingValue
+    const result = await store.dispatch('dfl/GetDynamicFlowConfiguration', data);
+
+    if (result != null) {
+        DynamicFlow.value = result.map((item) => ({
+            ID: item.id,
+            FormType: item.formType,
+            Plant: item.plant,
+            flow: item.flow ? item.flow.split(',') : []
+        }));
+
+        // Ambil daftar unik FormType dari hasil konfigurasi
+        const uniqueFormTypes = [...new Set(result.map(item => item.formType))];
+
+        // Buat dropdown option dari FormType
+        formTypeOption.value = uniqueFormTypes.map(ft => ({
+            text: ft,
+            id: ft
         }));
     }
 };
@@ -496,6 +516,19 @@ const GetTotalRecordForEachStts = async () => {
     }
 }
 
+const IsvendorAllowAllDataToAcc = async () => {
+    if(store.getters['auth/getUserPlant']){
+        const data = {
+            Userid: store.getters['auth/getUserId']
+        }
+
+        const result = await store.dispatch('ifbr/AllowAllDataToAcc', data);
+        if(result != null){
+            vendorAllowAllDataToAcc.value = result.content
+        }
+    }
+}
+
 const onClickAction = async (status) => {
     store.dispatch('sendParamDashboardToReport', { paramStatus: status, formType: selectedFormType.value?.id });
     router.push({ name: 'issueFeedBackRpt' });
@@ -533,7 +566,8 @@ const DynamicFlow = ref([]);
             search: '',
             searchADV: '',
             searchFTADV : '',
-            delflag : false
+            delflag : false,
+            plant: store.getters['auth/getUserPlant']
         }
 
     const result = await store.dispatch('dfl/GetDynamicFlowConfiguration', data);
@@ -701,6 +735,10 @@ onMounted(async () => {
         await GetFormAuthorize();
         await initializeFormTypeDropdownOptions();
         await AllFlow();
+        if(store.getters['auth/getUserDept'] === 'VEND')
+        {
+        await IsvendorAllowAllDataToAcc();
+        }
         const usrSttsAuth= await getUserStatusAuthorize();
         if(usrSttsAuth){
             if (usrSttsAuth.includes('ACTION-ISSUED')) {
@@ -718,10 +756,10 @@ onMounted(async () => {
             UserStatusAuth.value = usrSttsAuth;
         }
 
-        // if(store.getters['auth/getUserDept'] !== "VEND"){
+        if(vendorAllowAllDataToAcc.value || store.getters['auth/getUserDept'] !== 'VEND'){
             await GetSystemDeptVsUser();
             await getProduct();
-        // }
+        }
 
         const DefDataShow = await getGlobalsetting('DefDataShow'); 
         if(DefDataShow != null){
