@@ -2388,10 +2388,13 @@ const isFlrecieverFlCorrectiveActEnabled = computed(() => {
 
 const ActionBy = computed(() => {
     if (IssueFeedbackdata.value) {
-        if (IssueFeedbackdata.value.receiveActionBy && !IssueFeedbackdata.value.receiveActionUpdatedBy) {
-            return IssueFeedbackdata.value.receiveActionBy + '-' + IssueFeedbackdata.value.receiveActionByName;
-        } else if (IssueFeedbackdata.value.receiveActionUpdatedBy) {
-            return IssueFeedbackdata.value.receiveActionUpdatedBy + '-' + IssueFeedbackdata.value.receiveActionUpdatedByName;
+        if(!['SUBMITED-APPEAL','OPEN-APPEAL','PDA-DECISION-APPEAL','ISSUED-APPEAL'].includes(IssueStatus.value))
+        {
+            if (IssueFeedbackdata.value.receiveActionBy && !IssueFeedbackdata.value.receiveActionUpdatedBy) {
+                return IssueFeedbackdata.value.receiveActionBy + '-' + IssueFeedbackdata.value.receiveActionByName;
+            } else if (IssueFeedbackdata.value.receiveActionUpdatedBy) {
+                return IssueFeedbackdata.value.receiveActionUpdatedBy + '-' + IssueFeedbackdata.value.receiveActionUpdatedByName;
+            }
         }
     }
     return ''; 
@@ -2399,10 +2402,13 @@ const ActionBy = computed(() => {
 
 const ActionOn = computed(() => {
     if (IssueFeedbackdata.value) {
-        if (IssueFeedbackdata.value.receiveActionBy && !IssueFeedbackdata.value.receiveActionUpdatedDate) {
-            return moment(IssueFeedbackdata.value.receiveActionDate).format('DD-MM-YYYY HH:mm:ss');
-        } else if (IssueFeedbackdata.value.receiveActionUpdatedDate) {
-            return moment(IssueFeedbackdata.value.receiveActionUpdatedDate).format('DD-MM-YYYY HH:mm:ss');
+        if(!['SUBMITED-APPEAL','OPEN-APPEAL','PDA-DECISION-APPEAL','ISSUED-APPEAL'].includes(IssueStatus.value))
+        {
+            if (IssueFeedbackdata.value.receiveActionBy && !IssueFeedbackdata.value.receiveActionUpdatedDate) {
+                return moment(IssueFeedbackdata.value.receiveActionDate).format('DD-MM-YYYY HH:mm:ss');
+            } else if (IssueFeedbackdata.value.receiveActionUpdatedDate) {
+                return moment(IssueFeedbackdata.value.receiveActionUpdatedDate).format('DD-MM-YYYY HH:mm:ss');
+            }
         }
     }
     return '';
@@ -2479,15 +2485,21 @@ const ActionApprComentText = computed(() => {
 });
 const ActionApprBy = computed(() => {
     if(IssueFeedbackdata.value){
-        if(IssueFeedbackdata.value.receiveAprovalBy){
-            return IssueFeedbackdata.value.receiveAprovalBy + '-' + IssueFeedbackdata.value.receiveAprovalByName;
+        if(!['SUBMITED-APPEAL','OPEN-APPEAL','PDA-DECISION-APPEAL','ISSUED-APPEAL'].includes(IssueStatus.value))
+        {
+            if(IssueFeedbackdata.value.receiveAprovalBy){
+                return IssueFeedbackdata.value.receiveAprovalBy + '-' + IssueFeedbackdata.value.receiveAprovalByName;
+            }
         }
     }
 });
 const ActionApprOn = computed(() => {
     if(IssueFeedbackdata.value){
-        if(IssueFeedbackdata.value.receiveAprovalBy){
-            return moment(IssueFeedbackdata.value.receiveAprovalDate).format('DD-MM-YYYY HH:mm:ss');
+        if(!['SUBMITED-APPEAL','OPEN-APPEAL','PDA-DECISION-APPEAL','ISSUED-APPEAL'].includes(IssueStatus.value))
+        {
+            if(IssueFeedbackdata.value.receiveAprovalBy){
+                return moment(IssueFeedbackdata.value.receiveAprovalDate).format('DD-MM-YYYY HH:mm:ss');
+            }
         }
     }
 });
@@ -4477,7 +4489,8 @@ const GetData = async () => {
                 if(['PDA-DECISION', 'PDA-DECISION-APPEAL'].includes(IssueStatus.value) && userAction.value === "PDA-APPROVAL"){
                     PDAAprovalComment.value = '';
                 }
-
+                debugger
+                if(!['SUBMITED-APPEAL','OPEN-APPEAL','PDA-DECISION-APPEAL','ISSUED-APPEAL'].includes(IssueStatus.value)){
                 ImmActRecDetail.value = result.maindata[0].immActRecDetail;
                 CostPC.value = result.maindata[0].costPC;
                 const curencyid = result.maindata[0].curency;
@@ -4528,7 +4541,7 @@ const GetData = async () => {
                 if(IssueStatus.value === 'ACTION-ISSUED' && userAction.value === "RECEIVER-APPROVAL"){
                     ActionApprComment.value = '';
                 }
-
+            }
                 if(IssueStatus.value === 'ANALYZE' && userAction.value === "PDA-REVIEW"){
                     PDAReviewComment.value = '';
                 }
@@ -4546,9 +4559,14 @@ const GetData = async () => {
 
             if (result && result.maindata[0] && result.maindata[0].dataAtch){
                 const NCCatAtch = result.maindata[0].dataAtch.filter(item => item.actionType === "NC Category");
-                const RecImActAtch = result.maindata[0].dataAtch.filter(item => item.actionType === "RECEIVER IMMIDIATE ACTION");
-                const RootCauseAtch = result.maindata[0].dataAtch.filter(item => item.actionType === "ROOT CAUSE");
-                const CorrectvActAtch = result.maindata[0].dataAtch.filter(item => item.actionType === "CORRECTIVE ACTION");
+                let RecImActAtch = [];
+                let RootCauseAtch = [];
+                let CorrectvActAtch = [];
+                 if(!['SUBMITED-APPEAL','OPEN-APPEAL','PDA-DECISION-APPEAL','ISSUED-APPEAL'].includes(IssueStatus.value)){
+                 RecImActAtch = result.maindata[0].dataAtch.filter(item => item.actionType === "RECEIVER IMMIDIATE ACTION");
+                 RootCauseAtch = result.maindata[0].dataAtch.filter(item => item.actionType === "ROOT CAUSE");
+                 CorrectvActAtch = result.maindata[0].dataAtch.filter(item => item.actionType === "CORRECTIVE ACTION");
+                 }
                 const ReviewAtch = result.maindata[0].dataAtch.filter(item => item.actionType === "REVIEW");
                 
                 if(NCCatAtch){
