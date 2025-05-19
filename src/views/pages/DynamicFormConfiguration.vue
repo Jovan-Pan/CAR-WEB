@@ -457,12 +457,12 @@
                                                             <div class="col-md-5">
                                                             <label for="txtquery">{{$t('DynamicFormConfiguration.query')}} <span class="text-danger">*</span>
                                                                 <i class="pi pi-info" 
-                                                                    v-tooltip="$t('DynamicFormConfiguration.AvaParam')"
-                                                                    data-pr-tooltip-options='{"escape": false}'></i></label>
+                                                                    v-tooltip="'Available Parameter to Use @Userid and @Plant'"></i>
+                                                                </label>
                                                             </div>
                                                             <div class="col-md-7">
                                                                 <textarea class="form-control form-control-sm text-black" v-model="txtquerymodel" id="txtquery" rows="5"
-                                                                ></textarea>
+                                                                 :placeholder="'Query Example: SELECT plant AS label, plant AS id FROM tplant Where plant = @plant'"></textarea>
                                                                 <p v-if="!istxtquerymodel" class="error-message">
                                                                     {{$t('DynamicFormConfiguration.provTextboxquery')}}
                                                                 </p>
@@ -1840,8 +1840,8 @@ const isselectedFields = computed(() => {
             formType: item.formType ? item.formType.trim() : ''
         }));
         // DynamicFormData.value = result
-        console.log('Initialized Existing Field Names:', existingFieldNames.value);
-        console.log('result:', result);
+        // console.log('Initialized Existing Field Names:', existingFieldNames.value);
+        // console.log('result:', result);
         DynamicFormData.value = result.map ((item) => ({
             ID: item.id,
             plant : item.plant,
@@ -2245,7 +2245,7 @@ const DataRecover = async () => {
 
         try {
             const result = await store.dispatch('common/GetGlobalsetting', data);
-            console.log("Global Setting Result:", result); // Log the API result here
+            // console.log("Global Setting Result:", result); // Log the API result here
             return result;
         } catch (error) {
             console.error("Error fetching global setting:", error);
@@ -2447,7 +2447,7 @@ const initializeDropdownOptions = async () => {
             if (allFieldNamesSetting != null) {
                 const allFieldNames = allFieldNamesSetting.map((item) => item.settingValue.trim());
                 console.log('All Field Names:', allFieldNames);
-                console.log('Existing Field Names:', existingFieldNames.value);
+                // console.log('Existing Field Names:', existingFieldNames.value);
 
                  // Get form type from editForm
                 const formType =SelectedFormType.value || '';
