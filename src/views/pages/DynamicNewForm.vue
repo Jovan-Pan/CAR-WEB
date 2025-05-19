@@ -279,6 +279,9 @@
                                                 </div>
                                             </div>
                                         </div>
+                                        <div class="col-md-12 row-space" v-if="FormType?.id != null">
+                                            <div class="col-md-12 line-border-task"></div>
+                                        </div>
                                         <div class="row">
                                             <div class="col-md-6">
                                                 <!-- <div class="row row-space"> -->
