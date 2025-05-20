@@ -5328,6 +5328,8 @@ onMounted(async () => {
         if (route.query.formnumber) {
             FormNumber.value = route.query.formnumber
             issueData.value.FormNumber = FormNumber.value
+            userAction.value = route.query.useraction
+            issueData.value.userAction = userAction.value
         }
         await fetchData();
         
