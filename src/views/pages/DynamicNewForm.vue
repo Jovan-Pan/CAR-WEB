@@ -626,38 +626,34 @@
                                             <label for="txtPDADecionOn">{{$t('issuesubmission.decisionOn')}}</label>
                                             <input class="form-control form-control-sm text-black" v-model="PDADecionOn" id="txtPDADecionOn" autocomplete="off" readonly/>
                                         </div>
-                                        <div v-if="isShowSectionBCARIssued">
-                                            <fieldset class="custom-fieldset">
-                                                    <legend><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }"><h5> {{$t('issuesubmission.sectionC')}}</h5> </label></legend>
-                                                    <div class="row">
-                                                        <div class="col-md-12 row-space">
-                                                            <div class="col-md-12" style="border-bottom: 1px dotted gray;" >
-                                                                <label >{{$t('issuesubmission.decisionForNCDeposition')}} </label>
-                                                            </div>
-                                                        </div>
-                                                    <div class="col-md-12 row-space">
-                                                        <div class="col-md-12" style="border-bottom: 1px dotted gray;" >
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-md-12">
-                                                        <label for="txtPDADecionAckBy">{{PDADecionAckText}}</label>
-                                                        <input class="form-control form-control-sm text-black" v-model="PDADecionAckBy" id="txtPDADecionAckBy" autocomplete="off" readonly/>
-                                                    </div>
-                                                    <div class="col-md-12">
-                                                        <label for="txtPDADecionAckOn">{{PDADecionAckOnText}}</label>
-                                                        <input class="form-control form-control-sm text-black" v-model="PDADecionAckOn" id="txtPDADecionAckOn" autocomplete="off" readonly/>
-                                                    </div>
-                                                    <div class="col-md-12">
-                                                        <label for="txtPDADecionAckComment">{{PDADecionAckComentText}}</label>
-                                                        <textarea class="form-control form-control-sm text-black" 
-                                                        v-model="PDAAprovalComment" id="txtPDADecionAckComment" rows="2" :disabled="!isPDADecionAckCommentEnabled"
-                                                        maxlength="150" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
-                                                    </div>
-                                                </div>
-                                            </fieldset>
-                                        </div>
                                     </div>
                                 </fieldset>
+                                <div v-if="isShowSectionBCARIssued">
+                                    <fieldset class="custom-fieldset">
+                                        <legend><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }"><h5> {{$t('issuesubmission.sectionC')}}</h5> </label></legend>
+                                        <div class="row">
+                                            <!-- <div class="col-md-12 row-space">
+                                                <div class="col-md-12" style="border-bottom: 1px dotted gray;" >
+                                                    <label >{{$t('issuesubmission.decisionForNCDeposition')}} </label>
+                                                </div>
+                                            </div> -->
+                                            <div class="col-md-12">
+                                                <label for="txtPDADecionAckBy">{{PDADecionAckText}}</label>
+                                                <input class="form-control form-control-sm text-black" v-model="PDADecionAckBy" id="txtPDADecionAckBy" autocomplete="off" readonly/>
+                                            </div>
+                                            <div class="col-md-12">
+                                                <label for="txtPDADecionAckOn">{{PDADecionAckOnText}}</label>
+                                                <input class="form-control form-control-sm text-black" v-model="PDADecionAckOn" id="txtPDADecionAckOn" autocomplete="off" readonly/>
+                                            </div>
+                                            <div class="col-md-12">
+                                                <label for="txtPDADecionAckComment">{{PDADecionAckComentText}}</label>
+                                                <textarea class="form-control form-control-sm text-black" 
+                                                v-model="PDAAprovalComment" id="txtPDADecionAckComment" rows="2" :disabled="!isPDADecionAckCommentEnabled"
+                                                maxlength="150" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
+                                            </div>
+                                        </div>
+                                    </fieldset>
+                                </div>
                             </div>
                         </div>
 
@@ -5332,6 +5328,8 @@ onMounted(async () => {
         if (route.query.formnumber) {
             FormNumber.value = route.query.formnumber
             issueData.value.FormNumber = FormNumber.value
+            userAction.value = route.query.useraction
+            issueData.value.userAction = userAction.value
         }
         await fetchData();
         

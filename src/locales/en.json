@@ -193,7 +193,10 @@
     
         "Detectedby" : "Enter Detected By here...(maximum 100 char)",
         "Rejectreason" : "Please Select Reason.",
-        "inputRejectreason" : "Please Enter Reason."
+        "inputRejectreason" : "Please Enter Reason.",
+
+        "issueDate":"Raise Date",
+        "issueByComment":"Raise By Comment"
     },
 
     "menu":{

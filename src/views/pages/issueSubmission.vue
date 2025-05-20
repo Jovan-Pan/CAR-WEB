@@ -4324,8 +4324,10 @@ const GetData = async () => {
                 }
 
                 FormNumber.value = result.maindata[0].formNo;
-                DetectionDate.value = new Date(result.maindata[0].detectionDate);
-                
+                const rawDate = result.maindata[0].detectionDate;
+                const localDate = new Date(rawDate); 
+                DetectionDate.value = localDate;
+
                 const productId = result.maindata[0].product;
                 const product = Productoptions.value.find(option => option.id === productId);
                 if (!product) {
