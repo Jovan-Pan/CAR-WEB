@@ -3539,6 +3539,7 @@ const ProcessSubmit = async () => {
       data.append(`DynamicParameters[${dynamicIndex}].FieldName`, fieldMapping.FieldName);
       data.append(`DynamicParameters[${dynamicIndex}].FieldValue`, fieldValue);
 
+      data.append(fieldMapping.FieldName, fieldValue);
       dynamicIndex++;
     }
     });
