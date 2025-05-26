@@ -93,7 +93,7 @@
                                                                 v-model="dynamicModels[selectedField.FieldNameForModel].value"
                                                                 class="form-control form-control-sm text-black"
                                                                 :id="selectedField.Name"
-                                                                rows="1"
+                                                                rows="3"
                                                                 :maxLength="selectedField.FieldLength"
                                                                 :type="computedFieldType(selectedField.FieldType)"
                                                                 :disabled="isddlDynamicEnabled(selectedField.FieldNameForModel)"
