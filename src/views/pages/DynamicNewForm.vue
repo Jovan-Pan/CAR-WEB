@@ -93,7 +93,7 @@
                                                                 v-model="dynamicModels[selectedField.FieldNameForModel].value"
                                                                 class="form-control form-control-sm text-black"
                                                                 :id="selectedField.Name"
-                                                                rows="1"
+                                                                rows="3"
                                                                 :maxLength="selectedField.FieldLength"
                                                                 :type="computedFieldType(selectedField.FieldType)"
                                                                 :disabled="isddlDynamicEnabled(selectedField.FieldNameForModel)"
@@ -3337,7 +3337,16 @@ const GetSystemDeptVsUser = async () => {
             Userid: store.getters['auth/getUserId']
         }
 
-        const result = await store.dispatch('dnf/GetSystemDeptVsUser', data);
+        let result ='';
+        if(store.getters['auth/getUserDept'] == 'VEND'){
+            if(vendorAllowAllDataToAcc.value ){
+                result = await store.dispatch('ism/GetSystemDeptVsUserDynamic', data);
+            }else{
+                result = await store.dispatch('dnf/GetSystemDeptVsUser', data);
+            }
+        }else{
+            result = await store.dispatch('dnf/GetSystemDeptVsUserDynamic', data);
+        }
         if(result != null){
             SuppOrDeptoptions.value = result.map((item, index) => ({
                 id: item.dept, 
