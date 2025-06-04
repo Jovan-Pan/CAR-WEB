@@ -4308,7 +4308,7 @@ uniqueData.forEach(item => {
     }
 
     if(url != ''){
-    debugger
+    
         var result = await store.dispatch(url, data);
         if(result){
             if(result.success ==true){
@@ -4368,7 +4368,7 @@ const SaveASDraft = async () => {
     data.append('VendorCode', selectedVendor.value !== undefined ? (selectedVendor.value?.id?.toString() || '') : null);
     data.append('VendorDesc', selectedVendor.value !== undefined ? (selectedVendor.value?.vendDesc?.toString() || '') : null);
     let dynamicIndex = 0;
-    debugger
+    
     Object.entries(dynamicModels.value).forEach(([key, { value, fieldType }]) => {
     let fieldValue = value;
 
@@ -4501,7 +4501,7 @@ const SaveASDraft = async () => {
        
     }
     if(url != ''){
-    debugger
+    
         var result = await store.dispatch(url, data);
         if(result){
             if(result.success ==true){
