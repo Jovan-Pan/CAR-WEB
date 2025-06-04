@@ -289,8 +289,8 @@
                                                 <div class="col-md-7">
                                                     <textarea class="form-control form-control-sm text-black" v-model="NCDescription" id="txtNCDescription" rows="3" 
                                                     :disabled="!istxtNCDescriptionEnb"
-                                                    maxlength="150" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
-                                                    
+                                                    maxlength="200" :placeholder="$t('issuesubmission.maxInputComment200')"></textarea>
+                                                    <small v-if="istxtNCDescriptionEnb">{{ NCDescriptioncharactersLeft }} character left</small>
                                                     <p v-if="!isNCDescInput" class="error-message">
                                                         {{$t('issuesubmission.FreeTextNCDesc')}}
                                                     </p>
@@ -304,6 +304,7 @@
                                                     <textarea class="form-control form-control-sm text-black" v-model="Detectedby" id="txtDetectedby" rows="2" 
                                                     :disabled="!istxtDetectedbyEnb"
                                                     maxlength="100" :placeholder="$t('issuesubmission.Detectedby')"></textarea>
+                                                    <small v-if="istxtDetectedbyEnb">{{ DetectedbycharactersLeft }} character left</small>
                                                 </div>
                                             </div>
                                         </div>
@@ -444,6 +445,7 @@
                                                 <div class="col-md-7">
                                                     <textarea class="form-control form-control-sm text-black" v-model="AffectedCavityNO" id="txtAffectedCavityNo"
                                                     :disabled="!istxtAffectedCavityNOEnabled" maxlength="50" :placeholder="$t('issuesubmission.PHCavityNumber')"></textarea>
+                                                    <small v-if ="istxtAffectedCavityNOEnabled">{{ AffectedCavityNOcharactersLeft }} character left</small>
                                                 </div>
                                             </div>
 
@@ -453,7 +455,8 @@
                                                 </div>
                                                 <div class="col-md-7">
                                                     <textarea class="form-control form-control-sm text-black" v-model="PlatingLineNoName" id="txtPlatingLineNoName"
-                                                    :disabled="!istxtPlatingLineNoNameEnabled" maxlength="50" :placeholder="$t('issuesubmission.PHCavityNumber')"></textarea>
+                                                    :disabled="!istxtPlatingLineNoNameEnabled" maxlength="50" :placeholder="$t('issuesubmission.PlatingLineNo/Name')"></textarea>
+                                                    <small v-if="istxtPlatingLineNoNameEnabled">{{ PlatingLineNoNamecharactersLeft }} character left</small>
                                                 </div>
                                             </div>
 
@@ -565,6 +568,7 @@
                                             <div class="col-md-7">
                                                 <textarea class="form-control form-control-sm text-black" v-model="IssueerComment" id="txtIssueerComment" rows="2" 
                                                 :disabled="!IssueerCommentEnabled" maxlength="150" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
+                                                <small v-if="IssueerCommentEnabled">{{ CommentcharactersLeft }} character left</small>
                                             </div>
                                         </div>
                                     </div>
@@ -592,6 +596,7 @@
                                             <div class="col-md-7">
                                                 <textarea class="form-control form-control-sm text-black" v-model="AcknowledgeComment" id="txtAcknowledgeComment" rows="2" 
                                                 :disabled="!AcknowledgeCommentEnabled" maxlength="150" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
+                                                <small v-if="AcknowledgeCommentEnabled">{{ SectionAApproCommentcharactersLeft }} character left</small>
                                             </div>
                                         </div>
                                     </div>                                    
@@ -635,6 +640,7 @@
                                             <label for="txtPDADecComment">{{$t('issuesubmission.Comment')}}</label>
                                             <textarea class="form-control form-control-sm text-black" v-model="PDADecComment" id="txtPDAComment" 
                                             rows="2" :disabled="!isPDADecCommentEnabled" maxlength="150" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
+                                            <small v-if="isPDADecCommentEnabled">{{ SectionBCommentcharactersLeft }} character left</small>
                                         </div>
                                         <div class="col-md-12">
                                             <label for="txtPDADecionBy">{{$t('issuesubmission.decisionBy')}}</label>
@@ -669,6 +675,7 @@
                                                 <textarea class="form-control form-control-sm text-black" 
                                                 v-model="PDAAprovalComment" id="txtPDADecionAckComment" rows="2" :disabled="!isPDADecionAckCommentEnabled"
                                                 maxlength="150" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
+                                                <small v-if="isPDADecionAckCommentEnabled">{{ SectionCCommentcharactersLeft }} character left</small>
                                             </div>
                                         </div>
                                     </fieldset>
@@ -689,7 +696,7 @@
                                         <div class="col-md-6">
                                             <div class="row row-space">
                                                 <div class="col-md-5">
-                                                    <label for="ddlImmediteActReceiver">{{$t('issuesubmission.immedieteActionDetail')}}<span class="text-danger">*</span></label>
+                                                    <label for="ddlImmediteActReceiver">{{$t('issuesubmission.immedieteActionDetail')}}</label>
                                                 </div>
                                                 <div class="col-md-7">
                                                     <Multiselect id="ddlImmediteActReceiver"
@@ -715,6 +722,7 @@
                                                     :placeholder="$t('issuesubmission.maxInputComment500')"
                                                     v-tooltip="{ content: $t('issuesubmission.immedieteActionDetailInfo'), placement: 'right', delay: { show: 100, hide: 2000 }, html: true }"
                                                     ></textarea>
+                                                     <small v-if="istxtImmActRecDetailEnb">{{ charactersLeft }} character left</small>
                                                     <p v-if="!isHaveImmActRecDetail" class="error-message">
                                                         Please Enter Immediate Action Category.
                                                     </p>
@@ -878,6 +886,7 @@
                                                     , delay: { show: 100, hide: 2000 }, html: true }"
                                                     maxlength="500"
                                                     ></textarea>
+                                                    <small v-if="istxtRootCauseDetEnb">{{ RootCauseDetailcharactersLeft }} character left</small>
                                                     <p v-if="!isHaveRootCauseDet" class="error-message">
                                                         Please Enter Root Cause Detail.
                                                     </p>
@@ -1031,6 +1040,7 @@
                                                     v-tooltip="{ content: $t('issuesubmission.correctiveActionDetailInfo'), placement: 'right', delay: { show: 100, hide: 2000 }, html: true }"
                                                     maxlength="500"
                                                     ></textarea>
+                                                    <small v-if="isTxtCorrectvActEnb">{{ ReceiveCorrectiveActcharactersLeft }} character left</small>
                                                     <p v-if="!isHaveCorrectiveAct" class="error-message">
                                                         Please Enter Corrective Action Detail.
                                                     </p>
@@ -1155,6 +1165,7 @@
                                                 <div class="col-md-7">
                                                     <textarea class="form-control form-control-sm text-black" v-model="ActionComment" id="txtIssueerComment" maxlength="150"
                                                     rows="2" :disabled="!isActionCommentEnabled" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
+                                                    <small v-if="isActionCommentEnabled">{{ ActionCommentcharactersLeft }} character left</small>
                                                 </div>
                                             </div>
                                         </div>
@@ -1210,6 +1221,7 @@
                                                     <textarea class="form-control form-control-sm text-black" maxlength="150"
                                                     v-model="ActionApprComment" id="txtActionApprComment" rows="2" :disabled="!isActionApprCommentEnabled"
                                                     :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
+                                                    <small v-if="isActionApprCommentEnabled">{{ ActionApprCommentcharactersLeft }} character left</small>
                                                 </div>
                                             </div>
                                         </div>
@@ -1249,6 +1261,7 @@
                                                 <div class="col-md-7">
                                                     <textarea class="form-control form-control-sm text-black" v-model="PDAReviewComment" id="txtReviewComment" rows="2" 
                                                     :disabled="!isPDAReviewCommentEnabled" :placeholder="PDAReviewCommentPlaceHolder" maxlength="150"></textarea>
+                                                    <small v-if="isPDAReviewCommentEnabled">{{ SectionECommentcharactersLeft }} character left</small>
                                                 </div>
                                             </div>
                                         </div>
@@ -1289,6 +1302,7 @@
                                                 <div class="col-md-7">
                                                     <textarea class="form-control form-control-sm text-black" v-model="ReviewMethod" maxlength="150"
                                                     id="txtReviewMethod" rows="2" :disabled="!isReviewMethodEnabled" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
+                                                    <small v-if="isReviewMethodEnabled">{{ SectionFReviewMethodcharactersLeft }} character left</small>
                                                     <p v-if="!isHaveReviewMethod" class="error-message">
                                                         Please Enter Review Method
                                                     </p>
@@ -1302,6 +1316,7 @@
                                                 <div class="col-md-7">
                                                     <textarea class="form-control form-control-sm text-black" v-model="ReviewComment" id="txtReviewComment" rows="2" maxlength="150"
                                                     :disabled="!isReviewCommentEnabled" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
+                                                    <small v-if="isReviewCommentEnabled">{{ SectionFCommentcharactersLeft }} character left</small>
                                                 </div>
                                             </div>
                                         </div>
@@ -1518,6 +1533,7 @@
                     <textarea class="form-control form-control-sm text-black" v-model="RejectRemark" 
                     id="txtRejectReasonRemark" rows="2" v-if="isRejectRemarkVisible" 
                     maxlength="150" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
+                    <small v-if="isRejectRemarkVisible">{{ isRejectRemarkCharractersLeft }} character left</small>
 
                     <p v-if="!isHaveRejectRemark && isRejectRemarkVisible" class="error-message">
                         {{$t('issuesubmission.inputRejectreason')}}
@@ -3849,7 +3865,7 @@ const ProcessSubmit = async () => {
     }
 };
 const SaveASDraft = async () => {
-    debugger
+    
     var data = new FormData();
     let url= '';
     let issendemail = true;
@@ -4491,7 +4507,7 @@ const GetData = async () => {
                 if(['PDA-DECISION', 'PDA-DECISION-APPEAL'].includes(IssueStatus.value) && userAction.value === "PDA-APPROVAL"){
                     PDAAprovalComment.value = '';
                 }
-                debugger
+                
                 if(!['SUBMITED-APPEAL','OPEN-APPEAL','PDA-DECISION-APPEAL','ISSUED-APPEAL'].includes(IssueStatus.value)){
                 ImmActRecDetail.value = result.maindata[0].immActRecDetail;
                 CostPC.value = result.maindata[0].costPC;
@@ -5229,5 +5245,108 @@ const IsvendorAllowAllDataToAcc = async () => {
         }
     }
 }
+
+    function getAdjustedLength(str) {
+            if (!str) return 0;
+            const extraCR = (str.match(/\n/g) || []).length;
+            return str.length + extraCR;
+        }
+
+    const maxLengthImmActRecDetail = ref(500);
+    const maxLengthRootCauseDetail =ref(500);
+    const maxLengthReceiveCorrectiveAct =ref(500);
+
+    const maxLengthNCDescription = ref(200);
+    const maxLengthDetectedby = ref(100);
+    const maxLengthAffectedCavityNO = ref(50);
+    const maxLengthPlatingLineNoName = ref(50);
+    const maxLengthComment = ref(150);
+
+    //Section D
+    const charactersLeft = computed(() => {
+    
+      return maxLengthImmActRecDetail.value - (getAdjustedLength(ImmActRecDetail.value || 0));
+    });
+
+    const RootCauseDetailcharactersLeft = computed(() => {
+    
+      return maxLengthRootCauseDetail.value - (RootCauseDet.value?.length || 0);
+    });
+
+    const ReceiveCorrectiveActcharactersLeft = computed(() => {
+    
+      return maxLengthReceiveCorrectiveAct.value - (CorrectiveAct.value?.length || 0);
+    });
+
+    const ActionCommentcharactersLeft = computed(() => {
+    
+      return maxLengthComment.value - (ActionComment.value?.length || 0);
+    });
+
+    const ActionApprCommentcharactersLeft = computed(() => {
+    
+      return maxLengthComment.value - (ActionApprComment.value?.length || 0);
+    });
+
+    const SectionECommentcharactersLeft = computed(() => {
+    
+      return maxLengthComment.value - (PDAReviewComment.value?.length || 0);
+    });
+
+    const SectionFReviewMethodcharactersLeft = computed(() => {
+    
+      return maxLengthComment.value - (ReviewMethod.value?.length || 0);
+    });
+
+    const SectionFCommentcharactersLeft = computed(() => {
+    
+      return maxLengthComment.value - (ReviewComment.value?.length || 0);
+    });
+
+    //Section A to C
+    const NCDescriptioncharactersLeft = computed(() => {
+    
+      return maxLengthNCDescription.value - (NCDescription.value?.length || 0);
+    });
+
+    const DetectedbycharactersLeft = computed(() => {
+    
+      return maxLengthDetectedby.value - (Detectedby.value?.length || 0);
+    });
+
+    const AffectedCavityNOcharactersLeft = computed(() => {
+    
+      return maxLengthAffectedCavityNO.value - (AffectedCavityNO.value?.length || 0);
+    });
+
+    const PlatingLineNoNamecharactersLeft = computed(() => {
+    
+      return maxLengthPlatingLineNoName.value - (PlatingLineNoName.value?.length || 0);
+    });
+
+    const CommentcharactersLeft = computed(() => {
+    
+      return maxLengthComment.value - (IssueerComment.value?.length || 0);
+    });
+
+    const SectionAApproCommentcharactersLeft = computed(() => {
+    
+      return maxLengthComment.value - (AcknowledgeComment.value?.length || 0);
+    });
+
+    const SectionBCommentcharactersLeft = computed(() => {
+    
+      return maxLengthComment.value - (PDADecComment.value?.length || 0);
+    });
+
+    const SectionCCommentcharactersLeft = computed(() => {
+    
+      return maxLengthComment.value - (PDAAprovalComment.value?.length || 0);
+    });
+
+    const isRejectRemarkCharractersLeft = computed(() => {
+        return maxLengthComment.value - (RejectRemark.value?.length || 0);
+    })
+
 
 </script>
