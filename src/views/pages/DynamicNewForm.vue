@@ -7043,94 +7043,140 @@ watch(() => selectedVendor.value, async () => {
 watch(
   [selectedProduct,selectedModel, selectedMatType, selectedMatCode, selectedSuppOrDept],
   async ([newProduct,newModel,newMatType,newMatCode, newSuppOrDept], [oldProduct,oldModel,oldMatType,oldMatCode, oldSuppOrDept]) => {
+  debugger
     if(IssueStatus.value == "NEW"){
-        
         if (userInteraction.value) {
-            userInteraction.value = false;
+                userInteraction.value = false;
 
-            if (newProduct !== oldProduct) {
-                await ddlProduc_onChange();
-            }
-            
-            if(newMatCode){
-                if (newMatCode !== oldMatCode) {
-                    if (newMatCode?.product !== (dynamicModels.value['Product'].value) ||'') {
-            
-                        const productField = sortedAndFilteredDynamicFormData.value.find(
-                        field => field.FieldNameForModel === 'Product'
-                        );
-
-                        // Get product options
-                        Productoptions.value = getOptions(productField, 'Product');
-                        dynamicModels.value['Product'].value = Productoptions.value.find(p => p.id === newMatCode?.product) ||'';
-                    };
-
-                    if (newMatCode?.matgrp !== (dynamicModels.value['Model'].value) ||'') {
-            
-                        const ModelField = sortedAndFilteredDynamicFormData.value.find(
-                        field => field.FieldNameForModel === 'Model'
-                        );
-
-                        // Get product options
-                        Modeloptions.value = getOptions(ModelField, 'Model');
-                        dynamicModels.value['Model'].value = Modeloptions.value.find(p => p.id === newMatCode?.matgrp) ||'';
-                    };
+                if (newProduct !== oldProduct) {
+                    await ddlProduc_onChange();
+                }
                 
-                    const MaterialTypeField = sortedAndFilteredDynamicFormData.value.find(
-                        field => field.FieldNameForModel === 'MaterialType'
-                        );
+                if(newMatCode){
+                    if (newMatCode !== oldMatCode) {
+                        if (newMatCode?.product !== (dynamicModels.value['Product'].value) ||'') {
+                
+                            const productField = sortedAndFilteredDynamicFormData.value.find(
+                            field => field.FieldNameForModel === 'Product'
+                            );
 
-                    MaterialTypeoptions.value = getOptions(MaterialTypeField,'MaterialType')
-                    dynamicModels.value['MaterialType'].value = MaterialTypeoptions.value.find(p => p.id === newMatCode?.materialtype) || '';
-                    MatCodeDesc.value = newMatCode.desc;
-                    dynamicModels.value['MaterialDescription'].value = newMatCode.desc; // Ensure the dynamicModels is updated
-                }else{
-                // MatCodeDesc.value = "";
-                    if (dynamicModels.value['MaterialDescription']) {
-                        dynamicModels.value['MaterialDescription'].value = ''; // Ensure the dynamicModels is updated
+                            // Get product options
+                            Productoptions.value = getOptions(productField, 'Product');
+                            dynamicModels.value['Product'].value = Productoptions.value.find(p => p.id === newMatCode?.product) ||'';
+                        };
+
+                        if (newMatCode?.matgrp !== (dynamicModels.value['Model'].value) ||'') {
+                
+                            const ModelField = sortedAndFilteredDynamicFormData.value.find(
+                            field => field.FieldNameForModel === 'Model'
+                            );
+
+                            // Get product options
+                            Modeloptions.value = getOptions(ModelField, 'Model');
+                            dynamicModels.value['Model'].value = Modeloptions.value.find(p => p.id === newMatCode?.matgrp) ||'';
+                        };
+                    
+                        const MaterialTypeField = sortedAndFilteredDynamicFormData.value.find(
+                            field => field.FieldNameForModel === 'MaterialType'
+                            );
+
+                        MaterialTypeoptions.value = getOptions(MaterialTypeField,'MaterialType')
+                        dynamicModels.value['MaterialType'].value = MaterialTypeoptions.value.find(p => p.id === newMatCode?.materialtype) || '';
+                        MatCodeDesc.value = newMatCode.desc;
+                        dynamicModels.value['MaterialDescription'].value = newMatCode.desc; // Ensure the dynamicModels is updated
+                    }else{
+                    // MatCodeDesc.value = "";
+                        if (dynamicModels.value['MaterialDescription']) {
+                            dynamicModels.value['MaterialDescription'].value = ''; // Ensure the dynamicModels is updated
+                        }
                     }
+
+                if (newModel !== oldModel) {
+                    await ddlModel_onChange();
                 }
 
-            if (newModel !== oldModel) {
-                await ddlModel_onChange();
+                if (newMatType !== oldMatType) {
+                    await ddlMatType_onChange();
+                }
             }
 
-            if (newMatType !== oldMatType) {
-                await ddlMatType_onChange();
+            if (newSuppOrDept !== oldSuppOrDept) {
+                if (newSuppOrDept !== 'VEND') {
+                    // dynamicModels.value['VendorCode'].value = ''; // Clear selectedVendor if selectedSuppOrDept is not 'VEND'
+                    selectedVendor.value = '';
+                    // await GetissueUsr();
+                }else{
+                    selectedissueuser.value = '';
+                }
+                selectedissueuser.value = '';
+                selectedPICIssuerAuthotizeMail.value ='';
             }
+            
         }
+    }
+    // else if(['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL','RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value)){
+    //         if (newSuppOrDept !== oldSuppOrDept) {
+    //         if (newSuppOrDept !== 'VEND') {
+    //             if(newSuppOrDept !== '' && oldSuppOrDept != ''){
+    //                 // dynamicModels.value['VendorCode'].value = ''; // Clear selectedVendor if selectedSuppOrDept is not 'VEND'   
+    //                 selectedVendor.value = '';
+    //                 // await GetissueUsr();
+    //             }
+    //             else{
+    //             selectedissueuser.value = '';
+    //             }
+    //         } else{
+    //             selectedissueuser.value = '';
+    //             selectedPICIssuerAuthotizeMail.value = '';
+    //             }
+    //         }
+    //     if(isddlCurrencyEnb){
+    //         await GetCurrency();
+    //         const crcy = Modeloptions.value.find(option => option.id === 'SGD');
+    //         if (!crcy) {
+    //             const newopt = { id: 'SGD', text: `SGD` };
+    //             CurrencyOptions.value.push(newopt);
+    //             CurencySelected.value = newopt;
+    //         } else {
+    //             CurencySelected.value = crcy;
+    //         }
+    //     }
 
+    //     if(isddlRootCauseReceiverEnabled){
+    //         await getRootCauseList();
+    //     }
+        
+    //     if(isddlProcessGrpEnb){
+    //         await getProcessGrp();
+    //     }
+    // }
+    else if(IssueStatus.value == "SUBMITED-APPEAL"){
         if (newSuppOrDept !== oldSuppOrDept) {
-            if (newSuppOrDept !== 'VEND') {
+            if (newSuppOrDept.id !== 'VEND') {
+                if(newSuppOrDept !== '' && oldSuppOrDept != ''){
                 // dynamicModels.value['VendorCode'].value = ''; // Clear selectedVendor if selectedSuppOrDept is not 'VEND'
                 selectedVendor.value = '';
-                // await GetissueUsr();
-            }else{
                 selectedissueuser.value = '';
+                selectedPICIssuerAuthotizeMail.value = '';
+                // await GetissueUsr();
+                }}
+             }
+            else{
+                selectedissueuser.value = '';
+                selectedPICIssuerAuthotizeMail.value = '';
             }
-            selectedissueuser.value = '';
-            selectedPICIssuerAuthotizeMail.value ='';
         }
-        
-    }
     else{
         if(['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL','RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value)){
             if (newSuppOrDept !== oldSuppOrDept) {
             if (newSuppOrDept !== 'VEND') {
                 if(newSuppOrDept !== '' && oldSuppOrDept != ''){
-                    // dynamicModels.value['VendorCode'].value = ''; // Clear selectedVendor if selectedSuppOrDept is not 'VEND'   
-                    selectedVendor.value = '';
-                    // await GetissueUsr();
+                    selectedVendor.value = ''; // Clear selectedVendor if selectedSuppOrDept is not 'VEND'   
                 }
-                else{
-                selectedissueuser.value = '';
-                }
-            } else{
-                selectedissueuser.value = '';
-                selectedPICIssuerAuthotizeMail.value = '';
-                }
+            }
         }
-    }
+
+        }
         if(isddlCurrencyEnb){
             await GetCurrency();
             const crcy = Modeloptions.value.find(option => option.id === 'SGD');
@@ -7151,24 +7197,8 @@ watch(
             await getProcessGrp();
         }
     }
-  }
-  else if(IssueStatus.value == "SUBMITED-APPEAL"){
-        if (newSuppOrDept !== oldSuppOrDept) {
-            if (newSuppOrDept.id !== 'VEND') {
-                if(newSuppOrDept !== '' && oldSuppOrDept != ''){
-                // dynamicModels.value['VendorCode'].value = ''; // Clear selectedVendor if selectedSuppOrDept is not 'VEND'
-                selectedVendor.value = '';
-                selectedissueuser.value = '';
-                selectedPICIssuerAuthotizeMail.value = '';
-                // await GetissueUsr();
-                }}
-             }
-            else{
-                selectedissueuser.value = '';
-                selectedPICIssuerAuthotizeMail.value = '';
-            }
-  }
-}
+    }
+
 );
 
 function getAdjustedLength(str) {
