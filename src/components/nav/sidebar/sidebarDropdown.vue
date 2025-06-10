@@ -26,15 +26,17 @@
             </a>
             <ul v-if="item.nature === 'Dropdown'" :id="'pages-' + item.menuId"
                 class="collapse list-unstyled sub-submenu">
-                <li v-for="menu in item.subMenus"><router-link :to="{ name: menu.controllerName }"
-                        @click="toggleMobileMenu" :key="menu.menuId"> {{ this.$t('menu.menu_' + menu.menuName) }}</router-link></li>
+                <li v-for="menu in item.subMenus" :key="menu.menuId"> <router-link :to="{ name: menu.controllerName }"
+                        @click="handleSubmenuRouterLinkClick(menu.menuId, menu.controllerName)"> {{ this.$t('menu.menu_' + menu.menuName) }}
+                    </router-link>
+                </li>
             </ul>
 
             <router-link v-else-if="item.visible" 
             :id="item.controllerName" 
-            :target="item.nature === 'ExternalLink' ? '_blank' : '' " :to="{ name: item.controllerName }" 
-            @click="toggleMobileMenu" 
-            :key="item.menuId"
+            :target="item.nature === 'ExternalLink' ? '_blank' : '' " 
+            :to="{ name: item.controllerName }" 
+            @click="handleSubmenuRouterLinkClick(item.menuId, item.controllerName)"  :key="item.menuId"
             :class="item.controllerName == 'powerbi' ? 'powerbi-link' : ''"
             >
                 {{ this.$t('menu.menu_' + item.menuName) }}
@@ -45,16 +47,21 @@
 
 <script>
 import { onMounted } from 'vue';
+import { useStore } from 'vuex'; 
+import { useRouter } from 'vue-router';
 
 export default {
     setup() {
+        const store = useStore(); 
+        const router = useRouter(); 
+
         onMounted(() => {
             const selector = document.querySelector('#sidebar a[href="' + window.location.pathname + '"]');
             if (selector) {
                 const ul = selector.closest('ul.collapse');
                 if (ul) {
-                    let ele = ul.closest('li.menu').querySelectorAll('.dropdown-toggle');
-                    if (ele) {
+                    let ele = ul.closest('li.menu')?.querySelectorAll('.dropdown-toggle');
+                    if (ele && ele.length > 0) { 
                         ele = ele[0];
                         setTimeout(() => {
                             ele.click();
@@ -65,6 +72,38 @@ export default {
                 }
             }
         });
+
+        const handleSubmenuRouterLinkClick = (menuId, controllerName) => {
+            if (window.innerWidth < 991) {
+                store.commit('toggleSideBar', store.state.is_show_sidebar);
+            }
+
+            if (menuId && controllerName) {
+                store.dispatch('updateIssueData', { FormNumber: null, userAction: null });
+
+                if (controllerName === 'issueSubmission' || controllerName === 'DynamicNewForm') {
+                    router.push({
+                        name: controllerName,
+                        query: { forceReload: new Date().getTime() }
+                    }).catch(err => {
+                        
+                        if (err.name !== 'NavigationDuplicated') {
+                            console.error(err);
+                        }
+                    });
+                } else {
+                    router.push({ name: controllerName }).catch(err => {
+                        if (err.name !== 'NavigationDuplicated') {
+                            console.error(err);
+                        }
+                    });
+                }
+            }
+        };
+
+        return {
+            handleSubmenuRouterLinkClick 
+        };
     },
     props: ['menuName', 'controllerName', 'icon', 'subMenus', 'menuId'],
     computed: {
@@ -76,6 +115,7 @@ export default {
         }
     },
     methods:{
+      
         toggleMobileMenu() {
             if (window.innerWidth < 991) {
                 this.$store.commit('toggleSideBar', this.$store.state.is_show_sidebar);
