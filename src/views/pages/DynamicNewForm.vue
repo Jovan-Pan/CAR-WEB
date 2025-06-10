@@ -93,13 +93,14 @@
                                                                 v-model="dynamicModels[selectedField.FieldNameForModel].value"
                                                                 class="form-control form-control-sm text-black"
                                                                 :id="selectedField.Name"
-                                                                rows="1"
+                                                                rows="3"
                                                                 :maxLength="selectedField.FieldLength"
                                                                 :type="computedFieldType(selectedField.FieldType)"
                                                                 :disabled="isddlDynamicEnabled(selectedField.FieldNameForModel)"
                                                                 @input="validateInput($event,selectedField.FieldNameForModel)"
                                                                 >
                                                             </textarea>
+                                                            <small v-if="selectedField.FieldType =='String' && !isddlDynamicEnabled(selectedField.FieldNameForModel)" >{{charactersLeft(selectedField.FieldNameForModel)}} character left</small>
                                                         </template>
 
                                                         <!-- <template v-if="selectedField.FieldElement === 'Textbox' && selectedField.FieldNameForModel==='MaterialDescription'">
@@ -547,6 +548,7 @@
                                                 <div class="col-md-7">
                                                     <textarea class="form-control form-control-sm text-black" v-model="IssueerComment" id="txtIssueerComment" rows="2" 
                                                     :disabled="!IssueerCommentEnabled" maxlength="150" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
+                                                    <small v-if="IssueerCommentEnabled">{{ CommentcharactersLeft }} character left</small>
                                                 </div>
                                             </div>
                                         </div>
@@ -574,6 +576,7 @@
                                                 <div class="col-md-7">
                                                     <textarea class="form-control form-control-sm text-black" v-model="AcknowledgeComment" id="txtAcknowledgeComment" rows="2" 
                                                     :disabled="!AcknowledgeCommentEnabled" maxlength="150" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
+                                                    <small v-if="AcknowledgeCommentEnabled">{{ SectionAApproCommentcharactersLeft }} character left</small>
                                                 </div>
                                             </div>
                                         </div>                                    
@@ -617,6 +620,7 @@
                                             <label for="txtPDADecComment">{{$t('issuesubmission.Comment')}}</label>
                                             <textarea class="form-control form-control-sm text-black" v-model="PDADecComment" id="txtPDAComment" 
                                             rows="2" :disabled="!isPDADecCommentEnabled" maxlength="150" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
+                                            <small v-if="isPDADecCommentEnabled">{{ SectionBCommentcharactersLeft }} character left</small>
                                         </div>
                                         <div class="col-md-12">
                                             <label for="txtPDADecionBy">{{$t('issuesubmission.decisionBy')}}</label>
@@ -626,38 +630,35 @@
                                             <label for="txtPDADecionOn">{{$t('issuesubmission.decisionOn')}}</label>
                                             <input class="form-control form-control-sm text-black" v-model="PDADecionOn" id="txtPDADecionOn" autocomplete="off" readonly/>
                                         </div>
-                                        <div v-if="isShowSectionBCARIssued">
-                                            <fieldset class="custom-fieldset">
-                                                    <legend><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }"><h5> {{$t('issuesubmission.sectionC')}}</h5> </label></legend>
-                                                    <div class="row">
-                                                        <div class="col-md-12 row-space">
-                                                            <div class="col-md-12" style="border-bottom: 1px dotted gray;" >
-                                                                <label >{{$t('issuesubmission.decisionForNCDeposition')}} </label>
-                                                            </div>
-                                                        </div>
-                                                    <div class="col-md-12 row-space">
-                                                        <div class="col-md-12" style="border-bottom: 1px dotted gray;" >
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-md-12">
-                                                        <label for="txtPDADecionAckBy">{{PDADecionAckText}}</label>
-                                                        <input class="form-control form-control-sm text-black" v-model="PDADecionAckBy" id="txtPDADecionAckBy" autocomplete="off" readonly/>
-                                                    </div>
-                                                    <div class="col-md-12">
-                                                        <label for="txtPDADecionAckOn">{{PDADecionAckOnText}}</label>
-                                                        <input class="form-control form-control-sm text-black" v-model="PDADecionAckOn" id="txtPDADecionAckOn" autocomplete="off" readonly/>
-                                                    </div>
-                                                    <div class="col-md-12">
-                                                        <label for="txtPDADecionAckComment">{{PDADecionAckComentText}}</label>
-                                                        <textarea class="form-control form-control-sm text-black" 
-                                                        v-model="PDAAprovalComment" id="txtPDADecionAckComment" rows="2" :disabled="!isPDADecionAckCommentEnabled"
-                                                        maxlength="150" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
-                                                    </div>
-                                                </div>
-                                            </fieldset>
-                                        </div>
                                     </div>
                                 </fieldset>
+                                <div v-if="isShowSectionBCARIssued">
+                                    <fieldset class="custom-fieldset">
+                                        <legend><label class="custom-legend" :class="{ 'dark-mode': isDarkMode }"><h5> {{$t('issuesubmission.sectionC')}}</h5> </label></legend>
+                                        <div class="row">
+                                            <!-- <div class="col-md-12 row-space">
+                                                <div class="col-md-12" style="border-bottom: 1px dotted gray;" >
+                                                    <label >{{$t('issuesubmission.decisionForNCDeposition')}} </label>
+                                                </div>
+                                            </div> -->
+                                            <div class="col-md-12">
+                                                <label for="txtPDADecionAckBy">{{PDADecionAckText}}</label>
+                                                <input class="form-control form-control-sm text-black" v-model="PDADecionAckBy" id="txtPDADecionAckBy" autocomplete="off" readonly/>
+                                            </div>
+                                            <div class="col-md-12">
+                                                <label for="txtPDADecionAckOn">{{PDADecionAckOnText}}</label>
+                                                <input class="form-control form-control-sm text-black" v-model="PDADecionAckOn" id="txtPDADecionAckOn" autocomplete="off" readonly/>
+                                            </div>
+                                            <div class="col-md-12">
+                                                <label for="txtPDADecionAckComment">{{PDADecionAckComentText}}</label>
+                                                <textarea class="form-control form-control-sm text-black" 
+                                                v-model="PDAAprovalComment" id="txtPDADecionAckComment" rows="2" :disabled="!isPDADecionAckCommentEnabled"
+                                                maxlength="150" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
+                                                <small v-if="isPDADecionAckCommentEnabled">{{ SectionCCommentcharactersLeft }} character left</small>
+                                            </div>
+                                        </div>
+                                    </fieldset>
+                                </div>
                             </div>
                         </div>
 
@@ -702,6 +703,7 @@
                                                     :placeholder="$t('issuesubmission.maxInputComment')"
                                                     v-tooltip="{ content: $t('issuesubmission.immedieteActionDetailInfo'), placement: 'right', delay: { show: 100, hide: 2000 }, html: true }"
                                                     ></textarea>
+                                                    <small v-if="istxtImmActRecDetailEnb">{{ ImmActRecDetailcharactersLeft }} character left</small>
                                                     <p v-if="!isHaveImmActRecDetail" class="error-message">
                                                         Please Enter Immediate Action Category.
                                                     </p>
@@ -865,6 +867,7 @@
                                                     , delay: { show: 100, hide: 2000 }, html: true }"
                                                     maxlength="500"
                                                     ></textarea>
+                                                    <small v-if="istxtRootCauseDetEnb">{{ RootCauseDetailcharactersLeft }} character left</small>
                                                     <p v-if="!isHaveRootCauseDet" class="error-message">
                                                         Please Enter Root Cause Detail.
                                                     </p>
@@ -1018,6 +1021,7 @@
                                                     v-tooltip="{ content: $t('issuesubmission.correctiveActionDetailInfo'), placement: 'right', delay: { show: 100, hide: 2000 }, html: true }"
                                                     maxlength="150"
                                                     ></textarea>
+                                                    <small v-if="isTxtCorrectvActEnb">{{ ReceiveCorrectiveActcharactersLeft }} character left</small>
                                                     <p v-if="!isHaveCorrectiveAct" class="error-message">
                                                         Please Enter Corrective Action Detail.
                                                     </p>
@@ -1142,6 +1146,7 @@
                                                 <div class="col-md-7">
                                                     <textarea class="form-control form-control-sm text-black" v-model="ActionComment" id="txtIssueerComment" maxlength="150"
                                                     rows="2" :disabled="!isActionCommentEnabled" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
+                                                    <small v-if="isActionCommentEnabled">{{ ActionCommentcharactersLeft }} character left</small>
                                                 </div>
                                             </div>
                                         </div>
@@ -1197,6 +1202,7 @@
                                                     <textarea class="form-control form-control-sm text-black" maxlength="150"
                                                     v-model="ActionApprComment" id="txtActionApprComment" rows="2" :disabled="!isActionApprCommentEnabled"
                                                     :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
+                                                    <small v-if="isActionApprCommentEnabled">{{ ActionApprCommentcharactersLeft }} character left</small>
                                                 </div>
                                             </div>
                                         </div>
@@ -1236,6 +1242,7 @@
                                                 <div class="col-md-7">
                                                     <textarea class="form-control form-control-sm text-black" v-model="PDAReviewComment" id="txtReviewComment" rows="2" 
                                                     :disabled="!isPDAReviewCommentEnabled" :placeholder="PDAReviewCommentPlaceHolder" maxlength="150"></textarea>
+                                                    <small v-if="isPDAReviewCommentEnabled">{{ SectionECommentcharactersLeft }} character left</small>
                                                 </div>
                                             </div>
                                         </div>
@@ -1276,6 +1283,7 @@
                                                 <div class="col-md-7">
                                                     <textarea class="form-control form-control-sm text-black" v-model="ReviewMethod" maxlength="150"
                                                     id="txtReviewMethod" rows="2" :disabled="!isReviewMethodEnabled" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
+                                                     <small v-if="isReviewMethodEnabled">{{ SectionFReviewMethodcharactersLeft }} character left</small>
                                                     <p v-if="!isHaveReviewMethod" class="error-message">
                                                         Please Enter Review Method
                                                     </p>
@@ -1289,6 +1297,7 @@
                                                 <div class="col-md-7">
                                                     <textarea class="form-control form-control-sm text-black" v-model="ReviewComment" id="txtReviewComment" rows="2" maxlength="150"
                                                     :disabled="!isReviewCommentEnabled" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
+                                                    <small v-if="isReviewCommentEnabled">{{ SectionFCommentcharactersLeft }} character left</small>
                                                 </div>
                                             </div>
                                         </div>
@@ -1393,6 +1402,7 @@
                                 <button type="button" v-if="isUserStatusAuthReject" class="btn btn-danger float-end me-3" @click="openModalreject('Reject')">Reject</button>
                                 <button type="button" v-if="isUserStatusAuthVoid" class="btn btn-dark float-end me-3" @click="openModalreject('Void')">Void</button>
                                 <button type="button" v-if="isUserStatusAuthAppeal" class="btn btn-dark float-end me-3" @click="openModalreject('Appeal')">Appeal</button>
+                                <button type="button" v-if="isUserStatusAuthSaveAsDraft" class="btn btn-warning float-end me-3" @click="SaveASDraft">{{ buttonTextSaveAsDraft }}</button>
                             </div>
                         </div>
                     </div>
@@ -1459,6 +1469,7 @@
                     <textarea class="form-control form-control-sm text-black" v-model="RejectRemark" 
                     id="txtRejectReasonRemark" rows="2" v-if="isRejectRemarkVisible" 
                     maxlength="150" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
+                    <small v-if="isRejectRemarkVisible">{{ isRejectRemarkCharractersLeft }} character left</small>
 
                     <p v-if="!isHaveRejectRemark && isRejectRemarkVisible" class="error-message">
                         {{$t('issuesubmission.inputRejectreason')}}
@@ -1495,7 +1506,7 @@ const { t } = useI18n();
 
 useMeta({ title: t('DynamicNewForm') });
 
-import { ref,onBeforeMount, onMounted,onUnmounted , computed,watch  } from 'vue';
+import { ref, onBeforeMount, onMounted, onUnmounted, computed, watch  } from 'vue';
 import { useToast } from 'vue-toastification';
 import Multiselect from '@suadelabs/vue3-multiselect';
 import '@suadelabs/vue3-multiselect/dist/vue3-multiselect.css';
@@ -1728,6 +1739,11 @@ const isUserStatusAuthVoid = computed(() => {
      ;
 });
 const isUserStatusAuthAppeal = computed(() => {
+    return UserStatusAuth.value.includes(IssueStatus.value) 
+    && (userAction.value === 'RECEIVER-ACT' && isUserStatusAuth.value && ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) );
+});
+
+const isUserStatusAuthSaveAsDraft = computed(() => {
     return UserStatusAuth.value.includes(IssueStatus.value) 
     && (userAction.value === 'RECEIVER-ACT' && isUserStatusAuth.value && ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) );
 });
@@ -2769,6 +2785,11 @@ const isHaveReviewAtch = computed(() => {
 const isHaveRejectReason = computed(() => selectedRejectReason.value);
 const isHaveRejectRemark = computed(() => RejectRemark.value);
 
+const buttonTextSaveAsDraft = computed(() => {
+    let text = 'Save As Draft';
+    return text;
+});
+
 const buttonText = computed(() => {
     let text = '';
     if (['DRAFT-SUBMIT','NEW'].includes(userAction.value)) {
@@ -3341,7 +3362,16 @@ const GetSystemDeptVsUser = async () => {
             Userid: store.getters['auth/getUserId']
         }
 
-        const result = await store.dispatch('dnf/GetSystemDeptVsUser', data);
+        let result ='';
+        if(store.getters['auth/getUserDept'] == 'VEND'){
+            if(vendorAllowAllDataToAcc.value ){
+                result = await store.dispatch('ism/GetSystemDeptVsUserDynamic', data);
+            }else{
+                result = await store.dispatch('dnf/GetSystemDeptVsUser', data);
+            }
+        }else{
+            result = await store.dispatch('dnf/GetSystemDeptVsUserDynamic', data);
+        }
         if(result != null){
             SuppOrDeptoptions.value = result.map((item, index) => ({
                 id: item.dept, 
@@ -3474,13 +3504,13 @@ const submitValidation = async () => {
         } 
         else if ((userAction.value === "RECEIVER-ACT" && IssueStatus.value === "ISSUED") ||
                  (userAction.value === "RECEIVER-ACT" && IssueStatus.value === "ACTION-ISSUED")) {
-            // if (!isHaveImmActRecDetail.value || !isHaveCostPerPc.value || !isHaveActionResult.value
-            //     || !isHaveImmActAtch.value || !isRootCauseSelected.value || !isHaveRootCauseDet.value
-            //     || !isProcessGroupSelected.value || !isHaveRootCauseAtch.value || !isHaveCorrectiveAct.value
-            //     || !isHaveCorrectiveActAtch.value || !isEffectiveDateSelected.value) {
-            //     toast.warning("Please Complete Mandatory Form Info");
-            //     return true;
-            // }
+            if (!isHaveImmActRecDetail.value || !isHaveCostPerPc.value || !isHaveActionResult.value
+                || !isHaveImmActAtch.value || !isRootCauseSelected.value || !isHaveRootCauseDet.value
+                || !isProcessGroupSelected.value || !isHaveRootCauseAtch.value || !isHaveCorrectiveAct.value
+                || !isHaveCorrectiveActAtch.value || !isEffectiveDateSelected.value) {
+                toast.warning("Please Complete Mandatory Form Info");
+                return true;
+            }
         } 
         else if (userAction.value === "RECEIVER-APPROVAL" && IssueStatus.value === "ACTION-ISSUED" && buttonText.value === "Approve") {
             if (!isHaveImmActRecDetail.value || !isHaveCostPerPc.value || !isHaveActionResult.value
@@ -3543,6 +3573,7 @@ const ProcessSubmit = async () => {
       data.append(`DynamicParameters[${dynamicIndex}].FieldName`, fieldMapping.FieldName);
       data.append(`DynamicParameters[${dynamicIndex}].FieldValue`, fieldValue);
 
+      data.append(fieldMapping.FieldName, fieldValue);
       dynamicIndex++;
     }
     });
@@ -3655,6 +3686,7 @@ uniqueData.forEach(item => {
                 data.append('sendmailUserAction', "PDA Decision Approved");
             }
                 data.append('MainStatus', "CAR RAISE");
+                data.append('useraction', "RECEIVER-ACT");
                 
         }
         else if(hasReceiverApproval)
@@ -4145,6 +4177,7 @@ uniqueData.forEach(item => {
             }
         
         data.append('IssueStatus', issuestts);
+        data.append('useraction', "RECEIVER-APPROVAL");
         }  
         else if(hasIssuerApproval)
         {
@@ -4218,6 +4251,7 @@ uniqueData.forEach(item => {
         {
             data.append('IssueStatus', 'ANALYZE');
             data.append('MainStatus', "OPEN");
+            data.append('useraction', "PDA-REVIEW");
         }
         else if(hasVerification)
         {
@@ -4265,6 +4299,7 @@ uniqueData.forEach(item => {
         data.append('mailWStatus', "REVIEW");
         data.append('sendmailUserAction', "PDA Review & Approved");
         data.append('mailactionType', "PDAReviewerAprove");
+        data.append('useraction', "REVIEWER-ACTION");
     }
     else if (userAction.value === 'REVIEWER-ACTION' && IssueStatus.value === 'REVIEW' && buttonText.value == 'Approve'){
         url= 'dnf/ReviewerSubmit';
@@ -4283,9 +4318,204 @@ uniqueData.forEach(item => {
         data.append('mailWStatus', "COMPLETE");
         data.append('sendmailUserAction', "Issue Approve To Complete");
         data.append('mailactionType', "ReviewerSubmit");
+        data.append('useraction', "PREVIEW");
     }
 
     if(url != ''){
+    
+        var result = await store.dispatch(url, data);
+        if(result){
+            if(result.success ==true){
+                if(!FormNumber.value){
+                    data.set('FormNumber', result.content);
+                }
+                if(issendemail == true){
+                    let urlsendemail= 'sms/sendemail';
+                    var sendmailresult = await store.dispatch(urlsendemail, data);
+                    if(sendmailresult){
+                        if(sendmailresult.success ==true){
+                            if(!sendmailresult.message){
+                                toast.success("Mail notif Sented");
+                            }
+                            else{
+                                toast.warning(sendmailresult.message);
+                            }
+                        }
+                        else{
+                            toast.warning(sendmailresult.message);
+                        }
+                    }
+                }
+
+                Swal.fire({
+                    title: 'Success!',
+                    text: result.message,
+                    icon: 'success',
+                    confirmButtonText: 'OK',
+                    allowOutsideClick: false 
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        navigateHome();
+                    }
+                });
+            }
+            else{
+                toast.error(result.message);
+            }
+        }
+    }
+}
+
+
+const SaveASDraft = async () => {
+    var data = new FormData();
+    let url= '';
+    let issendemail = true;
+    await GetTableMappingFieldName();
+    data.append('FormType', FormType.value?.id);
+    data.append('FormNumber', FormNumber.value !== undefined ? FormNumber.value : null);
+    data.append('UserId', store.getters['auth/getUserId']);
+    data.append('UserName', store.getters['auth/getUserName']);
+    data.append('UserPlant', store.getters['auth/getUserPlant']);
+    data.append('IssueType', selectedNCStatus.value);
+    data.append('Dept', selectedSuppOrDept.value!== undefined ? (selectedSuppOrDept.value?.id?.toString() || '') : null);
+    data.append('VendorCode', selectedVendor.value !== undefined ? (selectedVendor.value?.id?.toString() || '') : null);
+    data.append('VendorDesc', selectedVendor.value !== undefined ? (selectedVendor.value?.vendDesc?.toString() || '') : null);
+    let dynamicIndex = 0;
+    
+    Object.entries(dynamicModels.value).forEach(([key, { value, fieldType }]) => {
+    let fieldValue = value;
+
+    if (typeof value === 'object' && value !== null && value !== '') {
+      if (value.id !== undefined) {
+        fieldValue = value.id;
+      } else if (value instanceof Date) {
+        fieldValue = new Date(value.getTime() - value.getTimezoneOffset() * 60000).toISOString().slice(0, -1);
+      } else if (value.value !== undefined) {
+        fieldValue = value.value;
+      }
+    }
+    const fieldMapping = TableMappingFieldName.value.find(
+    f => f.FieldName === key
+  )
+    if (fieldValue !== undefined && fieldValue !== null && fieldValue !== '') {
+      data.append(`DynamicParameters[${dynamicIndex}].FieldName`, fieldMapping.FieldName);
+      data.append(`DynamicParameters[${dynamicIndex}].FieldValue`, fieldValue);
+
+      data.append(fieldMapping.FieldName, fieldValue);
+      dynamicIndex++;
+    }
+    });
+
+    // const allFormTypes = DynamicFlow.value.map(item => item.FormType);
+    // const hasFormTypes = DynamicFlow.value.some(item => item.FormType === FormType.value?.id);
+    await GetDynamicFlowConfiguration();
+    const hasRaiseCar = DynamicFlow.value.some(item => item.FormType === FormType.value?.id && item.flow.map(f => f.trim()).includes("RAISE CAR"));
+    const hasDisposition = DynamicFlow.value.some(item => item.FormType === FormType.value?.id && item.flow.map(f => f.trim()).includes("DISPOSITION"));
+    const hasCarIssued = DynamicFlow.value.some(item => item.FormType === FormType.value?.id && item.flow.map(f => f.trim()).includes("CAR ISSUED"));
+    const hasReceiver = DynamicFlow.value.some(item => item.FormType === FormType.value?.id && item.flow.map(f => f.trim()).includes("RECEIVER"));
+    const hasReceiverApproval = DynamicFlow.value.some(item => item.FormType === FormType.value?.id && item.flow.map(f => f.trim()).includes("RECEIVER APPROVAL"));
+    const hasIssuerApproval = DynamicFlow.value.some(item => item.FormType === FormType.value?.id && item.flow.map(f => f.trim()).includes("ISSUER APPROVAL"));
+    const hasVerification = DynamicFlow.value.some(item => item.FormType === FormType.value?.id && item.flow.map(f => f.trim()).includes("VERIFICATION"));
+    if(!hasRaiseCar && !hasDisposition && !hasCarIssued && !hasReceiver && !hasReceiverApproval && !hasIssuerApproval &&!hasVerification){
+        return toast.warning("Please Maintain Dynamic Flow Configuration First")
+    }
+    
+    if (userAction.value === 'RECEIVER-ACT' && ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) 
+    && (buttonTextSaveAsDraft.value == 'Save As Draft')){
+        
+        // let issuestts = "";
+        // if(!isHaveImmActRecDetail.value || !isHaveCostPerPc.value|| !isHaveActionResult.value
+        // //|| !isHaveImmActAtch.value
+        // || !isRootCauseSelected.value|| !isHaveRootCauseDet.value|| !isProcessGroupSelected.value
+        // //|| !isHaveRootCauseAtch.value
+        // || !isHaveCorrectiveAct.value
+        // //|| !isHaveCorrectiveActAtch.value
+        // || !isEffectiveDateSelected.value){
+        //     issendemail = false;
+        //     issuestts =  'ISSUED';
+        //     if(IssueStatus.value == 'ISSUED-REJECT'){
+        //         issuestts =  'ISSUED-REJECT';
+        //     }
+        // }
+        // else{
+        //     issuestts =  'ACTION-ISSUED';
+        // }
+        let issuestts = "";
+        if(hasReceiverApproval)
+        {
+            let issuestts = "";
+          issendemail = false;
+            issuestts =  'ISSUED';
+            data.set('buttonText','Save as Draft');
+            if(IssueStatus.value == 'ISSUED-REJECT'){
+                issuestts =  'ISSUED-REJECT';
+            }
+        
+        data.append('IssueStatus', issuestts);
+        data.append('useraction', "RECEIVER-APPROVAL");
+        }  
+        else if(hasIssuerApproval)
+        {
+            data.append('IssueStatus', 'ANALYZE');
+            data.append('MainStatus', "OPEN");
+        }
+        else if(hasVerification)
+        {
+            data.append('IssueStatus', 'REVIEW');
+            data.append('MainStatus', "PENDING APPROVAL");
+        }else{
+            data.append('IssueStatus', 'COMPLETE');
+            data.append('MainStatus', "CLOSED");
+        }
+         if(buttonTextSaveAsDraft.value == "Save As Draft" && ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value)){
+            url= 'dnf/ReceiverActionUpdate';
+            data.append('mailWStatus', "ISSUED");
+            data.append('sendmailUserAction', "Supllier Action Update");
+            data.append('mailactionType', "ReceiverActionUpdate");
+        }
+
+        data.append('IssueStatus', issuestts);
+        data.append('ImmActRecDetail', ImmActRecDetail.value !== undefined && ImmActRecDetail.value !== null ? ImmActRecDetail.value : '');
+        data.append('CostPC', CostPC.value !== undefined ? (CostPC.value?.toString() || '') :null );
+        data.append('Curency', CurencySelected.value !== undefined ? (CurencySelected.value?.id?.toString() || '') : null);
+        data.append('ActionResult', ActionResult.value !== undefined ? (ActionResult.value?.toString() || '') :null );
+        data.append('rootcause', SelectedRootCause.value !== undefined ? (SelectedRootCause.value?.id?.toString() || '') : null);
+        data.append('RootCauseDetail', RootCauseDet.value !== undefined && RootCauseDet.value !== null ? RootCauseDet.value : '');
+        data.append('procecessGrpCode', ProcessGroupSelected.value !== undefined ? (ProcessGroupSelected.value?.id?.toString() || '') : null);
+        data.append('correctiveAct', CorrectiveAct.value !== undefined && CorrectiveAct.value !== null ? CorrectiveAct.value : '');
+        let formattedDate = EffectiveDate.value;
+        if(formattedDate){
+            formattedDate = EffectiveDate.value?.toISOString();
+            data.append('EffectiveDate', formattedDate);
+        }
+        
+        data.append('Comment', ActionComment.value !== undefined && ActionComment.value !== null ? ActionComment.value : '');
+        ReceveiverImmediteActimages.value.forEach(image => {
+            data.append('immediteActReceiverImgFiles', image.file);
+        });
+        ReceiverFileImmedieteAct.value.forEach(files => {
+            data.append('immediteActReceiverFiles', files.file);
+        });
+
+        ReceveiverRootCauseimages.value.forEach(image => {
+            data.append('rootCauseReceiverImgFiles', image.file);
+        });
+        ReceiverFileRootCause.value.forEach(files => {
+            data.append('rootCauseReceiverFiles', files.file);
+        });
+
+        ReceveiverCorrectiveActimages.value.forEach(image => {
+            data.append('correctiveActReceiverImgFiles', image.file);
+        });
+        ReceiverFileCorrectiveAct.value.forEach(files => {
+            data.append('correctiveActReceiverFiles', files.file);
+        });
+
+       
+    }
+    if(url != ''){
+    
         var result = await store.dispatch(url, data);
         if(result){
             if(result.success ==true){
@@ -4387,6 +4617,7 @@ const SubmitRejectOrVoid = async () => {
         data.append('mailWStatus', "ISSUER-MGR-REJECT");
         data.append('mailactionType', "IssuerMgrReject");
         data.append('sendmailUserAction', "Reject (ISSUER MGR)");
+        data.append('useraction', "EDIT");
     }
     else if (['SUBMITED', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && userAction.value === 'ACKNOWLEDGE' && RejectOrVoid.value == "VOID"){
         url = 'dnf/issuerMgrVoid';
@@ -4395,6 +4626,7 @@ const SubmitRejectOrVoid = async () => {
         data.append('mailWStatus', "ISSUER-MGR-VOID");
         data.append('mailactionType', "IssuerMgrVoid");
         data.append('sendmailUserAction', "VOID (ISSUER MGR)");
+        data.append('useraction', "PREVIEW");
     }
     else if(['PDA-DECISION', 'PDA-DECISION-APPEAL'].includes(IssueStatus.value) && userAction.value =="PDA-APPROVAL" && RejectOrVoid.value == "REJECT"){
         url = 'dnf/pdaActionReject';
@@ -4407,7 +4639,18 @@ const SubmitRejectOrVoid = async () => {
         data.append('mailWStatus', "PDA-REJECT");
         data.append('mailactionType', "pdaIssueReject");
         data.append('sendmailUserAction', "Reject (PDA)");
+        data.append('useraction', "PDA-DECISION");
     }
+    else if(['PDA-DECISION', 'PDA-DECISION-APPEAL'].includes(IssueStatus.value) && userAction.value =="PDA-APPROVAL" && RejectOrVoid.value == "VOID"){
+        url = 'ism/pdaActionVoid';
+        data.append('IssueStatus', 'VOID');
+
+        data.append('mailWStatus', "CAR-ISSUING-VOID");
+        data.append('mailactionType', "CARISSUINGVOID");
+        data.append('sendmailUserAction', "VOID (CAR ISSUED)");
+        data.append('FlowStatus', "CAR ISSUED");
+        data.append('useraction', "PDA-DECISION");
+    } 
     else if(['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) && userAction.value =="RECEIVER-ACT" && RejectOrVoid.value == "APPEAL"){
         url = 'dnf/ReceiverActionAppeal';
         data.append('IssueStatus', 'SUBMITED-APPEAL');
@@ -4415,6 +4658,7 @@ const SubmitRejectOrVoid = async () => {
         data.append('mailWStatus', "RECEIVER-PIC-APPEAL");
         data.append('mailactionType', "ReceiverIssueAppeal");
         data.append('sendmailUserAction', "Appeal (Supplier)");
+        data.append('useraction', "EDIT");
     }
     else if(IssueStatus.value === 'ISSUED' && userAction.value =="RECEIVER-ACT" && RejectOrVoid.value == "REJECT"){
         url = 'dnf/ReceiverActionReject';
@@ -4440,6 +4684,7 @@ const SubmitRejectOrVoid = async () => {
         data.append('mailWStatus', "RECEIVER-MNG-REJECT");
         data.append('mailactionType', "ReceiverMngReject");
         data.append('sendmailUserAction', "Reject (Supplier)");
+        data.append('useraction', "RECEIVER-ACT");
     }
     else if( IssueStatus.value === 'ANALYZE' && userAction.value =="PDA-REVIEW" && RejectOrVoid.value == "REJECT"){
         url = 'dnf/PDAReviewerReject';
@@ -4457,6 +4702,7 @@ const SubmitRejectOrVoid = async () => {
         data.append('mailWStatus', "PDA-REVIEW-REJECT");
         data.append('mailactionType', "PDAReviewerReject");
         data.append('sendmailUserAction', "Reject (PDA Review)");
+        data.append('useraction', "RECEIVER-ACT");
     } 
     else if( IssueStatus.value === 'ANALYZE' && userAction.value =="PDA-REVIEW" && RejectOrVoid.value == "VOID"){
         url = 'dnf/PDAReviewerVoid';
@@ -4478,6 +4724,7 @@ const SubmitRejectOrVoid = async () => {
         data.append('mailWStatus', "ISSUER-REVIEW-REJECT");
         data.append('mailactionType', "ReviewerReject");
         data.append('sendmailUserAction', "REJECT (Issue Reviewer)");
+        data.append('useraction', "PDA-DECISION");
     } 
     else if( ['SUBMITED-APPEAL', 'SUBMITED-REJECT'].includes(IssueStatus.value) && userAction.value =="EDIT" && RejectOrVoid.value == "VOID"){
         url= 'dnf/issuerVoid';
@@ -4486,6 +4733,7 @@ const SubmitRejectOrVoid = async () => {
         data.append('mailWStatus', "ISSUER-VOID");
         data.append('mailactionType', "issuerUpdate");
         data.append('sendmailUserAction', "VOID (ISSUER)");
+        data.append('useraction', "PREVIEW");
     } 
 
     if( selectedRejectReason.value?.id !== "OTHERS"){
@@ -5332,6 +5580,8 @@ onMounted(async () => {
         if (route.query.formnumber) {
             FormNumber.value = route.query.formnumber
             issueData.value.FormNumber = FormNumber.value
+            userAction.value = route.query.useraction
+            issueData.value.userAction = userAction.value
         }
         await fetchData();
         
@@ -6920,4 +7170,96 @@ watch(
   }
 }
 );
+
+function getAdjustedLength(str) {
+  if (typeof str !== 'string' || !str) return 0;
+  const normalizedStr = str.replace(/\r\n/g, '\n');
+  return normalizedStr.length;
+}
+
+const charactersLeft = (fieldNameForModel) => {
+const fieldValue = dynamicModels.value[fieldNameForModel]?.value || '';
+    const fieldConfig = sortedAndFilteredDynamicFormData.value.find(
+    f => f.FieldNameForModel === fieldNameForModel
+  );
+
+    const maxLength = fieldConfig ? fieldConfig.FieldLength : 0;
+
+  const currentAdjustedLength = getAdjustedLength(fieldValue);
+  return maxLength - currentAdjustedLength;
+};
+
+    const maxLengthImmActRecDetail = ref(500);
+    const maxLengthRootCauseDetail =ref(500);
+    const maxLengthReceiveCorrectiveAct =ref(500);
+
+    const maxLengthComment = ref(150);
+
+    //Section D
+    const ImmActRecDetailcharactersLeft = computed(() => {
+    
+      return maxLengthImmActRecDetail.value - (getAdjustedLength(ImmActRecDetail.value || 0));
+    });
+
+    const RootCauseDetailcharactersLeft = computed(() => {
+    
+      return maxLengthRootCauseDetail.value - (RootCauseDet.value?.length || 0);
+    });
+
+    const ReceiveCorrectiveActcharactersLeft = computed(() => {
+    
+      return maxLengthReceiveCorrectiveAct.value - (CorrectiveAct.value?.length || 0);
+    });
+
+    const ActionCommentcharactersLeft = computed(() => {
+    
+      return maxLengthComment.value - (ActionComment.value?.length || 0);
+    });
+
+    const ActionApprCommentcharactersLeft = computed(() => {
+    
+      return maxLengthComment.value - (ActionApprComment.value?.length || 0);
+    });
+
+    const SectionECommentcharactersLeft = computed(() => {
+    
+      return maxLengthComment.value - (PDAReviewComment.value?.length || 0);
+    });
+
+    const SectionFReviewMethodcharactersLeft = computed(() => {
+    
+      return maxLengthComment.value - (ReviewMethod.value?.length || 0);
+    });
+
+    const SectionFCommentcharactersLeft = computed(() => {
+    
+      return maxLengthComment.value - (ReviewComment.value?.length || 0);
+    });
+
+
+    //Section A to C
+     const CommentcharactersLeft = computed(() => {
+    
+      return maxLengthComment.value - (IssueerComment.value?.length || 0);
+    });
+
+    const SectionAApproCommentcharactersLeft = computed(() => {
+    
+      return maxLengthComment.value - (AcknowledgeComment.value?.length || 0);
+    });
+
+    const SectionBCommentcharactersLeft = computed(() => {
+    
+      return maxLengthComment.value - (PDADecComment.value?.length || 0);
+    });
+
+    const SectionCCommentcharactersLeft = computed(() => {
+    
+      return maxLengthComment.value - (PDAAprovalComment.value?.length || 0);
+    });
+
+    const isRejectRemarkCharractersLeft = computed(() => {
+        return maxLengthComment.value - (RejectRemark.value?.length || 0);
+    })
+
 </script>

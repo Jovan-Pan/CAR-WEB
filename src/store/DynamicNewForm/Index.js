@@ -236,10 +236,10 @@ export default {
                 globals.$store.commit('triggerLoading', false)
             }
         }, 
-        async GetSystemDeptVsUser(_, payload) {
+        async GetSystemDeptVsUserDynamic(_, payload) {
             try {
                 globals.$store.commit('triggerLoading', true);
-                let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/MasterData/GetSystemDeptVsUser?plant=${payload.plant}&Userid=${payload.Userid}`;
+                let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/MasterData/GetSystemDeptVsUserDynamic?plant=${payload.plant}&Userid=${payload.Userid}`;
     
                 const response = await globals.$axios.get(url);
                 if (!response.data.success) {

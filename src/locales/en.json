@@ -183,6 +183,7 @@
         "validateTotQtyMsg" :"The total quantity cannot be greater than the sampling inspection quantity.",
         "maxInputComment" :"Enter your Reason /Comment here... (maximum 150 Char)",
         "maxInputComment500" :"Enter your Reason /Comment here... (maximum 500 Char)",
+        "maxInputComment200" :"Enter your Reason /Comment here... (maximum 200 Char)",
         "PHCavityNumber" :"Enter Cavity Number Here",
         "commitMessage" :"I commit this NC will not repeat",
         "rejectDueOn":"Previously Reject Due On : ",
@@ -193,7 +194,12 @@
     
         "Detectedby" : "Enter Detected By here...(maximum 100 char)",
         "Rejectreason" : "Please Select Reason.",
-        "inputRejectreason" : "Please Enter Reason."
+        "inputRejectreason" : "Please Enter Reason.",
+
+        "issueDate":"Raise Date",
+        "issueByComment":"Raise By Comment",
+
+        "PlatingLineNo/Name" : "Enter Plating Line No/Name"
     },
 
     "menu":{
