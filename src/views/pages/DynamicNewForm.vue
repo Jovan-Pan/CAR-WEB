@@ -3365,9 +3365,9 @@ const GetSystemDeptVsUser = async () => {
         let result ='';
         if(store.getters['auth/getUserDept'] == 'VEND'){
             if(vendorAllowAllDataToAcc.value ){
-                result = await store.dispatch('ism/GetSystemDeptVsUserDynamic', data);
+                result = await store.dispatch('dnf/GetSystemDeptVsUserDynamic', data);
             }else{
-                result = await store.dispatch('dnf/GetSystemDeptVsUser', data);
+                result = await store.dispatch('ism/GetSystemDeptVsUser', data);
             }
         }else{
             result = await store.dispatch('dnf/GetSystemDeptVsUserDynamic', data);
@@ -4335,7 +4335,7 @@ uniqueData.forEach(item => {
                     if(sendmailresult){
                         if(sendmailresult.success ==true){
                             if(!sendmailresult.message){
-                                toast.success("Mail notif Sented");
+                                toast.success("Mail notif Sent");
                             }
                             else{
                                 toast.warning(sendmailresult.message);
@@ -4528,7 +4528,7 @@ const SaveASDraft = async () => {
                     if(sendmailresult){
                         if(sendmailresult.success ==true){
                             if(!sendmailresult.message){
-                                toast.success("Mail notif Sented");
+                                toast.success("Mail notif Sent");
                             }
                             else{
                                 toast.warning(sendmailresult.message);
@@ -4754,7 +4754,7 @@ const SubmitRejectOrVoid = async () => {
             if(sendmailresult){
                 if(sendmailresult.success ==true){
                     if(!sendmailresult.message){
-                        toast.success("Mail notif Sented");
+                        toast.success("Mail notif Sent");
                     }
                     else{
                         toast.warning(sendmailresult.message);
@@ -7043,7 +7043,7 @@ watch(() => selectedVendor.value, async () => {
 watch(
   [selectedProduct,selectedModel, selectedMatType, selectedMatCode, selectedSuppOrDept],
   async ([newProduct,newModel,newMatType,newMatCode, newSuppOrDept], [oldProduct,oldModel,oldMatType,oldMatCode, oldSuppOrDept]) => {
-  debugger
+    
     if(IssueStatus.value == "NEW"){
         if (userInteraction.value) {
                 userInteraction.value = false;
