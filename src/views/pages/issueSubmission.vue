@@ -3834,7 +3834,7 @@ const ProcessSubmit = async () => {
                     if(sendmailresult){
                         if(sendmailresult.success ==true){
                             if(!sendmailresult.message){
-                                toast.success("Mail notif Sented");
+                                toast.success("Mail notif Sent");
                             }
                             else{
                                 toast.warning(sendmailresult.message);
@@ -4014,7 +4014,7 @@ const SaveASDraft = async () => {
                     if(sendmailresult){
                         if(sendmailresult.success ==true){
                             if(!sendmailresult.message){
-                                toast.success("Mail notif Sented");
+                                toast.success("Mail notif Sent");
                             }
                             else{
                                 toast.warning(sendmailresult.message);
@@ -4228,7 +4228,7 @@ const SubmitRejectOrVoid = async () => {
             if(sendmailresult){
                 if(sendmailresult.success ==true){
                     if(!sendmailresult.message){
-                        toast.success("Mail notif Sented");
+                        toast.success("Mail notif Sent");
                     }
                     else{
                         toast.warning(sendmailresult.message);

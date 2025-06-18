@@ -470,14 +470,15 @@ const GetSystemDeptVsUser = async () => {
         let result ='';
         if(store.getters['auth/getUserDept'] == 'VEND'){
             if(vendorAllowAllDataToAcc.value ){
-                result = await store.dispatch('ism/GetSystemDeptVsUserDynamic', data);
+                // result = await store.dispatch('dnf/GetSystemDeptVsUserDynamic', data);
+                result = await store.dispatch('ism/GetSystemDeptVsUser', data);
             }else{
-                result = await store.dispatch('dnf/GetSystemDeptVsUser', data);
+                SuppOrDeptoptions.value.push("VEND");
             }
         }else{
             result = await store.dispatch('dnf/GetSystemDeptVsUserDynamic', data);
         }
-        if(result != null){
+        if(result != null && result !=""){
             SuppOrDeptoptions.value = result.map((item) => item.dept);
         }
     }
