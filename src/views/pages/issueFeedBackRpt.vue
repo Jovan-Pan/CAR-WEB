@@ -1313,8 +1313,8 @@ const pageinit = async () => {
         await getMatType();
         await getVendor();
     }
-    else if(store.getters['auth/getUserDept'] == "VEND"){
-        if(IsvendorAllowAllDataToAcc){
+    else if(vendorAllowAllDataToAcc.value){
+        if(store.getters['auth/getUserDept'] == "VEND"){
         await GetSystemDeptVsUser();
         await getProductAuth();
         await GetDeptListFilter();
