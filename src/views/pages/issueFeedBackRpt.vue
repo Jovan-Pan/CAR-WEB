@@ -80,6 +80,31 @@
                                                 :rowClass="rowClassMethod"
                                                 >
                                             <template #header>
+                                                <div class="col-md-3 mb-3">
+                                                    <label for="ddlFormType" v-text="$t('issueFeedbckRpt.formType')"></label>
+                                                    <Multiselect id="ddlFormTypeData" v-model="selectedFormType"
+                                                        :options="formTypeOption"
+                                                        :multiple="true"
+                                                        :close-on-select="true"
+                                                        :preserve-selection="true"
+                                                        :noOptionsText="$t('global.nooptions')"
+                                                        :placeholder="$t('global.selectoptions')"
+                                                        selectLabel="Select"
+                                                        deselectLabel="remove"
+                                                        :showLabels="true"
+                                                        label="text"
+                                                        track-by="id"
+                                                        :allow-clear="true"
+                                                        class="custom-multiselect"
+                                                        openDirection="below"
+                                                        @select="setLastActive('ddlFormTypeData')"   
+                                                        @remove="setLastActive('ddlFormTypeData')"
+                                                        @close="resetActiveDropdown">
+                                                        <template #noResult>
+                                                            {{$t('global.nomatchingData')}}
+                                                        </template>
+                                                    </Multiselect>
+                                                </div>
                                                 <div class="d-flex justify-content-between">
                                                     <div>
                                                         {{$t('issueFeedbckRpt.show')}}
@@ -188,7 +213,10 @@
                                                 track-by="id"
                                                 :allow-clear="true"
                                                 class="custom-multiselect"
-                                                openDirection="below">
+                                                openDirection="below"
+                                                @select="setLastActive('ddlFormType')"   
+                                                @remove="setLastActive('ddlFormType')"
+                                                @close="resetActiveDropdown">
                                                 <template #noResult>
                                                     {{$t('global.nomatchingData')}}
                                                 </template>
@@ -719,6 +747,7 @@ const allFieldNamesSetting = await getGlobalsetting('CARDynamicFormTypeOption');
     }
 };
 const selectedFormType = ref(null);
+const lastActiveDropdown = ref(null);
 
 const FormNumberOption = ref([]);
 const selectedFormNumber = ref(null);
@@ -1162,36 +1191,37 @@ const onSelectddlColToShowChange = computed(() => {
 
 const getDefToShow = async () => {
     const storedColumns = JSON.parse(localStorage.getItem('ColToShow'));
-    if(storedColumns != null){
-        if(storedColumns.length > 0  && storedColumns.length > 0){
+    // if(storedColumns != null){
+        if(storedColumns != null){
             filteredColumns.value = storedColumns;
         }else{
             const defaultColumns = ([
+                { field: 'dept', header: t('issueFeedbckRpt.dept'), sortable: true },
                 { field: 'vendorDesc', header: t('issueFeedbckRpt.vendorDesc'), sortable: true },
                 { field: 'materialDesc', header: t('issueFeedbckRpt.materialDesc'), sortable: true },
                 { field: 'ncDescription', header: t('issueFeedbckRpt.nCDescription'), sortable: true },
-                { field: 'procecessGrpCode', header: t('issueFeedbckRpt.procecessGrpCode'), sortable: true },
+                // { field: 'procecessGrpCode', header: t('issueFeedbckRpt.procecessGrpCode'), sortable: true },
                 { field: 'tttlQty', header: t('issueFeedbckRpt.tttlQty'), sortable: true },
                 { field: 'ncQty', header: t('issueFeedbckRpt.ncQty'), sortable: true },
                 { field: 'samplingCheck', header: t('issueFeedbckRpt.samplingCheck'), sortable: true },
-                { field: 'ncRatio', header: t('issueFeedbckRpt.ncRatio'), sortable: true },
+                // { field: 'ncRatio', header: t('issueFeedbckRpt.ncRatio'), sortable: true },
                 { field: 'pdaAprovalDate', header: t('issueFeedbckRpt.pDAAprovalDate'), format: 'formatDatefull', sortable: true },
-                { field: 'ncCategory', header: t('issueFeedbckRpt.nCCategory'), sortable: true },
-                { field: 'detectionDate', header: t('issueFeedbckRpt.detectionDate'), format: 'formatDate', sortable: true },
-                { field: 'pdaActionImmAct', header: t('issueFeedbckRpt.pDAActionImmAct'), sortable: true }, 
-                { field: 'materialCode', header: t('issueFeedbckRpt.materialCode'), sortable: true },
+                // { field: 'ncCategory', header: t('issueFeedbckRpt.nCCategory'), sortable: true },
+                // { field: 'detectionDate', header: t('issueFeedbckRpt.detectionDate'), format: 'formatDate', sortable: true },
+                // { field: 'pdaActionImmAct', header: t('issueFeedbckRpt.pDAActionImmAct'), sortable: true }, 
+                // { field: 'materialCode', header: t('issueFeedbckRpt.materialCode'), sortable: true },
                 { field: 'status', header: t('issueFeedbckRpt.status'), sortable: true },
-                { field: 'acknowledgeBy', header: t('issueFeedbckRpt.acknowledgeBy'), sortable: true },
-                { field: 'acknowledgeByname', header: t('issueFeedbckRpt.acknowledgeByname'), sortable: true }, 
-                { field: 'reviewByName', header: t('issueFeedbckRpt.reviewByName'), sortable: true },
-                { field: 'reviewDate', header: t('issueFeedbckRpt.reviewDate'), format: 'formatDate', sortable: true },
-                { field: 'dept', header: t('issueFeedbckRpt.dept'), sortable: true },
-                { field: 'issueBy', header: t('issueFeedbckRpt.issueBy'), sortable: true },
+                // { field: 'acknowledgeBy', header: t('issueFeedbckRpt.acknowledgeBy'), sortable: true },
+                // { field: 'acknowledgeByname', header: t('issueFeedbckRpt.acknowledgeByname'), sortable: true }, 
+                // { field: 'reviewByName', header: t('issueFeedbckRpt.reviewByName'), sortable: true },
+                // { field: 'reviewDate', header: t('issueFeedbckRpt.reviewDate'), format: 'formatDate', sortable: true },
+                // { field: 'dept', header: t('issueFeedbckRpt.dept'), sortable: true },
+                // { field: 'issueBy', header: t('issueFeedbckRpt.issueBy'), sortable: true },
             ]);
             filteredColumns.value = defaultColumns;
             localStorage.setItem('ColToShow', JSON.stringify(defaultColumns));
         }
-    }
+    // }
 }
 
 const getGlobalsetting = async (settingid) => {
@@ -1301,7 +1331,6 @@ const pageinit = async () => {
         }
         UserStatusAuth.value = usrSttsAuth;
     }
-
     if(store.getters['auth/getUserDept'] !== "VEND"){
         await GetSystemDeptVsUser();
         await getProductAuth();
@@ -1677,5 +1706,18 @@ const IsvendorAllowAllDataToAcc = async () => {
             vendorAllowAllDataToAcc.value = result.content
         }
     }
+}
+
+watch(selectedFormType,(newValue, oldValue) => {
+    if(lastActiveDropdown.value ==='ddlFormTypeData')
+    {
+        GetData()
+    }else{
+        
+    } deep: true
+})
+
+const setLastActive = (dropdownId) => {
+      lastActiveDropdown.value = dropdownId;
 }
 </script>
