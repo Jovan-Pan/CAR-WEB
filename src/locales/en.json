@@ -182,7 +182,7 @@
 
         "validateTotQtyMsg" :"The total quantity cannot be greater than the sampling inspection quantity.",
         "maxInputComment" :"Enter your Reason /Comment here... (maximum 150 Char)",
-        "maxInputComment500" :"Enter your Reason /Comment here... (maximum 500 Char)",
+        "maxInputComment1000" :"Enter your Reason /Comment here... (maximum 1000 Char)",
         "maxInputComment200" :"Enter your Reason /Comment here... (maximum 200 Char)",
         "PHCavityNumber" :"Enter Cavity Number Here",
         "commitMessage" :"I commit this NC will not repeat",
