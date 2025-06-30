@@ -698,9 +698,9 @@
                                                             {{$t('global.nomatchingData')}}
                                                         </template>
                                                     </Multiselect>
-                                                    <textarea class="form-control form-control-sm text-black" v-model="ImmActRecDetail" id="txtImmActRecDetail" maxlength="150"
+                                                    <textarea class="form-control form-control-sm text-black" v-model="ImmActRecDetail" id="txtImmActRecDetail" maxlength="1000"
                                                     rows="2" :disabled="!istxtImmActRecDetailEnb" 
-                                                    :placeholder="$t('issuesubmission.maxInputComment')"
+                                                    :placeholder="$t('issuesubmission.maxInputComment1000')"
                                                     v-tooltip="{ content: $t('issuesubmission.immedieteActionDetailInfo'), placement: 'right', delay: { show: 100, hide: 2000 }, html: true }"
                                                     ></textarea>
                                                     <small v-if="istxtImmActRecDetailEnb">{{ ImmActRecDetailcharactersLeft }} character left</small>
@@ -865,7 +865,7 @@
                                                     :placeholder="$t('issuesubmission.rootCauseDetPlaceHolder')"
                                                     v-tooltip="{ content: $t('issuesubmission.rootCauseDetPlaceInfo'), placement: 'right'
                                                     , delay: { show: 100, hide: 2000 }, html: true }"
-                                                    maxlength="500"
+                                                    maxlength="1000"
                                                     ></textarea>
                                                     <small v-if="istxtRootCauseDetEnb">{{ RootCauseDetailcharactersLeft }} character left</small>
                                                     <p v-if="!isHaveRootCauseDet" class="error-message">
@@ -1019,7 +1019,7 @@
                                                     :disabled="!isTxtCorrectvActEnb"
                                                     :placeholder="$t('issuesubmission.correctiveActionDetailPlaceHolder')"
                                                     v-tooltip="{ content: $t('issuesubmission.correctiveActionDetailInfo'), placement: 'right', delay: { show: 100, hide: 2000 }, html: true }"
-                                                    maxlength="150"
+                                                    maxlength="1000"
                                                     ></textarea>
                                                     <small v-if="isTxtCorrectvActEnb">{{ ReceiveCorrectiveActcharactersLeft }} character left</small>
                                                     <p v-if="!isHaveCorrectiveAct" class="error-message">
@@ -7219,9 +7219,9 @@ const fieldValue = dynamicModels.value[fieldNameForModel]?.value || '';
   return maxLength - currentAdjustedLength;
 };
 
-    const maxLengthImmActRecDetail = ref(500);
-    const maxLengthRootCauseDetail =ref(500);
-    const maxLengthReceiveCorrectiveAct =ref(500);
+    const maxLengthImmActRecDetail = ref(1000);
+    const maxLengthRootCauseDetail =ref(1000);
+    const maxLengthReceiveCorrectiveAct =ref(1000);
 
     const maxLengthComment = ref(150);
 
