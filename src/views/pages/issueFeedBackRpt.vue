@@ -69,7 +69,7 @@
                                     <div class="row  row-space-section"></div>
                                     <div class="col-md-12">
                                         <DataTable dataKey="formNo" :value="issuFeedbackContent" showGridlines stripedRows style="font-size:12px;"
-                                                paginator :rows="tablerowsPerPage" :rowsPerPageOptions="tablerowsPerPageOption"
+                                                paginator :rows="tablerowsPerPage" :rowsPerPageOptions="tablerowsPerPageOption" :totalRecords="totalRecords"
                                                 paginatorTemplate="RowsPerPageDropdown FirstPageLink PrevPageLink CurrentPageReport NextPageLink LastPageLink"
                                                 currentPageReportTemplate="{first} to {last} of {totalRecords}"
                                                 v-model:expandedRows="expandedRows"
@@ -78,6 +78,8 @@
                                                 :sortField="'formNo'"
                                                 :sortOrder="-1"
                                                 :rowClass="rowClassMethod"
+                                                @page="onPage"
+                                                lazy="true"
                                                 >
                                             <template #header>
                                                 <div class="col-md-3 mb-3">
@@ -533,7 +535,7 @@
                                                 <button type="button" class="btn btn-warning w-100" @click="ResetData" v-text="$t('issueFeedbckRpt.ResetData')"></button>
                                             </div>
                                             <div class="col-md-6" style="padding: 5px">
-                                                <button type="button" class="btn btn-primary w-100" @click="GetData" v-text="$t('issueFeedbckRpt.loadData')"></button>
+                                                <button type="button" class="btn btn-primary w-100" @click="GetData(1)" v-text="$t('issueFeedbckRpt.loadData')"></button>
                                             </div>
 
                                         </div>
@@ -968,6 +970,7 @@ const onRowCollapse = (event) => {
 
 const showentriesChange = async () => {
     tablerowsPerPageOption.value = [tablerowsPerPage];
+    GetData(1)
 }
 const getUserStatusAuthorize = async () => {
     if(store.getters['auth/getUserPlant']){
@@ -1479,13 +1482,14 @@ const pageinit = async () => {
                 selectedFormType.value = _formType;
             }
 
-            await GetData();
+            await GetData(1);
             store.dispatch('sendParamDashboardToReport', { paramStatus: null });
         }
     }
 }
 
-const GetData = async () => {
+const totalRecords =ref(0);
+const GetData = async (pageNumber = 1) => {
     var colmn = [{
         data: 'FormNo',
         name: null,
@@ -1569,13 +1573,16 @@ const GetData = async () => {
         productAuthList: productAuthList.value,
         columns: colmn,
         order: order,
-        PageSize:100,
+        PageSize: tablerowsPerPage.value,
+        pageNumber : pageNumber
     };
     var result = await store.dispatch('ism/GetDataReport', payload);
+    debugger
     if(result){
         result = JSON.parse(result.data);
         if(result.success ==true){
             result = result.content;
+            totalRecords.value =result.totrecord
             issuFeedbackContent.value = result.maindata;
             activeTab.value = 'tab1';
         }
@@ -1683,7 +1690,7 @@ const ProcessUpdate = async () => {
                     confirmButtonText: 'OK',
                     allowOutsideClick: false
                 }).then((result) => {
-                    GetData();
+                    GetData(1);
                     modalEdit.value.hide();
                 });
             }
@@ -1711,7 +1718,7 @@ const IsvendorAllowAllDataToAcc = async () => {
 watch(selectedFormType,(newValue, oldValue) => {
     if(lastActiveDropdown.value ==='ddlFormTypeData')
     {
-        GetData()
+        GetData(1)
     }else{
         
     } deep: true
@@ -1720,4 +1727,24 @@ watch(selectedFormType,(newValue, oldValue) => {
 const setLastActive = (dropdownId) => {
       lastActiveDropdown.value = dropdownId;
 }
+
+const onPage = (event) => {
+    debugger
+    // event object contains:
+    // event.page: 0-based index of the new page
+    // event.first: index of the first record on the new page
+    // event.rows: the new rows per page
+    // event.pageCount: total number of pages
+
+    const newPageNumber = event.page + 1; // Convert to 1-based page number for backend
+    // const newPageSize = event.rows;
+
+    // Update the reactive variable for rowsPerPage if it changed from the dropdown
+    // if (tablerowsPerPage.value !== newPageSize) {
+    //     tablerowsPerPage.value = newPageSize;
+    // }
+
+    // Call the GetData function with the new pagination parameters
+    GetData(newPageNumber);
+};
 </script>
