@@ -1577,7 +1577,6 @@ const GetData = async (pageNumber = 1) => {
         pageNumber : pageNumber
     };
     var result = await store.dispatch('ism/GetDataReport', payload);
-    debugger
     if(result){
         result = JSON.parse(result.data);
         if(result.success ==true){
@@ -1729,7 +1728,6 @@ const setLastActive = (dropdownId) => {
 }
 
 const onPage = (event) => {
-    debugger
     // event object contains:
     // event.page: 0-based index of the new page
     // event.first: index of the first record on the new page
