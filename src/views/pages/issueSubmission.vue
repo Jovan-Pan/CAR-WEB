@@ -717,9 +717,9 @@
                                                             {{$t('global.nomatchingData')}}
                                                         </template>
                                                     </Multiselect>
-                                                    <textarea class="form-control form-control-sm text-black" v-model="ImmActRecDetail" id="txtImmActRecDetail" maxlength="500"
+                                                    <textarea class="form-control form-control-sm text-black" v-model="ImmActRecDetail" id="txtImmActRecDetail" maxlength="1000"
                                                     rows="2" :disabled="!istxtImmActRecDetailEnb" 
-                                                    :placeholder="$t('issuesubmission.maxInputComment500')"
+                                                    :placeholder="$t('issuesubmission.maxInputComment1000')"
                                                     v-tooltip="{ content: $t('issuesubmission.immedieteActionDetailInfo'), placement: 'right', delay: { show: 100, hide: 2000 }, html: true }"
                                                     ></textarea>
                                                      <small v-if="istxtImmActRecDetailEnb">{{ charactersLeft }} character left</small>
@@ -884,7 +884,7 @@
                                                     :placeholder="$t('issuesubmission.rootCauseDetPlaceHolder')"
                                                     v-tooltip="{ content: $t('issuesubmission.rootCauseDetPlaceInfo'), placement: 'right'
                                                     , delay: { show: 100, hide: 2000 }, html: true }"
-                                                    maxlength="500"
+                                                    maxlength="1000"
                                                     ></textarea>
                                                     <small v-if="istxtRootCauseDetEnb">{{ RootCauseDetailcharactersLeft }} character left</small>
                                                     <p v-if="!isHaveRootCauseDet" class="error-message">
@@ -1038,7 +1038,7 @@
                                                     :disabled="!isTxtCorrectvActEnb"
                                                     :placeholder="$t('issuesubmission.correctiveActionDetailPlaceHolder')"
                                                     v-tooltip="{ content: $t('issuesubmission.correctiveActionDetailInfo'), placement: 'right', delay: { show: 100, hide: 2000 }, html: true }"
-                                                    maxlength="500"
+                                                    maxlength="1000"
                                                     ></textarea>
                                                     <small v-if="isTxtCorrectvActEnb">{{ ReceiveCorrectiveActcharactersLeft }} character left</small>
                                                     <p v-if="!isHaveCorrectiveAct" class="error-message">
@@ -3716,7 +3716,7 @@ const ProcessSubmit = async () => {
         cleanRootCause = cleanRootCause.replace(/\u200B/g, '').trim();
 
         const adjustedRootCauseLength = getAdjustedLength(cleanRootCause);
-        if (adjustedRootCauseLength > 600) {
+        if (adjustedRootCauseLength > 1100) {
             toast.error("Root Cause Detail currently over the limit.");
             return;
         }
@@ -3727,7 +3727,7 @@ const ProcessSubmit = async () => {
         cleancorrectiveAct = cleancorrectiveAct.replace(/\u200B/g, '').trim();
 
         const adjustedcorrectiveActLength = getAdjustedLength(cleancorrectiveAct);
-        if (adjustedcorrectiveActLength > 600) {
+        if (adjustedcorrectiveActLength > 1100) {
             toast.error("Corrective Action Detail currently over the limit.");
             return;
         }
@@ -3956,7 +3956,8 @@ const SaveASDraft = async () => {
         cleanRootCause = cleanRootCause.replace(/\u200B/g, '').trim();
 
         const adjustedRootCauseLength = getAdjustedLength(cleanRootCause);
-        if (adjustedRootCauseLength > 600) {
+        debugger
+        if (adjustedRootCauseLength > 1100) {
             toast.error("Root Cause Detail currently over the limit.");
             return;
         }
@@ -3967,7 +3968,7 @@ const SaveASDraft = async () => {
         cleancorrectiveAct = cleancorrectiveAct.replace(/\u200B/g, '').trim();
 
         const adjustedcorrectiveActLength = getAdjustedLength(cleancorrectiveAct);
-        if (adjustedcorrectiveActLength > 600) {
+        if (adjustedcorrectiveActLength > 1100) {
             toast.error("Corrective Action Detail currently over the limit.");
             return;
         }
@@ -5252,9 +5253,9 @@ const IsvendorAllowAllDataToAcc = async () => {
             return str.length + extraCR;
         }
 
-    const maxLengthImmActRecDetail = ref(500);
-    const maxLengthRootCauseDetail =ref(500);
-    const maxLengthReceiveCorrectiveAct =ref(500);
+    const maxLengthImmActRecDetail = ref(1000);
+    const maxLengthRootCauseDetail =ref(1000);
+    const maxLengthReceiveCorrectiveAct =ref(1000);
 
     const maxLengthNCDescription = ref(200);
     const maxLengthDetectedby = ref(100);
