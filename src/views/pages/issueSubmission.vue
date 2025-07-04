@@ -4312,6 +4312,7 @@ const GetData = async () => {
 
     var payload = {
         Plant: store.getters['auth/getUserPlant'],
+        userId:store.getters['auth/getUserId'],
         columns: colmn,
         order: order,
         deptAuthList: DeptAuth.value,
@@ -4960,6 +4961,7 @@ onBeforeMount(async () => {
 onMounted(async () => {
     if(store.getters['auth/getUserPlant']){
         await getFormType();
+        await IsvendorAllowAllDataToAcc()
         document.addEventListener('keydown', handleKeydown);
         const ImgAtchExt = await getGlobalsetting('ImgAtchExtension');
         if(ImgAtchExt != null){
@@ -5156,6 +5158,10 @@ const fetchData = async () => {
         }
         
         if(store.getters['auth/getUserDept'] !== "VEND"){
+            await GetSystemDeptVsUser();
+            await getProduct();
+        }
+        else if(vendorAllowAllDataToAcc.value && store.getters['auth/getUserDept'] == "VEND"){
             await GetSystemDeptVsUser();
             await getProduct();
         }
