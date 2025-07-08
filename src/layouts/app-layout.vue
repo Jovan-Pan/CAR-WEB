@@ -37,7 +37,23 @@ onBeforeMount(async () => {
         //prevent calling api for menu before login
         if (!store.getters['auth/isLoggedIn']) return;
         navItems.value = await store.dispatch('common/retrieveMenuSetting', store.getters['auth/getUserId']);
+        //For Plant 2200 SUB-MENU in RAISE CAR USING DIFF NAME.
+        if (store.getters['auth/getUserPlant'] == 2200) {
 
+            const raiseCarMenu = navItems.value.find(
+                item => item.menuName === 'RaiseCAR' && item.nature === 'Dropdown'
+            );
+
+            if (raiseCarMenu && raiseCarMenu.subMenus) {
+                const issueSubmissionSubMenu = raiseCarMenu.subMenus.find(
+                    subMenu => subMenu.menuName === 'issueSubmission' && subMenu.controllerName === 'issueSubmission'
+                );
+
+                if (issueSubmissionSubMenu) {
+                    issueSubmissionSubMenu.menuName = 'issueSubmission2200';
+                }
+            }
+        }
         //IF NAV ITEMS IS NULL MEANS NO ACCESS
         if (!navItems.value) store.dispatch('logout');
     }

@@ -92,7 +92,7 @@
                                     </div>
 
                                     <!-- OPEN -->
-                                    <div class="col-md-3 row-space" @click="onClickAction('OPEN')" v-show="hasDisposition && vendorAllowAllDataToAcc">
+                                    <div class="col-md-3 row-space" @click="onClickAction('OPEN')" v-show="hasDisposition && vendorAllowAllDataToAcc && store.getters[`auth/getUserPlant`] !=2200">
                                         <div class="card custom-shadow">
                                             <div class="d-flex flex-column cb-home1">
                                                 <div class="card-title d-flex align-items-center justify-content-between w-100">
@@ -109,7 +109,7 @@
                                     </div>
 
                                     <!-- PDA-DECISION -->
-                                    <div class="col-md-3 row-space" @click="onClickAction('PDA-DECISION')" v-show="hasCarIssued && vendorAllowAllDataToAcc">
+                                    <div class="col-md-3 row-space" @click="onClickAction('PDA-DECISION')" v-show="hasCarIssued && vendorAllowAllDataToAcc && store.getters[`auth/getUserPlant`] !=2200">
                                         <div class="card custom-shadow">
                                             <div class="d-flex flex-column cb-home1">
                                                 <div class="card-title d-flex align-items-center justify-content-between w-100">
@@ -210,7 +210,7 @@
                                     </div>
 
                                     <!-- REVIEW	 -->
-                                    <div class="col-md-3 row-space" @click="onClickAction('REVIEW')" v-show ="hasVerification">
+                                    <div class="col-md-3 row-space" @click="onClickAction('REVIEW')" v-show ="hasVerification && store.getters['auth/getUserPlant'] != 2100 && store.getters['auth/getUserPlant'] != 2300 && store.getters['auth/getUserPlant'] != 2320" >
                                         <div class="card custom-shadow">
                                             <div class="d-flex flex-column cb-home3">
                                                 <div class="card-title d-flex align-items-center justify-content-between w-100">

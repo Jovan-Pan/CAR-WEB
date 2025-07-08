@@ -75,8 +75,9 @@
                                                 v-model:expandedRows="expandedRows"
                                                 @row-expand="onRowExpand"
                                                 @row-collapse="onRowCollapse"
-                                                :sortField="'formNo'"
-                                                :sortOrder="-1"
+                                                v-model:sortField="sortField"  
+                                                v-model:sortOrder="sortOrder"  
+                                                @sort="onSort"
                                                 :rowClass="rowClassMethod"
                                                 @page="onPage"
                                                 lazy="true"
@@ -677,6 +678,9 @@ const components = {
     // FloatLabel,
     // Column,
 };
+
+const sortField = ref('formNo');
+const sortOrder = ref(-1); 
 
 const modalEdit = ref(null);
 const ModalEditTitle = computed(() => {
@@ -1574,7 +1578,9 @@ const GetData = async (pageNumber = 1) => {
         columns: colmn,
         order: order,
         PageSize: tablerowsPerPage.value,
-        pageNumber : pageNumber
+        pageNumber : pageNumber,
+        sortField: sortField.value,  
+        sortOrder: sortOrder.value
     };
     var result = await store.dispatch('ism/GetDataReport', payload);
     if(result){
@@ -1723,10 +1729,15 @@ watch(selectedFormType,(newValue, oldValue) => {
     } deep: true
 })
 
+watch(tablerowsPerPageOption.value,(newValue, oldValue) => {
+    showentriesChange(); deep: true
+});
+
 const setLastActive = (dropdownId) => {
       lastActiveDropdown.value = dropdownId;
 }
 
+const currentPage = ref(1);
 const onPage = (event) => {
     // event object contains:
     // event.page: 0-based index of the new page
@@ -1735,6 +1746,7 @@ const onPage = (event) => {
     // event.pageCount: total number of pages
 
     const newPageNumber = event.page + 1; // Convert to 1-based page number for backend
+    currentPage.value = newPageNumber;
     // const newPageSize = event.rows;
 
     // Update the reactive variable for rowsPerPage if it changed from the dropdown
@@ -1744,5 +1756,12 @@ const onPage = (event) => {
 
     // Call the GetData function with the new pagination parameters
     GetData(newPageNumber);
+};
+
+const onSort = (event) => {
+    // event.sortField and event.sortOrder are automatically
+    // updated in the `sortField` and `sortOrder` refs due to v-model binding.
+    // Now, call GetData to re-fetch the current page with new sort parameters.
+    GetData(currentPage.value); // Pass the current page number
 };
 </script>
