@@ -3430,13 +3430,12 @@ const ddlProcessGrponChange = async () => {
         // material: selectedMatCode.value?.id,
         nccategory: selectedNCCategory.value?.ncCategory,
         formType: FormType.value?.id,
-        ncreason: selectedNCCategory.value?.ncReason,
+        // ncreason: selectedNCCategory.value?.ncReason,
         dept: selectedSuppOrDept.value?.id,
         vendor: (selectedVendor.value !== undefined ? (selectedVendor.value?.id?.toString() || '') : null),
         processgroup: (ProcessGroupSelected.value !== undefined ? (ProcessGroupSelected.value?.id?.toString() || '') : null),
         SetFormTypeStatusRange: SetFormTypeStatusRange.value,
     }
-
     const result = await store.dispatch('ism/cekAvailableCompletePastIssue', data);
     if(result != null){
         if(result.content){
@@ -3598,6 +3597,8 @@ const ProcessSubmit = async () => {
         data.append('useraction', "ACKNOWLEDGE");
     }
     else if (userAction.value === 'ACKNOWLEDGE' && ['SUBMITED', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && buttonText.value == 'Approve'){
+        if(store.getters[`auth/getUserPlant`] !=2200 ){
+
         url= 'ism/issuerMngUpdate';
         if(IssueStatus.value == "RE-SUBMIT-APPEAL"){
             data.append('IssueStatus', 'OPEN-APPEAL');
@@ -3613,6 +3614,24 @@ const ProcessSubmit = async () => {
         data.append('sendmailUserAction', "Updated");
         data.append('FlowStatus', "RAISE CAR");
         data.append('useraction', "PDA-DECISION");
+        }else{
+
+        url= 'ism/issuerMngUpdate';
+        if(IssueStatus.value == "RE-SUBMIT-APPEAL"){
+            data.append('IssueStatus', 'ISSUED-APPEAL');
+        }
+        else{
+            data.append('IssueStatus', 'ISSUED');
+        }
+        
+        data.append('Comment', AcknowledgeComment.value !== undefined && AcknowledgeComment.value !== null ? AcknowledgeComment.value : '');
+
+        data.append('mailWStatus', "ISSUED");
+        data.append('mailactionType', "issuerMngUpdate");
+        data.append('sendmailUserAction', "Updated");
+        data.append('FlowStatus', "CAR ISSUED");
+        data.append('useraction', "RECEIVER-ACT");
+        }
     }
     else if (userAction.value === 'PDA-DECISION' && IssueStatus.value === 'OPEN' && buttonText.value == 'Submit'){
         url= 'ism/pdaDecision';
@@ -3783,22 +3802,42 @@ const ProcessSubmit = async () => {
         data.append('FlowStatus', "RECEIVER APPROVAL");
     }
     else if (userAction.value === 'PDA-REVIEW' && IssueStatus.value === 'ANALYZE' && buttonText.value == 'Approve'){
-        url= 'ism/PDAReviewerAprove';
-        data.append('IssueStatus', 'REVIEW');
-        
-        const dateStr = ReviewDate.value;
-        const [day, month, year] = dateStr.split('-').map(Number);
-        const date = new Date(year, month - 1, day);
-        date.setHours(23, 59, 59, 999);
-        
-        data.append('ReviewDate', date.toISOString());
-        data.append('Comment', PDAReviewComment.value !== undefined && PDAReviewComment.value !== null ? PDAReviewComment.value : '');
+        if(store.getters['auth/getUserPlant'] != 2100 && store.getters['auth/getUserPlant'] != 2300 && store.getters['auth/getUserPlant'] != 2320 )
+        {
+            url= 'ism/PDAReviewerAprove';
+            data.append('IssueStatus', 'REVIEW');
+            
+            const dateStr = ReviewDate.value;
+            const [day, month, year] = dateStr.split('-').map(Number);
+            const date = new Date(year, month - 1, day);
+            date.setHours(23, 59, 59, 999);
+            
+            data.append('ReviewDate', date.toISOString());
+            data.append('Comment', PDAReviewComment.value !== undefined && PDAReviewComment.value !== null ? PDAReviewComment.value : '');
 
-        data.append('mailWStatus', "REVIEW");
-        data.append('sendmailUserAction', "PDA Review & Approved");
-        data.append('mailactionType', "PDAReviewerAprove");
-        data.append('FlowStatus', "ISSUER APPROVAL");
-        data.append('useraction', "REVIEWER-ACTION");
+            data.append('mailWStatus', "REVIEW");
+            data.append('sendmailUserAction', "PDA Review & Approved");
+            data.append('mailactionType', "PDAReviewerAprove");
+            data.append('FlowStatus', "ISSUER APPROVAL");
+            data.append('useraction', "REVIEWER-ACTION");
+        }else{
+            url= 'ism/PDAReviewerAprove';
+            data.append('IssueStatus', 'COMPLETE');
+            
+            const dateStr = ReviewDate.value;
+            const [day, month, year] = dateStr.split('-').map(Number);
+            const date = new Date(year, month - 1, day);
+            date.setHours(23, 59, 59, 999);
+            
+            data.append('ReviewDate', date.toISOString());
+            data.append('Comment', PDAReviewComment.value !== undefined && PDAReviewComment.value !== null ? PDAReviewComment.value : '');
+
+            data.append('mailWStatus', "REVIEW");
+            data.append('sendmailUserAction', "PDA Review & Approved");
+            data.append('mailactionType', "PDAReviewerAprove");
+            data.append('FlowStatus', "ISSUER APPROVAL");
+            data.append('useraction', "PREVIEW");
+        }
     }
     else if (userAction.value === 'REVIEWER-ACTION' && IssueStatus.value === 'REVIEW' && buttonText.value == 'Approve'){
         url= 'ism/ReviewerSubmit';
@@ -4467,7 +4506,7 @@ const GetData = async () => {
                 // }
                 const ncCatissuerOpt = NCCategoryoptions.value.find(option => option.id === ncCategory);
                 if (!ncCatissuerOpt) {
-                    const newncCatissuerOpt = { id: `${ncCategory}`, text: `${ncCategory}`, ncCategory: `${ncCategory}` };
+                    const newncCatissuerOpt = { id: `${ncCategory}`, text: `${ncCategory}`, ncCategory: `${ncCategory}`};
                     NCCategoryoptions.value.push(newncCatissuerOpt);
                     selectedNCCategory.value = newncCatissuerOpt;
                 } else {
