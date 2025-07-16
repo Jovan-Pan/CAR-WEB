@@ -669,11 +669,11 @@
         "FilterUpdatedDate" : "Filter Updated Date",
         "RAISECAR" : "RAISE CAR (Section A)",
         "DISPOSITION" : "DISPOSITION (Section B)",
-        "CARISSUED" : "CAR ISSUED (Section B)",
-        "RECEIVER" : "RECEIVER (Section C)",
-        "RECEIVERAPPROVAL": "RECEIVER APPROVAL (Section C)",
-        "ISSUERAPPROVAL" : "ISSUER APPROVAL (Section D)",
-        "VERIFICATION" : "VERIFICATION (Section E)",
+        "CARISSUED" : "CAR ISSUED (Section C)",
+        "RECEIVER" : "RECEIVER (Section D)",
+        "RECEIVERAPPROVAL": "RECEIVER APPROVAL (Section D)",
+        "ISSUERAPPROVAL" : "ISSUER APPROVAL (Section E)",
+        "VERIFICATION" : "VERIFICATION (Section F)",
         "viewonly" : "View Only"
     },
     "TableMappingFieldName" :{

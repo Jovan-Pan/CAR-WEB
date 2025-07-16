@@ -1091,7 +1091,7 @@ const onClicEditSpAdmin = async (formNumber,useraction) => {
 };
 const onClickAction = async (formNumber,formType,useraction) => {
     store.dispatch('updateIssueData', { FormNumber: formNumber, userAction: useraction });
-    if(formType == "NCR" || formType == "QFR")
+    if(formType == "NCR" || formType == "QFR" || formType == "PNR")
     {
     router.push({ name: 'issueSubmission' });
     }
