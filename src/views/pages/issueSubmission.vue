@@ -1751,7 +1751,8 @@ const isUserStatusAuthVoid = computed(() => {
 });
 const isUserStatusAuthAppeal = computed(() => {
     return UserStatusAuth.value.includes(IssueStatus.value) 
-    && (userAction.value === 'RECEIVER-ACT' && isUserStatusAuth.value && ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) );
+    && (userAction.value === 'RECEIVER-ACT' && isUserStatusAuth.value && ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) )
+    && isSpAdmin.value === true
 });
 
 const isUserStatusAuthSaveAsDraft = computed(() => {
@@ -3219,17 +3220,25 @@ const getGlobalsetting = async (settingid) => {
 }
 
 const getFormType = async () => {
-    FormTypeoptions.value = [
-    { id: 'NCR', text: 'NCR' },
-    { id: 'QFR', text: 'QFR' },
-    // { id: 'SSN', text: 'SSN' , $isDisabled: true},
-    // { id: 'Warranty', text: 'Warranty' , $isDisabled: true},
-    // { id: 'Audits', text: 'Audits' , $isDisabled: true},
-    // { id: '5S', text: '5S' , $isDisabled: true},
-    // { id: 'Safety', text: 'Safety' , $isDisabled: true},
-    // { id: 'IFMS', text: 'IFMS' , $isDisabled: true},
-    // { id: 'General', text: 'General' , $isDisabled: true}
-    ];
+    if(store.getters['auth/getUserPlant'] == 2200)
+    {
+        FormTypeoptions.value = [
+        { id: 'PNR', text: 'PNR' },
+        ];
+        
+    }else{
+        FormTypeoptions.value = [
+        { id: 'NCR', text: 'NCR' },
+        { id: 'QFR', text: 'QFR' },
+        // { id: 'SSN', text: 'SSN' , $isDisabled: true},
+        // { id: 'Warranty', text: 'Warranty' , $isDisabled: true},
+        // { id: 'Audits', text: 'Audits' , $isDisabled: true},
+        // { id: '5S', text: '5S' , $isDisabled: true},
+        // { id: 'Safety', text: 'Safety' , $isDisabled: true},
+        // { id: 'IFMS', text: 'IFMS' , $isDisabled: true},
+        // { id: 'General', text: 'General' , $isDisabled: true}
+        ];
+    }
 }
 
 const getProduct = async () => {
@@ -4996,6 +5005,7 @@ const customPaginatorTemplate = ref(`
 onBeforeMount(async () => {
     if (!store.getters['auth/isLoggedIn']) return;
     await GetFormAuthorize();
+    await GetisSpAdmin();
 });
 
 onMounted(async () => {
@@ -5393,6 +5403,23 @@ const IsvendorAllowAllDataToAcc = async () => {
     const isRejectRemarkCharractersLeft = computed(() => {
         return maxLengthComment.value - (RejectRemark.value?.length || 0);
     })
+
+    // chk Appeal button Only for User Have GetisSpAdmin to ACC
+    const isSpAdmin = ref(false);
+    const GetisSpAdmin = async () => {
+    if(store.getters['auth/getUserPlant']){
+        const data = {
+            plant: store.getters['auth/getUserPlant'],
+            userId:store.getters['auth/getUserId'],
+            FormId: ['ISSUEFEEDBACKRPT'],
+        }
+
+        const result = await store.dispatch('common/GetisSpAdmin', data);
+        if(result !== null){
+            isSpAdmin.value = result;
+        }
+    }
+}
 
 
 </script>
