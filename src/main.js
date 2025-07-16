@@ -44,14 +44,17 @@ axiosInstance.interceptors.response.use(response => {
             tokenRegenerationPromise = new Promise(async (resolve, reject) => {
                 try {
                     const userId = store.getters['auth/getUserId'];
+                    const userPlant = store.getters['auth/getUserPlant'];
 
                     if (!userId) {
                         await store.dispatch('auth/logout');
-                        reject(new Error('Session Expired'));
+                        // reject(new Error('Session Expired'));
                         return;
                     }
 
-                    await store.dispatch('auth/regenerateTokenForUser');
+                    var data = { plant: userPlant };
+
+                    await store.dispatch('auth/regenerateTokenForUser', data);
 
                     isTokenRegenerating = false;
                     resolve();
