@@ -69,15 +69,18 @@
                                     <div class="row  row-space-section"></div>
                                     <div class="col-md-12">
                                         <DataTable dataKey="formNo" :value="issuFeedbackContent" showGridlines stripedRows style="font-size:12px;"
-                                                paginator :rows="tablerowsPerPage" :rowsPerPageOptions="tablerowsPerPageOption"
+                                                paginator :rows="tablerowsPerPage" :rowsPerPageOptions="tablerowsPerPageOption" :totalRecords="totalRecords"
                                                 paginatorTemplate="RowsPerPageDropdown FirstPageLink PrevPageLink CurrentPageReport NextPageLink LastPageLink"
                                                 currentPageReportTemplate="{first} to {last} of {totalRecords}"
                                                 v-model:expandedRows="expandedRows"
                                                 @row-expand="onRowExpand"
                                                 @row-collapse="onRowCollapse"
-                                                :sortField="'formNo'"
-                                                :sortOrder="-1"
+                                                v-model:sortField="sortField"  
+                                                v-model:sortOrder="sortOrder"  
+                                                @sort="onSort"
                                                 :rowClass="rowClassMethod"
+                                                @page="onPage"
+                                                lazy="true"
                                                 >
                                             <template #header>
                                                 <div class="col-md-3 mb-3">
@@ -533,7 +536,7 @@
                                                 <button type="button" class="btn btn-warning w-100" @click="ResetData" v-text="$t('issueFeedbckRpt.ResetData')"></button>
                                             </div>
                                             <div class="col-md-6" style="padding: 5px">
-                                                <button type="button" class="btn btn-primary w-100" @click="GetData" v-text="$t('issueFeedbckRpt.loadData')"></button>
+                                                <button type="button" class="btn btn-primary w-100" @click="GetData(1)" v-text="$t('issueFeedbckRpt.loadData')"></button>
                                             </div>
 
                                         </div>
@@ -675,6 +678,9 @@ const components = {
     // FloatLabel,
     // Column,
 };
+
+const sortField = ref('formNo');
+const sortOrder = ref(-1); 
 
 const modalEdit = ref(null);
 const ModalEditTitle = computed(() => {
@@ -968,6 +974,7 @@ const onRowCollapse = (event) => {
 
 const showentriesChange = async () => {
     tablerowsPerPageOption.value = [tablerowsPerPage];
+    GetData(1)
 }
 const getUserStatusAuthorize = async () => {
     if(store.getters['auth/getUserPlant']){
@@ -1084,7 +1091,7 @@ const onClicEditSpAdmin = async (formNumber,useraction) => {
 };
 const onClickAction = async (formNumber,formType,useraction) => {
     store.dispatch('updateIssueData', { FormNumber: formNumber, userAction: useraction });
-    if(formType == "NCR" || formType == "QFR")
+    if(formType == "NCR" || formType == "QFR" || formType == "PNR")
     {
     router.push({ name: 'issueSubmission' });
     }
@@ -1479,13 +1486,14 @@ const pageinit = async () => {
                 selectedFormType.value = _formType;
             }
 
-            await GetData();
+            await GetData(1);
             store.dispatch('sendParamDashboardToReport', { paramStatus: null });
         }
     }
 }
 
-const GetData = async () => {
+const totalRecords =ref(0);
+const GetData = async (pageNumber = 1) => {
     var colmn = [{
         data: 'FormNo',
         name: null,
@@ -1569,13 +1577,17 @@ const GetData = async () => {
         productAuthList: productAuthList.value,
         columns: colmn,
         order: order,
-        PageSize:100,
+        PageSize: tablerowsPerPage.value,
+        pageNumber : pageNumber,
+        sortField: sortField.value,  
+        sortOrder: sortOrder.value
     };
     var result = await store.dispatch('ism/GetDataReport', payload);
     if(result){
         result = JSON.parse(result.data);
         if(result.success ==true){
             result = result.content;
+            totalRecords.value =result.totrecord
             issuFeedbackContent.value = result.maindata;
             activeTab.value = 'tab1';
         }
@@ -1683,7 +1695,7 @@ const ProcessUpdate = async () => {
                     confirmButtonText: 'OK',
                     allowOutsideClick: false
                 }).then((result) => {
-                    GetData();
+                    GetData(1);
                     modalEdit.value.hide();
                 });
             }
@@ -1711,13 +1723,45 @@ const IsvendorAllowAllDataToAcc = async () => {
 watch(selectedFormType,(newValue, oldValue) => {
     if(lastActiveDropdown.value ==='ddlFormTypeData')
     {
-        GetData()
+        GetData(1)
     }else{
         
     } deep: true
 })
 
+watch(tablerowsPerPageOption.value,(newValue, oldValue) => {
+    showentriesChange(); deep: true
+});
+
 const setLastActive = (dropdownId) => {
       lastActiveDropdown.value = dropdownId;
 }
+
+const currentPage = ref(1);
+const onPage = (event) => {
+    // event object contains:
+    // event.page: 0-based index of the new page
+    // event.first: index of the first record on the new page
+    // event.rows: the new rows per page
+    // event.pageCount: total number of pages
+
+    const newPageNumber = event.page + 1; // Convert to 1-based page number for backend
+    currentPage.value = newPageNumber;
+    // const newPageSize = event.rows;
+
+    // Update the reactive variable for rowsPerPage if it changed from the dropdown
+    // if (tablerowsPerPage.value !== newPageSize) {
+    //     tablerowsPerPage.value = newPageSize;
+    // }
+
+    // Call the GetData function with the new pagination parameters
+    GetData(newPageNumber);
+};
+
+const onSort = (event) => {
+    // event.sortField and event.sortOrder are automatically
+    // updated in the `sortField` and `sortOrder` refs due to v-model binding.
+    // Now, call GetData to re-fetch the current page with new sort parameters.
+    GetData(currentPage.value); // Pass the current page number
+};
 </script>

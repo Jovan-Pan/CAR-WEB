@@ -210,7 +210,7 @@
                                     </div>
 
                                     <!-- REVIEW	 -->
-                                    <div class="col-md-3 row-space" @click="onClickAction('REVIEW')" v-show ="hasVerification">
+                                    <div class="col-md-3 row-space" @click="onClickAction('REVIEW')" v-show ="hasVerification" >
                                         <div class="card custom-shadow">
                                             <div class="d-flex flex-column cb-home3">
                                                 <div class="card-title d-flex align-items-center justify-content-between w-100">
@@ -708,6 +708,15 @@ const AllFlow = async () => {
     hasReceiverApproval.value = true;
     hasIssuerApproval.value = true;
     hasVerification.value = true;
+
+    //Default SeqNO
+    RaiseCarSeqNo.value = ref(1);
+    DispositionSeqNo.value = ref(2);
+    CarIssuedSeqNo.value = ref(3);
+    ReceiverSeqNo.value = ref(4);
+    ReceiverApprovalSeqNo.value = ref(5);
+    IssuerApprovalSeqNo.value = ref(6);
+    VerificationSeqNo.value = ref(7);
   }
 };
 
@@ -734,6 +743,16 @@ watch(
     },
     { deep: true }
 );
+
+watch(
+    () => store.getters['auth/getUserPlant'],
+    (newPlant, oldPlant) => {
+        if (oldPlant && newPlant && oldPlant !== newPlant) {
+            selectedFormType.value = null;
+        }
+    }
+);
+
 onBeforeMount(async () => {
     if (!store.getters['auth/isLoggedIn']) return;
     

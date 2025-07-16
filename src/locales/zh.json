@@ -123,8 +123,8 @@
         "actionResultNCQty": "行动结果（NC数量）",
         "rootCauseCategory": "根本原因类别",
         "rootCauseCategoryPlaceHolder": "选择一个类别以避免未来NC发生。（5为什么概念）",
-        "rootCauseDetPlaceHolder": "指出：1.根本原因发生的原因 2.NC漏出的原因",
-        "rootCauseDetPlaceInfo": "指出：<br/>1.根本原因发生的原因 <br/>2.NC漏出的原因 <br/> 最多输入 150 个字符",
+        "rootCauseDetPlaceHolder": "请注明:1. 事故发生的根本原因 2. 资金外流的根本原因 3. 升级的根本原因",
+        "rootCauseDetPlaceInfo": "请注明: <br/>1. 事故发生的根本原因 <br/>2. 资金外流的根本原因 <br/> 3. 升级的根本原因",
         "rootCauseDetail": "根本原因详情",
         "processGroup": "工艺组",
         "correctiveActionDetail": "纠正行动详情",
@@ -653,11 +653,11 @@
         "FilterUpdatedDate": "筛选更新日期",
         "RAISECAR": "提出 CAR（A 部分）",
         "DISPOSITION": "处置（B 部分）",
-        "CARISSUED": "已发出 CAR（B 部分）",
-        "RECEIVER": "接收方（C 部分）",
-        "RECEIVERAPPROVAL": "接收方批准（C 部分）",
-        "ISSUERAPPROVAL": "发布方批准（D 部分）",
-        "VERIFICATION": "验证（E 部分）"
+        "CARISSUED": "已发出 CAR（C 部分）",
+        "RECEIVER": "接收方（D 部分）",
+        "RECEIVERAPPROVAL": "接收方批准（D 部分）",
+        "ISSUERAPPROVAL": "发布方批准（E 部分）",
+        "VERIFICATION": "验证（F 部分）"
     },
     "DynamicNewForm" :{
         "PICIssuerAuthotizeMail" : "回复审批",

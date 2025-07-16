@@ -717,9 +717,9 @@
                                                             {{$t('global.nomatchingData')}}
                                                         </template>
                                                     </Multiselect>
-                                                    <textarea class="form-control form-control-sm text-black" v-model="ImmActRecDetail" id="txtImmActRecDetail" maxlength="500"
+                                                    <textarea class="form-control form-control-sm text-black" v-model="ImmActRecDetail" id="txtImmActRecDetail" maxlength="1000"
                                                     rows="2" :disabled="!istxtImmActRecDetailEnb" 
-                                                    :placeholder="$t('issuesubmission.maxInputComment500')"
+                                                    :placeholder="$t('issuesubmission.maxInputComment1000')"
                                                     v-tooltip="{ content: $t('issuesubmission.immedieteActionDetailInfo'), placement: 'right', delay: { show: 100, hide: 2000 }, html: true }"
                                                     ></textarea>
                                                      <small v-if="istxtImmActRecDetailEnb">{{ charactersLeft }} character left</small>
@@ -884,7 +884,7 @@
                                                     :placeholder="$t('issuesubmission.rootCauseDetPlaceHolder')"
                                                     v-tooltip="{ content: $t('issuesubmission.rootCauseDetPlaceInfo'), placement: 'right'
                                                     , delay: { show: 100, hide: 2000 }, html: true }"
-                                                    maxlength="500"
+                                                    maxlength="1000"
                                                     ></textarea>
                                                     <small v-if="istxtRootCauseDetEnb">{{ RootCauseDetailcharactersLeft }} character left</small>
                                                     <p v-if="!isHaveRootCauseDet" class="error-message">
@@ -1038,7 +1038,7 @@
                                                     :disabled="!isTxtCorrectvActEnb"
                                                     :placeholder="$t('issuesubmission.correctiveActionDetailPlaceHolder')"
                                                     v-tooltip="{ content: $t('issuesubmission.correctiveActionDetailInfo'), placement: 'right', delay: { show: 100, hide: 2000 }, html: true }"
-                                                    maxlength="500"
+                                                    maxlength="1000"
                                                     ></textarea>
                                                     <small v-if="isTxtCorrectvActEnb">{{ ReceiveCorrectiveActcharactersLeft }} character left</small>
                                                     <p v-if="!isHaveCorrectiveAct" class="error-message">
@@ -1751,7 +1751,8 @@ const isUserStatusAuthVoid = computed(() => {
 });
 const isUserStatusAuthAppeal = computed(() => {
     return UserStatusAuth.value.includes(IssueStatus.value) 
-    && (userAction.value === 'RECEIVER-ACT' && isUserStatusAuth.value && ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) );
+    && (userAction.value === 'RECEIVER-ACT' && isUserStatusAuth.value && ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) )
+    && isSpAdmin.value === true
 });
 
 const isUserStatusAuthSaveAsDraft = computed(() => {
@@ -3219,17 +3220,25 @@ const getGlobalsetting = async (settingid) => {
 }
 
 const getFormType = async () => {
-    FormTypeoptions.value = [
-    { id: 'NCR', text: 'NCR' },
-    { id: 'QFR', text: 'QFR' },
-    // { id: 'SSN', text: 'SSN' , $isDisabled: true},
-    // { id: 'Warranty', text: 'Warranty' , $isDisabled: true},
-    // { id: 'Audits', text: 'Audits' , $isDisabled: true},
-    // { id: '5S', text: '5S' , $isDisabled: true},
-    // { id: 'Safety', text: 'Safety' , $isDisabled: true},
-    // { id: 'IFMS', text: 'IFMS' , $isDisabled: true},
-    // { id: 'General', text: 'General' , $isDisabled: true}
-    ];
+    if(store.getters['auth/getUserPlant'] == 2200)
+    {
+        FormTypeoptions.value = [
+        { id: 'PNR', text: 'PNR' },
+        ];
+        
+    }else{
+        FormTypeoptions.value = [
+        { id: 'NCR', text: 'NCR' },
+        { id: 'QFR', text: 'QFR' },
+        // { id: 'SSN', text: 'SSN' , $isDisabled: true},
+        // { id: 'Warranty', text: 'Warranty' , $isDisabled: true},
+        // { id: 'Audits', text: 'Audits' , $isDisabled: true},
+        // { id: '5S', text: '5S' , $isDisabled: true},
+        // { id: 'Safety', text: 'Safety' , $isDisabled: true},
+        // { id: 'IFMS', text: 'IFMS' , $isDisabled: true},
+        // { id: 'General', text: 'General' , $isDisabled: true}
+        ];
+    }
 }
 
 const getProduct = async () => {
@@ -3430,13 +3439,12 @@ const ddlProcessGrponChange = async () => {
         // material: selectedMatCode.value?.id,
         nccategory: selectedNCCategory.value?.ncCategory,
         formType: FormType.value?.id,
-        ncreason: selectedNCCategory.value?.ncReason,
+        // ncreason: selectedNCCategory.value?.ncReason,
         dept: selectedSuppOrDept.value?.id,
         vendor: (selectedVendor.value !== undefined ? (selectedVendor.value?.id?.toString() || '') : null),
         processgroup: (ProcessGroupSelected.value !== undefined ? (ProcessGroupSelected.value?.id?.toString() || '') : null),
         SetFormTypeStatusRange: SetFormTypeStatusRange.value,
     }
-
     const result = await store.dispatch('ism/cekAvailableCompletePastIssue', data);
     if(result != null){
         if(result.content){
@@ -3598,6 +3606,8 @@ const ProcessSubmit = async () => {
         data.append('useraction', "ACKNOWLEDGE");
     }
     else if (userAction.value === 'ACKNOWLEDGE' && ['SUBMITED', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && buttonText.value == 'Approve'){
+        if(store.getters[`auth/getUserPlant`] !=2200 ){
+
         url= 'ism/issuerMngUpdate';
         if(IssueStatus.value == "RE-SUBMIT-APPEAL"){
             data.append('IssueStatus', 'OPEN-APPEAL');
@@ -3613,6 +3623,24 @@ const ProcessSubmit = async () => {
         data.append('sendmailUserAction', "Updated");
         data.append('FlowStatus', "RAISE CAR");
         data.append('useraction', "PDA-DECISION");
+        }else{
+
+        url= 'ism/issuerMngUpdate';
+        if(IssueStatus.value == "RE-SUBMIT-APPEAL"){
+            data.append('IssueStatus', 'ISSUED-APPEAL');
+        }
+        else{
+            data.append('IssueStatus', 'ISSUED');
+        }
+        
+        data.append('Comment', AcknowledgeComment.value !== undefined && AcknowledgeComment.value !== null ? AcknowledgeComment.value : '');
+
+        data.append('mailWStatus', "ISSUED");
+        data.append('mailactionType', "issuerMngUpdate");
+        data.append('sendmailUserAction', "Updated");
+        data.append('FlowStatus', "CAR ISSUED");
+        data.append('useraction', "RECEIVER-ACT");
+        }
     }
     else if (userAction.value === 'PDA-DECISION' && IssueStatus.value === 'OPEN' && buttonText.value == 'Submit'){
         url= 'ism/pdaDecision';
@@ -3716,7 +3744,7 @@ const ProcessSubmit = async () => {
         cleanRootCause = cleanRootCause.replace(/\u200B/g, '').trim();
 
         const adjustedRootCauseLength = getAdjustedLength(cleanRootCause);
-        if (adjustedRootCauseLength > 600) {
+        if (adjustedRootCauseLength > 1100) {
             toast.error("Root Cause Detail currently over the limit.");
             return;
         }
@@ -3727,7 +3755,7 @@ const ProcessSubmit = async () => {
         cleancorrectiveAct = cleancorrectiveAct.replace(/\u200B/g, '').trim();
 
         const adjustedcorrectiveActLength = getAdjustedLength(cleancorrectiveAct);
-        if (adjustedcorrectiveActLength > 600) {
+        if (adjustedcorrectiveActLength > 1100) {
             toast.error("Corrective Action Detail currently over the limit.");
             return;
         }
@@ -3783,22 +3811,42 @@ const ProcessSubmit = async () => {
         data.append('FlowStatus', "RECEIVER APPROVAL");
     }
     else if (userAction.value === 'PDA-REVIEW' && IssueStatus.value === 'ANALYZE' && buttonText.value == 'Approve'){
-        url= 'ism/PDAReviewerAprove';
-        data.append('IssueStatus', 'REVIEW');
-        
-        const dateStr = ReviewDate.value;
-        const [day, month, year] = dateStr.split('-').map(Number);
-        const date = new Date(year, month - 1, day);
-        date.setHours(23, 59, 59, 999);
-        
-        data.append('ReviewDate', date.toISOString());
-        data.append('Comment', PDAReviewComment.value !== undefined && PDAReviewComment.value !== null ? PDAReviewComment.value : '');
+        if(store.getters['auth/getUserPlant'] != 2100 && store.getters['auth/getUserPlant'] != 2300 && store.getters['auth/getUserPlant'] != 2320 )
+        {
+            url= 'ism/PDAReviewerAprove';
+            data.append('IssueStatus', 'REVIEW');
+            
+            const dateStr = ReviewDate.value;
+            const [day, month, year] = dateStr.split('-').map(Number);
+            const date = new Date(year, month - 1, day);
+            date.setHours(23, 59, 59, 999);
+            
+            data.append('ReviewDate', date.toISOString());
+            data.append('Comment', PDAReviewComment.value !== undefined && PDAReviewComment.value !== null ? PDAReviewComment.value : '');
 
-        data.append('mailWStatus', "REVIEW");
-        data.append('sendmailUserAction', "PDA Review & Approved");
-        data.append('mailactionType', "PDAReviewerAprove");
-        data.append('FlowStatus', "ISSUER APPROVAL");
-        data.append('useraction', "REVIEWER-ACTION");
+            data.append('mailWStatus', "REVIEW");
+            data.append('sendmailUserAction', "PDA Review & Approved");
+            data.append('mailactionType', "PDAReviewerAprove");
+            data.append('FlowStatus', "ISSUER APPROVAL");
+            data.append('useraction', "REVIEWER-ACTION");
+        }else{
+            url= 'ism/PDAReviewerAprove';
+            data.append('IssueStatus', 'COMPLETE');
+            
+            const dateStr = ReviewDate.value;
+            const [day, month, year] = dateStr.split('-').map(Number);
+            const date = new Date(year, month - 1, day);
+            date.setHours(23, 59, 59, 999);
+            
+            data.append('ReviewDate', date.toISOString());
+            data.append('Comment', PDAReviewComment.value !== undefined && PDAReviewComment.value !== null ? PDAReviewComment.value : '');
+
+            data.append('mailWStatus', "REVIEW");
+            data.append('sendmailUserAction', "PDA Review & Approved");
+            data.append('mailactionType', "PDAReviewerAprove");
+            data.append('FlowStatus', "ISSUER APPROVAL");
+            data.append('useraction', "PREVIEW");
+        }
     }
     else if (userAction.value === 'REVIEWER-ACTION' && IssueStatus.value === 'REVIEW' && buttonText.value == 'Approve'){
         url= 'ism/ReviewerSubmit';
@@ -3956,7 +4004,8 @@ const SaveASDraft = async () => {
         cleanRootCause = cleanRootCause.replace(/\u200B/g, '').trim();
 
         const adjustedRootCauseLength = getAdjustedLength(cleanRootCause);
-        if (adjustedRootCauseLength > 600) {
+        
+        if (adjustedRootCauseLength > 1100) {
             toast.error("Root Cause Detail currently over the limit.");
             return;
         }
@@ -3967,7 +4016,7 @@ const SaveASDraft = async () => {
         cleancorrectiveAct = cleancorrectiveAct.replace(/\u200B/g, '').trim();
 
         const adjustedcorrectiveActLength = getAdjustedLength(cleancorrectiveAct);
-        if (adjustedcorrectiveActLength > 600) {
+        if (adjustedcorrectiveActLength > 1100) {
             toast.error("Corrective Action Detail currently over the limit.");
             return;
         }
@@ -4466,7 +4515,7 @@ const GetData = async () => {
                 // }
                 const ncCatissuerOpt = NCCategoryoptions.value.find(option => option.id === ncCategory);
                 if (!ncCatissuerOpt) {
-                    const newncCatissuerOpt = { id: `${ncCategory}`, text: `${ncCategory}`, ncCategory: `${ncCategory}` };
+                    const newncCatissuerOpt = { id: `${ncCategory}`, text: `${ncCategory}`, ncCategory: `${ncCategory}`};
                     NCCategoryoptions.value.push(newncCatissuerOpt);
                     selectedNCCategory.value = newncCatissuerOpt;
                 } else {
@@ -4956,6 +5005,7 @@ const customPaginatorTemplate = ref(`
 onBeforeMount(async () => {
     if (!store.getters['auth/isLoggedIn']) return;
     await GetFormAuthorize();
+    await GetisSpAdmin();
 });
 
 onMounted(async () => {
@@ -5258,9 +5308,9 @@ const IsvendorAllowAllDataToAcc = async () => {
             return str.length + extraCR;
         }
 
-    const maxLengthImmActRecDetail = ref(500);
-    const maxLengthRootCauseDetail =ref(500);
-    const maxLengthReceiveCorrectiveAct =ref(500);
+    const maxLengthImmActRecDetail = ref(1000);
+    const maxLengthRootCauseDetail =ref(1000);
+    const maxLengthReceiveCorrectiveAct =ref(1000);
 
     const maxLengthNCDescription = ref(200);
     const maxLengthDetectedby = ref(100);
@@ -5353,6 +5403,23 @@ const IsvendorAllowAllDataToAcc = async () => {
     const isRejectRemarkCharractersLeft = computed(() => {
         return maxLengthComment.value - (RejectRemark.value?.length || 0);
     })
+
+    // chk Appeal button Only for User Have GetisSpAdmin to ACC
+    const isSpAdmin = ref(false);
+    const GetisSpAdmin = async () => {
+    if(store.getters['auth/getUserPlant']){
+        const data = {
+            plant: store.getters['auth/getUserPlant'],
+            userId:store.getters['auth/getUserId'],
+            FormId: ['ISSUEFEEDBACKRPT'],
+        }
+
+        const result = await store.dispatch('common/GetisSpAdmin', data);
+        if(result !== null){
+            isSpAdmin.value = result;
+        }
+    }
+}
 
 
 </script>
