@@ -653,11 +653,11 @@
         "FilterUpdatedDate": "筛选更新日期",
         "RAISECAR": "提出 CAR（A 部分）",
         "DISPOSITION": "处置（B 部分）",
-        "CARISSUED": "已发出 CAR（B 部分）",
-        "RECEIVER": "接收方（C 部分）",
-        "RECEIVERAPPROVAL": "接收方批准（C 部分）",
-        "ISSUERAPPROVAL": "发布方批准（D 部分）",
-        "VERIFICATION": "验证（E 部分）"
+        "CARISSUED": "已发出 CAR（C 部分）",
+        "RECEIVER": "接收方（D 部分）",
+        "RECEIVERAPPROVAL": "接收方批准（D 部分）",
+        "ISSUERAPPROVAL": "发布方批准（E 部分）",
+        "VERIFICATION": "验证（F 部分）"
     },
     "DynamicNewForm" :{
         "PICIssuerAuthotizeMail" : "回复审批",

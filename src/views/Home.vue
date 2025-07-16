@@ -92,7 +92,7 @@
                                     </div>
 
                                     <!-- OPEN -->
-                                    <div class="col-md-3 row-space" @click="onClickAction('OPEN')" v-show="hasDisposition && vendorAllowAllDataToAcc && store.getters[`auth/getUserPlant`] !=2200">
+                                    <div class="col-md-3 row-space" @click="onClickAction('OPEN')" v-show="hasDisposition && vendorAllowAllDataToAcc">
                                         <div class="card custom-shadow">
                                             <div class="d-flex flex-column cb-home1">
                                                 <div class="card-title d-flex align-items-center justify-content-between w-100">
@@ -109,7 +109,7 @@
                                     </div>
 
                                     <!-- PDA-DECISION -->
-                                    <div class="col-md-3 row-space" @click="onClickAction('PDA-DECISION')" v-show="hasCarIssued && vendorAllowAllDataToAcc && store.getters[`auth/getUserPlant`] !=2200">
+                                    <div class="col-md-3 row-space" @click="onClickAction('PDA-DECISION')" v-show="hasCarIssued && vendorAllowAllDataToAcc">
                                         <div class="card custom-shadow">
                                             <div class="d-flex flex-column cb-home1">
                                                 <div class="card-title d-flex align-items-center justify-content-between w-100">
@@ -210,7 +210,7 @@
                                     </div>
 
                                     <!-- REVIEW	 -->
-                                    <div class="col-md-3 row-space" @click="onClickAction('REVIEW')" v-show ="hasVerification && store.getters['auth/getUserPlant'] != 2100 && store.getters['auth/getUserPlant'] != 2300 && store.getters['auth/getUserPlant'] != 2320" >
+                                    <div class="col-md-3 row-space" @click="onClickAction('REVIEW')" v-show ="hasVerification" >
                                         <div class="card custom-shadow">
                                             <div class="d-flex flex-column cb-home3">
                                                 <div class="card-title d-flex align-items-center justify-content-between w-100">
@@ -708,6 +708,15 @@ const AllFlow = async () => {
     hasReceiverApproval.value = true;
     hasIssuerApproval.value = true;
     hasVerification.value = true;
+
+    //Default SeqNO
+    RaiseCarSeqNo.value = ref(1);
+    DispositionSeqNo.value = ref(2);
+    CarIssuedSeqNo.value = ref(3);
+    ReceiverSeqNo.value = ref(4);
+    ReceiverApprovalSeqNo.value = ref(5);
+    IssuerApprovalSeqNo.value = ref(6);
+    VerificationSeqNo.value = ref(7);
   }
 };
 
@@ -734,6 +743,16 @@ watch(
     },
     { deep: true }
 );
+
+watch(
+    () => store.getters['auth/getUserPlant'],
+    (newPlant, oldPlant) => {
+        if (oldPlant && newPlant && oldPlant !== newPlant) {
+            selectedFormType.value = null;
+        }
+    }
+);
+
 onBeforeMount(async () => {
     if (!store.getters['auth/isLoggedIn']) return;
     
