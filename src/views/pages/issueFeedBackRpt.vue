@@ -988,7 +988,7 @@ const getUserStatusAuthorize = async () => {
 }
 
 const isbtnActionAuthorize = (data, useraction) => {
-    if(data.formType !== "NCR" && data.formType !== "QFR")
+    if(data.formType !== "NCR" && data.formType !== "QFR" && data.formType !=="PNR")
     {
         const userid = store.getters['auth/getUserId'];
         if(!data.emailRecipientsList.some(recipient => recipient.useID === userid && recipient.userLevel === "MailToCC")){
