@@ -87,7 +87,7 @@
                                                     <label for="ddlFormType" v-text="$t('issueFeedbckRpt.formType')"></label>
                                                     <Multiselect id="ddlFormTypeData" v-model="selectedFormType"
                                                         :options="formTypeOption"
-                                                        :multiple="true"
+                                                        :multiple="false"
                                                         :close-on-select="true"
                                                         :preserve-selection="true"
                                                         :noOptionsText="$t('global.nooptions')"
@@ -204,7 +204,7 @@
                                             <label for="ddlFormType" v-text="$t('issueFeedbckRpt.formType')"></label>
                                             <Multiselect id="ddlFormType" v-model="selectedFormType"
                                                 :options="formTypeOption"
-                                                :multiple="true"
+                                                :multiple="false"
                                                 :close-on-select="true"
                                                 :preserve-selection="true"
                                                 :noOptionsText="$t('global.nooptions')"
@@ -1034,7 +1034,10 @@ const isbtnActionAuthorize = (data, useraction) => {
             return false
         }
     }else{
-        if(isviewOnly.value === false && data.status === 'SUBMITED-REJECT' && UserStatusAuth.value.includes("NEW") && useraction === "EDIT"){
+        if(isviewOnly.value === false && data.status === 'DRAFT-SUBMIT' && UserStatusAuth.value.includes("SUBMITED") && useraction === "DRAFT-SUBMIT"){
+            return true;
+        }
+        else if(isviewOnly.value === false && data.status === 'SUBMITED-REJECT' && UserStatusAuth.value.includes("NEW") && useraction === "EDIT"){
             return true;
         }
         else if(isviewOnly.value === false && data.status === 'SUBMITED-APPEAL' && UserStatusAuth.value.includes("NEW") && useraction === "EDIT") {
@@ -1293,6 +1296,7 @@ onMounted(async () => {
         await IsvendorAllowAllDataToAcc();
         await pageinit();
         await getDefToShow();
+        await loadFormData();
         modalEdit.value = new Modal(document.getElementById('editModal'));
         const StatusOfFindingOption = await getGlobalsetting('StatusOfFindingOption');
         if(StatusOfFindingOption != null){
@@ -1421,6 +1425,10 @@ const pageinit = async () => {
     DateTypeOption.value = [
     { id: 'DetectionDate', text: t('issueFeedbckRpt.detectionDate') },
     { id: 'EffectiveDate', text: t('issueFeedbckRpt.effectivedate') },
+    { id: 'IssueDate', text: t('issueFeedbckRpt.issueDate') },
+    { id: 'IssueUpdatedDate', text: t('issuesubmission.acknowledgeApprOn') },
+    { id: 'ReceiveAprovalDate', text: t('issuesubmission.actionApprovedOn') },
+    { id: 'PDAReviewDate', text: t('issuesubmission.approveDate') },
     ];
     selectedDateType.value ={ id: 'DetectionDate', text: t('issueFeedbckRpt.detectionDate') };
     await getDefToShow();
@@ -1511,7 +1519,9 @@ const GetData = async (pageNumber = 1) => {
 
     let _formType,_formNumber,_status,_mainstatus,_dept,_processGrp,_product,_model,_mattype,_material,_vendor,_datetype,_fromdate,_todate;
     if(selectedFormType.value){
-        _formType = selectedFormType.value.map(option => option.id);
+        // _formType = selectedFormType.value.map(option => option.id);
+        _formType = selectedFormType.value.id;
+
     }
     if(selectedFormNumber.value){
         _formNumber = selectedFormNumber.value.map(option => option.id);
@@ -1764,4 +1774,13 @@ const onSort = (event) => {
     // Now, call GetData to re-fetch the current page with new sort parameters.
     GetData(currentPage.value); // Pass the current page number
 };
+
+const localStorageKey = 'HomeFormTypeFilter';
+
+const loadFormData = () => {
+    const storedData = localStorage.getItem(localStorageKey);
+    selectedFormType.value = storedData ? JSON.parse(storedData) : null; 
+    return storedData ? JSON.parse(storedData) : null; 
+};
+
 </script>

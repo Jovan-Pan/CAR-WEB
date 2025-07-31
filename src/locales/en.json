@@ -70,6 +70,7 @@
     },
 
     "issuesubmission":{
+        "DynamicPageTitle":"Single Parts Feedback Report",
         "PageTitleNCR":"NCR Single Parts Feedback Report",
         "PageTitleQFR":"QFR Single Parts Feedback Report",
         "PageTitleGeneral":"General Single Parts Feedback Report",

@@ -1623,7 +1623,7 @@ const isShowcommitMessage = ref(false);
 
 const FormNumber  = ref('');
 const IssueStatus = computed(() => {
-    if(IssueFeedbackdata.value){
+    if(IssueFeedbackdata.value && IssueFeedbackdata.value?.status !== "DRAFT-SUBMIT"){
         return IssueFeedbackdata.value?.status;
     }
     else{
@@ -1634,7 +1634,7 @@ const IssueStatus = computed(() => {
 
 const isShowSectionB = computed(() => {
     let isShow = true; 
-    if (['NEW', 'SUBMITED', 'SUBMITED-REJECT', 'RE-SUBMIT'].includes(IssueStatus.value)) {
+    if (['NEW', 'SUBMITED', 'SUBMITED-REJECT', 'RE-SUBMIT','DRAFT-SUBMIT'].includes(IssueStatus.value)) {
         isShow = false;
     }
     return isShow;
@@ -1651,7 +1651,7 @@ const isShowSectionBCARIssued = computed(() => {
 const isShowSectionC = computed(() => {
     let isShow = true; 
     
-    if (['NEW', 'SUBMITED', 'SUBMITED-REJECT', 'RE-SUBMIT','OPEN','OPEN-REJECT','PDA-DECISION'].includes(IssueStatus.value)) {
+    if (['NEW', 'SUBMITED', 'SUBMITED-REJECT', 'RE-SUBMIT','OPEN','OPEN-REJECT','PDA-DECISION','DRAFT-SUBMIT'].includes(IssueStatus.value)) {
         isShow = false;
     }
     if(IssueStatus.value === 'OPEN-RECEIVER-REJECT'){
@@ -1662,7 +1662,7 @@ const isShowSectionC = computed(() => {
 
 const isShowSectionD = computed(() => {
     let isShow = true; 
-    if (['NEW', 'SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL'
+    if (['NEW', 'SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL','DRAFT-SUBMIT'
     ,'OPEN','OPEN-REJECT','OPEN-APPEAL'
     ,'PDA-DECISION','PDA-DECISION-APPEAL','ISSUED','ISSUED-APPEAL','ACTION-ISSUED','ISSUED-REJECTED (WA)'].includes(IssueStatus.value))
     {
@@ -1678,10 +1678,12 @@ const isShowSectionD = computed(() => {
 const isShowSectionE = computed(() => {
     let isShow = true; 
     if (['NEW'
-    , 'SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL'
+    , 'SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL','DRAFT-SUBMIT'
     ,'OPEN','OPEN-REJECT','OPEN-APPEAL'
     ,'PDA-DECISION','PDA-DECISION-APPEAL','ISSUED','ISSUED-APPEAL','ISSUED-REJECT','ACTION-ISSUED','ISSUED-REJECTED (WA)','ISSUED-REJECT','ANALYZE'].includes(IssueStatus.value))
     {
+        isShow = false;
+    }else if(store.getters['auth/getUserPlant'] == 2100 && (FormType.value?.id === "NCR" || FormType.value?.id === "QFR")){
         isShow = false;
     }
     return isShow;
@@ -1709,6 +1711,11 @@ const FormTitle = computed(() => {
     } 
     else if (FormType.value?.id === 'QFR') {
         text = `${t('issuesubmission.PageTitleQFR')}`;
+    }
+    else if(FormType.value != '' && FormType.value != null) {
+        text = `${FormType.value?.id} ${t('issuesubmission.DynamicPageTitle')}`;
+    }else{
+        
     }
     return text;
 });
@@ -1757,7 +1764,8 @@ const isUserStatusAuthAppeal = computed(() => {
 
 const isUserStatusAuthSaveAsDraft = computed(() => {
     return UserStatusAuth.value.includes(IssueStatus.value) 
-    && (userAction.value === 'RECEIVER-ACT' && isUserStatusAuth.value && ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) );
+    && (userAction.value === 'RECEIVER-ACT' && isUserStatusAuth.value && ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) ||
+    ['NEW'].includes(IssueStatus.value) );
 });
 
 let userInteraction = ref(false);
@@ -1921,14 +1929,14 @@ const DeptAuth = ref([]);
 const selectedSuppOrDept = ref('');
 const SuppOrDeptoptions = ref([]);
 const isddlSuppOrDeptEnabled = computed(() => {
-  return IssueStatus.value === 'NEW' || (['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value));
+  return ['NEW', 'DRAFT-SUBMIT'].includes(IssueStatus.value) || (['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value));
 });
 
 
 const selectedVendor = ref('');
 const Vendoroptions = ref([]);
 const isVendorEnabled = computed(() => {
-  return selectedSuppOrDept.value?.id === 'VEND' && (IssueStatus.value === 'NEW' || (['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value))) ;
+  return selectedSuppOrDept.value?.id === 'VEND' && (['NEW', 'DRAFT-SUBMIT'].includes(IssueStatus.value) || (['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value))) ;
 });
 
 const TotQty = ref(null);
@@ -2820,7 +2828,7 @@ const buttonTextSaveAsDraft = computed(() => {
 
 const buttonText = computed(() => {
     let text = '';
-    if (userAction.value === 'NEW') {
+    if (['DRAFT-SUBMIT','NEW'].includes(userAction.value)) {
         text = 'Submit';
     } 
     else if (userAction.value === 'EDIT' && ['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL'].includes(IssueStatus.value)) {
@@ -3465,7 +3473,7 @@ const onClickSubmit = async () => {
 
 const submitValidation = async () => {
     let valid= true;
-    if((userAction.value == "NEW" && IssueStatus.value == "NEW")  || (userAction.value == "EDIT" && IssueStatus.value == 'SUBMITED') ){
+    if((userAction.value == "NEW" && IssueStatus.value == "NEW")  || (userAction.value == "EDIT" && IssueStatus.value == 'SUBMITED')  || (userAction.value === "DRAFT-SUBMIT")){
         if(!isFormTypeSelected.value || !isDetectionDateSelected.value || !isProductSelected.value ||!isStatusOfFindingSelected.value || !isModelSelected.value|| !isMatTypeSelected.value|| !isMatCodeSelected.value
         || !isSuppOrDeptSelected.value|| !isVendorSelected.value|| !isTotQtySelected.value|| !isNCCategorySelected.value ||!isNCDescInput.value ||!isCheckingMethod.value
         //|| !isHaveIssuerFileNCSelected.value
@@ -3606,7 +3614,7 @@ const ProcessSubmit = async () => {
         data.append('useraction', "ACKNOWLEDGE");
     }
     else if (userAction.value === 'ACKNOWLEDGE' && ['SUBMITED', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && buttonText.value == 'Approve'){
-        if(store.getters[`auth/getUserPlant`] !=2200 ){
+        // if(store.getters[`auth/getUserPlant`] !=2200 ){
 
         url= 'ism/issuerMngUpdate';
         if(IssueStatus.value == "RE-SUBMIT-APPEAL"){
@@ -3623,24 +3631,24 @@ const ProcessSubmit = async () => {
         data.append('sendmailUserAction', "Updated");
         data.append('FlowStatus', "RAISE CAR");
         data.append('useraction', "PDA-DECISION");
-        }else{
+        // }else{
 
-        url= 'ism/issuerMngUpdate';
-        if(IssueStatus.value == "RE-SUBMIT-APPEAL"){
-            data.append('IssueStatus', 'ISSUED-APPEAL');
-        }
-        else{
-            data.append('IssueStatus', 'ISSUED');
-        }
+        // url= 'ism/issuerMngUpdate';
+        // if(IssueStatus.value == "RE-SUBMIT-APPEAL"){
+        //     data.append('IssueStatus', 'ISSUED-APPEAL');
+        // }
+        // else{
+        //     data.append('IssueStatus', 'ISSUED');
+        // }
         
-        data.append('Comment', AcknowledgeComment.value !== undefined && AcknowledgeComment.value !== null ? AcknowledgeComment.value : '');
+        // data.append('Comment', AcknowledgeComment.value !== undefined && AcknowledgeComment.value !== null ? AcknowledgeComment.value : '');
 
-        data.append('mailWStatus', "ISSUED");
-        data.append('mailactionType', "issuerMngUpdate");
-        data.append('sendmailUserAction', "Updated");
-        data.append('FlowStatus', "CAR ISSUED");
-        data.append('useraction', "RECEIVER-ACT");
-        }
+        // data.append('mailWStatus', "ISSUED");
+        // data.append('mailactionType', "issuerMngUpdate");
+        // data.append('sendmailUserAction', "Updated");
+        // data.append('FlowStatus', "CAR ISSUED");
+        // data.append('useraction', "RECEIVER-ACT");
+        // }
     }
     else if (userAction.value === 'PDA-DECISION' && IssueStatus.value === 'OPEN' && buttonText.value == 'Submit'){
         url= 'ism/pdaDecision';
@@ -3925,16 +3933,16 @@ const SaveASDraft = async () => {
     const formattedDetectionDate = DetectionDate.value.toISOString();
     
     data.append('DetectionDate', formattedDetectionDate);
-    data.append('Product', selectedProduct.value?.id);
+    data.append('Product', selectedProduct.value?.id !== undefined ? (selectedProduct.value?.id.toString() || '') : '');
     data.append('StatusOfFinding', selectedStatusOfFinding.value?.id);
-    data.append('Model', selectedModel.value?.id);
-    data.append('MaterialType', selectedMatType.value?.id);
-    data.append('MaterialCode', selectedMatCode.value?.id);
-    data.append('MaterialDesc', selectedMatCode.value?.desc);
+    data.append('Model', selectedModel.value?.id !== undefined ? (selectedModel.value?.id.toString() || '') : '');
+    data.append('MaterialType', selectedMatType.value?.id !== undefined ? (selectedMatType.value?.id.toString() || '') : '');
+    data.append('MaterialCode', selectedMatCode.value?.id !== undefined ? (selectedMatCode.value?.id.toString() || '') : '');
+    data.append('MaterialDesc', selectedMatCode.value?.desc !== undefined ? (selectedMatCode.value?.desc.toString() || '') : '');
     data.append('NcQty', NcQty.value !== undefined ? (NcQty.value?.toString() || '') : null);
     data.append('SamplingCheck', SamplingCheck.value !== undefined ? (SamplingCheck.value?.toString() || '') : null);
     data.append('NcRatio', NcRatio.value !== undefined ? (NcRatio.value?.toString() || '') : null);
-    data.append('Dept', selectedSuppOrDept.value?.id);
+    data.append('Dept', selectedSuppOrDept.value?.id !== undefined ? (selectedSuppOrDept.value?.id.toString() || '') : '');
     data.append('VendorCode', selectedVendor.value !== undefined ? (selectedVendor.value?.id?.toString() || '') : null);
     data.append('VendorDesc', selectedVendor.value !== undefined ? (selectedVendor.value?.vendDesc?.toString() || '') : null);
     data.append('TttlQty', TotQty.value !== undefined ? (TotQty.value?.toString() || '') :null );
@@ -3945,11 +3953,12 @@ const SaveASDraft = async () => {
     data.append('CheckingMethod', CheckingMethod.value !== undefined ? (CheckingMethod.value?.toString() || '') : null);
     data.append('IssueType', selectedNCStatus.value);
     // data.append('NCCode', selectedNCCategory.value?.ncCode);
-    data.append('NCCategory', selectedNCCategory.value?.ncCategory);
+    data.append('NCCategory', selectedNCCategory.value?.ncCategory !== undefined ? (selectedNCCategory.value?.ncCategory.toString() || '') : '');
     // data.append('NCReason', selectedNCCategory.value?.ncReason);
     data.append('NCDescription', NCDescription.value !== undefined && NCDescription.value !== null ? NCDescription.value : '');
     data.append('Detectedby', Detectedby.value !== undefined && Detectedby.value !== null ? Detectedby.value : '');
     data.set('buttonText',buttonText.value !==undefined && buttonText.value !== null ? buttonText.value : '');
+
     if (userAction.value === 'RECEIVER-ACT' && ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) 
     && (buttonTextSaveAsDraft.value == 'Save As Draft')){
         
@@ -4050,6 +4059,29 @@ const SaveASDraft = async () => {
             data.append('correctiveActReceiverFiles', files.file);
         });
     }
+
+    if (['NEW'].includes(IssueStatus.value) && (buttonTextSaveAsDraft.value == 'Save As Draft')){
+        url= 'ism/ProcessSubmit';
+        Issuerimages.value.forEach(image => {
+            data.append('NCCategoryImgFiles', image.file);
+        });
+
+        IssuerFileNC.value.forEach(files => {
+            data.append('NCCategoryFiles', files.file);
+        });
+        data.append('IssueStatus', 'DRAFT-SUBMIT');
+        data.append('Comment', IssueerComment.value !== undefined && IssueerComment.value !== null ? IssueerComment.value : '');
+
+        issendemail = false;
+
+        // data.append('mailWStatus', "SUBMITED");
+        data.append('mailactionType', "DRAFT-SUBMIT");
+        // data.append('sendmailUserAction', "Submitted");
+        data.append('FlowStatus', "RAISE CAR");
+        data.set('buttonText','Save as Draft');
+        // data.append('useraction', "ACKNOWLEDGE");
+    }
+
     if(url != ''){
         var result = await store.dispatch(url, data);
         if(result){
@@ -4373,7 +4405,6 @@ const GetData = async () => {
         if(result.success ==true){
             result = result.content;
             if(result.maindata.length > 0){
-                
                 IssueFeedbackdata.value = { ...result.maindata[0] };
                 if(NcWhyContent.value && NcWhyContent.value[0]){
                     NcWhyContent.value[0].whyDesc = IssueFeedbackdata.value?.ncReason;
@@ -4381,7 +4412,7 @@ const GetData = async () => {
 
                 const formTypeId = result.maindata[0].formType;
                 const FTOption = FormTypeoptions.value.find(option => option.id === formTypeId);
-                if (!FTOption) {
+                if (!FTOption && result.maindata[0].status !== "DRAFT-SUBMIT") {
                     const newopt = { id: formTypeId, text: `${formTypeId}` };
                     FormTypeoptions.value.push(newopt);
                     FormType.value = newopt;
@@ -4396,7 +4427,7 @@ const GetData = async () => {
 
                 const productId = result.maindata[0].product;
                 const product = Productoptions.value.find(option => option.id === productId);
-                if (!product) {
+                if (!product && result.maindata[0].status !== "DRAFT-SUBMIT") {
                     const newProduct = { id: productId, text: `${productId}` };
                     Productoptions.value.push(newProduct);
                     selectedProduct.value = newProduct;
@@ -4407,7 +4438,7 @@ const GetData = async () => {
                 const cartypeid = result.maindata[0].statusOfFinding;
                 if(cartypeid){
                     const cartype = StatusOfFindingoptions.value.find(option => option.id === cartypeid);
-                    if (!cartype) {
+                    if (!cartype && result.maindata[0].status !== "DRAFT-SUBMIT") {
                         const opt = { id: cartypeid, text: `${cartypeid}` };
                         StatusOfFindingoptions.value.push(opt);
                         selectedStatusOfFinding.value = opt;
@@ -4423,7 +4454,7 @@ const GetData = async () => {
 
                 const modelId = result.maindata[0].model;
                 const model = Modeloptions.value.find(option => option.id === modelId);
-                if (!model) {
+                if (!model && result.maindata[0].status !== "DRAFT-SUBMIT") {
                     const newmodel = { id: modelId, text: `${modelId}` };
                     Modeloptions.value.push(newmodel);
                     selectedModel.value = newmodel;
@@ -4434,7 +4465,7 @@ const GetData = async () => {
                 const materialTypeId = result.maindata[0].materialType;
                 const MESDesc = result.maindata[0].mesDesc;
                 const materialType = MatTypeoptions.value.find(option => option.id === materialTypeId);
-                if (!materialType) {
+                if (!materialType && result.maindata[0].status !== "DRAFT-SUBMIT") {
                     const newmaterialType = { id: materialTypeId, text: `${materialTypeId+ ` - ` + MESDesc}` };
                     MatTypeoptions.value.push(newmaterialType);
                     selectedMatType.value = newmaterialType;
@@ -4445,7 +4476,7 @@ const GetData = async () => {
                 const materialcode = result.maindata[0].materialCode;
                 const materialdesc = result.maindata[0].materialDesc;
                 const materialopt = MatCodeoptions.value.find(option => option.id === materialcode);
-                if (!materialopt) {
+                if (!materialopt && result.maindata[0].status !== "DRAFT-SUBMIT") {
                     const newmaterialopt = { id: materialcode, text: `${materialcode+ ` - ` + materialdesc}`,desc:materialdesc,product:productId,matgrp:modelId,materialType:materialTypeId };
                     MatCodeoptions.value.push(newmaterialopt);
                     selectedMatCode.value = newmaterialopt;
@@ -4458,13 +4489,13 @@ const GetData = async () => {
                 SamplingCheck.value = result.maindata[0].samplingCheck;
                 NcRatio.value = result.maindata[0].ncRatio;
 
-                if(['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL','RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value)){
+                if(['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL','RE-SUBMIT-APPEAL','NEW'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE","DRAFT-SUBMIT"].includes(userAction.value)){
                     await GetVendor();
                 }
                 const deptId = result.maindata[0].dept;
                 const deptdesc = result.maindata[0].deptName;
                 const deptOpt = SuppOrDeptoptions.value.find(option => option.id === deptId);
-                if (!deptOpt) {
+                if (!deptOpt && result.maindata[0].status !== "DRAFT-SUBMIT") {
                     const newdeptOpt = { id: deptId, text: `${deptId+ ` - ` + deptdesc}` };
                     SuppOrDeptoptions.value.push(newdeptOpt);
                     selectedSuppOrDept.value = newdeptOpt;
@@ -4476,7 +4507,7 @@ const GetData = async () => {
                     const vendorId = result.maindata[0].vendorCode;
                     const vendordesc = result.maindata[0].vendorDesc;
                     const vendorOpt = Vendoroptions.value.find(option => option.id === vendorId);
-                    if (!vendorOpt) {
+                    if (!vendorOpt && result.maindata[0].status !== "DRAFT-SUBMIT") {
                         const newvendorOpt = { id: vendorId, text: `${vendorId+ ` - ` + vendordesc}`,vendDesc:`${vendordesc}` };
                         Vendoroptions.value.push([newvendorOpt]);
                         selectedVendor.value = newvendorOpt;
@@ -4488,7 +4519,7 @@ const GetData = async () => {
                 TotQty.value = result.maindata[0].tttlQty;
                 const ttlQtyUomId = result.maindata[0].tttlQtyUOM;
                 const ttlQtyUomOpt = TtlQtyUOMoptions.value.find(option => option.id === ttlQtyUomId);
-                if (!ttlQtyUomOpt) {
+                if (!ttlQtyUomOpt && result.maindata[0].status !== "DRAFT-SUBMIT") {
                     const newttlQtyUomOpt = { id: ttlQtyUomId, text: `${ttlQtyUomId}` };
                     TtlQtyUOMoptions.value.push(newttlQtyUomOpt);
                     selectedTtlQtyUOM.value = newttlQtyUomOpt;
@@ -4514,7 +4545,7 @@ const GetData = async () => {
                 //     selectedNCCategory.value = ncCatissuerOpt;
                 // }
                 const ncCatissuerOpt = NCCategoryoptions.value.find(option => option.id === ncCategory);
-                if (!ncCatissuerOpt) {
+                if (!ncCatissuerOpt && result.maindata[0].status !== "DRAFT-SUBMIT") {
                     const newncCatissuerOpt = { id: `${ncCategory}`, text: `${ncCategory}`, ncCategory: `${ncCategory}`};
                     NCCategoryoptions.value.push(newncCatissuerOpt);
                     selectedNCCategory.value = newncCatissuerOpt;
