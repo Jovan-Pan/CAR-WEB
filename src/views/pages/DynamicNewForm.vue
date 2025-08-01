@@ -252,8 +252,9 @@
                                                                 class="form-check">
                                                                 <input
                                                                     v-model="dynamicModels[selectedField.FieldNameForModel].value"
-                                                                    :value="option.value"
+                                                                    :value="option.id"
                                                                     :id="`${selectedField.FieldName}_${index}`"
+                                                                    :name="selectedField.FieldNameForModel" 
                                                                     class="form-check-input"
                                                                     type="radio" 
                                                                     :disabled="isddlDynamicEnabled(selectedField.FieldNameForModel)"
@@ -1655,29 +1656,34 @@ const FormTitle = computed(() => {
     if (FormType.value?.id === 'NCR') {
         text = `${t('issuesubmission.PageTitleNCR')}`;
     } 
-    else if (FormType.value?.id === 'QFR') {
-        text = `${t('issuesubmission.PageTitleQFR')}`;
-    }
-    else if (FormType.value?.id === 'General') {
-        text = `${t('issuesubmission.PageTitleGeneral')}`;
-    }
-    else if (FormType.value?.id === '5S') {
-        text = `${t('issuesubmission.PageTitle5S')}`;
-    }
-    else if (FormType.value?.id === 'Audits') {
-        text = `${t('issuesubmission.PageTitleAudits')}`;
-    }
-    else if (FormType.value?.id === 'IFMS') {
-        text = `${t('issuesubmission.PageTitleIFMS')}`;
-    }
-    else if (FormType.value?.id === 'Safety') {
-        text = `${t('issuesubmission.PageTitleSafety')}`;
-    }
-    else if (FormType.value?.id === 'SSN') {
-        text = `${t('issuesubmission.PageTitleSSN')}`;
-    }
-    else if (FormType.value?.id === 'Warranty') {
-        text = `${t('issuesubmission.PageTitleWarranty')}`;
+    // else if (FormType.value?.id === 'QFR') {
+    //     text = `${t('issuesubmission.PageTitleQFR')}`;
+    // }
+    // else if (FormType.value?.id === 'General') {
+    //     text = `${t('issuesubmission.PageTitleGeneral')}`;
+    // }
+    // else if (FormType.value?.id === '5S') {
+    //     text = `${t('issuesubmission.PageTitle5S')}`;
+    // }
+    // else if (FormType.value?.id === 'Audits') {
+    //     text = `${t('issuesubmission.PageTitleAudits')}`;
+    // }
+    // else if (FormType.value?.id === 'IFMS') {
+    //     text = `${t('issuesubmission.PageTitleIFMS')}`;
+    // }
+    // else if (FormType.value?.id === 'Safety') {
+    //     text = `${t('issuesubmission.PageTitleSafety')}`;
+    // }
+    // else if (FormType.value?.id === 'SSN') {
+    //     text = `${t('issuesubmission.PageTitleSSN')}`;
+    // }
+    // else if (FormType.value?.id === 'Warranty') {
+    //     text = `${t('issuesubmission.PageTitleWarranty')}`;
+    // }
+    else if(FormType.value != '' && FormType.value != null) {
+        text = `${FormType.value?.id}`;
+    }else{
+
     }
     return text;
 });
@@ -1745,7 +1751,9 @@ const isUserStatusAuthAppeal = computed(() => {
 
 const isUserStatusAuthSaveAsDraft = computed(() => {
     return UserStatusAuth.value.includes(IssueStatus.value) 
-    && (userAction.value === 'RECEIVER-ACT' && isUserStatusAuth.value && ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) );
+    && (userAction.value === 'RECEIVER-ACT' && isUserStatusAuth.value && ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value)  ||
+    ['NEW'].includes(IssueStatus.value) 
+    );
 });
 
 let userInteraction = ref(false);
@@ -3488,10 +3496,12 @@ const submitValidation = async () => {
     }
 
     const isInvalid = sortedAndFilteredDynamicFormData.value.some(selectedField => {
+    
         if ((userAction.value === "NEW" && IssueStatus.value === "NEW") ||
-            (userAction.value === "EDIT" && IssueStatus.value === "SUBMITED")) {
+            (userAction.value === "EDIT" && IssueStatus.value === "SUBMITED") ||
+            (userAction.value === "DRAFT-SUBMIT")) {
             
-            if (!selectedField.Mandatory && !isFieldSelected(selectedField.FieldNameForModel) && !selectedSuppOrDept.value && (selectedSuppOrDept.value?.id === 'VEND' && !selectedVendor.value) && !selectedissueuser.value && !selectedPICIssuerAuthotizeMail.value && !selectedFinalApprovalIssueEmail.value ) {
+            if (selectedSuppOrDept.value.length === 0 || (selectedVendor.value.length === 0 && selectedissueuser.value.length === 0) || selectedPICIssuerAuthotizeMail.value.length === 0 || selectedFinalApprovalIssueEmail.value.length === 0 ) {
                 toast.warning("Please Complete Mandatory Form Info");
                 return true;
             }
@@ -3504,10 +3514,17 @@ const submitValidation = async () => {
         } 
         else if ((userAction.value === "RECEIVER-ACT" && IssueStatus.value === "ISSUED") ||
                  (userAction.value === "RECEIVER-ACT" && IssueStatus.value === "ACTION-ISSUED")) {
-            if (!isHaveImmActRecDetail.value || !isHaveCostPerPc.value || !isHaveActionResult.value
-                || !isHaveImmActAtch.value || !isRootCauseSelected.value || !isHaveRootCauseDet.value
-                || !isProcessGroupSelected.value || !isHaveRootCauseAtch.value || !isHaveCorrectiveAct.value
-                || !isHaveCorrectiveActAtch.value || !isEffectiveDateSelected.value) {
+            if(!isHaveImmActRecDetail.value || 
+                !isHaveCostPerPc.value||
+                !isHaveActionResult.value|| 
+                //  !isHaveImmActAtch.value|| 
+                !isRootCauseSelected.value|| 
+                !isHaveRootCauseDet.value|| 
+                !isProcessGroupSelected.value|| 
+                //  !isHaveRootCauseAtch.value|| 
+                //  !isHaveCorrectiveAct.value|| 
+                //  !isHaveCorrectiveActAtch.value|| 
+                !isEffectiveDateSelected.value){
                 toast.warning("Please Complete Mandatory Form Info");
                 return true;
             }
@@ -3644,20 +3661,20 @@ uniqueData.forEach(item => {
     index++;
 });
 
-        // if(hasRaiseCar)
-        // {
-        //     data.append('IssueStatus', 'SUBMITED');
-        //     data.append('MainStatus', "CAR RAISE");
-        // }
-
-        if( !selectedPICIssuerAuthotizeMail.value || selectedPICIssuerAuthotizeMail.value.length === 0 ||
-            !selectedFinalApprovalIssueEmail.value || selectedFinalApprovalIssueEmail.value.length === 0 ||
-            !selectedSuppOrDept.value || !(selectedVendor.value || selectedissueuser.value || selectedissueuser.value.length === 0))
+        if(hasRaiseCar)
         {
-            issendemail = false;
-            data.append('IssueStatus', 'DRAFT-SUBMIT');
+            data.append('IssueStatus', 'SUBMITED');
             data.append('MainStatus', "CAR RAISE");
         }
+
+        // if( !selectedPICIssuerAuthotizeMail.value || selectedPICIssuerAuthotizeMail.value.length === 0 ||
+        //     !selectedFinalApprovalIssueEmail.value || selectedFinalApprovalIssueEmail.value.length === 0 ||
+        //     !selectedSuppOrDept.value || !(selectedVendor.value || selectedissueuser.value || selectedissueuser.value.length === 0))
+        // {
+        //     issendemail = false;
+        //     data.append('IssueStatus', 'DRAFT-SUBMIT');
+        //     data.append('MainStatus', "CAR RAISE");
+        // }
         else if(hasDisposition)
         {
             if(IssueStatus.value == "RE-SUBMIT-APPEAL"){
@@ -4409,6 +4426,11 @@ const SaveASDraft = async () => {
 
     // const allFormTypes = DynamicFlow.value.map(item => item.FormType);
     // const hasFormTypes = DynamicFlow.value.some(item => item.FormType === FormType.value?.id);
+
+    if(FormType.value == null || FormType.value == ''){
+        return toast.warning("Please Selected Form Type First")
+    }
+
     await GetDynamicFlowConfiguration();
     const hasRaiseCar = DynamicFlow.value.some(item => item.FormType === FormType.value?.id && item.flow.map(f => f.trim()).includes("RAISE CAR"));
     const hasDisposition = DynamicFlow.value.some(item => item.FormType === FormType.value?.id && item.flow.map(f => f.trim()).includes("DISPOSITION"));
@@ -4420,7 +4442,69 @@ const SaveASDraft = async () => {
     if(!hasRaiseCar && !hasDisposition && !hasCarIssued && !hasReceiver && !hasReceiverApproval && !hasIssuerApproval &&!hasVerification){
         return toast.warning("Please Maintain Dynamic Flow Configuration First")
     }
-    
+
+    if (['NEW'].includes(IssueStatus.value) && (buttonTextSaveAsDraft.value == 'Save As Draft')){
+
+        // if( !selectedPICIssuerAuthotizeMail.value || selectedPICIssuerAuthotizeMail.value.length === 0 ||
+        //     !selectedFinalApprovalIssueEmail.value || selectedFinalApprovalIssueEmail.value.length === 0 ||
+        //     !selectedSuppOrDept.value || !(selectedVendor.value || selectedissueuser.value || selectedissueuser.value.length === 0))
+        // {
+
+        Issuerimages.value.forEach(image => {
+        data.append('NCCategoryImgFiles', image.file);
+        });
+
+        IssuerFileNC.value.forEach(files => {
+            data.append('NCCategoryFiles', files.file);
+        });
+
+        const combined = [
+            ...(selectedPICIssuerAuthotizeMail.value ? selectedPICIssuerAuthotizeMail.value.map(item => ({
+                ...item,
+                UserLevel: 'PIC'
+            })) : []),
+            ...(selectedFinalApprovalIssueEmail.value ? selectedFinalApprovalIssueEmail.value.map(item => ({
+                ...item,
+                UserLevel: 'Approval'
+            })) : []),
+            ...(selectedissueuser.value ? selectedissueuser.value.map(item => ({
+                ...item,
+                UserLevel: 'IssueUser'
+            })) : []),
+            ...(selectedMailTocc.value ? selectedMailTocc.value.map(item => ({
+                ...item,
+                UserLevel: 'MailToCC'
+            })) : []),
+
+        ];
+
+        const uniqueData = new Map();
+        combined.forEach(item => {
+            const key = `${item.id}-${item.UserLevel}`;  
+            if (!uniqueData.has(key)) {
+                uniqueData.set(key, item);
+            }
+        });
+
+        // Masukkan ke FormData
+        let index = 0;
+        uniqueData.forEach(item => {
+            data.append(`IssueFeedBackEmailRecipients[${index}].UseID`, item.id);
+            data.append(`IssueFeedBackEmailRecipients[${index}].UseNam`, item.UseNam);
+            data.append(`IssueFeedBackEmailRecipients[${index}].UseEmail`, item.UseEmail);
+            data.append(`IssueFeedBackEmailRecipients[${index}].UserLevel`, item.UserLevel);
+            console.log(`IssueFeedBackEmailRecipients[${index}]`, item.id, item.UseNam, item.UseEmail, item.UserLevel);
+            index++;
+        });
+
+
+            issendemail = false;
+            data.append('IssueStatus', 'DRAFT-SUBMIT');
+            data.append('MainStatus', "CAR RAISE");
+            url= 'dnf/ProcessSubmit';
+        }
+    // }
+
     if (userAction.value === 'RECEIVER-ACT' && ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) 
     && (buttonTextSaveAsDraft.value == 'Save As Draft')){
         
@@ -4468,7 +4552,7 @@ const SaveASDraft = async () => {
             data.append('IssueStatus', 'COMPLETE');
             data.append('MainStatus', "CLOSED");
         }
-         if(buttonTextSaveAsDraft.value == "Save As Draft" && ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value)){
+        if(buttonTextSaveAsDraft.value == "Save As Draft" && ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value)){
             url= 'dnf/ReceiverActionUpdate';
             data.append('mailWStatus', "ISSUED");
             data.append('sendmailUserAction', "Supllier Action Update");
@@ -6144,7 +6228,17 @@ const DynamicFlow = ref([]);
                 .split(',')
                 .map((q) => q.trim()) // Trim spaces
                 .filter((q, index, self) => self.indexOf(q) === index) // Remove duplicates
-                .map((q) => ({ label: q, id: q })); // Map to label-value pairs
+                .map((q) => {
+                    let idValue = q; // Default: nilai string asli
+                    // Konversi 'True'/'true' menjadi 1, 'False'/'false' menjadi 0
+                    if (q.toLowerCase() === 'true') {
+                        idValue = 1;
+                    } else if (q.toLowerCase() === 'false') {
+                        idValue = 0;
+                    }
+                    // Tambahkan kondisi lain jika Anda memiliki string lain yang perlu dikonversi ke 0/1
+                    return { label: q, id: idValue }; // 'id' akan digunakan sebagai 'value' input radio
+                });
         
             return {
                 ...item, // Spread the rest of the item properties

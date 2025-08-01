@@ -70,6 +70,7 @@
     },
 
     "issuesubmission": {
+        "DynamicPageTitle":"单件反馈报告",
         "PageTitleNCR": "NCR单件反馈报告",
         "PageTitleQFR": "QFR单件反馈报告",
         "PageTitleGeneral": "General单件反馈报告",
