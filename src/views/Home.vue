@@ -27,7 +27,7 @@
                                         :multiple="false"
                                         :close-on-select="true"
                                         :preserve-selection="true"
-                                        :noOptionsText="$t('global.nooptions')"
+                                        :noOptionsText="$t('global.nooptions')" 
                                         :placeholder="$t('homePage.selectFormTypePlaceHolder')"
                                         v-tooltip="{ content: $t('homePage.selectFormTypePlaceHolder'), placement: 'top', delay: { show: 100, hide: 2000 }, html: true }"
                                         selectLabel="Select"
@@ -458,6 +458,14 @@ const initializeFormTypeDropdownOptions = async () => {
             text: ft,
             id: ft
         }));
+
+        const ncrQfrOption = {
+            text: 'NCR/QFR',
+            id: 'NCR/QFR'
+        };
+        
+            formTypeOption.value.push(ncrQfrOption);
+        
     }
 };
 
@@ -507,7 +515,9 @@ const GetTotalRecordForEachStts = async () => {
             DeptList: SuppOrDeptoptions.value,
             ProductList : Productoptions.value,
             defDataShow:setDefDataShow.value,
-            formtype:selectedFormType.value?.id,
+            formtype: Array.isArray(selectedFormType.value)
+            ? selectedFormType.value.map(item => item.id)
+            : selectedFormType.value?.id
         }
 
         const result = await store.dispatch('ifbr/GetTotalRecordForEachStts', data);
@@ -539,7 +549,12 @@ const IsvendorAllowAllDataToAcc = async () => {
 }
 
 const onClickAction = async (status) => {
-    store.dispatch('sendParamDashboardToReport', { paramStatus: status, formType: selectedFormType.value?.id });
+     const formType = Array.isArray(selectedFormType.value)
+        ? selectedFormType.value.map(item => item.id)
+        : selectedFormType.value?.id;
+
+    store.dispatch('sendParamDashboardToReport', { paramStatus: status, formType: formType });
+            console.log(formType)
     router.push({ name: 'issueFeedBackRpt' });
 };
 
@@ -592,48 +607,54 @@ const DynamicFlow = ref([]);
     };
 
     const hasRaiseCar = ref(true);
-    const hasDisposition = ref(true);
-    const hasCarIssued = ref(true);
-    const hasReceiver = ref(true);
-    const hasReceiverApproval = ref(true);
-    const hasIssuerApproval = ref(true);
-    const hasVerification = ref(true);
+    const hasDisposition = ref(true);
+    const hasCarIssued = ref(true);
+    const hasReceiver = ref(true);
+    const hasReceiverApproval = ref(true);
+    const hasIssuerApproval = ref(true);
+    const hasVerification = ref(true);
 
-    const RaiseCarSeqNo = ref(1);
-    const DispositionSeqNo = ref(2);
-    const CarIssuedSeqNo = ref(3);
-    const ReceiverSeqNo = ref(4);
-    const ReceiverApprovalSeqNo = ref(5);
-    const IssuerApprovalSeqNo = ref(6);
-    const VerificationSeqNo = ref(7);
+    const RaiseCarSeqNo = ref(1);
+    const DispositionSeqNo = ref(2);
+    const CarIssuedSeqNo = ref(3);
+    const ReceiverSeqNo = ref(4);
+    const ReceiverApprovalSeqNo = ref(5);
+    const IssuerApprovalSeqNo = ref(6);
+    const VerificationSeqNo = ref(7);
 
 const AllFlow = async () => {
   await GetDynamicFlowConfiguration();
-  if (selectedFormType.value && selectedFormType.value?.id.length > 0) {
+  if (selectedFormType.value && selectedFormType.value?.id?.length > 0) {
+    let currentFormTypeId = selectedFormType.value.id;
+
+    // If the ID is "NCR/QFR", change it to "NCR"
+    if (currentFormTypeId === "NCR/QFR") {
+      currentFormTypeId = "NCR";
+    }
     hasRaiseCar.value = DynamicFlow.value.some(item =>
-        selectedFormType.value && item.FormType === selectedFormType.value.id && item.flow.map(f => f.trim()).includes("RAISE CAR")
+        selectedFormType.value && item.FormType === currentFormTypeId && item.flow.map(f => f.trim()).includes("RAISE CAR")
     );
     hasDisposition.value = DynamicFlow.value.some(item =>
-      selectedFormType.value && item.FormType === selectedFormType.value.id && item.flow.map(f => f.trim()).includes("DISPOSITION")
+      selectedFormType.value && item.FormType === currentFormTypeId && item.flow.map(f => f.trim()).includes("DISPOSITION")
     );
     hasCarIssued.value = DynamicFlow.value.some(item =>
-      selectedFormType.value && item.FormType === selectedFormType.value.id && item.flow.map(f => f.trim()).includes("CAR ISSUED")
+      selectedFormType.value && item.FormType === currentFormTypeId && item.flow.map(f => f.trim()).includes("CAR ISSUED")
     );
     hasReceiver.value = DynamicFlow.value.some(item =>
-      selectedFormType.value && item.FormType === selectedFormType.value.id && item.flow.map(f => f.trim()).includes("RECEIVER")
+      selectedFormType.value && item.FormType === currentFormTypeId && item.flow.map(f => f.trim()).includes("RECEIVER")
     );
     hasReceiverApproval.value = DynamicFlow.value.some(item =>
-      selectedFormType.value && item.FormType === selectedFormType.value.id && item.flow.map(f => f.trim()).includes("RECEIVER APPROVAL")
+      selectedFormType.value && item.FormType === currentFormTypeId && item.flow.map(f => f.trim()).includes("RECEIVER APPROVAL")
     );
     hasIssuerApproval.value = DynamicFlow.value.some(item =>
-      selectedFormType.value && item.FormType === selectedFormType.value.id && item.flow.map(f => f.trim()).includes("ISSUER APPROVAL")
+      selectedFormType.value && item.FormType === currentFormTypeId && item.flow.map(f => f.trim()).includes("ISSUER APPROVAL")
     );
     hasVerification.value = DynamicFlow.value.some(item =>
-      selectedFormType.value && item.FormType === selectedFormType.value.id && item.flow.map(f => f.trim()).includes("VERIFICATION")
+      selectedFormType.value && item.FormType === currentFormTypeId && item.flow.map(f => f.trim()).includes("VERIFICATION")
     );
 
     // dynamic dashboard menu numbering based on flow
-    const dynamicFlowBasedOnFormType = DynamicFlow.value.filter(item => item.FormType == selectedFormType.value.id);
+    const dynamicFlowBasedOnFormType = DynamicFlow.value.filter(item => item.FormType == currentFormTypeId);
     let dynamicFlowSeq = [];
 
     if(dynamicFlowBasedOnFormType != null && dynamicFlowBasedOnFormType.length > 0){
