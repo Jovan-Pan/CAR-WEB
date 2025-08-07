@@ -459,13 +459,14 @@ const initializeFormTypeDropdownOptions = async () => {
             id: ft
         }));
 
-        const ncrQfrOption = {
-            text: 'NCR/QFR',
-            id: 'NCR/QFR'
-        };
+        if(store.getters[`auth/getUserPlant`] !=2200 ){
+            const ncrQfrOption = {
+                text: 'NCR/QFR',
+                id: 'NCR/QFR'
+            };
         
             formTypeOption.value.push(ncrQfrOption);
-        
+        }
     }
 };
 

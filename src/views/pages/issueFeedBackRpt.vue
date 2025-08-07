@@ -988,7 +988,7 @@ const getUserStatusAuthorize = async () => {
 }
 
 const isbtnActionAuthorize = (data, useraction) => {
-    if(data.formType !== "NCR" && data.formType !== "QFR" && data.formType !=="PNR")
+    if(data.formType !== "NCR" && data.formType !== "QFR" && data.formType !=="PNR" && data.formType !=="CAR")
     {
         const userid = store.getters['auth/getUserId'];
         if(!data.emailRecipientsList.some(recipient => recipient.useID === userid && recipient.userLevel === "MailToCC")){
@@ -1094,7 +1094,7 @@ const onClicEditSpAdmin = async (formNumber,useraction) => {
 };
 const onClickAction = async (formNumber,formType,useraction) => {
     store.dispatch('updateIssueData', { FormNumber: formNumber, userAction: useraction });
-    if(formType == "NCR" || formType == "QFR" || formType == "PNR")
+    if(formType == "NCR" || formType == "QFR" || formType == "PNR" || formType == "CAR")
     {
     router.push({ name: 'issueSubmission' });
     }
