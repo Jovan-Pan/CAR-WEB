@@ -3231,7 +3231,7 @@ const getFormType = async () => {
     if(store.getters['auth/getUserPlant'] == 2200)
     {
         FormTypeoptions.value = [
-        { id: 'PNR', text: 'PNR' },
+        { id: 'CAR', text: 'CAR' },
         ];
         
     }else{
@@ -3614,7 +3614,7 @@ const ProcessSubmit = async () => {
         data.append('useraction', "ACKNOWLEDGE");
     }
     else if (userAction.value === 'ACKNOWLEDGE' && ['SUBMITED', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && buttonText.value == 'Approve'){
-        // if(store.getters[`auth/getUserPlant`] !=2200 ){
+        if(store.getters[`auth/getUserPlant`] !=2200 ){
 
         url= 'ism/issuerMngUpdate';
         if(IssueStatus.value == "RE-SUBMIT-APPEAL"){
@@ -3631,24 +3631,24 @@ const ProcessSubmit = async () => {
         data.append('sendmailUserAction', "Updated");
         data.append('FlowStatus', "RAISE CAR");
         data.append('useraction', "PDA-DECISION");
-        // }else{
+        }else{
 
-        // url= 'ism/issuerMngUpdate';
-        // if(IssueStatus.value == "RE-SUBMIT-APPEAL"){
-        //     data.append('IssueStatus', 'ISSUED-APPEAL');
-        // }
-        // else{
-        //     data.append('IssueStatus', 'ISSUED');
-        // }
+        url= 'ism/issuerMngUpdate';
+        if(IssueStatus.value == "RE-SUBMIT-APPEAL"){
+            data.append('IssueStatus', 'ISSUED-APPEAL');
+        }
+        else{
+            data.append('IssueStatus', 'ISSUED');
+        }
         
-        // data.append('Comment', AcknowledgeComment.value !== undefined && AcknowledgeComment.value !== null ? AcknowledgeComment.value : '');
+        data.append('Comment', AcknowledgeComment.value !== undefined && AcknowledgeComment.value !== null ? AcknowledgeComment.value : '');
 
-        // data.append('mailWStatus', "ISSUED");
-        // data.append('mailactionType', "issuerMngUpdate");
-        // data.append('sendmailUserAction', "Updated");
-        // data.append('FlowStatus', "CAR ISSUED");
-        // data.append('useraction', "RECEIVER-ACT");
-        // }
+        data.append('mailWStatus', "ISSUED");
+        data.append('mailactionType', "issuerMngUpdate");
+        data.append('sendmailUserAction', "Updated");
+        data.append('FlowStatus', "CAR ISSUED");
+        data.append('useraction', "RECEIVER-ACT");
+        }
     }
     else if (userAction.value === 'PDA-DECISION' && IssueStatus.value === 'OPEN' && buttonText.value == 'Submit'){
         url= 'ism/pdaDecision';
