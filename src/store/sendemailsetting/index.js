@@ -40,7 +40,7 @@ export default {
         async GetSendMailSetting(_, payload) {
             try {
                 globals.$store.commit('triggerLoading', true);
-                let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/SendMailSetting/GetSendMailSetting?search=${payload.search}&ATsearchADV=${payload.ATsearchADV}&ATDsearchADV=${payload.ATDsearchADV}&DelFlag=${payload.DelFlag}`;
+                let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/SendMailSetting/GetSendMailSetting?search=${payload.search}&ATsearchADV=${payload.ATsearchADV}&ATDsearchADV=${payload.ATDsearchADV}&DelFlag=${payload.DelFlag}&plant=${payload.plant}`;
     
                 const response = await globals.$axios.get(url);
                 if (!response.data.success) {

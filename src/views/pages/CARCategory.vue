@@ -32,7 +32,7 @@
                                     <button
                                     class="nav-link pi pi-wrench"
                                     :class="{ active: activeTab === 'edit' }"
-                                    @click="activeTab = 'edit'"
+                                    @click="EditPage()"
                                     >
                                     </button>
                                 </li>
@@ -327,14 +327,14 @@
                                                     $t('Masterdata.entries')
                                                 "
                                                     tableStyle="min-width: 100%" :rowClass="rowClass" >
-                                            <Column field="CARCategory" :header="$t('CARCategory.CARCategory')" sortable  >
-                                                <template #filter>
-                                                    <InputText v-model="invalidDataFilters['CARCategory'].value" :placeholder="$t('CARCategory.CARCategory')" class="small-input"/>
-                                                </template>
-                                            </Column>
                                             <Column field="Plant" :header="$t('CARCategory.Plant')" sortable  >
                                                 <template #filter>
                                                     <InputText v-model="invalidDataFilters['Plant'].value" :placeholder="$t('CARCategory.Plant')" class="small-input"/>
+                                                </template>
+                                            </Column>
+                                            <Column field="CARCategory" :header="$t('CARCategory.CARCategory')" sortable  >
+                                                <template #filter>
+                                                    <InputText v-model="invalidDataFilters['CARCategory'].value" :placeholder="$t('CARCategory.CARCategory')" class="small-input"/>
                                                 </template>
                                             </Column>
                                             <Column field="Issue Remark" :header="$t('Masterdata.IssueRemark')" sortable >
@@ -350,7 +350,7 @@
                                 <Button
                                     :label="$t('Masterdata.close')"
                                     icon="pi pi-times"
-                                    calss="p-button-text p-button-outlined p-button-danger"
+                                    class="p-button-text p-button-outlined p-button-danger"
                                     @click="hideInvalidDataDialog"
                                 />
                             </div>
@@ -418,6 +418,11 @@
     const isviewOnly = ref(true);
     const SearchValue = ref('');
     const SearchADVValue = ref('');
+
+    const EditPage = () => {
+        editForm.value = {  CARCategory :'' }
+        activeTab.value = 'edit';
+    };
 
     const triggerFileUpload = () => {
         fileInput.value.click();
@@ -558,8 +563,8 @@
     };
 
     const saveEdit = async () => {
-        if (await validateBeforeCRUD())
-        {
+        // if (await validateBeforeCRUD())
+        // {
             if (isEditMode.value) {
                 // await validateBeforeCRUD();
                 await UpdateNewCARCategory();
@@ -575,7 +580,7 @@
                 }
             }
             // activeTab.value = 'list';
-        }
+        // }
     };
 
     const handleSearch = () => {
@@ -774,9 +779,10 @@
 
     // Prepare data rows
     const excelRows = [
-        ['NO', 'CARCategory', 'CreatedBy','CreatedByName','CreatedDate','UpdatedBy','UpdatedByName','UpdatedDate' ],
+        ['NO','Plant', 'CARCategory', 'CreatedBy','CreatedByName','CreatedDate','UpdatedBy','UpdatedByName','UpdatedDate' ],
         ...rowsToExport.map(row => [
             row['NO'] || '',
+            row['Plant'] || '',
             row['CARCategory'] || '',
             row['CreatedBy'] || '',
             row['CreatedByName'] || '',
@@ -831,7 +837,8 @@
         const data = {
             search: search,
             searchADV:searchADV,
-            delflag : delflag
+            delflag : delflag,
+            plant: store.getters['auth/getUserPlant']
         }
 
     const result = await store.dispatch('ccm/GetCARCategory', data);

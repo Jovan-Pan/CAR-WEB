@@ -457,12 +457,12 @@
                                                             <div class="col-md-5">
                                                             <label for="txtquery">{{$t('DynamicFormConfiguration.query')}} <span class="text-danger">*</span>
                                                                 <i class="pi pi-info" 
-                                                                    v-tooltip="$t('DynamicFormConfiguration.AvaParam')"
-                                                                    data-pr-tooltip-options='{"escape": false}'></i></label>
+                                                                    v-tooltip="'Available Parameter to Use @Userid and @Plant'"></i>
+                                                                </label>
                                                             </div>
                                                             <div class="col-md-7">
                                                                 <textarea class="form-control form-control-sm text-black" v-model="txtquerymodel" id="txtquery" rows="5"
-                                                                ></textarea>
+                                                                 :placeholder="'Query Example: SELECT plant AS label, plant AS id FROM tplant Where plant = @plant'"></textarea>
                                                                 <p v-if="!istxtquerymodel" class="error-message">
                                                                     {{$t('DynamicFormConfiguration.provTextboxquery')}}
                                                                 </p>
@@ -798,8 +798,8 @@
                                                     $t('of') + ' {totalRecords} ' +
                                                     $t('Masterdata.entries')
                                                 "
-                                                    tableStyle="min-width: 100%" :rowClass="rowClass" >
-                                            <Column field="plant" :header="$t('DynamicFormConfiguration.plant')" sortable class="auto-width-nowrap">
+                                                    tableStyle="min-width: 100%" >
+                                            <Column field="Plant" :header="$t('DynamicFormConfiguration.plant')" sortable class="auto-width-nowrap">
                                                 <template #filter>
                                                     <InputText v-model="invalidDataFilters['plant'].value" :placeholder="$t('DynamicFormConfiguration.filterplant')" class="small-input"/>
                                                 </template>
@@ -846,7 +846,7 @@
                                             </Column>
                                             <Column field="query" :header="$t('DynamicFormConfiguration.query')" sortable class="auto-width-nowrap" >
                                                 <template #filter>
-                                                    <InputText v-model="invalidDataFilters['Query'].value" :placeholder="$t('DynamicFormConfiguration.filterQuery')" class="small-input"/>
+                                                    <InputText v-model="invalidDataFilters['query'].value" :placeholder="$t('DynamicFormConfiguration.filterQuery')" class="small-input"/>
                                                 </template>
                                             </Column>
                                             <Column field="DataOption" :header="$t('DynamicFormConfiguration.DataOption')" sortable class="auto-width-nowrap" >
@@ -894,7 +894,7 @@
                             <div class="dialog-content-Invalid">
                                 <div class="row">
                                     <div class="col-md-10">
-                                        <label class="mr-2">{{ $t('Masterdata.show') }} <input class="form-control form-control-sm " v-model="rowsPerPageInvaliddata" @input="updateRowsPerPageInvalidData" value="10" style="width:80px; display:unset;" type="number" min="1"> {{ $t('Masterdata.entries') }}</label>
+                                        <label class="mr-2">{{ $t('Masterdata.show') }} <input class="form-control form-control-sm " v-model="rowsPerPageTestQuery" @input="updateRowsPerPageTestQuery" value="10" style="width:80px; display:unset;" type="number" min="1"> {{ $t('Masterdata.entries') }}</label>
                                         <InputText v-model="TestingQueryFilters['global'].value" :placeholder="$t('Masterdata.filterallcolumns')"  />
                                     </div>
                                     <div class="col-md-2">
@@ -903,7 +903,7 @@
                                 </div>
                                 <div class="row">
                                     <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12 nopadding tablediv">
-                                        <DataTable ref="dtTestingQuery" :value="TestingQueryDataTable"  :filters="TestingQueryFilters"  filterDisplay="row" paginator :rows="rowsPerPageInvaliddata"
+                                        <DataTable ref="dtTestingQuery" :value="TestingQueryDataTable"  :filters="TestingQueryFilters"  filterDisplay="row" paginator :rows="rowsPerPageTestQuery"
                                                     :paginatorTemplate="customPaginatorTemplate" class="small-input" dataKey="idf"
                                                     :currentPageReportTemplate="
                                                     $t('showing') + ' {first} ' +
@@ -1068,6 +1068,7 @@ const dynamicColumns = ref([]);
 const dataValidCount = ref(0);
 const dataInvalidCount = ref(0);
 const rowsPerPageInvaliddata = ref(10);
+const rowsPerPageTestQuery = ref(10);
 const isInvalidDataDialogVisible = ref(false);
 const isTestingQueryDialogVisible = ref(false);
 
@@ -1403,6 +1404,19 @@ const isselectedFields = computed(() => {
         }
     };
 
+    
+    const updateRowsPerPageTestQuery = (event) => {
+        const value = parseInt(event.target.value, 10);
+        if (value > 0) {
+            rowsPerPageTestQuery.value = value;
+        }
+        else
+
+        {
+            rowsPerPageTestQuery.value = 1;
+        }
+    };
+
     const updateRowsPerPage = (event) => {
     const value = parseInt(event.target.value);
     if (value > 0) {
@@ -1532,7 +1546,7 @@ const isselectedFields = computed(() => {
     const getFilterValue = (filter) => (filter?.value ?? '').toString();
     const global = getFilterValue(invalidDataFilters.value.global);
     const DynamicFormConfiguration = getFilterValue(invalidDataFilters.value.DynamicFormConfiguration);
-    const Plant = getFilterValue(invalidDataFilters.value.Plant);
+    const Plant = getFilterValue(invalidDataFilters.value.plant);
     const IssueRemark = getFilterValue(invalidDataFilters.value['Issue Remark']);
 
     const includesFilter = (dataValue, filterValue) => {
@@ -1826,8 +1840,8 @@ const isselectedFields = computed(() => {
             formType: item.formType ? item.formType.trim() : ''
         }));
         // DynamicFormData.value = result
-        console.log('Initialized Existing Field Names:', existingFieldNames.value);
-        console.log('result:', result);
+        // console.log('Initialized Existing Field Names:', existingFieldNames.value);
+        // console.log('result:', result);
         DynamicFormData.value = result.map ((item) => ({
             ID: item.id,
             plant : item.plant,
@@ -2231,7 +2245,7 @@ const DataRecover = async () => {
 
         try {
             const result = await store.dispatch('common/GetGlobalsetting', data);
-            console.log("Global Setting Result:", result); // Log the API result here
+            // console.log("Global Setting Result:", result); // Log the API result here
             return result;
         } catch (error) {
             console.error("Error fetching global setting:", error);
@@ -2433,7 +2447,7 @@ const initializeDropdownOptions = async () => {
             if (allFieldNamesSetting != null) {
                 const allFieldNames = allFieldNamesSetting.map((item) => item.settingValue.trim());
                 console.log('All Field Names:', allFieldNames);
-                console.log('Existing Field Names:', existingFieldNames.value);
+                // console.log('Existing Field Names:', existingFieldNames.value);
 
                  // Get form type from editForm
                 const formType =SelectedFormType.value || '';
@@ -2463,18 +2477,19 @@ const initializeFormTypeDropdownOptions = async () => {
 
     const allFieldNamesSetting = await getGlobalsetting('CARDynamicFormTypeOption');
         if (allFieldNamesSetting != null) {
-            const allFieldNames = allFieldNamesSetting.map((item) => item.settingValue.trim());
-            // console.log('All Field Names:', allFieldNames);
-            // console.log('Existing Field Names:', existingFieldNames.value);
+            const allFieldNames = allFieldNamesSetting
+            .map((item) => item.settingValue.trim())
+            .filter((settingValue) => !['NCR', 'QFR'].includes(settingValue));
 
             FormTypeOptions.value = allFieldNames.map((settingValue) => ({
             text: settingValue,
-            id: settingValue
+            id: settingValue,
+            $isDisabled: ['NCR', 'QFR'].includes(settingValue)
         }));
     }
 };
 
-const  assignNextSequenceOnFieldSelection = (fieldName) => {
+const assignNextSequenceOnFieldSelection = (fieldName) => {
         
     if (!fieldName) return;
 

@@ -327,14 +327,14 @@
                                                     $t('Masterdata.entries')
                                                 "
                                                     tableStyle="min-width: 100%" :rowClass="rowClass" >
-                                            <Column field="Typeofcontravention" :header="$t('Typeofcontravention.Typeofcontravention')" sortable  >
-                                                <template #filter>
-                                                    <InputText v-model="invalidDataFilters['Typeofcontravention'].value" :placeholder="$t('Typeofcontravention.Typeofcontravention')" class="small-input"/>
-                                                </template>
-                                            </Column>
                                             <Column field="Plant" :header="$t('Typeofcontravention.Plant')" sortable  >
                                                 <template #filter>
-                                                    <InputText v-model="invalidDataFilters['Plant'].value" :placeholder="$t('Typeofcontravention.Plant')" class="small-input"/>
+                                                    <InputText v-model="invalidDataFilters['Plant'].value" :placeholder="$t('Typeofcontravention.filterPlant')" class="small-input"/>
+                                                </template>
+                                            </Column>
+                                            <Column field="Typeofcontravention" :header="$t('Typeofcontravention.Typeofcontravention')" sortable  >
+                                                <template #filter>
+                                                    <InputText v-model="invalidDataFilters['Typeofcontravention'].value" :placeholder="$t('Typeofcontravention.filterTypeofcontravention')" class="small-input"/>
                                                 </template>
                                             </Column>
                                             <Column field="Issue Remark" :header="$t('Masterdata.IssueRemark')" sortable >
@@ -727,6 +727,7 @@
 
     const getFilterValue = (filter) => (filter.value ?? '').toString();
     const global = getFilterValue(filters.value.global);
+    const Plant = getFilterValue(invalidDataFilters.value.Plant);
     const Typeofcontravention = getFilterValue(filters.value.Typeofcontravention);
     const CreatedBy = getFilterValue(filters.value.CreatedBy);
     const CreatedByName = getFilterValue(filters.value.CreatedByName);
@@ -747,6 +748,7 @@
 
     var filteredData = tableData.value.filter(val => {
         return (
+            includesFilter(val.Plant, Plant) &&
             includesFilter(val.Typeofcontravention, Typeofcontravention) &&
             includesFilter(val.CreatedBy, CreatedBy) &&
             includesFilter(val.CreatedByName, CreatedByName) &&
@@ -756,7 +758,8 @@
             includesFilter(val.UpdatedDate, UpdatedDate) &&
             includesFilter(val.Typeofcontravention, search) &&
             includesFilter(val.Typeofcontravention, SearchADV) &&
-            (includesFilter(val.Typeofcontravention, global) ||
+            (includesFilter(val.Plant,global) ||
+                includesFilter(val.Typeofcontravention, global) ||
                 includesFilter(val.CreatedBy, global) ||
                 includesFilter(val.CreatedByName, global) ||
                 includesFilter(val.CreatedDate, global) ||
@@ -770,9 +773,10 @@
 
     // Prepare data rows
     const excelRows = [
-        ['NO', 'Typeofcontravention', 'CreatedBy','CreatedByName','CreatedDate','UpdatedBy','UpdatedByName','UpdatedDate' ],
+        ['NO','Plant', 'Typeofcontravention', 'CreatedBy','CreatedByName','CreatedDate','UpdatedBy','UpdatedByName','UpdatedDate' ],
         ...rowsToExport.map(row => [
             row['NO'] || '',
+            row['Plant'] || '',
             row['Typeofcontravention'] || '',
             row['CreatedBy'] || '',
             row['CreatedByName'] || '',
@@ -827,7 +831,8 @@
         const data = {
             search: search,
             searchADV:searchADV,
-            delflag : delflag
+            delflag : delflag,
+            plant: store.getters['auth/getUserPlant']
         }
 
     const result = await store.dispatch('toc/GetTypeofcontravention', data);

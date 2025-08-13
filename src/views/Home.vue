@@ -27,7 +27,7 @@
                                         :multiple="false"
                                         :close-on-select="true"
                                         :preserve-selection="true"
-                                        :noOptionsText="$t('global.nooptions')"
+                                        :noOptionsText="$t('global.nooptions')" 
                                         :placeholder="$t('homePage.selectFormTypePlaceHolder')"
                                         v-tooltip="{ content: $t('homePage.selectFormTypePlaceHolder'), placement: 'top', delay: { show: 100, hide: 2000 }, html: true }"
                                         selectLabel="Select"
@@ -69,12 +69,12 @@
                     <div class="col-md-12">
                         <div class="row">
                             <div class="col-md-1 d-flex justify-content-center align-items-center">
-                                <h5 class="text-center" v-show="hasRaiseCar || hasDisposition || hasCarIssued" v-html="$t('homePage.boxaRowGrpIssueCar') + '<br />' + $t('homePage.boxaRowGrpIssueCarDet')"></h5>
+                                <h5 class="text-center" v-show=" (hasRaiseCar || hasDisposition || hasCarIssued) && vendorAllowAllDataToAcc" v-html="$t('homePage.boxaRowGrpIssueCar') + '<br />' + $t('homePage.boxaRowGrpIssueCarDet')"></h5>
                             </div>
                             <div class="col-md-11">
                                 <div class="row">
                                     <!-- SUBMITED -->
-                                    <div class="col-md-3 row-space" @click="onClickAction('SUBMITED')" v-show="hasRaiseCar" >
+                                    <div class="col-md-3 row-space" @click="onClickAction('SUBMITED')" v-show="hasRaiseCar && vendorAllowAllDataToAcc" >
                                         <div class="card custom-shadow">
                                             <div class="d-flex flex-column cb-home1">
                                                 <div class="card-title d-flex align-items-center justify-content-between w-100">
@@ -92,7 +92,7 @@
                                     </div>
 
                                     <!-- OPEN -->
-                                    <div class="col-md-3 row-space" @click="onClickAction('OPEN')" v-show="hasDisposition">
+                                    <div class="col-md-3 row-space" @click="onClickAction('OPEN')" v-show="hasDisposition && vendorAllowAllDataToAcc">
                                         <div class="card custom-shadow">
                                             <div class="d-flex flex-column cb-home1">
                                                 <div class="card-title d-flex align-items-center justify-content-between w-100">
@@ -109,7 +109,7 @@
                                     </div>
 
                                     <!-- PDA-DECISION -->
-                                    <div class="col-md-3 row-space" @click="onClickAction('PDA-DECISION')" v-show="hasCarIssued">
+                                    <div class="col-md-3 row-space" @click="onClickAction('PDA-DECISION')" v-show="hasCarIssued && vendorAllowAllDataToAcc">
                                         <div class="card custom-shadow">
                                             <div class="d-flex flex-column cb-home1">
                                                 <div class="card-title d-flex align-items-center justify-content-between w-100">
@@ -210,7 +210,7 @@
                                     </div>
 
                                     <!-- REVIEW	 -->
-                                    <div class="col-md-3 row-space" @click="onClickAction('REVIEW')" v-show ="hasVerification">
+                                    <div class="col-md-3 row-space" @click="onClickAction('REVIEW')" v-show ="hasVerification" >
                                         <div class="card custom-shadow">
                                             <div class="d-flex flex-column cb-home3">
                                                 <div class="card-title d-flex align-items-center justify-content-between w-100">
@@ -393,6 +393,7 @@ const getUserStatusAuthorize = async () => {
     }
 }
 
+const vendorAllowAllDataToAcc =ref(true)
 const SuppOrDeptoptions = ref([]);
 const Productoptions = ref([]);
 const ttlSubmitted = ref(0);
@@ -428,16 +429,44 @@ const handleInputFormtype = async (newValue) => {
 
 const initializeFormTypeDropdownOptions = async () => {
     const storedFormType = loadFormData();
-    selectedFormType.value = storedFormType || null; 
+    selectedFormType.value = storedFormType || null;
 
-    const allFieldNamesSetting = await getGlobalsetting('CARDynamicFormTypeOption');
-        if (allFieldNamesSetting != null) {
-            const allFieldNames = allFieldNamesSetting.map((item) => item.settingValue.trim());
+    // Ambil konfigurasi Dynamic Flow
+    const data = {
+        search: '',
+        searchADV: '',
+        searchFTADV: '',
+        delflag: false,
+        plant: store.getters['auth/getUserPlant']
+    };
 
-            formTypeOption.value = allFieldNames.map((settingValue) => ({
-            text: settingValue,
-            id: settingValue
+    const result = await store.dispatch('dfl/GetDynamicFlowConfiguration', data);
+
+    if (result != null) {
+        DynamicFlow.value = result.map((item) => ({
+            ID: item.id,
+            FormType: item.formType,
+            Plant: item.plant,
+            flow: item.flow ? item.flow.split(',') : []
         }));
+
+        // Ambil daftar unik FormType dari hasil konfigurasi
+        const uniqueFormTypes = [...new Set(result.map(item => item.formType))];
+
+        // Buat dropdown option dari FormType
+        formTypeOption.value = uniqueFormTypes.map(ft => ({
+            text: ft,
+            id: ft
+        }));
+
+        if(store.getters[`auth/getUserPlant`] !=2200 ){
+            const ncrQfrOption = {
+                text: 'NCR/QFR',
+                id: 'NCR/QFR'
+            };
+        
+            formTypeOption.value.push(ncrQfrOption);
+        }
     }
 };
 
@@ -447,9 +476,18 @@ const GetSystemDeptVsUser = async () => {
             plant: store.getters['auth/getUserPlant'],
             Userid: store.getters['auth/getUserId']
         }
-
-        const result = await store.dispatch('ism/GetSystemDeptVsUser', data);
-        if(result != null){
+        let result ='';
+        if(store.getters['auth/getUserDept'] == 'VEND'){
+            if(vendorAllowAllDataToAcc.value ){
+                // result = await store.dispatch('dnf/GetSystemDeptVsUserDynamic', data);
+                result = await store.dispatch('ism/GetSystemDeptVsUser', data);
+            }else{
+                SuppOrDeptoptions.value.push("VEND");
+            }
+        }else{
+            result = await store.dispatch('dnf/GetSystemDeptVsUserDynamic', data);
+        }
+        if(result != null && result !=""){
             SuppOrDeptoptions.value = result.map((item) => item.dept);
         }
     }
@@ -472,12 +510,15 @@ const getProduct = async () => {
 const GetTotalRecordForEachStts = async () => {
     if(store.getters['auth/getUserPlant']){
         const data = {
+            Userid: store.getters['auth/getUserId'],
             plant: store.getters['auth/getUserPlant'],
             vendorcode: store.getters['auth/getVendorcode'],
             DeptList: SuppOrDeptoptions.value,
             ProductList : Productoptions.value,
             defDataShow:setDefDataShow.value,
-            formtype:selectedFormType.value?.id,
+            formtype: Array.isArray(selectedFormType.value)
+            ? selectedFormType.value.map(item => item.id)
+            : selectedFormType.value?.id
         }
 
         const result = await store.dispatch('ifbr/GetTotalRecordForEachStts', data);
@@ -495,8 +536,26 @@ const GetTotalRecordForEachStts = async () => {
     }
 }
 
+const IsvendorAllowAllDataToAcc = async () => {
+    if(store.getters['auth/getUserPlant']){
+        const data = {
+            Userid: store.getters['auth/getUserId']
+        }
+
+        const result = await store.dispatch('ifbr/AllowAllDataToAcc', data);
+        if(result != null){
+            vendorAllowAllDataToAcc.value = result.content
+        }
+    }
+}
+
 const onClickAction = async (status) => {
-    store.dispatch('sendParamDashboardToReport', { paramStatus: status, formType: selectedFormType.value?.id });
+     const formType = Array.isArray(selectedFormType.value)
+        ? selectedFormType.value.map(item => item.id)
+        : selectedFormType.value?.id;
+
+    store.dispatch('sendParamDashboardToReport', { paramStatus: status, formType: formType });
+            console.log(formType)
     router.push({ name: 'issueFeedBackRpt' });
 };
 
@@ -532,7 +591,8 @@ const DynamicFlow = ref([]);
             search: '',
             searchADV: '',
             searchFTADV : '',
-            delflag : false
+            delflag : false,
+            plant: store.getters['auth/getUserPlant']
         }
 
     const result = await store.dispatch('dfl/GetDynamicFlowConfiguration', data);
@@ -548,48 +608,54 @@ const DynamicFlow = ref([]);
     };
 
     const hasRaiseCar = ref(true);
-    const hasDisposition = ref(true);
-    const hasCarIssued = ref(true);
-    const hasReceiver = ref(true);
-    const hasReceiverApproval = ref(true);
-    const hasIssuerApproval = ref(true);
-    const hasVerification = ref(true);
+    const hasDisposition = ref(true);
+    const hasCarIssued = ref(true);
+    const hasReceiver = ref(true);
+    const hasReceiverApproval = ref(true);
+    const hasIssuerApproval = ref(true);
+    const hasVerification = ref(true);
 
-    const RaiseCarSeqNo = ref(1);
-    const DispositionSeqNo = ref(2);
-    const CarIssuedSeqNo = ref(3);
-    const ReceiverSeqNo = ref(4);
-    const ReceiverApprovalSeqNo = ref(5);
-    const IssuerApprovalSeqNo = ref(6);
-    const VerificationSeqNo = ref(7);
+    const RaiseCarSeqNo = ref(1);
+    const DispositionSeqNo = ref(2);
+    const CarIssuedSeqNo = ref(3);
+    const ReceiverSeqNo = ref(4);
+    const ReceiverApprovalSeqNo = ref(5);
+    const IssuerApprovalSeqNo = ref(6);
+    const VerificationSeqNo = ref(7);
 
 const AllFlow = async () => {
   await GetDynamicFlowConfiguration();
-  if (selectedFormType.value && selectedFormType.value?.id.length > 0) {
+  if (selectedFormType.value && selectedFormType.value?.id?.length > 0) {
+    let currentFormTypeId = selectedFormType.value.id;
+
+    // If the ID is "NCR/QFR", change it to "NCR"
+    if (currentFormTypeId === "NCR/QFR") {
+      currentFormTypeId = "NCR";
+    }
     hasRaiseCar.value = DynamicFlow.value.some(item =>
-        selectedFormType.value && item.FormType === selectedFormType.value.id && item.flow.map(f => f.trim()).includes("RAISE CAR")
+        selectedFormType.value && item.FormType === currentFormTypeId && item.flow.map(f => f.trim()).includes("RAISE CAR")
     );
     hasDisposition.value = DynamicFlow.value.some(item =>
-      selectedFormType.value && item.FormType === selectedFormType.value.id && item.flow.map(f => f.trim()).includes("DISPOSITION")
+      selectedFormType.value && item.FormType === currentFormTypeId && item.flow.map(f => f.trim()).includes("DISPOSITION")
     );
     hasCarIssued.value = DynamicFlow.value.some(item =>
-      selectedFormType.value && item.FormType === selectedFormType.value.id && item.flow.map(f => f.trim()).includes("CAR ISSUED")
+      selectedFormType.value && item.FormType === currentFormTypeId && item.flow.map(f => f.trim()).includes("CAR ISSUED")
     );
     hasReceiver.value = DynamicFlow.value.some(item =>
-      selectedFormType.value && item.FormType === selectedFormType.value.id && item.flow.map(f => f.trim()).includes("RECEIVER")
+      selectedFormType.value && item.FormType === currentFormTypeId && item.flow.map(f => f.trim()).includes("RECEIVER")
     );
     hasReceiverApproval.value = DynamicFlow.value.some(item =>
-      selectedFormType.value && item.FormType === selectedFormType.value.id && item.flow.map(f => f.trim()).includes("RECEIVER APPROVAL")
+      selectedFormType.value && item.FormType === currentFormTypeId && item.flow.map(f => f.trim()).includes("RECEIVER APPROVAL")
     );
     hasIssuerApproval.value = DynamicFlow.value.some(item =>
-      selectedFormType.value && item.FormType === selectedFormType.value.id && item.flow.map(f => f.trim()).includes("ISSUER APPROVAL")
+      selectedFormType.value && item.FormType === currentFormTypeId && item.flow.map(f => f.trim()).includes("ISSUER APPROVAL")
     );
     hasVerification.value = DynamicFlow.value.some(item =>
-      selectedFormType.value && item.FormType === selectedFormType.value.id && item.flow.map(f => f.trim()).includes("VERIFICATION")
+      selectedFormType.value && item.FormType === currentFormTypeId && item.flow.map(f => f.trim()).includes("VERIFICATION")
     );
 
     // dynamic dashboard menu numbering based on flow
-    const dynamicFlowBasedOnFormType = DynamicFlow.value.filter(item => item.FormType == selectedFormType.value.id);
+    const dynamicFlowBasedOnFormType = DynamicFlow.value.filter(item => item.FormType == currentFormTypeId);
     let dynamicFlowSeq = [];
 
     if(dynamicFlowBasedOnFormType != null && dynamicFlowBasedOnFormType.length > 0){
@@ -664,6 +730,15 @@ const AllFlow = async () => {
     hasReceiverApproval.value = true;
     hasIssuerApproval.value = true;
     hasVerification.value = true;
+
+    //Default SeqNO
+    RaiseCarSeqNo.value = ref(1);
+    DispositionSeqNo.value = ref(2);
+    CarIssuedSeqNo.value = ref(3);
+    ReceiverSeqNo.value = ref(4);
+    ReceiverApprovalSeqNo.value = ref(5);
+    IssuerApprovalSeqNo.value = ref(6);
+    VerificationSeqNo.value = ref(7);
   }
 };
 
@@ -690,6 +765,16 @@ watch(
     },
     { deep: true }
 );
+
+watch(
+    () => store.getters['auth/getUserPlant'],
+    (newPlant, oldPlant) => {
+        if (oldPlant && newPlant && oldPlant !== newPlant) {
+            selectedFormType.value = null;
+        }
+    }
+);
+
 onBeforeMount(async () => {
     if (!store.getters['auth/isLoggedIn']) return;
     
@@ -700,6 +785,10 @@ onMounted(async () => {
         await GetFormAuthorize();
         await initializeFormTypeDropdownOptions();
         await AllFlow();
+        if(store.getters['auth/getUserDept'] === 'VEND')
+        {
+        await IsvendorAllowAllDataToAcc();
+        }
         const usrSttsAuth= await getUserStatusAuthorize();
         if(usrSttsAuth){
             if (usrSttsAuth.includes('ACTION-ISSUED')) {
@@ -717,7 +806,7 @@ onMounted(async () => {
             UserStatusAuth.value = usrSttsAuth;
         }
 
-        if(store.getters['auth/getUserDept'] !== "VEND"){
+        if(vendorAllowAllDataToAcc.value || store.getters['auth/getUserDept'] !== 'VEND'){
             await GetSystemDeptVsUser();
             await getProduct();
         }
@@ -727,9 +816,9 @@ onMounted(async () => {
             setDefDataShow.value = DefDataShow[0].settingValue;
         }
         
-        if(SuppOrDeptoptions.value && Productoptions.value){
+        // if(SuppOrDeptoptions.value && Productoptions.value){
             await GetTotalRecordForEachStts();
-        }
+        // }
     }
 });
 

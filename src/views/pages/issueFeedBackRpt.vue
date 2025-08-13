@@ -18,7 +18,7 @@
             <div class="col-xl-12 col-lg-12 col-md-12 col-12 layout-spacing">
                 <div class="panel br-4">
                     <div class="panel-body">
-                        
+
                         <div class="row align-items-center">
                             <div class="col text-center">
                                 <h2 class="fw-bold mb-0" style="font-size: 13pt;">{{ $t('issueFeedbckRpt.formTitle') }}</h2>
@@ -30,7 +30,7 @@
 
 
 
-                        
+
                         <div class="row  row-space-section">
                             <!-- Tabs Navigation -->
                             <ul class="nav nav-tabs" role="tablist">
@@ -68,23 +68,51 @@
                                 <div v-if="activeTab === 'tab1'" class="tab-pane active">
                                     <div class="row  row-space-section"></div>
                                     <div class="col-md-12">
-                                        <DataTable dataKey="formNo" :value="issuFeedbackContent" showGridlines stripedRows style="font-size:12px;" 
-                                                paginator :rows="tablerowsPerPage" :rowsPerPageOptions="tablerowsPerPageOption"
+                                        <DataTable dataKey="formNo" :value="issuFeedbackContent" showGridlines stripedRows style="font-size:12px;"
+                                                paginator :rows="tablerowsPerPage" :rowsPerPageOptions="tablerowsPerPageOption" :totalRecords="totalRecords"
                                                 paginatorTemplate="RowsPerPageDropdown FirstPageLink PrevPageLink CurrentPageReport NextPageLink LastPageLink"
                                                 currentPageReportTemplate="{first} to {last} of {totalRecords}"
                                                 v-model:expandedRows="expandedRows"
                                                 @row-expand="onRowExpand"
                                                 @row-collapse="onRowCollapse"
-                                                :sortField="'formNo'"
-                                                :sortOrder="-1" 
+                                                v-model:sortField="sortField"  
+                                                v-model:sortOrder="sortOrder"  
+                                                @sort="onSort"
                                                 :rowClass="rowClassMethod"
+                                                @page="onPage"
+                                                lazy="true"
                                                 >
                                             <template #header>
+                                                <div class="col-md-3 mb-3">
+                                                    <label for="ddlFormType" v-text="$t('issueFeedbckRpt.formType')"></label>
+                                                    <Multiselect id="ddlFormTypeData" v-model="selectedFormType"
+                                                        :options="formTypeOption"
+                                                        :multiple="false"
+                                                        :close-on-select="true"
+                                                        :preserve-selection="true"
+                                                        :noOptionsText="$t('global.nooptions')"
+                                                        :placeholder="$t('global.selectoptions')"
+                                                        selectLabel="Select"
+                                                        deselectLabel="remove"
+                                                        :showLabels="true"
+                                                        label="text"
+                                                        track-by="id"
+                                                        :allow-clear="true"
+                                                        class="custom-multiselect"
+                                                        openDirection="below"
+                                                        @select="setLastActive('ddlFormTypeData')"   
+                                                        @remove="setLastActive('ddlFormTypeData')"
+                                                        @close="resetActiveDropdown">
+                                                        <template #noResult>
+                                                            {{$t('global.nomatchingData')}}
+                                                        </template>
+                                                    </Multiselect>
+                                                </div>
                                                 <div class="d-flex justify-content-between">
                                                     <div>
-                                                        {{$t('issueFeedbckRpt.show')}} 
-                                                        <input type="number" class="form-control-sm showentrieInput" id="txtShowentries" 
-                                                            v-model="tablerowsPerPage" @change="showentriesChange"/> 
+                                                        {{$t('issueFeedbckRpt.show')}}
+                                                        <input type="number" class="form-control-sm showentrieInput" id="txtShowentries"
+                                                            v-model="tablerowsPerPage" @change="showentriesChange"/>
                                                         {{$t('issueFeedbckRpt.entries')}}
                                                     </div>
                                                     <div>
@@ -106,19 +134,32 @@
                                                 </template>
                                             </Column>
                                             <Column field="formNo" :header="$t('issueFeedbckRpt.formNo')" :sortable= "true"></Column>
-                                            <Column v-for="col in filteredColumns" 
-                                                    :key="col.field" 
-                                                    :field="col.field" 
-                                                    :header="col.header" 
+                                            <Column v-for="col in filteredColumns"
+                                                    :key="col.field"
+                                                    :field="col.field"
+                                                    :header="col.header"
                                                     :sortable="col.sortable">
                                                 <template v-if="col.format" #body="slotProps">
-                                                    {{slotProps.data[col.field] !== null ? (col.format === 'formatDate' ? formatDate(slotProps.data[col.field]) : formatDatefull(slotProps.data[col.field])):'' }} 
+                                                    {{slotProps.data[col.field] !== null ? (col.format === 'formatDate' ? formatDate(slotProps.data[col.field]) : formatDatefull(slotProps.data[col.field])):'' }}
+                                                </template>
+
+                                                <template v-else #body="slotProps">
+                                                    {{
+                                                        col.header === 'Status Detail'
+                                                        ? slotProps.data[col.field] === 'PDA-DECISION'
+                                                            ? 'CAR ISSUING'
+                                                            : slotProps.data[col.field] === 'PDA-DECISION-APPEAL'
+                                                            ? 'DECISION-APPEAL'
+                                                            : slotProps.data[col.field]
+                                                        : slotProps.data[col.field]
+                                                    }}
                                                 </template>
                                             </Column>
                                             <Column field="status" :header="$t('issueFeedbckRpt.action')" :frozen="true">
                                                 <template #body="slotProps">
                                                     <div class="btn-group" role="group" aria-label="Basic example">
                                                     <button type="button" class="btn btn-outline-primary btn-sm" @click="onClickAction(slotProps.data.formNo, slotProps.data.formType, 'PREVIEW')" ><i class="bi bi-eye" style="color: blue;"></i> {{$t('issueFeedbckRpt.preview')}}</button>
+                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'DRAFT-SUBMIT')" @click="onClickAction(slotProps.data.formNo, slotProps.data.formType, 'DRAFT-SUBMIT')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.draft') }}</button>
                                                     <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'EDIT',)" @click="onClickAction(slotProps.data.formNo, slotProps.data.formType, 'EDIT')"><i class="bi bi-pencil-square" style="color: orangered;"></i> {{ $t('issueFeedbckRpt.edit') }}</button>
                                                     <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'ACKNOWLEDGE')" @click="onClickAction(slotProps.data.formNo, slotProps.data.formType, 'ACKNOWLEDGE')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.acknowledge') }}</button>
                                                     <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'PDA-DECISION')" @click="onClickAction(slotProps.data.formNo, slotProps.data.formType, 'PDA-DECISION')"><i class="bi bi-pencil-square" style="color: orangered;"></i> {{ $t('issueFeedbckRpt.pdaDecision') }}</button>
@@ -139,13 +180,13 @@
                                                     <Column :header="$t('issueFeedbckRpt.action')">
                                                         <template #body="detailSlotProps">
                                                             <div style="display: flex; justify-content: center; align-items: center;">
-                                                                <a title="Preview File" v-if="isPreviewable(detailSlotProps.data.fileExt)" 
-                                                                class="bi bi-eye" 
-                                                                style="font-size: 18px; color: blue; cursor: pointer; margin-right: 10px;" 
+                                                                <a title="Preview File" v-if="isPreviewable(detailSlotProps.data.fileExt)"
+                                                                class="bi bi-eye"
+                                                                style="font-size: 18px; color: blue; cursor: pointer; margin-right: 10px;"
                                                                 @click="FilePreview(detailSlotProps.data.filePath, detailSlotProps.data.oriFileName, detailSlotProps.data.fileExt)">
                                                                 </a>
-                                                                <a title="Download File" class="bi bi-download" 
-                                                                style="font-size: 18px; color: green; cursor: pointer;" 
+                                                                <a title="Download File" class="bi bi-download"
+                                                                style="font-size: 18px; color: green; cursor: pointer;"
                                                                 @click="FileDownload(detailSlotProps.data.filePath, detailSlotProps.data.oriFileName, detailSlotProps.data.fileExt)">
                                                                 </a>
                                                             </div>
@@ -161,9 +202,9 @@
                                     <div class="row">
                                         <div class="col-md-3">
                                             <label for="ddlFormType" v-text="$t('issueFeedbckRpt.formType')"></label>
-                                            <Multiselect id="ddlFormType" v-model="selectedFormType" 
-                                                :options="formTypeOption" 
-                                                :multiple="true"
+                                            <Multiselect id="ddlFormType" v-model="selectedFormType"
+                                                :options="formTypeOption"
+                                                :multiple="false"
                                                 :close-on-select="true"
                                                 :preserve-selection="true"
                                                 :noOptionsText="$t('global.nooptions')"
@@ -174,8 +215,11 @@
                                                 label="text"
                                                 track-by="id"
                                                 :allow-clear="true"
-                                                class="custom-multiselect" 
-                                                openDirection="below">
+                                                class="custom-multiselect"
+                                                openDirection="below"
+                                                @select="setLastActive('ddlFormType')"   
+                                                @remove="setLastActive('ddlFormType')"
+                                                @close="resetActiveDropdown">
                                                 <template #noResult>
                                                     {{$t('global.nomatchingData')}}
                                                 </template>
@@ -184,8 +228,8 @@
 
                                         <div class="col-md-3">
                                             <label for="ddlFormNumber" v-text="$t('issueFeedbckRpt.formNo')"></label>
-                                            <Multiselect id="ddlFormNumber" v-model="selectedFormNumber" 
-                                                :options="FormNumberOption" 
+                                            <Multiselect id="ddlFormNumber" v-model="selectedFormNumber"
+                                                :options="FormNumberOption"
                                                 :multiple="true"
                                                 :close-on-select="true"
                                                 :preserve-selection="true"
@@ -197,7 +241,7 @@
                                                 label="text"
                                                 track-by="id"
                                                 :allow-clear="true"
-                                                class="custom-multiselect" 
+                                                class="custom-multiselect"
                                                 openDirection="below">
                                                 <template #noResult>
                                                     {{$t('global.nomatchingData')}}
@@ -219,12 +263,12 @@
                                             label="text"
                                             track-by="id"
                                             :allow-clear="true"
-                                            class="custom-multiselect" 
+                                            class="custom-multiselect"
                                             openDirection="below">
                                             <template #noResult>
                                                 {{$t('global.nomatchingData')}}
                                             </template>
-                                            </Multiselect>    
+                                            </Multiselect>
                                         </div>
 
                                         <div class="col-md-3">
@@ -241,18 +285,18 @@
                                             label="text"
                                             track-by="id"
                                             :allow-clear="true"
-                                            class="custom-multiselect" 
+                                            class="custom-multiselect"
                                             openDirection="below">
                                             <template #noResult>
                                                 {{$t('global.nomatchingData')}}
                                             </template>
-                                            </Multiselect>    
+                                            </Multiselect>
                                         </div>
 
                                         <div class="col-md-3" v-show="!isUserVendor" >
                                             <label for="ddldept" v-text="$t('issueFeedbckRpt.dept')"></label>
-                                            <Multiselect id="ddlFormType" v-model="selectedDept" 
-                                                :options="deptOption" 
+                                            <Multiselect id="ddlFormType" v-model="selectedDept"
+                                                :options="deptOption"
                                                 :multiple="true"
                                                 :close-on-select="true"
                                                 :preserve-selection="true"
@@ -264,7 +308,7 @@
                                                 label="text"
                                                 track-by="id"
                                                 :allow-clear="true"
-                                                class="custom-multiselect" 
+                                                class="custom-multiselect"
                                                 openDirection="below">
                                                 <template #noResult>
                                                     {{$t('global.nomatchingData')}}
@@ -338,7 +382,7 @@
                                             label="text"
                                             track-by="id"
                                             :allow-clear="true"
-                                            class="custom-multiselect" 
+                                            class="custom-multiselect"
                                             openDirection="below"
                                             >
                                             <template #noResult>
@@ -434,8 +478,8 @@
                                     <div class="row">
                                         <div class="col-md-3">
                                             <label for="ddlDateType" v-text="$t('issueFeedbckRpt.dateType')"></label>
-                                            <Multiselect id="ddlDateType" v-model="selectedDateType" 
-                                                :options="DateTypeOption" 
+                                            <Multiselect id="ddlDateType" v-model="selectedDateType"
+                                                :options="DateTypeOption"
                                                 :multiple="false"
                                                 :close-on-select="true"
                                                 :preserve-selection="true"
@@ -447,7 +491,7 @@
                                                 label="text"
                                                 track-by="id"
                                                 :allow-clear="true"
-                                                class="custom-multiselect" 
+                                                class="custom-multiselect"
                                                 >
                                                 <template #noResult>
                                                     {{$t('global.nomatchingData')}}
@@ -492,9 +536,9 @@
                                                 <button type="button" class="btn btn-warning w-100" @click="ResetData" v-text="$t('issueFeedbckRpt.ResetData')"></button>
                                             </div>
                                             <div class="col-md-6" style="padding: 5px">
-                                                <button type="button" class="btn btn-primary w-100" @click="GetData" v-text="$t('issueFeedbckRpt.loadData')"></button>    
+                                                <button type="button" class="btn btn-primary w-100" @click="GetData(1)" v-text="$t('issueFeedbckRpt.loadData')"></button>
                                             </div>
-                                            
+
                                         </div>
                                     </div>
                                 </div>
@@ -503,8 +547,8 @@
                                     <div class="row">
                                         <div class="col-md-12" style="padding-top:10px;">
                                             <label for="ddlColToShow" v-text="$t('issueFeedbckRpt.columnToshow')"></label>
-                                            <Multiselect id="ddlColToShow" v-model="filteredColumns" 
-                                                :options="columns" 
+                                            <Multiselect id="ddlColToShow" v-model="filteredColumns"
+                                                :options="columns"
                                                 :multiple="true"
                                                 :close-on-select="false"
                                                 :noOptionsText="$t('global.nooptions')"
@@ -515,13 +559,21 @@
                                                 label="header"
                                                 track-by="field"
                                                 :allow-clear="true"
-                                                class="custom-multiselect" 
+                                                class="custom-multiselect"
                                                 openDirection="below"
                                                 @update:modelValue="onSelectddlColToShowChange">
                                                 <template #noResult>
                                                     {{$t('global.nomatchingData')}}
                                                 </template>
                                             </Multiselect>
+
+                                            <draggable v-model="filteredColumns" item-key="field" class="mt-2">
+                                                <template #item="{ element, index }">
+                                                    <div class="p-2 border mb-1 bg-light">
+                                                        {{ index + 1 }}.{{ element.header }}
+                                                    </div>
+                                                </template>
+                                            </draggable>
                                         </div>
                                     </div>
                                 </div>
@@ -543,7 +595,7 @@
                 <h5 class="modal-title" id="editModalLabel">{{ ModalEditTitle }}</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            
+
             <!-- Modal Body -->
             <div class="modal-body">
                 <div class="row row-space">
@@ -569,7 +621,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <!-- Modal Footer -->
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
@@ -604,11 +656,12 @@ import VueDatePicker from '@vuepic/vue-datepicker';
 import '@vuepic/vue-datepicker/dist/main.css';
 import Swal from 'sweetalert2';
 import { Modal } from 'bootstrap';
+import draggable from 'vuedraggable'
 
 // import MultiselectPrime from 'primevue/multiselect';
 // import FloatLabel from 'primevue/floatlabel';
-// import 'primevue/resources/themes/saga-blue/theme.css';   
-// import 'primevue/resources/primevue.min.css';            
+// import 'primevue/resources/themes/saga-blue/theme.css';
+// import 'primevue/resources/primevue.min.css';
 // import 'primeicons/primeicons.css';
 
 import Multiselect from '@suadelabs/vue3-multiselect';
@@ -625,6 +678,9 @@ const components = {
     // FloatLabel,
     // Column,
 };
+
+const sortField = ref('formNo');
+const sortOrder = ref(-1); 
 
 const modalEdit = ref(null);
 const ModalEditTitle = computed(() => {
@@ -697,6 +753,7 @@ const allFieldNamesSetting = await getGlobalsetting('CARDynamicFormTypeOption');
     }
 };
 const selectedFormType = ref(null);
+const lastActiveDropdown = ref(null);
 
 const FormNumberOption = ref([]);
 const selectedFormNumber = ref(null);
@@ -710,7 +767,7 @@ const getFormNumber = async () => {
     const result = await store.dispatch('ifbr/GetFormNumberListFilter', data);
     if(result != null){
         FormNumberOption.value = result.map((item, index) => ({
-            id: item, 
+            id: item,
             text: item
         }));
     }
@@ -731,8 +788,18 @@ const GetSystemDeptVsUser = async () => {
         Userid: store.getters['auth/getUserId']
     }
 
-    const result = await store.dispatch('ism/GetSystemDeptVsUser', data);
-    if(result != null){
+    let result ='';
+        if(store.getters['auth/getUserDept'] == 'VEND'){
+            if(vendorAllowAllDataToAcc.value ){
+                // result = await store.dispatch('dnf/GetSystemDeptVsUserDynamic', data);
+                result = await store.dispatch('ism/GetSystemDeptVsUser', data);
+            }else{
+                SuppOrDeptoptions.value.push("VEND");
+            }
+        }else{
+            result = await store.dispatch('dnf/GetSystemDeptVsUserDynamic', data);
+        }
+    if(result != null && result !=""){
         SuppOrDeptoptions.value = result.map((item) => item.dept);
     }
 }
@@ -746,7 +813,7 @@ const GetDeptListFilter = async () => {
     const result = await store.dispatch('ifbr/GetDeptListFilter', data);
     if(result != null){
         deptOption.value = result.map((item, index) => ({
-            id: item, 
+            id: item,
             text: item
         }));
     }
@@ -764,7 +831,7 @@ const getProcGrp = async () => {
     const result = await store.dispatch('ifbr/GetprocecessGrpCodeFilter', data);
     if(result != null){
         ProcGrpoptions.value = result.map((item, index) => ({
-            id: item.procecessGrpCode == null ? 'NA' : item.procecessGrpCode, 
+            id: item.procecessGrpCode == null ? 'NA' : item.procecessGrpCode,
             text: item.procecessGrpDesc == null ? 'NA' : (item.procecessGrpCode + ' - ' + item.procecessGrpDesc),
             procGrpDesc: item.procecessGrpDesc,
         }));
@@ -795,7 +862,7 @@ const getProduct = async () => {
     const result = await store.dispatch('ifbr/GetproductListFilter', data);
     if(result != null){
         Productoptions.value = result.map((item, index) => ({
-            id: item, 
+            id: item,
             text: item
         }));
     }
@@ -813,7 +880,7 @@ const getModel = async () => {
     const result = await store.dispatch('ifbr/GetModelListFilter', data);
     if(result != null){
         Modeloptions.value = result.map((item, index) => ({
-            id: item, 
+            id: item,
             text: item
         }));
     }
@@ -831,7 +898,7 @@ const getMatType = async () => {
     const result = await store.dispatch('ifbr/GetMatTypeListFilter', data);
     if(result != null){
         MatTypeoptions.value = result.map((item, index) => ({
-            id: item, 
+            id: item,
             text: item
         }));
     }
@@ -859,11 +926,11 @@ const GetMaterial = async () => {
     const result = await store.dispatch('ifbr/GetMaterialListFilter', data);
     if(result != null){
         MatCodeoptions.value = result.map((item, index) => ({
-            id: item.material, 
+            id: item.material,
             text: item.material + ' - ' + item.materialDesc,
-            desc: item.materialDesc, 
-            product: item.product, 
-            matgrp: item.matgrp, 
+            desc: item.materialDesc,
+            product: item.product,
+            matgrp: item.matgrp,
             materialType: item.materialType
         }));
     }
@@ -881,7 +948,7 @@ const getVendor = async () => {
     const result = await store.dispatch('ifbr/GetVendorListFilter', data);
     if(result != null){
         Vendoroptions.value = result.map((item, index) => ({
-            id: item.vendorCode == null ? 'NA' : item.vendorCode, 
+            id: item.vendorCode == null ? 'NA' : item.vendorCode,
             text: item.vendorCode == null ? 'NA' : (item.vendorCode + ' - ' + item.vendDesc),
             vendDesc: item.vendDesc,
         }));
@@ -907,6 +974,7 @@ const onRowCollapse = (event) => {
 
 const showentriesChange = async () => {
     tablerowsPerPageOption.value = [tablerowsPerPage];
+    GetData(1)
 }
 const getUserStatusAuthorize = async () => {
     if(store.getters['auth/getUserPlant']){
@@ -915,15 +983,20 @@ const getUserStatusAuthorize = async () => {
             Userid: store.getters['auth/getUserId']
         }
 
-        return await store.dispatch('ism/getUserStatusAuthorize', data);   
+        return await store.dispatch('ism/getUserStatusAuthorize', data);
     }
 }
 
 const isbtnActionAuthorize = (data, useraction) => {
-    if(data.formType !== "NCR")
+    if(data.formType !== "NCR" && data.formType !== "QFR" && data.formType !=="PNR" && data.formType !=="CAR")
     {
         const userid = store.getters['auth/getUserId'];
-        if(isviewOnly.value === false && data.status === 'SUBMITED-REJECT' && UserStatusAuth.value.includes("NEW") && useraction === "EDIT"){
+        if(!data.emailRecipientsList.some(recipient => recipient.useID === userid && recipient.userLevel === "MailToCC")){
+
+        if(isviewOnly.value === false && data.status === 'DRAFT-SUBMIT' && UserStatusAuth.value.includes("SUBMITED") && useraction === "DRAFT-SUBMIT" && data.issueBy === userid){
+            return true;
+        }
+        else if(isviewOnly.value === false && data.status === 'SUBMITED-REJECT' && UserStatusAuth.value.includes("NEW") && useraction === "EDIT"){
             return true;
         }
         else if(isviewOnly.value === false && data.status === 'SUBMITED-APPEAL' && UserStatusAuth.value.includes("NEW") && useraction === "EDIT" && data.issueBy === userid && data.formType !== "NCR") {
@@ -957,8 +1030,14 @@ const isbtnActionAuthorize = (data, useraction) => {
         else{
             return false;
         }
+        }else{
+            return false
+        }
     }else{
-        if(isviewOnly.value === false && data.status === 'SUBMITED-REJECT' && UserStatusAuth.value.includes("NEW") && useraction === "EDIT"){
+        if(isviewOnly.value === false && data.status === 'DRAFT-SUBMIT' && UserStatusAuth.value.includes("SUBMITED") && useraction === "DRAFT-SUBMIT"){
+            return true;
+        }
+        else if(isviewOnly.value === false && data.status === 'SUBMITED-REJECT' && UserStatusAuth.value.includes("NEW") && useraction === "EDIT"){
             return true;
         }
         else if(isviewOnly.value === false && data.status === 'SUBMITED-APPEAL' && UserStatusAuth.value.includes("NEW") && useraction === "EDIT") {
@@ -1015,7 +1094,7 @@ const onClicEditSpAdmin = async (formNumber,useraction) => {
 };
 const onClickAction = async (formNumber,formType,useraction) => {
     store.dispatch('updateIssueData', { FormNumber: formNumber, userAction: useraction });
-    if(formType == "NCR" || formType == "QFR")
+    if(formType == "NCR" || formType == "QFR" || formType == "PNR" || formType == "CAR")
     {
     router.push({ name: 'issueSubmission' });
     }
@@ -1122,11 +1201,37 @@ const onSelectddlColToShowChange = computed(() => {
 
 const getDefToShow = async () => {
     const storedColumns = JSON.parse(localStorage.getItem('ColToShow'));
-    if(storedColumns != null){
-        if(storedColumns.length > 0){
+    // if(storedColumns != null){
+        if(storedColumns != null){
             filteredColumns.value = storedColumns;
+        }else{
+            const defaultColumns = ([
+                { field: 'dept', header: t('issueFeedbckRpt.dept'), sortable: true },
+                { field: 'vendorDesc', header: t('issueFeedbckRpt.vendorDesc'), sortable: true },
+                { field: 'materialDesc', header: t('issueFeedbckRpt.materialDesc'), sortable: true },
+                { field: 'ncDescription', header: t('issueFeedbckRpt.nCDescription'), sortable: true },
+                // { field: 'procecessGrpCode', header: t('issueFeedbckRpt.procecessGrpCode'), sortable: true },
+                { field: 'tttlQty', header: t('issueFeedbckRpt.tttlQty'), sortable: true },
+                { field: 'ncQty', header: t('issueFeedbckRpt.ncQty'), sortable: true },
+                { field: 'samplingCheck', header: t('issueFeedbckRpt.samplingCheck'), sortable: true },
+                // { field: 'ncRatio', header: t('issueFeedbckRpt.ncRatio'), sortable: true },
+                { field: 'pdaAprovalDate', header: t('issueFeedbckRpt.pDAAprovalDate'), format: 'formatDatefull', sortable: true },
+                // { field: 'ncCategory', header: t('issueFeedbckRpt.nCCategory'), sortable: true },
+                // { field: 'detectionDate', header: t('issueFeedbckRpt.detectionDate'), format: 'formatDate', sortable: true },
+                // { field: 'pdaActionImmAct', header: t('issueFeedbckRpt.pDAActionImmAct'), sortable: true }, 
+                // { field: 'materialCode', header: t('issueFeedbckRpt.materialCode'), sortable: true },
+                { field: 'status', header: t('issueFeedbckRpt.status'), sortable: true },
+                // { field: 'acknowledgeBy', header: t('issueFeedbckRpt.acknowledgeBy'), sortable: true },
+                // { field: 'acknowledgeByname', header: t('issueFeedbckRpt.acknowledgeByname'), sortable: true }, 
+                // { field: 'reviewByName', header: t('issueFeedbckRpt.reviewByName'), sortable: true },
+                // { field: 'reviewDate', header: t('issueFeedbckRpt.reviewDate'), format: 'formatDate', sortable: true },
+                // { field: 'dept', header: t('issueFeedbckRpt.dept'), sortable: true },
+                // { field: 'issueBy', header: t('issueFeedbckRpt.issueBy'), sortable: true },
+            ]);
+            filteredColumns.value = defaultColumns;
+            localStorage.setItem('ColToShow', JSON.stringify(defaultColumns));
         }
-    }
+    // }
 }
 
 const getGlobalsetting = async (settingid) => {
@@ -1137,7 +1242,7 @@ const getGlobalsetting = async (settingid) => {
         system: "CAR",
     }
     return await store.dispatch('common/GetGlobalsetting', data);
-    
+
 }
 
 const GetFormAuthorize = async () => {
@@ -1150,8 +1255,8 @@ const GetFormAuthorize = async () => {
 
         const result = await store.dispatch('common/GetFormAuthorize', data);
         if(result === null){
-            router.push({ name: 'unauthorized' }); 
-        } 
+            router.push({ name: 'unauthorized' });
+        }
         else{
             isviewOnly.value = result.isuserAuViewOnly;
         }
@@ -1169,7 +1274,7 @@ const GetisSpAdmin = async () => {
         const result = await store.dispatch('common/GetisSpAdmin', data);
         if(result !== null){
             isSpAdmin.value = result;
-        } 
+        }
     }
 }
 
@@ -1179,7 +1284,7 @@ onBeforeMount(async () => {
         if (!store.getters['auth/isLoggedIn']) return;
         await GetFormAuthorize();
         await GetisSpAdmin();
-        
+
     }
     catch (e) {
         toast.error(e.message)
@@ -1188,7 +1293,10 @@ onBeforeMount(async () => {
 
 onMounted(async () => {
     if(store.getters['auth/getUserPlant']){
+        await IsvendorAllowAllDataToAcc();
         await pageinit();
+        await getDefToShow();
+        await loadFormData();
         modalEdit.value = new Modal(document.getElementById('editModal'));
         const StatusOfFindingOption = await getGlobalsetting('StatusOfFindingOption');
         if(StatusOfFindingOption != null){
@@ -1208,13 +1316,9 @@ onMounted(async () => {
 });
 
 
-watch(
-  [selectedColumns],
-  async ([newSelection], [oldSelection]) => {
-
-    
-  }
-);
+watch(filteredColumns, (newVal) => {
+  localStorage.setItem('ColToShow', JSON.stringify(newVal))
+}, { deep: true })
 
 
 onUnmounted(() => {
@@ -1238,7 +1342,6 @@ const pageinit = async () => {
         }
         UserStatusAuth.value = usrSttsAuth;
     }
-
     if(store.getters['auth/getUserDept'] !== "VEND"){
         await GetSystemDeptVsUser();
         await getProductAuth();
@@ -1249,6 +1352,19 @@ const pageinit = async () => {
         await getModel();
         await getMatType();
         await getVendor();
+    }
+    else if(vendorAllowAllDataToAcc.value){
+        if(store.getters['auth/getUserDept'] == "VEND"){
+        await GetSystemDeptVsUser();
+        await getProductAuth();
+        await GetDeptListFilter();
+        await getFormNumber();
+        await getProcGrp();
+        await getProduct();
+        await getModel();
+        await getMatType();
+        await getVendor();
+        }
     }
     else{
         productAuthList.value.push("ALL");
@@ -1264,7 +1380,7 @@ const pageinit = async () => {
         } else {
             selectedVendor.value = vendorOpt;
         }
-        
+
         await getFormNumber();
         await getProcGrp();
         await getModel();
@@ -1275,6 +1391,7 @@ const pageinit = async () => {
 
     selectedStatus.value = [];
     statusOption.value = [
+    { id: 'DRAFT-SUBMIT', text: 'DRAFT-SUBMIT'},
     { id: 'SUBMITED', text: 'SUBMITED' },
     { id: 'SUBMITED-APPEAL', text: 'SUBMITED-APPEAL' },
     { id: 'SUBMITED-REJECT', text: 'SUBMITED-REJECT' },
@@ -1283,7 +1400,7 @@ const pageinit = async () => {
     { id: 'OPEN', text: 'OPEN' },
     { id: 'OPEN-REJECT', text: 'OPEN-REJECT' },
     { id: 'OPEN-APPEAL', text: 'OPEN-APPEAL' },
-    { id: 'PDA-DECISION', text: 'DECISION' },
+    { id: 'PDA-DECISION', text: 'CAR ISSUING' },
     { id: 'PDA-DECISION-APPEAL', text: 'DECISION-APPEAL' },
     { id: 'ACTION-ISSUED', text: 'ACTION-ISSUED' },
     { id: 'ISSUED', text: 'ISSUED' },
@@ -1308,15 +1425,19 @@ const pageinit = async () => {
     DateTypeOption.value = [
     { id: 'DetectionDate', text: t('issueFeedbckRpt.detectionDate') },
     { id: 'EffectiveDate', text: t('issueFeedbckRpt.effectivedate') },
+    { id: 'IssueDate', text: t('issueFeedbckRpt.issueDate') },
+    { id: 'IssueUpdatedDate', text: t('issuesubmission.acknowledgeApprOn') },
+    { id: 'ReceiveAprovalDate', text: t('issuesubmission.actionApprovedOn') },
+    { id: 'PDAReviewDate', text: t('issuesubmission.approveDate') },
     ];
     selectedDateType.value ={ id: 'DetectionDate', text: t('issueFeedbckRpt.detectionDate') };
     await getDefToShow();
 
-    const DefDataShow = await getGlobalsetting('DefDataShow'); 
+    const DefDataShow = await getGlobalsetting('DefDataShow');
     if(DefDataShow != null ){
         setDefDataShow.value = DefDataShow[0].settingValue;
         const todaydt = new Date();
-        todaydt.setMonth(todaydt.getMonth() - setDefDataShow.value); 
+        todaydt.setMonth(todaydt.getMonth() - setDefDataShow.value);
         selectedFromDate.value = todaydt;
 
         selectedToDate.value = new Date();
@@ -1326,8 +1447,8 @@ const pageinit = async () => {
         const sttsID = ReportParam.value?.paramStatus;
         const formTypeID = ReportParam.value?.formType;
         if(sttsID){
-            if(sttsID === 'SUBMITED' || sttsID === 'SUBMITED-REJECT' || sttsID === 'SUBMITED-APPEAL' || sttsID === 'RE-SUBMIT'){
-                const opt = statusOption.value.filter(option => option.id === 'SUBMITED' || option.id === 'SUBMITED-REJECT' || option.id === 'SUBMITED-APPEAL' || option.id === 'RE-SUBMIT'|| option.id === 'RE-SUBMIT-APPEAL');
+            if(sttsID === 'SUBMITED' || sttsID === 'SUBMITED-REJECT' || sttsID === 'SUBMITED-APPEAL' || sttsID === 'RE-SUBMIT' || sttsID ==='DRAFT-SUBMIT'){
+                const opt = statusOption.value.filter(option => option.id === 'SUBMITED' || option.id === 'SUBMITED-REJECT' || option.id === 'SUBMITED-APPEAL' || option.id === 'RE-SUBMIT'|| option.id === 'RE-SUBMIT-APPEAL'|| option.id === 'DRAFT-SUBMIT');
                 selectedStatus.value = opt;
             }
             else if(['OPEN','OPEN-REJECT','OPEN-APPEAL'].includes(sttsID)){
@@ -1346,7 +1467,7 @@ const pageinit = async () => {
                 const opt = statusOption.value.find(option => option.id === sttsID);
                 selectedStatus.value = [opt];
             }
-            
+
             if(['SUBMITED','SUBMITED-REJECT','RE-SUBMIT'
             ,'OPEN','OPEN-REJECT','OPEN-APPEAL'
             ,'PDA-DECISION','PDA-DECISION-APPEAL'
@@ -1373,13 +1494,14 @@ const pageinit = async () => {
                 selectedFormType.value = _formType;
             }
 
-            await GetData();
+            await GetData(1);
             store.dispatch('sendParamDashboardToReport', { paramStatus: null });
         }
     }
 }
 
-const GetData = async () => {
+const totalRecords =ref(0);
+const GetData = async (pageNumber = 1) => {
     var colmn = [{
         data: 'FormNo',
         name: null,
@@ -1397,7 +1519,9 @@ const GetData = async () => {
 
     let _formType,_formNumber,_status,_mainstatus,_dept,_processGrp,_product,_model,_mattype,_material,_vendor,_datetype,_fromdate,_todate;
     if(selectedFormType.value){
-        _formType = selectedFormType.value.map(option => option.id);
+        // _formType = selectedFormType.value.map(option => option.id);
+        _formType = selectedFormType.value.id;
+
     }
     if(selectedFormNumber.value){
         _formNumber = selectedFormNumber.value.map(option => option.id);
@@ -1441,7 +1565,10 @@ const GetData = async () => {
         _todate = formattedDate;
     }
     var payload = {
+        Userid : store.getters['auth/getUserId'],
         Plant: store.getters['auth/getUserPlant'],
+        UserDept : store.getters['auth/getUserDept'],
+        UserVendor : store.getters['auth/getVendorcode'],
         formType: _formType,
         formNumber: _formNumber,
         status: _status,
@@ -1460,13 +1587,17 @@ const GetData = async () => {
         productAuthList: productAuthList.value,
         columns: colmn,
         order: order,
-        PageSize:100,
+        PageSize: tablerowsPerPage.value,
+        pageNumber : pageNumber,
+        sortField: sortField.value,  
+        sortOrder: sortOrder.value
     };
     var result = await store.dispatch('ism/GetDataReport', payload);
     if(result){
         result = JSON.parse(result.data);
         if(result.success ==true){
             result = result.content;
+            totalRecords.value =result.totrecord
             issuFeedbackContent.value = result.maindata;
             activeTab.value = 'tab1';
         }
@@ -1478,7 +1609,7 @@ const GetData = async () => {
 
 const ResetData = async () => {
 
-const DefDataShow = await getGlobalsetting('DefDataShow'); 
+const DefDataShow = await getGlobalsetting('DefDataShow');
 if (DefDataShow != null) {
     setDefDataShow.value = DefDataShow[0].settingValue;
 
@@ -1486,7 +1617,7 @@ if (DefDataShow != null) {
     defaultFromDate.setMonth(defaultFromDate.getMonth() - setDefDataShow.value);
 
     selectedFromDate.value = defaultFromDate;
-    selectedToDate.value = new Date(); 
+    selectedToDate.value = new Date();
 }
 
 // Reset semua field lainnya
@@ -1539,11 +1670,11 @@ const fetchDataAndExport = () => {
         };
 
         filteredColumns.value.forEach((col) => {
-            const field = col.field;  
-            const header = col.header;  
+            const field = col.field;
+            const header = col.header;
             dynamicRow[header] = row[field];
         });
-        return dynamicRow; 
+        return dynamicRow;
     });
 
     const ws = XLSX.utils.json_to_sheet(wsData);
@@ -1563,7 +1694,7 @@ const ProcessUpdate = async () => {
         data.append('UserName', store.getters['auth/getUserName']);
         data.append('UserPlant', store.getters['auth/getUserPlant']);
         data.append('FormNo', selectedFormNo.value !== undefined ? selectedFormNo.value : null);
-        
+
         var result = await store.dispatch(url, data);
         if(result){
             if(result.success ==true){
@@ -1572,9 +1703,9 @@ const ProcessUpdate = async () => {
                     text: result.message,
                     icon: 'success',
                     confirmButtonText: 'OK',
-                    allowOutsideClick: false 
+                    allowOutsideClick: false
                 }).then((result) => {
-                    GetData();
+                    GetData(1);
                     modalEdit.value.hide();
                 });
             }
@@ -1584,5 +1715,72 @@ const ProcessUpdate = async () => {
         }
     }
 }
+
+const vendorAllowAllDataToAcc =ref(false)
+const IsvendorAllowAllDataToAcc = async () => {
+    if(store.getters['auth/getUserPlant']){
+        const data = {
+            Userid: store.getters['auth/getUserId']
+        }
+
+        const result = await store.dispatch('ifbr/AllowAllDataToAcc', data);
+        if(result != null){
+            vendorAllowAllDataToAcc.value = result.content
+        }
+    }
+}
+
+watch(selectedFormType,(newValue, oldValue) => {
+    if(lastActiveDropdown.value ==='ddlFormTypeData')
+    {
+        GetData(1)
+    }else{
+        
+    } deep: true
+})
+
+watch(tablerowsPerPageOption.value,(newValue, oldValue) => {
+    showentriesChange(); deep: true
+});
+
+const setLastActive = (dropdownId) => {
+      lastActiveDropdown.value = dropdownId;
+}
+
+const currentPage = ref(1);
+const onPage = (event) => {
+    // event object contains:
+    // event.page: 0-based index of the new page
+    // event.first: index of the first record on the new page
+    // event.rows: the new rows per page
+    // event.pageCount: total number of pages
+
+    const newPageNumber = event.page + 1; // Convert to 1-based page number for backend
+    currentPage.value = newPageNumber;
+    // const newPageSize = event.rows;
+
+    // Update the reactive variable for rowsPerPage if it changed from the dropdown
+    // if (tablerowsPerPage.value !== newPageSize) {
+    //     tablerowsPerPage.value = newPageSize;
+    // }
+
+    // Call the GetData function with the new pagination parameters
+    GetData(newPageNumber);
+};
+
+const onSort = (event) => {
+    // event.sortField and event.sortOrder are automatically
+    // updated in the `sortField` and `sortOrder` refs due to v-model binding.
+    // Now, call GetData to re-fetch the current page with new sort parameters.
+    GetData(currentPage.value); // Pass the current page number
+};
+
+const localStorageKey = 'HomeFormTypeFilter';
+
+const loadFormData = () => {
+    const storedData = localStorage.getItem(localStorageKey);
+    selectedFormType.value = storedData ? JSON.parse(storedData) : null; 
+    return storedData ? JSON.parse(storedData) : null; 
+};
 
 </script>

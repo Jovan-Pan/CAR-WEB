@@ -28,7 +28,7 @@
                                     >
                                     </button>
                                 </li>
-                                <li class="nav-item" v-if= false>
+                                <li class="nav-item">
                                     <button
                                     class="nav-link pi pi-wrench"
                                     :class="{ active: activeTab === 'edit' }"
@@ -38,7 +38,7 @@
                                 </li>
                             </ul>
                                 <div v-if="activeTab === 'list'">
-                                <Toolbar class="toolbar-custom" v-if=false>
+                                <Toolbar class="toolbar-custom">
                                     <template #start>
                                         <InputText :placeholder="$t('Masterdata.searchindatabase')" v-model="SearchValue" class="small-input-DBsearch" @keydown.enter="handleSearch" />
                                         <Button icon="pi pi-search" severity="info" :label="$t('Masterdata.search')" class="small-button" @click="handleSearch"/>
@@ -74,9 +74,9 @@
                                         </label>
                                     </template>
                                     <template #end>
-                                         <!-- Icon View Only + Label -->
-                                         <i class="pi pi-eye mr-2"></i>  <!-- Icon mata buat info view only -->
-                                         <span class="mr-2">{{ $t('DynamicFlowConfiguration.viewonly') }}</span>
+                                         <!-- Icon View Only + Label
+                                         <i class="pi pi-eye mr-2"></i>  
+                                         <span class="mr-2">{{ $t('DynamicFlowConfiguration.viewonly') }}</span> -->
                                     </template>
                                 </Toolbar>
                                 <DataTable ref=dt :value="tableData" :filters="filters" filterDisplay="row" paginator :rows="rowsPerPage"
@@ -134,7 +134,7 @@
                                                     <InputText v-model="filters['UpdatedDate'].value" :placeholder="$t('DynamicFlowConfiguration.FilterUpdatedDate')" class="small-input"/>
                                                 </template>
                                             </Column>
-                                            <Column field="Action" :header="$t('Masterdata.Action')" style="width:16rem" class="action-center" v-if =false>
+                                            <Column field="Action" :header="$t('Masterdata.Action')" style="width:16rem" class="action-center">
                                                 <template #body="slotProps">
                                                     <div class="button-container">
                                                     <Button
@@ -211,7 +211,7 @@
                                                                     {{$t('global.nomatchingData')}}
                                                                 </template>
                                                                 </Multiselect>
-                                                                <p v-if="!isSelectedFormType" class="error-message">
+                                                                <p v-if="!isFormTypeSelected" class="error-message">
                                                                     {{$t('DynamicFormConfiguration.provTextboxFormType')}}
                                                                 </p>
                                                             </div>
@@ -622,6 +622,10 @@
     const FormTypeOptionsADV = ref([]);
     const isReadOnlyFT = ref(false);
 
+    const isFormTypeSelected = computed(() => {
+    return SelectedFormType.value || (SelectedFormType.value && isReadOnlyFT.value === false)
+    });
+
     const handleFileUpload = async (event) => {
         file.value = event.target.files[0];
 
@@ -818,7 +822,7 @@ editForm.value.VERIFICATION = flowValues.includes('VERIFICATION');
                 activeTab.value = 'list';
             } else {
                 await InsertDynamicFlowConfiguration();
-                if(IsSuccess)
+                if(IsSuccess.value)
                 {
                     await GetDynamicFlowConfiguration();
                     activeTab.value = 'list';
@@ -1101,7 +1105,8 @@ editForm.value.VERIFICATION = flowValues.includes('VERIFICATION');
             searchADV:searchADV,
             searchFTADV : searchFTADV,
             // searchFLADV : searchFLADV,
-            delflag : delflag
+            delflag : delflag,
+            plant: store.getters['auth/getUserPlant']
         }
 
     const result = await store.dispatch('dfl/GetDynamicFlowConfiguration', data);
@@ -1151,7 +1156,17 @@ editForm.value.VERIFICATION = flowValues.includes('VERIFICATION');
             userid: store.getters['auth/getUserId'],
             plant: store.getters['auth/getUserPlant']
         }
+        
+        if(SelectedFormType.value == ""){
+            toast.warning("Please Select Form Type")
+            IsSuccess.value = false
+        }else if(flowString.value == ""){
+            toast.warning("Please Select minimum 1 Flow ")
+            IsSuccess.value = false
+        }
+        else{
         const response  = await store.dispatch('dfl/InsertNewData', data);
+        }
     }
 
     const UpdateNewDynamicFlowConfiguration = async () => {
