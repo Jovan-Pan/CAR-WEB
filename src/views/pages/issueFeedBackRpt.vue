@@ -1094,6 +1094,16 @@ const onClicEditSpAdmin = async (formNumber,useraction) => {
 };
 const onClickAction = async (formNumber,formType,useraction) => {
     store.dispatch('updateIssueData', { FormNumber: formNumber, userAction: useraction });
+
+    // const payload = {
+    //   FormNumber: formNumber,
+    //   FormType: formType,
+    //   userAction: useraction,
+    
+    // };
+
+    // store.dispatch('updateIssueData', payload);
+
     if(formType == "NCR" || formType == "QFR" || formType == "PNR" || formType == "CAR")
     {
     router.push({ name: 'issueSubmission' });
@@ -1297,6 +1307,10 @@ onMounted(async () => {
         await pageinit();
         await getDefToShow();
         await loadFormData();
+        const getFromMenu = localStorage.getItem("FromMenu");
+        if(getFromMenu !== null){
+            GetData(1);
+        }
         modalEdit.value = new Modal(document.getElementById('editModal'));
         const StatusOfFindingOption = await getGlobalsetting('StatusOfFindingOption');
         if(StatusOfFindingOption != null){
@@ -1502,107 +1516,318 @@ const pageinit = async () => {
 
 const totalRecords =ref(0);
 const GetData = async (pageNumber = 1) => {
-    var colmn = [{
-        data: 'FormNo',
-        name: null,
-        searchable: true,
-        orderable: true,
-        search: {
-            value: '',
-            regex: 'false',
-        },
-    }];
-    var order = [{
-        column: 0,
-        dir: 'asc',
-    }];
+    const getFromMenu = localStorage.getItem("FromMenu");
+    const getPreviousData = localStorage.getItem('PreviousData');
+    // if(window.history.length > 1 && getFromMenu === "null"){
+        if(getPreviousData !== null && getFromMenu === "Valid"){
+        // localStorage.removeItem("FromMenu"); 
+        // localStorage.setItem("FromMenu","true"); 
+    // if (getPreviousData) {
+        // Parse the stored data from JSON
+    //     const PreviousData = JSON.parse(getPreviousData);
+    
 
-    let _formType,_formNumber,_status,_mainstatus,_dept,_processGrp,_product,_model,_mattype,_material,_vendor,_datetype,_fromdate,_todate;
-    if(selectedFormType.value){
-        // _formType = selectedFormType.value.map(option => option.id);
-        _formType = selectedFormType.value.id;
+    //         var colmn = [{
+    //         data: 'FormNo',
+    //         name: null,
+    //         searchable: true,
+    //         orderable: true,
+    //         search: {
+    //             value: '',
+    //             regex: 'false',
+    //         },
+    //     }];
+    //     var order = [{
+    //         column: 0,
+    //         dir: 'asc',
+    //     }];
 
-    }
-    if(selectedFormNumber.value){
-        _formNumber = selectedFormNumber.value.map(option => option.id);
-    }
-    if(selectedStatus.value){
-        _status = selectedStatus.value.map(option => option.id);
-    }
-    if(selectedmainStatus.value){
-        _mainstatus = selectedmainStatus.value.map(option => option.id);
-    }
-    if(selectedDept.value){
-        _dept = selectedDept.value.map(option => option.id);
-    }
-    if(selectedProcGrp.value){
-        _processGrp = selectedProcGrp.value.map(option => option.id);
-    }
-    if(selectedProduct.value){
-        _product = selectedProduct.value.map(option => option.id);
-    }
-    if(selectedModel.value){
-        _model = selectedModel.value.map(option => option.id);
-    }
-    if(selectedMatType.value){
-        _mattype = selectedMatType.value.map(option => option.id);
-    }
-    if(selectedMatCode.value){
-        _material = selectedMatCode.value.map(option => option.id);
-    }
-    if(selectedVendor.value){
-        _vendor = selectedVendor.value.map(option => option.id);
-    }
-    if(selectedDateType.value){
-        _datetype = selectedDateType.value?.id;
-    }
-    if(selectedFromDate.value){
-        const formattedDate = selectedFromDate.value.toISOString();
-        _fromdate = formattedDate;
-    }
-    if(selectedToDate.value){
-        const formattedDate = selectedToDate.value.toISOString();
-        _todate = formattedDate;
-    }
-    var payload = {
-        Userid : store.getters['auth/getUserId'],
-        Plant: store.getters['auth/getUserPlant'],
-        UserDept : store.getters['auth/getUserDept'],
-        UserVendor : store.getters['auth/getVendorcode'],
-        formType: _formType,
-        formNumber: _formNumber,
-        status: _status,
-        mainstatus: _mainstatus,
-        dept: _dept,
-        processGrp: _processGrp,
-        product: _product,
-        model: _model,
-        mattype: _mattype,
-        material: _material,
-        vendor: _vendor,
-        datetype: _datetype,
-        fromdate: _fromdate,
-        todate: _todate,
-        deptAuthList: SuppOrDeptoptions.value,
-        productAuthList: productAuthList.value,
-        columns: colmn,
-        order: order,
-        PageSize: tablerowsPerPage.value,
-        pageNumber : pageNumber,
-        sortField: sortField.value,  
-        sortOrder: sortOrder.value
-    };
-    var result = await store.dispatch('ism/GetDataReport', payload);
-    if(result){
-        result = JSON.parse(result.data);
-        if(result.success ==true){
-            result = result.content;
-            totalRecords.value =result.totrecord
-            issuFeedbackContent.value = result.maindata;
-            activeTab.value = 'tab1';
+    //     var payload = {
+    //         Userid : store.getters['auth/getUserId'],
+    //         Plant: store.getters['auth/getUserPlant'],
+    //         UserDept : store.getters['auth/getUserDept'],
+    //         UserVendor : store.getters['auth/getVendorcode'],
+    //         formType: PreviousData.formType,
+    //         formNumber: PreviousData.formNumber,
+    //         status: PreviousData.status,
+    //         mainstatus: PreviousData.mainstatus,
+    //         dept: PreviousData.dept,
+    //         processGrp: PreviousData.processGrp,
+    //         product: PreviousData.product,
+    //         model: PreviousData.model,
+    //         mattype: PreviousData.mattype,
+    //         material: PreviousData.material,
+    //         vendor: PreviousData.vendor,
+    //         datetype: PreviousData.datetype,
+    //         fromdate: PreviousData.fromdate,
+    //         todate: PreviousData.todate,
+    //         deptAuthList: PreviousData.deptAuthList,
+    //         productAuthList: PreviousData.productAuthList,
+    //         columns: PreviousData.columns,
+    //         order: PreviousData.order,
+    //         PageSize: PreviousData.PageSize,
+    //         pageNumber : PreviousData.pageNumber,
+    //         sortField: PreviousData.sortField,  
+    //         sortOrder: PreviousData.sortOrder
+    //     };
+    // }
+    //     localStorage.setItem('PreviousData', JSON.stringify(payload));
+
+    //     var result = await store.dispatch('ism/GetDataReport', payload);
+    //     if(result){
+    //         result = JSON.parse(result.data);
+    //         if(result.success ==true){
+    //             result = result.content;
+    //             totalRecords.value =result.totrecord
+    //             issuFeedbackContent.value = result.maindata;
+    //             activeTab.value = 'tab1';
+    //         }
+    //         else{
+    //             toast.success(result.message);
+    //         }
+    //     }
+    // }else if(getFromMenu === null){
+    //         const getFromMenu = localStorage.getItem("FromMenu");
+    // if(window.history.length > 1 && getFromMenu === "done"){
+     const getPreviousData = localStorage.getItem('PreviousData');
+    //   localStorage.setItem('FromMenu',"Valid");
+        // localStorage.removeItem("FromMenu"); 
+    // if (getPreviousData) {
+        // Parse the stored data from JSON
+        const PreviousData = JSON.parse(getPreviousData);
+    
+
+            var colmn = [{
+            data: 'FormNo',
+            name: null,
+            searchable: true,
+            orderable: true,
+            search: {
+                value: '',
+                regex: 'false',
+            },
+        }];
+        var order = [{
+            column: 0,
+            dir: 'asc',
+        }];
+
+        var payload = {
+            Userid : store.getters['auth/getUserId'],
+            Plant: store.getters['auth/getUserPlant'],
+            UserDept : store.getters['auth/getUserDept'],
+            UserVendor : store.getters['auth/getVendorcode'],
+            formType: selectedFormType.value? selectedFormType.value.id : PreviousData.formType,
+            formNumber: PreviousData.formNumber,
+            status: PreviousData.status,
+            mainstatus: PreviousData.mainstatus,
+            dept: PreviousData.dept,
+            processGrp: PreviousData.processGrp,
+            product: PreviousData.product,
+            model: PreviousData.model,
+            mattype: PreviousData.mattype,
+            material: PreviousData.material,
+            vendor: PreviousData.vendor,
+            datetype: PreviousData.datetype,
+            fromdate: PreviousData.fromdate,
+            todate: PreviousData.todate,
+            deptAuthList: PreviousData.deptAuthList,
+            productAuthList: PreviousData.productAuthList,
+            columns: PreviousData.columns,
+            order: PreviousData.order,
+            PageSize: PreviousData.PageSize,
+            pageNumber : pageNumber,
+            sortField: PreviousData.sortField,  
+            sortOrder: PreviousData.sortOrder
+        };
+
+        if(PreviousData.formType){
+            if(selectedFormType.value === null)
+                selectedFormType.value = PreviousData.formType.map(formTypeId => {
+                return formTypeOption.value.find(option => option.id === formTypeId);
+            });
         }
-        else{
-            toast.success(result.message);
+        if(PreviousData.formNumber){
+                selectedFormNumber.value = PreviousData.formNumber.map(formNumberId => {
+                return FormNumberOption.value.find(option => option.id === formNumberId);
+            });
+        }
+        if(PreviousData.status){
+                selectedStatus.value = PreviousData.status.map(statusId => {
+                return statusOption.value.find(option => option.id === statusId);
+            });
+        }
+        if(PreviousData.mainstatus){
+                selectedmainStatus.value = PreviousData.mainstatus.map(statusId => {
+                return mainstatusOption.value.find(option => option.id === statusId);
+            }).filter(Boolean);
+        }
+        if(PreviousData.dept){
+                selectedDept.value = PreviousData.dept.map(deptId => {
+                return deptOption.value.find(option => option.id === deptId);
+            });
+        }
+        if(PreviousData.processGrp){
+                selectedProcGrp.value = PreviousData.processGrp.map(Id => {
+                return ProcGrpoptions.value.find(option => option.id === Id);
+            }); 
+        }
+        if(PreviousData.product){
+                selectedProduct.value = PreviousData.product.map(Id => {
+                return Productoptions.value.find(option => option.id === Id);
+            }); 
+        }
+        if(PreviousData.model){
+                selectedModel.value = PreviousData.model.map(Id => {
+                return Modeloptions.value.find(option => option.id === Id);
+            }); 
+        }
+        if(PreviousData.mattype){
+                selectedMatType.value = PreviousData.mattype.map(Id => {
+                return MatTypeoptions.value.find(option => option.id === Id);
+            }); 
+        }
+        if(PreviousData.material){
+                selectedMatCode.value = PreviousData.material.map(Id => {
+                return MatCodeoptions.value.find(option => option.id === Id);
+            }); 
+        }
+        if(PreviousData.vendor){
+                selectedVendor.value = PreviousData.vendor.map(Id => {
+                return Vendoroptions.value.find(option => option.id === Id);
+            }); 
+        }
+        if(PreviousData.datetype){
+            selectedDateType.value.id = PreviousData.datetype;
+        }
+        if(PreviousData.fromdate){
+            selectedFromDate.value = PreviousData.fromdate;
+        }
+        if(PreviousData.todate){
+            selectedToDate.value = PreviousData.todate;
+        }
+    
+        var result = await store.dispatch('ism/GetDataReport', payload);
+        if(result){
+            result = JSON.parse(result.data);
+            if(result.success ==true){
+                result = result.content;
+                totalRecords.value =result.totrecord
+                issuFeedbackContent.value = result.maindata;
+                activeTab.value = 'tab1';
+            }
+            else{
+                toast.success(result.message);
+            }
+        }
+    // }
+    }else{
+    localStorage.setItem("FromMenu","Valid"); 
+        var colmn = [{
+            data: 'FormNo',
+            name: null,
+            searchable: true,
+            orderable: true,
+            search: {
+                value: '',
+                regex: 'false',
+            },
+        }];
+        var order = [{
+            column: 0,
+            dir: 'asc',
+        }];
+
+        let _formType,_formNumber,_status,_mainstatus,_dept,_processGrp,_product,_model,_mattype,_material,_vendor,_datetype,_fromdate,_todate;
+        if(selectedFormType.value){
+            // _formType = selectedFormType.value.map(option => option.id);
+            _formType = selectedFormType.value.id;
+
+        }
+        if(selectedFormNumber.value){
+            _formNumber = selectedFormNumber.value.map(option => option.id);
+        }
+        if(selectedStatus.value){
+            _status = selectedStatus.value.map(option => option.id);
+        }
+        if(selectedmainStatus.value){
+            _mainstatus = selectedmainStatus.value.map(option => option.id);
+        }
+        if(selectedDept.value){
+            _dept = selectedDept.value.map(option => option.id);
+        }
+        if(selectedProcGrp.value){
+            _processGrp = selectedProcGrp.value.map(option => option.id);
+        }
+        if(selectedProduct.value){
+            _product = selectedProduct.value.map(option => option.id);
+        }
+        if(selectedModel.value){
+            _model = selectedModel.value.map(option => option.id);
+        }
+        if(selectedMatType.value){
+            _mattype = selectedMatType.value.map(option => option.id);
+        }
+        if(selectedMatCode.value){
+            _material = selectedMatCode.value.map(option => option.id);
+        }
+        if(selectedVendor.value){
+            _vendor = selectedVendor.value.map(option => option.id);
+        }
+        if(selectedDateType.value){
+            _datetype = selectedDateType.value?.id;
+        }
+        if(selectedFromDate.value){
+            const formattedDate = selectedFromDate.value.toISOString();
+            _fromdate = formattedDate;
+        }
+        if(selectedToDate.value){
+            const formattedDate = selectedToDate.value.toISOString();
+            _todate = formattedDate;
+        }
+        var payload = {
+            Userid : store.getters['auth/getUserId'],
+            Plant: store.getters['auth/getUserPlant'],
+            UserDept : store.getters['auth/getUserDept'],
+            UserVendor : store.getters['auth/getVendorcode'],
+            formType: _formType,
+            formNumber: _formNumber,
+            status: _status,
+            mainstatus: _mainstatus,
+            dept: _dept,
+            processGrp: _processGrp,
+            product: _product,
+            model: _model,
+            mattype: _mattype,
+            material: _material,
+            vendor: _vendor,
+            datetype: _datetype,
+            fromdate: _fromdate,
+            todate: _todate,
+            deptAuthList: SuppOrDeptoptions.value,
+            productAuthList: productAuthList.value,
+            columns: colmn,
+            order: order,
+            PageSize: tablerowsPerPage.value,
+            pageNumber : pageNumber,
+            sortField: sortField.value,  
+            sortOrder: sortOrder.value
+        };
+        
+        localStorage.setItem('PreviousData', JSON.stringify(payload));
+
+        var result = await store.dispatch('ism/GetDataReport', payload);
+        if(result){
+            result = JSON.parse(result.data);
+            if(result.success ==true){
+                result = result.content;
+                totalRecords.value =result.totrecord
+                issuFeedbackContent.value = result.maindata;
+                activeTab.value = 'tab1';
+            }
+            else{
+                toast.success(result.message);
+            }
         }
     }
 }
@@ -1738,6 +1963,85 @@ watch(selectedFormType,(newValue, oldValue) => {
         
     } deep: true
 })
+
+// watch([
+//   selectedFormType,
+//   selectedFormNumber,
+//   selectedStatus,
+//   selectedmainStatus,
+//   selectedDept,
+//   selectedProcGrp,
+//   selectedProduct,
+//   selectedModel,
+//   selectedMatType,
+//   selectedMatCode,
+//   selectedVendor,
+//   selectedDateType,
+//   selectedFromDate,
+//   selectedToDate,
+//   tablerowsPerPage
+// ], (newValue, oldValue) => {
+//   debugger
+
+//  var colmn = [{
+//             data: 'FormNo',
+//             name: null,
+//             searchable: true,
+//             orderable: true,
+//             search: {
+//                 value: '',
+//                 regex: 'false',
+//             },
+//         }];
+//         var order = [{
+//             column: 0,
+//             dir: 'asc',
+//         }];
+
+
+//   const getIds = (value) => {
+//     if (!value) return null;
+//     if (Array.isArray(value)) {
+//       return value.map(option => option?.id).filter(Boolean);
+//     }
+//     return value.id;
+//   };
+
+//   var payload = {
+//     Userid: store.getters['auth/getUserId'],
+//     Plant: store.getters['auth/getUserPlant'],
+//     UserDept: store.getters['auth/getUserDept'],
+//     UserVendor: store.getters['auth/getVendorcode'],
+
+//     formType: getIds(selectedFormType.value),
+//     formNumber: getIds(selectedFormNumber.value),
+//     status: getIds(selectedStatus.value),
+//     mainstatus: getIds(selectedmainStatus.value),
+//     dept: getIds(selectedDept.value),
+//     processGrp: getIds(selectedProcGrp.value),
+//     product: getIds(selectedProduct.value),
+//     model: getIds(selectedModel.value),
+//     mattype: getIds(selectedMatType.value),
+//     material: getIds(selectedMatCode.value),
+//     vendor: getIds(selectedVendor.value),
+//     datetype: getIds(selectedDateType.value),
+
+//     // Date values
+//     fromdate: selectedFromDate.value ? selectedFromDate.value : null,
+//     todate: selectedToDate.value ? selectedToDate.value : null,
+
+//     deptAuthList: SuppOrDeptoptions.value,
+//     productAuthList: productAuthList.value,
+//     columns: colmn,
+//     order: order,
+//     PageSize: tablerowsPerPage.value,
+//     // pageNumber: pageNumber,
+//     sortField: sortField.value,
+//     sortOrder: sortOrder.value
+//   };
+
+//   localStorage.setItem('PreviousData', JSON.stringify(payload));
+// });
 
 watch(tablerowsPerPageOption.value,(newValue, oldValue) => {
     showentriesChange(); deep: true

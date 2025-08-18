@@ -459,7 +459,7 @@ const initializeFormTypeDropdownOptions = async () => {
             id: ft
         }));
 
-        if(store.getters[`auth/getUserPlant`] !=2200 ){
+        if(store.getters[`auth/getUserPlant`] !=2200 && store.getters[`auth/getUserPlant`] !=2210){
             const ncrQfrOption = {
                 text: 'NCR/QFR',
                 id: 'NCR/QFR'
@@ -555,7 +555,7 @@ const onClickAction = async (status) => {
         : selectedFormType.value?.id;
 
     store.dispatch('sendParamDashboardToReport', { paramStatus: status, formType: formType });
-            console.log(formType)
+    localStorage.setItem("FromMenu","true"); 
     router.push({ name: 'issueFeedBackRpt' });
 };
 
