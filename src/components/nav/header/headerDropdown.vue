@@ -61,6 +61,10 @@ export default {
       if (menuId && controllerName) {
         store.dispatch('updateIssueData', { FormNumber: null, userAction: null });
 
+        if(controllerName === 'issueFeedBackRpt'){
+          localStorage.removeItem("FromMenu"); 
+        }
+
         if (controllerName === 'issueSubmission' || controllerName === 'DynamicNewForm') {
           router.push({
             name: controllerName,

@@ -150,7 +150,7 @@
                                                             </VueDatePicker>
                                                         </template>
 
-                                                        <!-- <template v-if="selectedField.FieldNameForModel === 'MaterialCode'">
+                                                        <template v-if="selectedField.FieldNameForModel === 'MaterialCode'">
                                                             <Multiselect id="ddlMatCode"
                                                                     v-model="dynamicModels[selectedField.FieldNameForModel].value"
                                                                     :options="getOptions(selectedField, selectedField.FieldNameForModel)"
@@ -159,7 +159,8 @@
                                                                     :preserve-selection="true"
                                                                     :placeholder="$t('global.selectoptions')"
                                                                     label="label"
-                                                                    track-by="label"
+                                                                    track-by="id"
+                                                                    :reduce="id"
                                                                     :disabled="!isddlMatCodeEnabled"
                                                                     class="custom-multiselect"
                                                                     @open="onUserInteraction"
@@ -171,7 +172,7 @@
                                                                         Please enter Min 3 char
                                                                     </template>
                                                                     <template #singleLabel="{ option }">
-                                                                        {{ option.label }}
+                                                                        {{ option.id }}
                                                                     </template>
                                                                     <template #clear>
                                                                         <button v-if="isShowclearMatSelection(selectedField).value" type="button" @click="clearMatSelection" class="custom-clear-button">
@@ -181,7 +182,7 @@
                                                                 </Multiselect>
                                                         </template>
 
-                                                        <template v-if="selectedField.FieldElement === 'Dropdown' && selectedField.FieldNameForModel === 'VendorCode'">
+                                                       <!-- <template v-if="selectedField.FieldElement === 'Dropdown' && selectedField.FieldNameForModel === 'VendorCode'">
                                                             <Multiselect
                                                                 v-model="dynamicModels[selectedField.FieldNameForModel].value"
                                                                 :options="getOptions(selectedField,selectedField.FieldNameForModel)"
@@ -201,10 +202,9 @@
                                                                     {{ $t('global.nomatchingData') }}
                                                                 </template>
                                                             </Multiselect>
-                                                        </template> -->
+                                                        </template>   -->
 
-                                                        <!-- <template v-if="selectedField.FieldElement === 'Dropdown' && selectedField.FieldNameForModel !== 'MaterialCode' && selectedField.FieldNameForModel !== 'VendorCode'"> -->
-                                                            <template v-if="selectedField.FieldElement === 'Dropdown'">
+                                                        <template v-if="selectedField.FieldElement === 'Dropdown' && selectedField.FieldNameForModel !== 'MaterialCode'">
                                                             <Multiselect
                                                                 v-model="dynamicModels[selectedField.FieldNameForModel].value"
                                                                 :options="getOptions(selectedField,selectedField.FieldNameForModel)"
@@ -6113,10 +6113,9 @@ const DynamicFlow = ref([]);
     };
    
     const getOptions = (selectedField,desiredColumn) => { 
-
-        // if (searchTermMatcode.value.length < 3 && desiredColumn=== 'MaterialCode') {
-        // return [];
-        // }
+        if (searchTermMatcode.value.length < 3 && desiredColumn=== 'MaterialCode') {
+        return [];
+        }
 
       if (selectedField.OptionDataResource === 'Execute Query') {
 
@@ -6173,16 +6172,26 @@ const DynamicFlow = ref([]);
             //     }));
             // }
             // 
-            // if (searchTermMatcode.value.length >= 3 && desiredColumn=== 'MaterialCode') {
-            // return selectedField.ExecutedQueryResult
-            // .filter(option => {
-            //         const searchTerm = searchTermMatcode.value.toLowerCase();
-            //         return !searchTerm || // If searchTerm is null or empty, include all options
-            //             (option['material'] && option['material'].toLowerCase().includes(searchTerm)) ||
-            //             (option['materialdesc'] && option['materialdesc'].toLowerCase().includes(searchTerm));
-            //     })
-            // }
 
+             const selectedProduct = dynamicModels.value['Product']?.value?.id; // Gunakan optional chaining untuk keamanan
+
+        if (desiredColumn === 'MaterialCode') {
+            // Jika ada nilai product yang dipilih, filter data berdasarkan product tersebut
+            if (selectedProduct) {
+                return selectedField.ExecutedQueryResult
+                    .filter(option => option.product === selectedProduct) // <-- Filter berdasarkan product
+                    .filter(option => {
+                        const searchTerm = searchTermMatcode.value.toLowerCase();
+                        return (
+                            !searchTerm ||
+                            (option['id'] && option['id'].toLowerCase().includes(searchTerm)) ||
+                            (option['label'] && option['label'].toLowerCase().includes(searchTerm))
+                        );
+                    });
+            }
+         }
+            
+           
 //             const availableProducts = [...new Set(
 //                 selectedField.ExecutedQueryResult.map(item => item.product)
 //             )];
@@ -6206,9 +6215,9 @@ const DynamicFlow = ref([]);
 
             return selectedField.ExecutedQueryResult.map(option => ({
         //   label: columns.map(col => option[col]).join('-'),
-        //   desc : option['materialdesc'],
+        materialdesc : option['materialdesc'],
         //   Matcod : option['material'],
-        //   product : option['product'],
+        product : option['product'],
         //   matgrp: option['matgrp'],
         //   materialtype : option['materialtype'],
         label :option['label'],
@@ -6217,6 +6226,7 @@ const DynamicFlow = ref([]);
 
         }));
       }
+      
       return selectedField.dataOption;
     };   
     
@@ -6945,8 +6955,8 @@ const clearMatSelection = () => {
     if (dynamicModels.value['MaterialCode']) {
         dynamicModels.value['MaterialCode'].value = ''; 
     }
-    if (dynamicModels.value['MaterialDescription']) {
-        dynamicModels.value['MaterialDescription'].value = '';
+    if (dynamicModels.value['MaterialDesc']) {
+        dynamicModels.value['MaterialDesc'].value = '';
     }
 //   MatCodeDesc.value = ''; 
 //   matCodeOptions.value = [];
@@ -7049,7 +7059,7 @@ const selectedModel = computed(() => dynamicModels.value['Model']?.value);
 const selectedMatType = computed(() => dynamicModels.value['MaterialType']?.value);
 const selectedMatCode = computed(() => dynamicModels.value['MaterialCode']?.value);
 // const selectedSuppOrDept = computed(() => dynamicModels.value['Dept']?.value);
-const MatCodeDesc = computed(() => dynamicModels.value['MaterialDescription']?.value);
+const MatCodeDesc = computed(() => dynamicModels.value['MaterialDesc']?.value);
 
 const ddlProduc_onChange = async () => {
     if (dynamicModels.value['Model']) {
@@ -7061,8 +7071,8 @@ const ddlProduc_onChange = async () => {
     if (dynamicModels.value['MaterialCode']) {
         dynamicModels.value['MaterialCode'].value = '';
     }
-    if (dynamicModels.value['MaterialDescription']) {
-        dynamicModels.value['MaterialDescription'].value = '';
+    if (dynamicModels.value['MaterialDesc']) {
+        dynamicModels.value['MaterialDesc'].value = '';
     }
     // selectedModel.value = "";
     // // await getModel();
@@ -7086,8 +7096,8 @@ const ddlModel_onChange = async () => {
     if (dynamicModels.value['MaterialCode']) {
         dynamicModels.value['MaterialCode'].value = '';
     }
-    if (dynamicModels.value['MaterialDescription']) {
-        dynamicModels.value['MaterialDescription'].value = '';
+    if (dynamicModels.value['MaterialDesc']) {
+        dynamicModels.value['MaterialDesc'].value = '';
     }
 };
 
@@ -7095,8 +7105,8 @@ const ddlMatType_onChange = async () => {
     if (dynamicModels.value['MaterialCode']) {
         dynamicModels.value['MaterialCode'].value = '';
     }
-    if (dynamicModels.value['MaterialDescription']) {
-        dynamicModels.value['MaterialDescription'].value = '';
+    if (dynamicModels.value['MaterialDesc']) {
+        dynamicModels.value['MaterialDesc'].value = '';
     }
 };
 
@@ -7137,51 +7147,53 @@ watch(() => selectedVendor.value, async () => {
 watch(
   [selectedProduct,selectedModel, selectedMatType, selectedMatCode, selectedSuppOrDept],
   async ([newProduct,newModel,newMatType,newMatCode, newSuppOrDept], [oldProduct,oldModel,oldMatType,oldMatCode, oldSuppOrDept]) => {
-    
     if(IssueStatus.value == "NEW"){
         if (userInteraction.value) {
-                userInteraction.value = false;
-
+            userInteraction.value = false;
                 if (newProduct !== oldProduct) {
                     await ddlProduc_onChange();
                 }
-                
                 if(newMatCode){
                     if (newMatCode !== oldMatCode) {
-                        if (newMatCode?.product !== (dynamicModels.value['Product'].value) ||'') {
-                
-                            const productField = sortedAndFilteredDynamicFormData.value.find(
-                            field => field.FieldNameForModel === 'Product'
-                            );
+                        if (newMatCode?.product !== (dynamicModels.value['Product']?.value) ||'') {
+                            if(dynamicModels.value['Product']?.value !== undefined){
+                                const productField = sortedAndFilteredDynamicFormData.value.find(
+                                field => field.FieldNameForModel === 'Product'
+                                );
 
-                            // Get product options
-                            Productoptions.value = getOptions(productField, 'Product');
-                            dynamicModels.value['Product'].value = Productoptions.value.find(p => p.id === newMatCode?.product) ||'';
+                                // Get product options
+                                Productoptions.value = getOptions(productField, 'Product');
+                                dynamicModels.value['Product'].value = Productoptions.value.find(p => p.id === newMatCode?.product) ||'';
+                            }
                         };
+                        // if (newMatCode?.matgrp !== (dynamicModels.value['Model'].value) ||'') {
+                        //     const ModelField = sortedAndFilteredDynamicFormData.value.find(
+                        //     field => field.FieldNameForModel === 'Model'
+                        //     );
 
-                        if (newMatCode?.matgrp !== (dynamicModels.value['Model'].value) ||'') {
-                
-                            const ModelField = sortedAndFilteredDynamicFormData.value.find(
-                            field => field.FieldNameForModel === 'Model'
-                            );
-
-                            // Get product options
-                            Modeloptions.value = getOptions(ModelField, 'Model');
-                            dynamicModels.value['Model'].value = Modeloptions.value.find(p => p.id === newMatCode?.matgrp) ||'';
-                        };
+                        //     // Get product options
+                        //     Modeloptions.value = getOptions(ModelField, 'Model');
+                        //     dynamicModels.value['Model'].value = Modeloptions.value.find(p => p.id === newMatCode?.matgrp) ||'';
+                        // };
                     
-                        const MaterialTypeField = sortedAndFilteredDynamicFormData.value.find(
-                            field => field.FieldNameForModel === 'MaterialType'
-                            );
+                        // const MaterialTypeField = sortedAndFilteredDynamicFormData.value.find(
+                        //     field => field.FieldNameForModel === 'MaterialType'
+                        //     );
 
-                        MaterialTypeoptions.value = getOptions(MaterialTypeField,'MaterialType')
-                        dynamicModels.value['MaterialType'].value = MaterialTypeoptions.value.find(p => p.id === newMatCode?.materialtype) || '';
-                        MatCodeDesc.value = newMatCode.desc;
-                        dynamicModels.value['MaterialDescription'].value = newMatCode.desc; // Ensure the dynamicModels is updated
+                        // MaterialTypeoptions.value = getOptions(MaterialTypeField,'MaterialType')
+                        // dynamicModels.value['MaterialType'].value = MaterialTypeoptions.value.find(p => p.id === newMatCode?.materialtype) || '';
+                        // MatCodeDesc.value = newMatCode.desc;
+                        
+                        // dynamicModels.value['MaterialCode'].value = newMatCode.id;
+                        if (dynamicModels.value && dynamicModels.value['MaterialDesc']) {
+                            dynamicModels.value['MaterialDesc'].value = newMatCode.materialdesc; // Ensure the dynamicModels is updated
+                        } else {
+
+                        }
                     }else{
                     // MatCodeDesc.value = "";
-                        if (dynamicModels.value['MaterialDescription']) {
-                            dynamicModels.value['MaterialDescription'].value = ''; // Ensure the dynamicModels is updated
+                        if (dynamicModels.value['MaterialDesc']) {
+                            dynamicModels.value['MaterialDesc'].value = ''; // Ensure the dynamicModels is updated
                         }
                     }
 
@@ -7191,6 +7203,10 @@ watch(
 
                 if (newMatType !== oldMatType) {
                     await ddlMatType_onChange();
+                }
+            }else{
+                  if (dynamicModels.value['MaterialDesc']) {
+                    dynamicModels.value['MaterialDesc'].value = ''; // Ensure the dynamicModels is updated
                 }
             }
 
