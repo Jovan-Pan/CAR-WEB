@@ -3228,7 +3228,7 @@ const getGlobalsetting = async (settingid) => {
 }
 
 const getFormType = async () => {
-    if(store.getters['auth/getUserPlant'] == 2200)
+    if(store.getters['auth/getUserPlant'] == 2200 || store.getters['auth/getUserPlant'] == 2210)
     {
         FormTypeoptions.value = [
         { id: 'CAR', text: 'CAR' },
@@ -3614,7 +3614,7 @@ const ProcessSubmit = async () => {
         data.append('useraction', "ACKNOWLEDGE");
     }
     else if (userAction.value === 'ACKNOWLEDGE' && ['SUBMITED', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && buttonText.value == 'Approve'){
-        if(store.getters[`auth/getUserPlant`] !=2200 ){
+        if(store.getters[`auth/getUserPlant`] !=2200 && store.getters[`auth/getUserPlant`] !=2210){
 
         url= 'ism/issuerMngUpdate';
         if(IssueStatus.value == "RE-SUBMIT-APPEAL"){
@@ -4412,7 +4412,7 @@ const GetData = async () => {
 
                 const formTypeId = result.maindata[0].formType;
                 const FTOption = FormTypeoptions.value.find(option => option.id === formTypeId);
-                if (!FTOption && result.maindata[0].status !== "DRAFT-SUBMIT") {
+                if (!FTOption) {
                     const newopt = { id: formTypeId, text: `${formTypeId}` };
                     FormTypeoptions.value.push(newopt);
                     FormType.value = newopt;
@@ -4427,7 +4427,7 @@ const GetData = async () => {
 
                 const productId = result.maindata[0].product;
                 const product = Productoptions.value.find(option => option.id === productId);
-                if (!product && result.maindata[0].status !== "DRAFT-SUBMIT") {
+                if (!product && result.maindata[0].status !== "DRAFT-SUBMIT" && productId !== null) {
                     const newProduct = { id: productId, text: `${productId}` };
                     Productoptions.value.push(newProduct);
                     selectedProduct.value = newProduct;
@@ -4438,7 +4438,7 @@ const GetData = async () => {
                 const cartypeid = result.maindata[0].statusOfFinding;
                 if(cartypeid){
                     const cartype = StatusOfFindingoptions.value.find(option => option.id === cartypeid);
-                    if (!cartype && result.maindata[0].status !== "DRAFT-SUBMIT") {
+                    if (!cartype && result.maindata[0].status !== "DRAFT-SUBMIT" ) {
                         const opt = { id: cartypeid, text: `${cartypeid}` };
                         StatusOfFindingoptions.value.push(opt);
                         selectedStatusOfFinding.value = opt;
@@ -4474,9 +4474,10 @@ const GetData = async () => {
                 }
 
                 const materialcode = result.maindata[0].materialCode;
+                console.log(materialcode)
                 const materialdesc = result.maindata[0].materialDesc;
                 const materialopt = MatCodeoptions.value.find(option => option.id === materialcode);
-                if (!materialopt && result.maindata[0].status !== "DRAFT-SUBMIT") {
+                if (!materialopt && result.maindata[0].status) {
                     const newmaterialopt = { id: materialcode, text: `${materialcode+ ` - ` + materialdesc}`,desc:materialdesc,product:productId,matgrp:modelId,materialType:materialTypeId };
                     MatCodeoptions.value.push(newmaterialopt);
                     selectedMatCode.value = newmaterialopt;
@@ -4544,6 +4545,7 @@ const GetData = async () => {
                 // } else {
                 //     selectedNCCategory.value = ncCatissuerOpt;
                 // }
+
                 const ncCatissuerOpt = NCCategoryoptions.value.find(option => option.id === ncCategory);
                 if (!ncCatissuerOpt && result.maindata[0].status !== "DRAFT-SUBMIT") {
                     const newncCatissuerOpt = { id: `${ncCategory}`, text: `${ncCategory}`, ncCategory: `${ncCategory}`};
