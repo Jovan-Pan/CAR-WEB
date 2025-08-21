@@ -536,7 +536,7 @@
                                                 <button type="button" class="btn btn-warning w-100" @click="ResetData" v-text="$t('issueFeedbckRpt.ResetData')"></button>
                                             </div>
                                             <div class="col-md-6" style="padding: 5px">
-                                                <button type="button" class="btn btn-primary w-100" @click="GetData(1)" v-text="$t('issueFeedbckRpt.loadData')"></button>
+                                                <button type="button" class="btn btn-primary w-100" @click="ViewGetdata" v-text="$t('issueFeedbckRpt.loadData')"></button>
                                             </div>
 
                                         </div>
@@ -702,6 +702,11 @@ const activeTab = ref('tab2');
 const isviewOnly = ref(true);
 const isSpAdmin = ref(false);
 const setDefDataShow = ref(0);
+
+const ViewGetdata = () => {
+    localStorage.removeItem("PreviousData");
+    GetData(1);
+}
 
 const rowClassMethod = (data) => {
     const statusToHighlight = ["SUBMITED-REJECT","SUBMITED-APPEAL"
@@ -1307,9 +1312,11 @@ onMounted(async () => {
         await pageinit();
         await getDefToShow();
         await loadFormData();
-        const getFromMenu = localStorage.getItem("FromMenu");
-        if(getFromMenu !== null){
-            GetData(1);
+        
+        const IFBReport = localStorage.getItem("FromIFBReport");
+        if(IFBReport === null){
+        localStorage.removeItem("FromIFBReport");
+        GetData(1);
         }
         modalEdit.value = new Modal(document.getElementById('editModal'));
         const StatusOfFindingOption = await getGlobalsetting('StatusOfFindingOption');
@@ -1516,88 +1523,12 @@ const pageinit = async () => {
 
 const totalRecords =ref(0);
 const GetData = async (pageNumber = 1) => {
-    const getFromMenu = localStorage.getItem("FromMenu");
     const getPreviousData = localStorage.getItem('PreviousData');
-    // if(window.history.length > 1 && getFromMenu === "null"){
-        if(getPreviousData !== null && getFromMenu === "Valid"){
-        // localStorage.removeItem("FromMenu"); 
-        // localStorage.setItem("FromMenu","true"); 
-    // if (getPreviousData) {
-        // Parse the stored data from JSON
-    //     const PreviousData = JSON.parse(getPreviousData);
+    localStorage.removeItem("FromIFBReport");
+    if(getPreviousData !== null){
+    const PreviousData = JSON.parse(getPreviousData);
     
-
-    //         var colmn = [{
-    //         data: 'FormNo',
-    //         name: null,
-    //         searchable: true,
-    //         orderable: true,
-    //         search: {
-    //             value: '',
-    //             regex: 'false',
-    //         },
-    //     }];
-    //     var order = [{
-    //         column: 0,
-    //         dir: 'asc',
-    //     }];
-
-    //     var payload = {
-    //         Userid : store.getters['auth/getUserId'],
-    //         Plant: store.getters['auth/getUserPlant'],
-    //         UserDept : store.getters['auth/getUserDept'],
-    //         UserVendor : store.getters['auth/getVendorcode'],
-    //         formType: PreviousData.formType,
-    //         formNumber: PreviousData.formNumber,
-    //         status: PreviousData.status,
-    //         mainstatus: PreviousData.mainstatus,
-    //         dept: PreviousData.dept,
-    //         processGrp: PreviousData.processGrp,
-    //         product: PreviousData.product,
-    //         model: PreviousData.model,
-    //         mattype: PreviousData.mattype,
-    //         material: PreviousData.material,
-    //         vendor: PreviousData.vendor,
-    //         datetype: PreviousData.datetype,
-    //         fromdate: PreviousData.fromdate,
-    //         todate: PreviousData.todate,
-    //         deptAuthList: PreviousData.deptAuthList,
-    //         productAuthList: PreviousData.productAuthList,
-    //         columns: PreviousData.columns,
-    //         order: PreviousData.order,
-    //         PageSize: PreviousData.PageSize,
-    //         pageNumber : PreviousData.pageNumber,
-    //         sortField: PreviousData.sortField,  
-    //         sortOrder: PreviousData.sortOrder
-    //     };
-    // }
-    //     localStorage.setItem('PreviousData', JSON.stringify(payload));
-
-    //     var result = await store.dispatch('ism/GetDataReport', payload);
-    //     if(result){
-    //         result = JSON.parse(result.data);
-    //         if(result.success ==true){
-    //             result = result.content;
-    //             totalRecords.value =result.totrecord
-    //             issuFeedbackContent.value = result.maindata;
-    //             activeTab.value = 'tab1';
-    //         }
-    //         else{
-    //             toast.success(result.message);
-    //         }
-    //     }
-    // }else if(getFromMenu === null){
-    //         const getFromMenu = localStorage.getItem("FromMenu");
-    // if(window.history.length > 1 && getFromMenu === "done"){
-     const getPreviousData = localStorage.getItem('PreviousData');
-    //   localStorage.setItem('FromMenu',"Valid");
-        // localStorage.removeItem("FromMenu"); 
-    // if (getPreviousData) {
-        // Parse the stored data from JSON
-        const PreviousData = JSON.parse(getPreviousData);
-    
-
-            var colmn = [{
+        var colmn = [{
             data: 'FormNo',
             name: null,
             searchable: true,
@@ -1635,7 +1566,7 @@ const GetData = async (pageNumber = 1) => {
             productAuthList: PreviousData.productAuthList,
             columns: PreviousData.columns,
             order: PreviousData.order,
-            PageSize: PreviousData.PageSize,
+            PageSize: tablerowsPerPage.value,
             pageNumber : pageNumber,
             sortField: PreviousData.sortField,  
             sortOrder: PreviousData.sortOrder
@@ -1720,9 +1651,7 @@ const GetData = async (pageNumber = 1) => {
                 toast.success(result.message);
             }
         }
-    // }
     }else{
-    localStorage.setItem("FromMenu","Valid"); 
         var colmn = [{
             data: 'FormNo',
             name: null,
@@ -1742,7 +1671,6 @@ const GetData = async (pageNumber = 1) => {
         if(selectedFormType.value){
             // _formType = selectedFormType.value.map(option => option.id);
             _formType = selectedFormType.value.id;
-
         }
         if(selectedFormNumber.value){
             _formNumber = selectedFormNumber.value.map(option => option.id);
@@ -1778,12 +1706,26 @@ const GetData = async (pageNumber = 1) => {
             _datetype = selectedDateType.value?.id;
         }
         if(selectedFromDate.value){
-            const formattedDate = selectedFromDate.value.toISOString();
-            _fromdate = formattedDate;
+            const fromDateObject = new Date(selectedFromDate.value);
+
+            if (!isNaN(fromDateObject.getTime())) {
+                const formattedDate = fromDateObject.toISOString();
+                _fromdate = formattedDate;
+            } else {
+                console.error("Invalid 'selectedFromDate' value:", selectedFromDate.value);
+                _fromdate = null;
+            }
         }
         if(selectedToDate.value){
-            const formattedDate = selectedToDate.value.toISOString();
-            _todate = formattedDate;
+            const toDateObject = new Date(selectedToDate.value);
+            
+            if (!isNaN(toDateObject.getTime())) {
+                const formattedDate = toDateObject.toISOString();
+                _todate = formattedDate;
+            } else {
+                console.error("Invalid 'selectedToDate' value:", selectedToDate.value);
+                _todate = null;
+            }
         }
         var payload = {
             Userid : store.getters['auth/getUserId'],
@@ -1849,6 +1791,7 @@ if (DefDataShow != null) {
 selectedFormType.value = '',
 selectedFormNumber.value = '',
 selectedStatus.value = '',
+selectedmainStatus.value = '',
 selectedDept.value = '',
 selectedProcGrp.value = '',
 selectedProduct.value = '',
@@ -1964,85 +1907,6 @@ watch(selectedFormType,(newValue, oldValue) => {
     } deep: true
 })
 
-// watch([
-//   selectedFormType,
-//   selectedFormNumber,
-//   selectedStatus,
-//   selectedmainStatus,
-//   selectedDept,
-//   selectedProcGrp,
-//   selectedProduct,
-//   selectedModel,
-//   selectedMatType,
-//   selectedMatCode,
-//   selectedVendor,
-//   selectedDateType,
-//   selectedFromDate,
-//   selectedToDate,
-//   tablerowsPerPage
-// ], (newValue, oldValue) => {
-//   debugger
-
-//  var colmn = [{
-//             data: 'FormNo',
-//             name: null,
-//             searchable: true,
-//             orderable: true,
-//             search: {
-//                 value: '',
-//                 regex: 'false',
-//             },
-//         }];
-//         var order = [{
-//             column: 0,
-//             dir: 'asc',
-//         }];
-
-
-//   const getIds = (value) => {
-//     if (!value) return null;
-//     if (Array.isArray(value)) {
-//       return value.map(option => option?.id).filter(Boolean);
-//     }
-//     return value.id;
-//   };
-
-//   var payload = {
-//     Userid: store.getters['auth/getUserId'],
-//     Plant: store.getters['auth/getUserPlant'],
-//     UserDept: store.getters['auth/getUserDept'],
-//     UserVendor: store.getters['auth/getVendorcode'],
-
-//     formType: getIds(selectedFormType.value),
-//     formNumber: getIds(selectedFormNumber.value),
-//     status: getIds(selectedStatus.value),
-//     mainstatus: getIds(selectedmainStatus.value),
-//     dept: getIds(selectedDept.value),
-//     processGrp: getIds(selectedProcGrp.value),
-//     product: getIds(selectedProduct.value),
-//     model: getIds(selectedModel.value),
-//     mattype: getIds(selectedMatType.value),
-//     material: getIds(selectedMatCode.value),
-//     vendor: getIds(selectedVendor.value),
-//     datetype: getIds(selectedDateType.value),
-
-//     // Date values
-//     fromdate: selectedFromDate.value ? selectedFromDate.value : null,
-//     todate: selectedToDate.value ? selectedToDate.value : null,
-
-//     deptAuthList: SuppOrDeptoptions.value,
-//     productAuthList: productAuthList.value,
-//     columns: colmn,
-//     order: order,
-//     PageSize: tablerowsPerPage.value,
-//     // pageNumber: pageNumber,
-//     sortField: sortField.value,
-//     sortOrder: sortOrder.value
-//   };
-
-//   localStorage.setItem('PreviousData', JSON.stringify(payload));
-// });
-
 watch(tablerowsPerPageOption.value,(newValue, oldValue) => {
     showentriesChange(); deep: true
 });
@@ -2085,6 +1949,23 @@ const loadFormData = () => {
     const storedData = localStorage.getItem(localStorageKey);
     selectedFormType.value = storedData ? JSON.parse(storedData) : null; 
     return storedData ? JSON.parse(storedData) : null; 
+};
+
+watch(
+    () => selectedFormType.value,
+    (newValue, oldValue) => {
+        if (oldValue) {
+            saveFormData(oldValue.id, null); // Save null when deselecting
+        }
+        if (newValue) {
+            saveFormData(newValue.id, newValue); // Save new value when selecting
+        }
+    },
+    { deep: true }
+);
+
+const saveFormData = (formType, data) => {
+    localStorage.setItem(localStorageKey, JSON.stringify(data || null)); 
 };
 
 </script>
