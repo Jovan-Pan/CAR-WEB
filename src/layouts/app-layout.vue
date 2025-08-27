@@ -38,7 +38,7 @@ onBeforeMount(async () => {
         if (!store.getters['auth/isLoggedIn']) return;
         navItems.value = await store.dispatch('common/retrieveMenuSetting', store.getters['auth/getUserId']);
         //For Plant 2200 SUB-MENU in RAISE CAR USING DIFF NAME.
-        if (store.getters['auth/getUserPlant'] == 2200) {
+        if (store.getters['auth/getUserPlant'] == 2200 || store.getters[`auth/getUserPlant`] == 2210) {
 
             const raiseCarMenu = navItems.value.find(
                 item => item.menuName === 'RaiseCAR' && item.nature === 'Dropdown'

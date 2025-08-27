@@ -555,7 +555,7 @@ const onClickAction = async (status) => {
         : selectedFormType.value?.id;
 
     store.dispatch('sendParamDashboardToReport', { paramStatus: status, formType: formType });
-    localStorage.setItem("FromMenu","true"); 
+      localStorage.removeItem("PreviousData"); 
     router.push({ name: 'issueFeedBackRpt' });
 };
 
