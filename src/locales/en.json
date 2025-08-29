@@ -227,7 +227,8 @@
         "menu_DynamicFlowConfiguration": "Dynamic Flow Configuration",
         "menu_TableMappingFieldName": "TableMappingFieldName",
         "menu_RaiseCAR": "Raise CAR",
-        "menu_WorkFlowHistory": "WorkFlow History"
+        "menu_WorkFlowHistory": "WorkFlow History",
+        "menu_DraftCAR" : "Draft NCR/QFR"
     },
 
     "homePage": {
@@ -754,7 +755,6 @@
         "UploadData": "Upload Data",
         "DragNDropUrFileHere": "Drag & Drop your file here",
         "AcceptedFileXls": "Accepted File Types: .xls, .xlsx only",
-        "Template": "Template",
         "Delete": "Delete",
         "Upload": "Upload"
     }

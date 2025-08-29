@@ -87,9 +87,9 @@
                                                         {{ $t('issueFeedbckRpt.entries') }}
                                                     </div>
                                                     <div>
-                                                        <button @click="openModalImport" class="btn btn-primary btn-sm">Import Data CAR</button>
+                                                        <button @click="openModalImport" class="btn btn-primary btn-sm">{{ $t('Masterdata.upload') }}</button>
                                                         &nbsp;
-                                                        <button @click="fetchDataAndExport" class="btn btn-success btn-sm">Export To Excel</button>
+                                                        <button @click="fetchDataAndExport" class="btn btn-success btn-sm">{{ $t('export_to_excel') }}</button>
                                                     </div>
                                                 </div>
                                             </template>
@@ -461,7 +461,7 @@
                         <div class="row pt-3">
                             <div class="col-md-9">{{ $t('DraftCAR.AcceptedFileXls') }}</div>
                             <div class="col-md-3 text-end">
-                                <button type="button" class="btn btn-primary" @click="downloadTemplate"><i class="ni ni-download"></i>&nbsp;{{ $t('DraftCAR.Template') }}</button>
+                                <button type="button" class="btn btn-primary btn-sm" @click="downloadTemplate"><i class="ni ni-download"></i>&nbsp;{{ $t('Masterdata.downloadtemplate') }}</button>
                             </div>
                         </div>
 
@@ -472,7 +472,6 @@
                                 <button type="button" class="btn btn-sm btn-danger" @click="removeFile"><i class="ni ni-fat-remove"></i> {{ $t('DraftCAR.Delete') }}</button>
                             </div>
                         </div>
-
                         <!-- Upload Button -->
                         <button type="submit" class="btn btn-block btn-success mt-3 w-100" @click="handleFileUpload"><i class="ni ni-upload"></i>&nbsp;{{ $t('DraftCAR.Upload') }}</button>
                     </form>
@@ -480,6 +479,133 @@
             </div>
         </div>
     </div>
+
+    <Dialog v-model:visible="isInvalidDataDialogVisible" modal class="medium-dialog" :closable="false" :draggable="false">
+        <template #header>
+            <div class="dialog-header">
+                <span>{{ $t('Masterdata.ImportSummary') }}</span>
+                <Button icon="pi pi-times" class="p-button-text p-dialog-close" @click="hideInvalidDataDialog" />
+            </div>
+        </template>
+
+        <div class="dialog-content-Invalid">
+            <div class="row">
+                <div class="col-md-12">
+                    <label id="totalSuccessImport">Total Success Import : [{{ dataValidCount }}]</label>
+                    <label id="totalInvalidImport">Total Invalid Import : [{{ dataInvalidCount }}]</label>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-10">
+                    <label class="mr-2"
+                        >{{ $t('Masterdata.show') }}
+                        <input
+                            class="form-control form-control-sm"
+                            v-model="rowsPerPageInvaliddata"
+                            @input="updateRowsPerPageInvalidData"
+                            value="10"
+                            style="width: 80px; display: unset"
+                            type="number"
+                            min="1"
+                        />
+                        {{ $t('Masterdata.entries') }}</label
+                    >
+                    <InputText v-model="invalidDataFilters['global'].value" :placeholder="$t('Masterdata.filterallcolumns')" />
+                </div>
+                <div class="col-md-2">
+                    <Button :label="$t('Masterdata.export')" icon="pi pi-file-import" @click="exportInvalidDataXLSX" class="small-button-invalid" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12 nopadding tablediv">
+                    <DataTable
+                        ref="dtInvalidData"
+                        :value="invalidDataTable"
+                        :filters="invalidDataFilters"
+                        filterDisplay="row"
+                        paginator
+                        :rows="rowsPerPageInvaliddata"
+                        :paginatorTemplate="customPaginatorTemplate"
+                        class="small-input"
+                        dataKey="idf"
+                        :currentPageReportTemplate="$t('showing') + ' {first} ' + $t('to') + ' {last} ' + $t('of') + ' {totalRecords} ' + $t('Masterdata.entries')"
+                        tableStyle="min-width: 100%"
+                        :rowClass="rowClass"
+                    >
+                        <Column field="Plant" :header="$t('CARCategory.Plant')" sortable>
+                            <template #filter>
+                                <InputText v-model="invalidDataFilters['Plant'].value" :placeholder="$t('CARCategory.Plant')" class="small-input" />
+                            </template>
+                        </Column>
+                        <Column field="Material Code" :header="$t('DraftCAR.matCode')" sortable>
+                            <template #filter>
+                                <InputText v-model="invalidDataFilters['Material Code'].value" :placeholder="$t('DraftCAR.matCode')" class="small-input" />
+                            </template>
+                        </Column>
+                        <Column field="UOM" :header="$t('DraftCAR.uom')" sortable>
+                            <template #filter>
+                                <InputText v-model="invalidDataFilters['UOM'].value" :placeholder="$t('DraftCAR.uom')" class="small-input" />
+                            </template>
+                        </Column>
+                        <Column field="Total Qty" :header="$t('DraftCAR.totalQty')" sortable>
+                            <template #filter>
+                                <InputText v-model="invalidDataFilters['Total Qty'].value" :placeholder="$t('DraftCAR.totalQty')" class="small-input" />
+                            </template>
+                        </Column>
+                        <Column field="Supplier Dept" :header="$t('DraftCAR.supDept')" sortable>
+                            <template #filter>
+                                <InputText v-model="invalidDataFilters['Supplier Dept'].value" :placeholder="$t('DraftCAR.supDept')" class="small-input" />
+                            </template>
+                        </Column>
+                        <Column field="Supplier Vendor" :header="$t('DraftCAR.supvend')" sortable>
+                            <template #filter>
+                                <InputText v-model="invalidDataFilters['Supplier Vendor'].value" :placeholder="$t('DraftCAR.supvend')" class="small-input" />
+                            </template>
+                        </Column>
+                        <Column field="Supplier Name" :header="$t('DraftCAR.supname')" sortable>
+                            <template #filter>
+                                <InputText v-model="invalidDataFilters['Supplier Name'].value" :placeholder="$t('DraftCAR.supname')" class="small-input" />
+                            </template>
+                        </Column>
+                        <Column field="Inspected Sample" :header="$t('DraftCAR.inspSample')" sortable>
+                            <template #filter>
+                                <InputText v-model="invalidDataFilters['Inspected Sample'].value" :placeholder="$t('DraftCAR.inspSample')" class="small-input" />
+                            </template>
+                        </Column>
+                        <Column field="Nonconforming" :header="$t('DraftCAR.ncQty')" sortable>
+                            <template #filter>
+                                <InputText v-model="invalidDataFilters['Nonconforming'].value" :placeholder="$t('DraftCAR.ncQty')" class="small-input" />
+                            </template>
+                        </Column>
+                        <Column field="NC Category" :header="$t('DraftCAR.ncCat')" sortable>
+                            <template #filter>
+                                <InputText v-model="invalidDataFilters['NC Category'].value" :placeholder="$t('DraftCAR.ncCat')" class="small-input" />
+                            </template>
+                        </Column>
+                        <Column field="Status of finding" :header="$t('DraftCAR.statusOfFinding')" sortable>
+                            <template #filter>
+                                <InputText v-model="invalidDataFilters['Status of finding'].value" :placeholder="$t('DraftCAR.statusOfFinding')" class="small-input" />
+                            </template>
+                        </Column>
+                        <Column field="Affected Cavity" :header="$t('DraftCAR.affectedCavity')" sortable>
+                            <template #filter>
+                                <InputText v-model="invalidDataFilters['Affected Cavity'].value" :placeholder="$t('DraftCAR.statusOfFinding')" class="small-input" />
+                            </template>
+                        </Column>
+
+                        <Column field="Issue Remark" :header="$t('Masterdata.IssueRemark')" sortable>
+                            <template #filter>
+                                <InputText v-model="invalidDataFilters['Issue Remark'].value" :placeholder="$t('Masterdata.filterIssueRemark')" class="small-input" />
+                            </template>
+                        </Column>
+                    </DataTable>
+                </div>
+            </div>
+        </div>
+        <div class="dialog-footer-invalid">
+            <Button :label="$t('Masterdata.close')" icon="pi pi-times" class="p-button-text p-button-outlined p-button-danger" @click="hideInvalidDataDialog" />
+        </div>
+    </Dialog>
 
     <!-- Modal Import Preview -->
     <!-- <div class="modal fade" tabindex="-1" id="modalImportPreview">
@@ -597,6 +723,7 @@
 </style>
 
 <script setup>
+
     import { useMeta } from '@/utils/use-meta';
 
     import { useI18n } from 'vue-i18n';
@@ -613,15 +740,18 @@
     import moment from 'moment';
     import VueDatePicker from '@vuepic/vue-datepicker';
     import '@vuepic/vue-datepicker/dist/main.css';
-    import Swal from 'sweetalert2';
     import Multiselect from '@suadelabs/vue3-multiselect';
-    import { Modal } from 'bootstrap';
     import draggable from 'vuedraggable';
     import '@suadelabs/vue3-multiselect/dist/vue3-multiselect.css';
     import Column from 'primevue/column';
-    import Cookies from 'js-cookie';
+
     import * as XLSX from 'xlsx';
-    import { exportToExcel } from '@/utils/excelUtils';
+
+    import DataTable from 'primevue/datatable';
+    import Button from 'primevue/button';
+    import InputText from 'primevue/inputtext';    
+    import 'primeicons/primeicons.css'
+    import { FilterMatchMode } from 'primevue/api';
 
     const store = useStore();
     const toast = useToast();
@@ -661,6 +791,7 @@
         GetData(1);
     };
 
+    const currentPage = ref(1); 
     const onPage = (event) => {
         const newPageNumber = event.page + 1; // Convert to 1-based page number for backend
         currentPage.value = newPageNumber;
@@ -746,8 +877,12 @@
             toast.success('Template saved successfully');
         }
     };
-
     // End dropzone
+    const invalidDataTable = ref([]);
+    const dataValidCount = ref(0);
+    const dataInvalidCount = ref(0);
+    const rowsPerPageInvaliddata = ref(10);
+    const isInvalidDataDialogVisible = ref(false);
 
     const isUserVendor = computed(() => {
         if (store.getters['auth/getUserDept'] === 'VEND') {
@@ -902,7 +1037,7 @@
 
                 await GetData(1);
                 store.dispatch('sendParamDashboardToReport', { paramStatus: null });
-            }
+        }
         }
     };
 
@@ -913,7 +1048,6 @@
                 plant: store.getters['auth/getUserPlant'],
                 Userid: store.getters['auth/getUserId'],
             };
-
             return await store.dispatch('ism/getUserStatusAuthorize', data);
         }
     };
@@ -1552,8 +1686,243 @@
         if (file) {
             await Import();
             //await GetCARCategory();
+
+            await removeFile();
         }
     };
+
+    const hideInvalidDataDialog = () => {
+        isInvalidDataDialogVisible.value = false;
+        invalidDataTable.value = [];
+        dataValidCount.value = 0;
+        dataInvalidCount.value = 0;
+    };
+
+    const updateRowsPerPageInvalidData = (event) => {
+        const value = parseInt(event.target.value, 10);
+        if (value > 0) {
+            rowsPerPageInvaliddata.value = value;
+        } else {
+            rowsPerPageInvaliddata.value = 1;
+        }
+    };
+
+    const updateRowsPerPage = (event) => {
+        const value = parseInt(event.target.value);
+        if (value > 0) {
+            rowsPerPage.value = value;
+        } else {
+            rowsPerPage.value = 1;
+        }
+    };
+
+    const customPaginatorTemplate = ref(`
+        FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink
+        <span class="p-mx-3">Rows per page: </span>
+        <InputText v-model="rowsPerPage" @input="updateRowsPerPage" class="p-ml-2" style="width: 50px;" />
+        CurrentPageReport
+    `);
+
+    const selectItem = async (item) => {
+        selectedID.value = item.ID;
+    };
+
+    const exportInvalidDataXLSX = async () => {
+        const ExcelJS = require('exceljs');
+        const workbook = new ExcelJS.Workbook();
+        const worksheet = workbook.addWorksheet('Sheet1');
+
+        const fileName = 'DraftCAR.xlsx';
+
+        const getFilterValue = (filter) => (filter?.value ?? '').toString();
+        const global = getFilterValue(invalidDataFilters.value.global);
+        const FormType = getFilterValue(invalidDataFilters.value.formType);
+        const Plant = getFilterValue(invalidDataFilters.value.Plant);
+        const MatCode = getFilterValue(invalidDataFilters.value['Material Code']);
+        const UOM = getFilterValue(invalidDataFilters.value['UOM']);
+        const TotalQty = getFilterValue(invalidDataFilters.value['Total Qty']);
+        const SupplierDept = getFilterValue(invalidDataFilters.value['Supplier Dept']);
+        const SupplierVendor = getFilterValue(invalidDataFilters.value['Supplier Vendor']);
+        const SupplierName = getFilterValue(invalidDataFilters.value['Supplier Name']);
+        const InspectedSample = getFilterValue(invalidDataFilters.value['Inspected Sample']);
+        const Nonconforming = getFilterValue(invalidDataFilters.value['Nonconforming']);
+        const NCCategory = getFilterValue(invalidDataFilters.value['NC Category']);
+        const Statusoffinding = getFilterValue(invalidDataFilters.value['Status of finding']);
+        const AffectedCavity = getFilterValue(invalidDataFilters.value['AffectedCavity']);
+
+        const IssueRemark = getFilterValue(invalidDataFilters.value['Issue Remark']);
+
+        const includesFilter = (dataValue, filterValue) => {
+            if (!filterValue) return true;
+            const lowerDataValue = (dataValue ?? '').toString().toLowerCase();
+            const lowerFilterValue = filterValue.toLowerCase();
+            return lowerDataValue.includes(lowerFilterValue);
+        };
+
+        const filteredData = invalidDataTable.value.filter((val) => {
+            return (
+                includesFilter(val.formType, FormType) &&
+                includesFilter(val.Plant, Plant) &&
+                includesFilter(val['Material Code'], MatCode) &&
+                includesFilter(val['UOM'], UOM) &&
+                includesFilter(val['Total Qty'], TotalQty) &&
+                includesFilter(val['Supplier Dept'], SupplierDept) &&
+                includesFilter(val['Supplier Vendor'], SupplierVendor) &&
+                includesFilter(val['Supplier Name'], SupplierName) &&
+                includesFilter(val['Inspected Sample'], InspectedSample) &&
+                includesFilter(val['Nonconforming'], Nonconforming) &&
+                includesFilter(val['NC Category'], NCCategory) &&
+                includesFilter(val['Status of finding'], Statusoffinding) &&
+                includesFilter(val['AffectedCavity'], AffectedCavity) &&
+                includesFilter(val['Issue Remark'], IssueRemark) &&
+                (includesFilter(val.formType, global) ||
+                    includesFilter(val.Plant, global) ||
+                    includesFilter(val['Material Code'], global) ||
+                    includesFilter(val['UOM'], global) ||
+                    includesFilter(val['Total Qty'], global) ||
+                    includesFilter(val['Supplier Dept'], global) ||
+                    includesFilter(val['Supplier Vendor'], global) ||
+                    includesFilter(val['Supplier Name'], global) ||
+                    includesFilter(val['Inspected Sample'], global) ||
+                    includesFilter(val['Nonconforming'], global) ||
+                    includesFilter(val['NC Category'], global) ||
+                    includesFilter(val['Status of finding'], global) ||
+                    includesFilter(val['AffectedCavity'], global) ||
+                    includesFilter(val['Issue Remark'], global))
+            );
+        });
+
+        const rowsToExport = filteredData.slice(0, rowsPerPageInvaliddata.value);
+
+        // Prepare data rows
+        const excelRows = [
+            ["(Please Don't Delete Highlighted Row)", "", "","", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+            ['Mandatory', 'Mandatory', '', 'Mandatory', 'Mandatory', 'Mandatory', 'Mandatory', 'Mandatory', 'Mandatory', 'Mandatory', 'Mandatory', 'Mandatory', 'Mandatory', 'Mandatory', '', "", ""],
+            [
+                'int',
+                'nvarchar(10)',
+                'nvarchar(100)',
+                'nvarchar(20)',
+                'nvarchar(100)',
+                'nvarchar(10)',
+                'int',
+                'int',
+                'nvarchar(100)',
+                'nvarchar(100)',
+                'nvarchar(100)',
+                'int',
+                'int',
+                'nvarchar(10)',
+                'nvarchar(5)',
+                'nvarchar(100)',
+                ""
+            ],
+            [
+                'Plant',
+                'FormType',
+                'Product',
+                'Material Code',
+                'Material Description',
+                'UOM',
+                'Total Qty',
+                'Supplier Dept',
+                'Supplier Vendor',
+                'Supplier Name',
+                'Inspected Sample',
+                'Nonconforming',
+                'NC Category',
+                'NC Description',
+                'Status of finding',
+                'Affected Cavity',
+                "Issue Remark"
+            ],
+
+            ...rowsToExport.map((row) => [
+                row['Plant'] || '',
+                row['FormType'] || '',
+                row['Product'] || '',
+                row['Material Code'] || '',
+                row['Material Description'] || '',
+                row['UOM'] || '',
+                row['Total Qty'] || '',
+                row['Supplier Dept'] || '',
+                row['Supplier Vendor'] || '',
+                row['Supplier Name'] || '',
+                row['Inspected Sample'] || '',
+                row['Nonconforming'] || '',
+                row['NC Category'] || '',
+                row['NC Description'] || '',
+                row['Status of finding'] || '',
+                row['Affected Cavity'] || '',
+                row['Issue Remark'] || '',
+            ]),
+        ];
+
+        // Add rows to the worksheet
+        excelRows.forEach((row, rowIndex) => {
+            const newRow = worksheet.addRow(row);
+
+            // Apply styles to the first 4 rows
+            if (rowIndex < 4) {
+                newRow.font = { bold: true }; // Make first four rows bold
+            }
+
+            // Apply background color to the first 3 rows
+            if (rowIndex < 3) {
+                newRow.eachCell((cell, colNumber) => {
+                    cell.fill = {
+                        type: 'pattern',
+                        pattern: 'solid',
+                        fgColor: { argb: '5CA6D3' }, // Blue background
+                    };
+                });
+            }
+        });
+
+        // Adjust column widths
+        worksheet.columns.forEach((column) => {
+            let maxLength = 0;
+            column.eachCell({ includeEmpty: true }, (cell) => {
+                const cellLength = cell.value ? cell.value.toString().length : 0;
+                if (cellLength > maxLength) {
+                    maxLength = cellLength;
+                }
+            });
+            column.width = maxLength + 2;
+        });
+
+        // Generate buffer and trigger download
+        try {
+            const buffer = await workbook.xlsx.writeBuffer();
+
+            // Create a Blob from the buffer and trigger download
+            const blob = new Blob([buffer], { type: 'application/octet-stream' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = fileName;
+            link.click();
+        } catch (error) {
+            console.error('Error generating Excel file:', error);
+        }
+    };
+
+    const invalidDataFilters = ref({
+        global: { value: null, matchMode: FilterMatchMode.CONTAINS },
+        formType: { value: null, matchMode: FilterMatchMode.CONTAINS },
+        Plant: { value: null, matchMode: FilterMatchMode.CONTAINS },
+        ['Material Code']: { value: null, matchMode: FilterMatchMode.CONTAINS },
+        ['UOM']: { value: null, matchMode: FilterMatchMode.CONTAINS },
+        ['Total Qty']: { value: null, matchMode: FilterMatchMode.CONTAINS },
+        ['Supplier Dept']: { value: null, matchMode: FilterMatchMode.CONTAINS },
+        ['Supplier Vendor']: { value: null, matchMode: FilterMatchMode.CONTAINS },
+        ['Supplier Name']: { value: null, matchMode: FilterMatchMode.CONTAINS },
+        ['Inspected Sample']: { value: null, matchMode: FilterMatchMode.CONTAINS },
+        ['Nonconforming']: { value: null, matchMode: FilterMatchMode.CONTAINS },
+        ['NC Category']: { value: null, matchMode: FilterMatchMode.CONTAINS },
+        ['Status of finding']: { value: null, matchMode: FilterMatchMode.CONTAINS },
+        ['Affected Cavity']: { value: null, matchMode: FilterMatchMode.CONTAINS },
+        ['Issue Remark']: { value: null, matchMode: FilterMatchMode.CONTAINS },
+    });
 
     const fileInputKey = ref(0);
     const Import = async () => {
@@ -1592,37 +1961,15 @@
                 isInvalidDataDialogVisible.value = true;
                 toast.warning(importResult.message);
             } else {
-                toast.success('CARCategory uploaded successfully');
+                toast.success('Draft Upload CAR uploaded successfully');
             }
         } else {
             // toast.error(importResult.message || 'An error occurred during import');
         }
     };
 
-    const openModalImportPreview = (i, type) => {
-        const modal = new bootstrap.Modal(document.getElementById('modalImportPreview'));
-        modal.show();
-    };
-
-    const currentIndex = ref(0);
-    const activeType = ref(''); // issuer or 'receiverImmedieteAct'
-    const zoomLevel = ref(1);
-    const minZoom = 0.5;
-    const maxZoom = 3;
-    const zoomFactor = 0.1;
-    const handleZoom = (event) => {
-        event.preventDefault();
-        if (event.deltaY < 0) {
-            zoomLevel.value = Math.min(maxZoom, zoomLevel.value + zoomFactor);
-        } else {
-            zoomLevel.value = Math.max(minZoom, zoomLevel.value - zoomFactor);
-        }
-    };
-
     const onSort = (event) => {};
-
     const localStorageKey = 'HomeFormTypeFilter';
-
     const fetchDataAndExport = () => {
         const wb = XLSX.utils.book_new();
         const wsData = issuFeedbackContent.value.map((row) => {
