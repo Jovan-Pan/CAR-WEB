@@ -70,7 +70,7 @@
     },
 
     "issuesubmission": {
-        "DynamicPageTitle":"单件反馈报告",
+        "DynamicPageTitle": "单件反馈报告",
         "PageTitleNCR": "NCR单件反馈报告",
         "PageTitleQFR": "QFR单件反馈报告",
         "PageTitleGeneral": "General单件反馈报告",
@@ -88,7 +88,7 @@
         "attachment": "附件",
         "Slectattachment": "请选择附件",
         "SlectDetectionDate": "请选择检测日期。",
-        "SelectStatusOfFinding":"请从列表中选择“查找状态”选项",
+        "SelectStatusOfFinding": "请从列表中选择“查找状态”选项",
         "SlectProduct": "请选择列表中的产品选项。",
         "SlectModel": "请选择列表中的型号选项",
         "Slectmaterial": "请选择列表中的材料代码选项。",
@@ -172,11 +172,11 @@
         "validateTotQtyMsg": "总数量不能大于抽样检查数量。",
         "maxInputComment": "在此输入您的原因/评论...(最多150字符)",
         "commitMessage": "我承诺不会重复此NC",
-        "rejectDueOn":"先前拒绝到期日： ",
-        "Whys":" 为什么",
-        "whyid":"为什么",
-        "whyDesc":"描述",
-        "genRootCauseText":"生成文本根本原因详细句子"
+        "rejectDueOn": "先前拒绝到期日： ",
+        "Whys": " 为什么",
+        "whyid": "为什么",
+        "whyDesc": "描述",
+        "genRootCauseText": "生成文本根本原因详细句子"
     },
 
     "menu": {
@@ -191,7 +191,7 @@
         "menu_Setting": "设置",
         "menu_sendemailsetting": "发送邮件设置",
         "menu_errorLog": "错误日志",
-        "menu_NcTextSentence":"文本句子",
+        "menu_NcTextSentence": "文本句子",
         "menu_CARCategory": "CAR类别",
         "menu_PossibleHazards": "可能的危害",
         "menu_RiskCategory": "风险类别",
@@ -200,8 +200,8 @@
         "menu_DynamicFormConfiguration": "动态表单配置",
         "menu_DynamicNewForm": "动态新表单",
         "menu_DynamicFlowConfiguration": "动态流程配置",
-        "menu_TableMappingFieldName": "表字段映射"
-
+        "menu_TableMappingFieldName": "表字段映射",
+        "menu_DraftCAR" : "草拟并上传 CAR"
     },
 
     "homePage": {
@@ -235,20 +235,20 @@
         "boxanalizeRemark": "批准决定",
         "analize": "分析",
         "analizeRemark": "等待PDA复审批准",
-        "boxreviewTitle":"确认",
-        "boxreviewRemark":"重新验证CAR",
+        "boxreviewTitle": "确认",
+        "boxreviewRemark": "重新验证CAR",
         "review": "复审",
         "reviewRemark": "等待发布者复审",
         "boxcompleteTitle": "验证",
         "boxcompleteRemark": "在CAR生效日期后一个月重新审查CAR纠正行动的有效性",
         "complete": "完成",
-        "completeRemark":"发行人审核完成",
-        "boxaRowGrpIssueCar":"发行人",
-        "boxaRowGrpIssueCarDet":"（发行CAR）",
-        "boxaRowGrpReceiver":"接收者",
-        "boxaRowGrpReceiverDet":"（回复）",
-        "boxaRowGrpIssueApprove":"发行人",
-        "boxaRowGrpIssueApproveDet":"（赞同）"
+        "completeRemark": "发行人审核完成",
+        "boxaRowGrpIssueCar": "发行人",
+        "boxaRowGrpIssueCarDet": "（发行CAR）",
+        "boxaRowGrpReceiver": "接收者",
+        "boxaRowGrpReceiverDet": "（回复）",
+        "boxaRowGrpIssueApprove": "发行人",
+        "boxaRowGrpIssueApproveDet": "（赞同）"
     },
 
     "issueFeedbckRpt": {
@@ -258,7 +258,7 @@
         "fromDate": "开始日期",
         "toDate": "结束日期",
         "loadData": "查看",
-        "ResetData":"重置",
+        "ResetData": "重置",
         "advancefilter": "高级筛选",
         "data": "数据",
         "show": "显示",
@@ -268,15 +268,15 @@
         "formType": "表单类型",
         "formNo": "表单号",
         "detectionDate": "检测日期",
-        "statusOfFinding":"发现状态",
+        "statusOfFinding": "发现状态",
         "product": "产品",
         "model": "型号",
         "materialType": "材料类型",
         "materialCode": "材料代码",
         "materialDesc": "材料描述",
         "material": "材料",
-        "ncQty":"数控数量",
-        "ncRatio":"NC %",
+        "ncQty": "数控数量",
+        "ncRatio": "NC %",
         "samplingCheck": "抽样检查",
         "dept": "部门",
         "vendor": "供应商",
@@ -289,8 +289,8 @@
         "nCCategory": "NC类别",
         "nCReason": "NC原因",
         "nCDescription": "NC描述",
-        "status":"状态详情",
-        "mainstatus":"地位",
+        "status": "状态详情",
+        "mainstatus": "地位",
         "issueBy": "发布者",
         "issueByName": "发布者姓名",
         "issueDate": "发布日期",
@@ -394,9 +394,9 @@
         "recoverDataDialog": "您确定要恢复此数据吗？",
         "DeletePermanentData": "永久删除数据",
         "delpermDialog": "您确定要永久删除此数据吗？",
-        "ImportSummary" : "导入摘要",
-        "IssueRemark" : "问题备注",
-        "filterIssueRemark" : "筛选问题备注"
+        "ImportSummary": "导入摘要",
+        "IssueRemark": "问题备注",
+        "filterIssueRemark": "筛选问题备注"
     },
     "immedieteActionCategory": {
         "immidateName": "即时名称",
@@ -460,18 +460,18 @@
         "DateOccured": "发生日期",
         "FilterDateOccured": "筛选发生日期"
     },
-    "NcTextSentence":{
-        "no" : "编号",
-        "NcTextSentence" : "文本句子",
-        "TextSentence" : "正文句子",
-        "isFirstSentence" : "是第一句",
-        "isLastSentence" : "是最后一句",
-        "createdBy" : "创建人",
-        "CreatedByName" : "创建人姓名",
-        "createdDate" : "创建日期",
-        "UpdatedBy" : "更新人",
-        "updatedByName" : "更新人姓名",
-        "UpdatedDate" : "更新日期",
+    "NcTextSentence": {
+        "no": "编号",
+        "NcTextSentence": "文本句子",
+        "TextSentence": "正文句子",
+        "isFirstSentence": "是第一句",
+        "isLastSentence": "是最后一句",
+        "createdBy": "创建人",
+        "CreatedByName": "创建人姓名",
+        "createdDate": "创建日期",
+        "UpdatedBy": "更新人",
+        "updatedByName": "更新人姓名",
+        "UpdatedDate": "更新日期",
         "filtercreatedBy": "筛选创建人",
         "filterCreatedByName": "筛选创建人姓名",
         "filtercreatedDate": "筛选创建日期",
@@ -560,7 +560,7 @@
         "FilterUpdatedDate": "筛选更新日期"
     },
 
-    "DynamicFormConfiguration" : {
+    "DynamicFormConfiguration": {
         "DynamicFormConfiguration": "动态表单配置",
         "no": "编号",
         "plant": "工厂",
@@ -582,8 +582,8 @@
         "provTextboxFormType": "请在文本框中提供表单类型",
         "provTextboxquery": "请在文本框中提供查询",
         "provTextboxManualinputvalue": "请在文本区域提供值",
-        "SlectDropDown" : "请选择",
-        "SlectTextbox" : "请输入",
+        "SlectDropDown": "请选择",
+        "SlectTextbox": "请输入",
         "filterplant": "筛选工厂",
         "filterFormType": "筛选表单类型",
         "filterFieldName": "筛选字段名称",
@@ -660,14 +660,38 @@
         "ISSUERAPPROVAL": "发布方批准（E 部分）",
         "VERIFICATION": "验证（F 部分）"
     },
-    "DynamicNewForm" :{
-        "PICIssuerAuthotizeMail" : "回复审批",
-        "FinalApprovalIssueEmail" : "最终审批问题邮件",
+    "DynamicNewForm": {
+        "PICIssuerAuthotizeMail": "回复审批",
+        "FinalApprovalIssueEmail": "最终审批问题邮件",
         "Issueuser": "分配给用户",
         "SlectIssueUser": "请从列表中选择问题用户选项。",
         "SlectPICIssuerAuthotizeMail": "请从列表中选择PIC签发人授权邮件选项。",
         "SlectFinalApprovalIssueEmail": "请从列表中选择最终审批问题邮件选项。",
         "SlectFormType": "请选择列表中的表单类型选项。"
-
+    },
+    "DraftCAR": {
+        "formTitle": "草拟并上传 CAR",
+        "no": "编号",
+        "formType": "表单类型",
+        "plant": "工厂",
+        "matCode": "物料编码",
+        "matName": "物料名称",
+        "uom": "单位",
+        "totalQty": "总数量",
+        "supDept": "供应部门",
+        "supvend": "供应商编号",
+        "supname": "供应商名称",
+        "inspSample": "检验样本",
+        "ncQty": "不合格数量",
+        "ncCat": "不合格类别",
+        "statusOfFinding": "发现状态",
+        "affectedCavity": "受影响的腔体",
+        "status": "状态",
+        "submission": "提交",
+        "UploadData": "上传数据",
+        "DragNDropUrFileHere": "将文件拖放到此处",
+        "AcceptedFileXls": "接受的文件类型：仅限 .xls, .xlsx",
+        "Delete": "删除",
+        "Upload": "上传"
     }
 }
