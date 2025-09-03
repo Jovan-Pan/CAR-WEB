@@ -435,7 +435,7 @@
     </div>
 
     <!-- Modal Import -->
-    <div class="modal fade" id="modalImport" tabindex="-1">
+    <div class="modal fade" id="modalImport" tabindex="-10">
         <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -521,11 +521,11 @@
                     <DataTable
                         ref="dtInvalidData"
                         :value="invalidDataTable"
-                        :filters="invalidDataFilters"
+                        v-model:filters="invalidDataFilters"
                         filterDisplay="row"
                         paginator
                         :rows="rowsPerPageInvaliddata"
-                        :paginatorTemplate="customPaginatorTemplate"
+                        :paginatorTemplate="customPaginatorTemplateInvalidData"
                         class="small-input"
                         dataKey="idf"
                         :currentPageReportTemplate="$t('showing') + ' {first} ' + $t('to') + ' {last} ' + $t('of') + ' {totalRecords} ' + $t('Masterdata.entries')"
@@ -723,7 +723,6 @@
 </style>
 
 <script setup>
-
     import { useMeta } from '@/utils/use-meta';
 
     import { useI18n } from 'vue-i18n';
@@ -749,8 +748,8 @@
 
     import DataTable from 'primevue/datatable';
     import Button from 'primevue/button';
-    import InputText from 'primevue/inputtext';    
-    import 'primeicons/primeicons.css'
+    import InputText from 'primevue/inputtext';
+    import 'primeicons/primeicons.css';
     import { FilterMatchMode } from 'primevue/api';
 
     const store = useStore();
@@ -791,7 +790,7 @@
         GetData(1);
     };
 
-    const currentPage = ref(1); 
+    const currentPage = ref(1);
     const onPage = (event) => {
         const newPageNumber = event.page + 1; // Convert to 1-based page number for backend
         currentPage.value = newPageNumber;
@@ -883,6 +882,7 @@
     const dataInvalidCount = ref(0);
     const rowsPerPageInvaliddata = ref(10);
     const isInvalidDataDialogVisible = ref(false);
+    const isModalImportDialogVisible = ref(false);
 
     const isUserVendor = computed(() => {
         if (store.getters['auth/getUserDept'] === 'VEND') {
@@ -1037,7 +1037,7 @@
 
                 await GetData(1);
                 store.dispatch('sendParamDashboardToReport', { paramStatus: null });
-        }
+            }
         }
     };
 
@@ -1680,6 +1680,8 @@
     const openModalImport = (index, type) => {
         const modal = new bootstrap.Modal(document.getElementById('modalImport'));
         modal.show();
+
+        // isModalImportDialogVisible.value = true
     };
 
     const handleFileUpload = async (event) => {
@@ -1720,6 +1722,12 @@
         FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink
         <span class="p-mx-3">Rows per page: </span>
         <InputText v-model="rowsPerPage" @input="updateRowsPerPage" class="p-ml-2" style="width: 50px;" />
+        CurrentPageReport
+    `);
+    const customPaginatorTemplateInvalidData = ref(`
+        FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink 
+        <span class="p-mx-3">Rows per page: </span>
+        <InputText v-model="rowsPerPageInvaliddata" @input="updateRowsPerPageInvalidData" class="p-ml-2" style="width: 50px;" />
         CurrentPageReport
     `);
 
@@ -1796,8 +1804,8 @@
 
         // Prepare data rows
         const excelRows = [
-            ["(Please Don't Delete Highlighted Row)", "", "","", "", "", "", "", "", "", "", "", "", "", "", "", ""],
-            ['Mandatory', 'Mandatory', '', 'Mandatory', 'Mandatory', 'Mandatory', 'Mandatory', 'Mandatory', 'Mandatory', 'Mandatory', 'Mandatory', 'Mandatory', 'Mandatory', 'Mandatory', '', "", ""],
+            ["(Please Don't Delete Highlighted Row)", '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', ''],
+            ['Mandatory', 'Mandatory', '', 'Mandatory', 'Mandatory', 'Mandatory', 'Mandatory', 'Mandatory', 'Mandatory', 'Mandatory', 'Mandatory', 'Mandatory', 'Mandatory', 'Mandatory', '', '', ''],
             [
                 'int',
                 'nvarchar(10)',
@@ -1815,7 +1823,7 @@
                 'nvarchar(10)',
                 'nvarchar(5)',
                 'nvarchar(100)',
-                ""
+                '',
             ],
             [
                 'Plant',
@@ -1834,7 +1842,7 @@
                 'NC Description',
                 'Status of finding',
                 'Affected Cavity',
-                "Issue Remark"
+                'Issue Remark',
             ],
 
             ...rowsToExport.map((row) => [
@@ -1955,10 +1963,16 @@
 
         if (importResult && importResult.success) {
             if (importResult.dataInvalid && importResult.dataInvalid.length > 0) {
+                const modalUploadData = bootstrap.Modal.getInstance(document.getElementById('modalImport'));
+                if (modalUploadData) {
+                    modalUploadData.hide();
+                }
+
                 invalidDataTable.value = importResult.dataInvalid;
                 dataValidCount.value = importResult.dataValidCount;
                 dataInvalidCount.value = importResult.dataInvalidCount;
                 isInvalidDataDialogVisible.value = true;
+
                 toast.warning(importResult.message);
             } else {
                 toast.success('Draft Upload CAR uploaded successfully');
