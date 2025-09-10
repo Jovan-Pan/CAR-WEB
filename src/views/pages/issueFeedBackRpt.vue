@@ -1510,11 +1510,12 @@ const pageinit = async () => {
             }
 
             // add param Form Type before get data
-            if(formTypeID){
-                const _formType = formTypeOption.value.filter(option => option.id === formTypeID);
-                selectedFormType.value = _formType;
+            if (formTypeID) {
+                const _formType = formTypeOption.value.find(option => option.id === formTypeID);
+                    if (_formType) {
+                    selectedFormType.value = _formType;
+                }                
             }
-
             await GetData(1);
             store.dispatch('sendParamDashboardToReport', { paramStatus: null });
         }
@@ -1568,8 +1569,8 @@ const GetData = async (pageNumber = 1) => {
             order: PreviousData.order,
             PageSize: tablerowsPerPage.value,
             pageNumber : pageNumber,
-            sortField: PreviousData.sortField,  
-            sortOrder: PreviousData.sortOrder
+            sortField: sortField.value,  
+            sortOrder: sortOrder.value
         };
 
         if(PreviousData.formType){
@@ -1668,9 +1669,12 @@ const GetData = async (pageNumber = 1) => {
         }];
 
         let _formType,_formNumber,_status,_mainstatus,_dept,_processGrp,_product,_model,_mattype,_material,_vendor,_datetype,_fromdate,_todate;
-        if(selectedFormType.value){
-            // _formType = selectedFormType.value.map(option => option.id);
+        if (selectedFormType.value) {
+            if (Array.isArray(selectedFormType.value)) {
+            _formType = selectedFormType.value.map(option => option.id);
+            } else {
             _formType = selectedFormType.value.id;
+            }
         }
         if(selectedFormNumber.value){
             _formNumber = selectedFormNumber.value.map(option => option.id);
