@@ -23,6 +23,7 @@ import DynamicNewForm from '../views/pages/DynamicNewForm.vue';
 import DynamicFlowConfiguration from '../views/pages/DynamicFlowConfiguration'
 import TableMappingFieldName from '../views/pages/TableMappingFieldName'
 import WorkFlowHistory from '../views/pages/WorkFlowHistory'
+import DraftCAR from '../views/pages/DraftCAR'
 
 const routes = [
     // WorkFlowHistory
@@ -208,6 +209,15 @@ const routes = [
             requiresAuth: false
         },
     },
+    //DraftCar
+    {
+        name: 'DraftCAR',
+        path: '/pages/DraftCar',
+        component: DraftCAR,
+        meta: {
+            requiresAuth: true
+        }
+    }
 ];
 
 const router = new createRouter({
