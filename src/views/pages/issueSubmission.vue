@@ -1480,13 +1480,51 @@
     <div class="modal-dialog custom-modal-size modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-body">
-                <button class="btn btn-secondary prev-btn" @click="prevImage(activeType)">Previous</button>
+                <!-- 
                 <div class="image-container" @wheel="handleZoom">
                     <div v-if="currentImage" class="image-filename">
                         {{ currentImage.fileName }}
                     </div>
                     <img v-if="currentImage" :src="currentImage.previewUrl" class="zoomable-image" :style="{ transform: `scale(${zoomLevel})` }" />
                 </div>
+                 -->
+
+                <button class="btn btn-secondary prev-btn" @click="prevImage(activeType)">Previous</button>
+
+                <div
+                class="picasa-viewer"
+                ref="pvContainer"               
+                tabindex="0"
+                @wheel.prevent="onWheel"
+                @dblclick="onDblClick"
+                @mousedown="onMouseDown"
+                @mousemove="onMouseMove"
+                @mouseup="onMouseUp"
+                @mouseleave="onMouseUp"
+                >
+                    <div v-if="currentImage" class="image-filename">
+                        {{ currentImage.fileName }}
+                    </div>
+
+                    <img
+                        v-if="currentImage"            
+                        ref="pvImage"                  
+                        :src="currentImage.previewUrl" 
+                        class="pv-image"
+                        :style="imageStyle"            
+                        draggable="false"
+                        @load="onImageLoad"
+                    />
+
+                    <div class="pv-toolbar">
+                        <button class="btn" @click="minScale = computeFit(); scale = minScale; centerImage()">Fit</button>
+                        <button class="btn" @click="setScale(1, 'center')">1:1</button>
+                        <button class="btn" @click="nudgeScale(1.2)">+</button>
+                        <button class="btn" @click="nudgeScale(1/1.2)">−</button>
+                        <div class="pv-zoom">{{ (scale*100).toFixed(0) }}%</div>
+                    </div>
+                </div>
+
                 <button class="btn btn-secondary next-btn" @click="nextImage(activeType)">Next</button>
             </div>
         </div>
@@ -1562,6 +1600,75 @@
     border-radius: 4px;
     padding: 5px;
     }
+
+
+    /* css for image preview */
+
+    #imageModal .modal-dialog {
+    max-width: 96vw;   /* biar lebar mendekati penuh */
+    margin: 0 auto;
+    }
+    #imageModal .modal-content {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    }
+    
+    #imageModal .modal-content {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important; /* optional: remove drop shadow */
+    width: 100%;
+    height: 100%;
+    }
+
+    #imageModal .modal-body {
+    position: relative;              /* penting: referensi posisi untuk tombol overlay */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    }
+
+
+    #imageModal .picasa-viewer {
+    position: relative;
+    width: 100%;
+    height: 80vh;                    /* boleh 70–85vh sesuai selera */
+    overflow: hidden;
+    background: #000;                /* hitam, sama seperti sebelumnya */
+    }
+
+    .pv-image {
+    will-change: transform;
+    -webkit-user-drag: none;
+    user-select: none;
+    /* no max-width/height; transform controls size */
+    }
+
+    .image-filename {
+    position: absolute;
+    top: 8px; left: 12px;
+    z-index: 2;
+    padding: 2px 8px;
+    background: rgba(0,0,0,0.55);
+    color: #fff; border-radius: 6px; font-size: 12px;
+    pointer-events: none;
+    }
+
+    .pv-toolbar {
+    position: absolute; left: 12px; bottom: 12px;
+    display: flex; gap: 6px; align-items: center;
+    background: rgba(0,0,0,.45); color: #fff;
+    padding: 6px 8px; border-radius: 10px; font-size: 12px;
+    }
+    .pv-zoom { opacity: .85; }
+
+
+    /* End css for image preview */
 </style>
 
 
@@ -1573,7 +1680,7 @@ const { t } = useI18n();
 
 useMeta({ title: t('IssueSubmission') });
 
-import { ref,onBeforeMount, onMounted,onUnmounted , computed,watch  } from 'vue';
+import { ref,onBeforeMount, onMounted,onUnmounted , computed,watch,nextTick  } from 'vue';
 import { useToast } from 'vue-toastification';
 import Multiselect from '@suadelabs/vue3-multiselect';
 import '@suadelabs/vue3-multiselect/dist/vue3-multiselect.css';
@@ -5001,39 +5108,172 @@ const customPaginatorTemplate = ref(`
         CurrentPageReport
     `);
 
-  const GetWorkFlowHistory = async (formno) => {
-        const data = {
-            plant: store.getters['auth/getUserPlant'],
-            formno : formno
-        }
+const GetWorkFlowHistory = async (formno) => {
+    const data = {
+        plant: store.getters['auth/getUserPlant'],
+        formno : formno
+    }
 
-    const result = await store.dispatch('wlh/GetWorkFlowHistory', data);
-    if (result != null) {
-        tableData.value = result.map((item) => ({
-                ID: item.id,
-                role: item.role,
-                status: item.status,
-                formno: item.formNo,
-                performedBy:item.performedBy,
-                performedon: item.performedOn
-                    ? format(new Date(item.performedOn), 'dd-MM-yyyy HH:mm:ss')
-                    : null,
-                decision: item.decision,
-                comment: item.comment
-            }))
-        }
-    };
+const result = await store.dispatch('wlh/GetWorkFlowHistory', data);
+if (result != null) {
+    tableData.value = result.map((item) => ({
+            ID: item.id,
+            role: item.role,
+            status: item.status,
+            formno: item.formNo,
+            performedBy:item.performedBy,
+            performedon: item.performedOn
+                ? format(new Date(item.performedOn), 'dd-MM-yyyy HH:mm:ss')
+                : null,
+            decision: item.decision,
+            comment: item.comment
+        }))
+    }
+};
 
-    const filters = ref({
-            plant: { value: null, matchMode: FilterMatchMode.CONTAINS },
-            formno : { value: null, matchMode: FilterMatchMode.CONTAINS },
-            status: { value: null, matchMode: FilterMatchMode.CONTAINS },
-            role: { value: null, matchMode: FilterMatchMode.CONTAINS },
-            performedBy: { value: null, matchMode: FilterMatchMode.CONTAINS },
-            performedon: { value: null, matchMode: FilterMatchMode.CONTAINS },
-            decision: { value: null, matchMode: FilterMatchMode.CONTAINS },
-            comment: { value: null, matchMode: FilterMatchMode.CONTAINS }
-        });
+const filters = ref({
+    plant: { value: null, matchMode: FilterMatchMode.CONTAINS },
+    formno : { value: null, matchMode: FilterMatchMode.CONTAINS },
+    status: { value: null, matchMode: FilterMatchMode.CONTAINS },
+    role: { value: null, matchMode: FilterMatchMode.CONTAINS },
+    performedBy: { value: null, matchMode: FilterMatchMode.CONTAINS },
+    performedon: { value: null, matchMode: FilterMatchMode.CONTAINS },
+    decision: { value: null, matchMode: FilterMatchMode.CONTAINS },
+    comment: { value: null, matchMode: FilterMatchMode.CONTAINS }
+});
+
+// ==== PICASA VIEWER STATE ====
+const pvContainer = ref(null);
+const pvImage = ref(null);
+
+// transform state
+const scale = ref(1);
+const minScale = ref(1);     // will be computed on image load/resize
+const maxScale = ref(8);
+const tx = ref(0);
+const ty = ref(0);
+
+// drag state
+const isPanning = ref(false);
+const startX = ref(0), startY = ref(0);
+const startTx = ref(0), startTy = ref(0);
+
+// natural size
+const naturalW = ref(0);
+const naturalH = ref(0);
+
+// computed style for <img>
+const imageStyle = computed(() => ({
+  transform: `translate(${tx.value}px, ${ty.value}px) scale(${scale.value})`,
+  transformOrigin: '0 0',
+  cursor: scale.value > minScale.value ? (isPanning.value ? 'grabbing' : 'grab') : 'default',
+  userSelect: 'none',
+}));
+
+// utils
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const _rect = () => pvContainer.value?.getBoundingClientRect();
+
+// fit math
+const computeFit = () => {
+  const r = _rect();
+  if (!r || !naturalW.value || !naturalH.value) return 1;
+  const sx = r.width / naturalW.value;
+  const sy = r.height / naturalH.value;
+  return Math.min(sx, sy, 1); // don’t upscale on "Fit"
+};
+
+const centerImage = () => {
+  const r = _rect(); if (!r) return;
+  const W = r.width, H = r.height;
+  const w = naturalW.value * scale.value;
+  const h = naturalH.value * scale.value;
+
+  if (w <= W) tx.value = (W - w) / 2; else tx.value = clamp(tx.value, W - w, 0);
+  if (h <= H) ty.value = (H - h) / 2; else ty.value = clamp(ty.value, H - h, 0);
+};
+
+const clampPan = () => {
+  const r = _rect(); if (!r) return;
+  const W = r.width, H = r.height;
+  const w = naturalW.value * scale.value;
+  const h = naturalH.value * scale.value;
+
+  if (w <= W) tx.value = (W - w) / 2; else tx.value = clamp(tx.value, W - w, 0);
+  if (h <= H) ty.value = (H - h) / 2; else ty.value = clamp(ty.value, H - h, 0);
+};
+
+// wheel zoom toward cursor
+const onWheel = (e) => {
+  const r = _rect(); if (!r) return;
+  const cx = e.clientX - r.left;
+  const cy = e.clientY - r.top;
+
+  const old = scale.value;
+  const factor = e.deltaY < 0 ? 1.2 : 1 / 1.2;
+  const next = clamp(old * factor, minScale.value * 0.5, maxScale.value);
+
+  const imgX = (cx - tx.value) / old;
+  const imgY = (cy - ty.value) / old;
+
+  tx.value = cx - imgX * next;
+  ty.value = cy - imgY * next;
+  scale.value = next;
+
+  clampPan();
+};
+
+// double-click: toggle Fit ↔ 1:1 at cursor
+const onDblClick = (e) => {
+  const r = _rect(); if (!r) return;
+  const cx = e.clientX - r.left;
+  const cy = e.clientY - r.top;
+  const target = Math.abs(scale.value - 1) < 0.001 ? minScale.value : 1;
+  zoomToPoint(cx, cy, target);
+};
+
+const setScale = (target, origin = 'center') => {
+  const r = _rect(); if (!r) return;
+  let cx = r.width / 2, cy = r.height / 2;
+  if (origin && typeof origin === 'object') { cx = origin.x; cy = origin.y; }
+  zoomToPoint(cx, cy, clamp(target, minScale.value * 0.5, maxScale.value));
+};
+
+const nudgeScale = (mult) => setScale(scale.value * mult, 'center');
+
+const zoomToPoint = (cx, cy, target) => {
+  const old = scale.value;
+  const imgX = (cx - tx.value) / old;
+  const imgY = (cy - ty.value) / old;
+  tx.value = cx - imgX * target;
+  ty.value = cy - imgY * target;
+  scale.value = target;
+  clampPan();
+};
+
+// drag/pan
+const onMouseDown = (e) => {
+  isPanning.value = true;
+  startX.value = e.clientX; startY.value = e.clientY;
+  startTx.value = tx.value;  startTy.value = ty.value;
+};
+const onMouseMove = (e) => {
+  if (!isPanning.value) return;
+  tx.value = startTx.value + (e.clientX - startX.value);
+  ty.value = startTy.value + (e.clientY - startY.value);
+  clampPan();
+};
+const onMouseUp = () => { isPanning.value = false; };
+
+// when <img> loads
+const onImageLoad = () => {
+  if (!pvImage.value) return;
+  naturalW.value = pvImage.value.naturalWidth;
+  naturalH.value = pvImage.value.naturalHeight;
+  minScale.value = computeFit();
+  scale.value = minScale.value;
+  centerImage();
+};
 
 onBeforeMount(async () => {
     if (!store.getters['auth/isLoggedIn']) return;
@@ -5041,6 +5281,7 @@ onBeforeMount(async () => {
     await GetisSpAdmin();
 });
 
+let _ro;
 onMounted(async () => {
     if(store.getters['auth/getUserPlant']){
         await getFormType();
@@ -5129,6 +5370,14 @@ onMounted(async () => {
         
         modalReject.value = new Modal(document.getElementById('rejectModal'));
     }
+
+    _ro = new ResizeObserver(() => {
+    const wasFit = Math.abs(scale.value - minScale.value) < 0.001;
+    minScale.value = computeFit();
+    if (wasFit) { scale.value = minScale.value; centerImage(); }
+    else { clampPan(); }
+  });
+  if (pvContainer.value) _ro.observe(pvContainer.value);
 });
 
 
@@ -5226,6 +5475,7 @@ watch(CheckingMethod, (newVal) => {
 
 onUnmounted(() => {
     document.removeEventListener('keydown', handleKeydown);
+    if (_ro && pvContainer.value) _ro.unobserve(pvContainer.value);
 });
 
 const fetchData = async () => {
