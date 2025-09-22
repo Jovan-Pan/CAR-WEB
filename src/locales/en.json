@@ -228,7 +228,8 @@
         "menu_TableMappingFieldName": "TableMappingFieldName",
         "menu_RaiseCAR": "Raise CAR",
         "menu_WorkFlowHistory": "WorkFlow History",
-        "menu_DraftCAR" : "Draft NCR/QFR"
+        "menu_DraftCAR" : "Draft NCR/QFR",
+        "menu_Process" : "Process"
     },
 
     "homePage": {
@@ -757,5 +758,24 @@
         "AcceptedFileXls": "Accepted File Types: .xls, .xlsx only",
         "Delete": "Delete",
         "Upload": "Upload"
+    },
+    "Process": {
+        "no": "No.",
+        "Plant": "Plant",
+        "Process": "Process",
+        "createdBy": "CreatedBy",
+        "CreatedByName": "CreatedByName",
+        "createdDate": "CreatedDate",
+        "UpdatedBy": "UpdatedBy",
+        "updatedByName": "UpdatedByName",
+        "UpdatedDate": "UpdatedDate",
+        "filterPlant": "Filter Plant",
+        "filterProcess": "Filter Process",
+        "filtercreatedBy": "Filter Created By",
+        "filterCreatedByName": "Filter CreatedByName",
+        "filtercreatedDate": "Filter CreatedDate",
+        "FilterUpdatedBy": "Filter Updated By",
+        "filterupdatedByName": "Filter updatedByName",
+        "FilterUpdatedDate": "Filter Updated Date"
     }
 }
