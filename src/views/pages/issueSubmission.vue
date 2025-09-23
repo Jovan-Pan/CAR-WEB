@@ -566,7 +566,7 @@
                                                 <label for="txtIssueerComment">{{IssueerCommentText}}</label>
                                             </div>
                                             <div class="col-md-7">
-                                                <textarea class="form-control form-control-sm text-black" v-model="IssueerComment" id="txtIssueerComment" rows="2" 
+                                                <textarea ref="IssueerCommentRef" class="form-control form-control-sm text-black" v-model="IssueerComment" id="txtIssueerComment" rows="2" 
                                                 :disabled="!IssueerCommentEnabled" maxlength="150" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
                                                 <small v-if="IssueerCommentEnabled">{{ CommentcharactersLeft }} character left</small>
                                             </div>
@@ -594,7 +594,7 @@
                                                 <label for="txtAcknowledgeComment">{{AcknowledgeCommentText}}</label>
                                             </div>
                                             <div class="col-md-7">
-                                                <textarea class="form-control form-control-sm text-black" v-model="AcknowledgeComment" id="txtAcknowledgeComment" rows="2" 
+                                                <textarea ref="acknowledgeCommentRef" class="form-control form-control-sm text-black" v-model="AcknowledgeComment" id="txtAcknowledgeComment" rows="2" 
                                                 :disabled="!AcknowledgeCommentEnabled" maxlength="150" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
                                                 <small v-if="AcknowledgeCommentEnabled">{{ SectionAApproCommentcharactersLeft }} character left</small>
                                             </div>
@@ -638,7 +638,7 @@
                                         </div>
                                         <div class="col-md-12">
                                             <label for="txtPDADecComment">{{$t('issuesubmission.Comment')}}</label>
-                                            <textarea class="form-control form-control-sm text-black" v-model="PDADecComment" id="txtPDAComment" 
+                                            <textarea ref="PdaDecCommentRef" class="form-control form-control-sm text-black" v-model="PDADecComment" id="txtPDADecComment" 
                                             rows="2" :disabled="!isPDADecCommentEnabled" maxlength="150" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
                                             <small v-if="isPDADecCommentEnabled">{{ SectionBCommentcharactersLeft }} character left</small>
                                         </div>
@@ -672,7 +672,7 @@
                                             </div>
                                             <div class="col-md-12">
                                                 <label for="txtPDADecionAckComment">{{PDADecionAckComentText}}</label>
-                                                <textarea class="form-control form-control-sm text-black" 
+                                                <textarea ref="PDAAprovalCommentRef" class="form-control form-control-sm text-black" 
                                                 v-model="PDAAprovalComment" id="txtPDADecionAckComment" rows="2" :disabled="!isPDADecionAckCommentEnabled"
                                                 maxlength="150" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
                                                 <small v-if="isPDADecionAckCommentEnabled">{{ SectionCCommentcharactersLeft }} character left</small>
@@ -717,7 +717,7 @@
                                                             {{$t('global.nomatchingData')}}
                                                         </template>
                                                     </Multiselect>
-                                                    <textarea class="form-control form-control-sm text-black" v-model="ImmActRecDetail" id="txtImmActRecDetail" maxlength="1000"
+                                                    <textarea ref="ImmActRecDetailRef" class="form-control form-control-sm text-black" v-model="ImmActRecDetail" id="txtImmActRecDetail" maxlength="1000"
                                                     rows="2" :disabled="!istxtImmActRecDetailEnb" 
                                                     :placeholder="$t('issuesubmission.maxInputComment1000')"
                                                     v-tooltip="{ content: $t('issuesubmission.immedieteActionDetailInfo'), placement: 'right', delay: { show: 100, hide: 2000 }, html: true }"
@@ -879,7 +879,7 @@
                                                     <label for="txtRootCauseDet">{{$t('issuesubmission.rootCauseDetail')}}<span class="text-danger">*</span></label>
                                                 </div>
                                                 <div class="col-md-7">
-                                                    <textarea class="form-control form-control-sm text-black" v-model="RootCauseDet" id="txtRootCauseDet" rows="2" 
+                                                    <textarea ref="RootCauseDetRef" class="form-control form-control-sm text-black" v-model="RootCauseDet" id="txtRootCauseDet" rows="2" 
                                                     :disabled="!istxtRootCauseDetEnb"
                                                     :placeholder="$t('issuesubmission.rootCauseDetPlaceHolder')"
                                                     v-tooltip="{ content: $t('issuesubmission.rootCauseDetPlaceInfo'), placement: 'right'
@@ -1034,7 +1034,7 @@
                                                     <label for="txtCorrectiveAct">{{$t('issuesubmission.correctiveActionDetail')}}</label>
                                                 </div>
                                                 <div class="col-md-7">
-                                                    <textarea class="form-control form-control-sm text-black" v-model="CorrectiveAct" id="txtCorrectiveAct" rows="2" 
+                                                    <textarea ref="CorrectiveActRef" class="form-control form-control-sm text-black" v-model="CorrectiveAct" id="txtCorrectiveAct" rows="2" 
                                                     :disabled="!isTxtCorrectvActEnb"
                                                     :placeholder="$t('issuesubmission.correctiveActionDetailPlaceHolder')"
                                                     v-tooltip="{ content: $t('issuesubmission.correctiveActionDetailInfo'), placement: 'right', delay: { show: 100, hide: 2000 }, html: true }"
@@ -1058,10 +1058,13 @@
                                                                 <div class="col-md-5">
                                                                     <label for="FlrecieverImgCorrectiveAct">{{$t('global.picture')}}</label>
                                                                 </div>
-                                                                <div class="col-md-7">
+                                                                <div class="col-md-5">
                                                                     <input type="file" class="file-wrapper" id="FlrecieverImgCorrectiveAct" 
                                                                     multiple @change="(event) => handleFilePctrChange('receiverCorrectiveAct', event)" accept="image/*"
                                                                     :disabled="!isFlrecieverImgCorrectiveActEnabled" />
+                                                                </div>
+                                                                <div class="col-md-2">
+                                                                  <button v-if="CheckConditionTemplate" type="button" class="bi bi-download" style="color: darkgreen" @click="Template()"> DownLoad Template</button>
                                                                 </div>
                                                             </div>
                                                             <div class="row row-space">
@@ -1163,7 +1166,7 @@
                                                     <label for="txtActionComment">{{ActionComentText}}</label>
                                                 </div>
                                                 <div class="col-md-7">
-                                                    <textarea class="form-control form-control-sm text-black" v-model="ActionComment" id="txtIssueerComment" maxlength="150"
+                                                    <textarea ref="ActionCommentRef" class="form-control form-control-sm text-black" v-model="ActionComment" id="txtActionComment" maxlength="150"
                                                     rows="2" :disabled="!isActionCommentEnabled" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
                                                     <small v-if="isActionCommentEnabled">{{ ActionCommentcharactersLeft }} character left</small>
                                                 </div>
@@ -1218,7 +1221,7 @@
                                                     <label for="txtActionApprComment">{{ActionApprComentText}}</label>
                                                 </div>
                                                 <div class="col-md-7">
-                                                    <textarea class="form-control form-control-sm text-black" maxlength="150"
+                                                    <textarea ref="ActionApprCommentRef" class="form-control form-control-sm text-black" maxlength="150"
                                                     v-model="ActionApprComment" id="txtActionApprComment" rows="2" :disabled="!isActionApprCommentEnabled"
                                                     :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
                                                     <small v-if="isActionApprCommentEnabled">{{ ActionApprCommentcharactersLeft }} character left</small>
@@ -1259,7 +1262,7 @@
                                                     <label for="txtPDAReviewComment">{{PDAReviewComentText}}</label>
                                                 </div>
                                                 <div class="col-md-7">
-                                                    <textarea class="form-control form-control-sm text-black" v-model="PDAReviewComment" id="txtReviewComment" rows="2" 
+                                                    <textarea ref="PDAReviewCommentRef" class="form-control form-control-sm text-black" v-model="PDAReviewComment" id="txtReviewComment" rows="2" 
                                                     :disabled="!isPDAReviewCommentEnabled" :placeholder="PDAReviewCommentPlaceHolder" maxlength="150"></textarea>
                                                     <small v-if="isPDAReviewCommentEnabled">{{ SectionECommentcharactersLeft }} character left</small>
                                                 </div>
@@ -1300,7 +1303,7 @@
                                                     <label for="txtReviewMethod">{{$t('issuesubmission.reviewMethod')}}<span class="text-danger">*</span></label>
                                                 </div>
                                                 <div class="col-md-7">
-                                                    <textarea class="form-control form-control-sm text-black" v-model="ReviewMethod" maxlength="150"
+                                                    <textarea ref="ReviewMethodRef" class="form-control form-control-sm text-black" v-model="ReviewMethod" maxlength="150"
                                                     id="txtReviewMethod" rows="2" :disabled="!isReviewMethodEnabled" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
                                                     <small v-if="isReviewMethodEnabled">{{ SectionFReviewMethodcharactersLeft }} character left</small>
                                                     <p v-if="!isHaveReviewMethod" class="error-message">
@@ -1314,7 +1317,7 @@
                                                     <label for="txtReviewComment">{{ReviewComentText}}</label>
                                                 </div>
                                                 <div class="col-md-7">
-                                                    <textarea class="form-control form-control-sm text-black" v-model="ReviewComment" id="txtReviewComment" rows="2" maxlength="150"
+                                                    <textarea ref="ReviewCommentRef" class="form-control form-control-sm text-black" v-model="ReviewComment" id="txtReviewComment" rows="2" maxlength="150"
                                                     :disabled="!isReviewCommentEnabled" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
                                                     <small v-if="isReviewCommentEnabled">{{ SectionFCommentcharactersLeft }} character left</small>
                                                 </div>
@@ -1601,8 +1604,7 @@
     padding: 5px;
     }
 
-
-    /* css for image preview */
+        /* css for image preview */
 
     #imageModal .modal-dialog {
     max-width: 96vw;   /* biar lebar mendekati penuh */
@@ -2161,6 +2163,7 @@ const IssueerOnText = computed(() => {
     }
     return text;
 });
+const IssueerCommentRef = ref(null);
 const IssueerCommentText = computed(() => {
     let text = '';
     if (IssueStatus.value === 'VOID') {
@@ -2192,6 +2195,7 @@ const AcknowledgeOn = computed(() => {
         }
     }
 });
+const acknowledgeCommentRef = ref(null);
 const AcknowledgeComment  = ref('');
 const AcknowledgeCommentEnabled = computed(() => {
   return ['SUBMITED', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && userAction.value === "ACKNOWLEDGE" && isUserStatusAuth.value;
@@ -2266,6 +2270,7 @@ const isImmediteActCatPDAEnabled = computed(() => {
   return( ['OPEN', 'OPEN-REJECT', 'OPEN-APPEAL'].includes(IssueStatus.value) && userAction.value === "PDA-DECISION") && isUserStatusAuth.value 
 });
 
+const PdaDecCommentRef =ref(null);
 const PDADecComment = ref('');
 const PDADecionBy = computed(() => {
     if(IssueFeedbackdata.value){
@@ -2285,7 +2290,7 @@ const isPDADecCommentEnabled = computed(() => {
   return( ['OPEN', 'OPEN-REJECT', 'OPEN-APPEAL'].includes(IssueStatus.value) && userAction.value === "PDA-DECISION") && isUserStatusAuth.value 
 });
 
-
+const PDAAprovalCommentRef = ref(null);
 const PDAAprovalComment = ref('');
 const PDADecionAckBy = computed(() => {
     if(IssueFeedbackdata.value){
@@ -2360,6 +2365,7 @@ const isImmedieteActReceiverEnabled = computed(() => {
     return false;
     //   return (IssueStatus.value === 'ISSUED' || IssueStatus.value === 'ACTION-ISSUED') && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
 });
+const ImmActRecDetailRef = ref(null);
 const ImmActRecDetail = ref('');
 const istxtImmActRecDetailEnb = computed(() => {
   return ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
@@ -2390,6 +2396,7 @@ const RootCauseoptions = ref([]);
 const isddlRootCauseReceiverEnabled = computed(() => {
   return ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
 });
+const RootCauseDetRef = ref(null);
 const RootCauseDet = ref('');
 const istxtRootCauseDetEnb = computed(() => {
   return ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
@@ -2507,6 +2514,7 @@ const GetDataNcTextSentence = async () => {
     }
 };
 
+const CorrectiveActRef = ref(null);
 const CorrectiveAct = ref('');
 const isTxtCorrectvActEnb = computed(() => {
   return ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) && userAction.value === "RECEIVER-ACT" && isUserStatusAuth.value;
@@ -2545,6 +2553,7 @@ const ActionOn = computed(() => {
     }
     return '';
 });
+const ActionCommentRef = ref(null)
 const ActionComment  = ref('');
 const EffectiveDate  = ref('');
 const isActionCommentEnabled = computed(() => {
@@ -2635,6 +2644,7 @@ const ActionApprOn = computed(() => {
         }
     }
 });
+const ActionApprCommentRef = ref(null);
 const ActionApprComment  = ref('');
 const isActionApprCommentEnabled = computed(() => {
   return (IssueStatus.value === 'ACTION-ISSUED' && userAction.value === "RECEIVER-APPROVAL" && isUserStatusAuth.value);
@@ -2657,6 +2667,7 @@ const ReviewDate = computed(() => {
     }
 });
 
+const PDAReviewCommentRef = ref(null);
 const PDAReviewComment  = ref('');
 const PDAReviewCommentPlaceHolder = computed(() => {
     let text = '';
@@ -2762,11 +2773,13 @@ const ReviewOn = computed(() => {
         }
     }
 });
+const ReviewCommentRef =ref(null);
 const ReviewComment = ref('');
 const isReviewCommentEnabled = computed(() => {
   return isUserStatusAuth.value && IssueStatus.value === 'REVIEW';
 });
 
+const ReviewMethodRef =ref(null);
 const ReviewMethod = ref('');
 const isReviewMethodEnabled = computed(() => {
   return IssueStatus.value === 'REVIEW' && userAction.value ==="REVIEWER-ACTION" && isUserStatusAuth;
@@ -3240,6 +3253,8 @@ const removeFile = (type, index) => {
 const openModalpicture = (index, type) => {
     activeType.value = type; // Set the active type
     currentIndex.value = index;
+
+    resetImagePosition(); 
     const modal = new bootstrap.Modal(document.getElementById('imageModal'));
     modal.show();
 };
@@ -3910,6 +3925,7 @@ const ProcessSubmit = async () => {
         url= 'ism/ReceiverApproval';
         data.append('IssueStatus', 'ANALYZE');
 
+        data.append('Comment', ActionApprComment.value !== undefined && ActionApprComment.value !== null ? ActionApprComment.value : '');
         data.append('mailWStatus', "ANALYZE");
         data.append('sendmailUserAction', "Supllier Action Approved");
         data.append('mailactionType', "ReceiverApproval");
@@ -4232,8 +4248,6 @@ const SaveASDraft = async () => {
         }
     }
 }
-
-
 const SubmitRejectOrVoid = async () => {
     if(selectedRejectReason.value?.id == null ){
         return toast.warning('Please Selected Reason')
@@ -4443,7 +4457,6 @@ const SubmitRejectOrVoid = async () => {
         }
     }
 };
-
 const openModalreject = async (btnsource) => {
     Rejectoptions.value = [];
     if(btnsource == 'Reject'){
@@ -4481,7 +4494,6 @@ const openModalreject = async (btnsource) => {
     }
     modalReject.value.show();
 };
-
 const GetData = async () => {
     var colmn = [{
         data: 'FormNo',
@@ -4625,7 +4637,17 @@ const GetData = async () => {
                 }
 
                 TotQty.value = result.maindata[0].tttlQty;
-                const ttlQtyUomId = result.maindata[0].tttlQtyUOM;
+                const ttlQtyUomId = result.maindata[0].tttlQtyUOM.trim();
+
+                if(ttlQtyUomId == "null" || TotQty.value == 0){
+                    const uomlist = await getGlobalsetting('CarUOMOption');
+                        if(uomlist != null){
+                            TtlQtyUOMoptions.value = uomlist.map((item, index) => ({
+                                id: item.settingValue, 
+                                text: item.settingValue
+                            }));
+                        }
+                }
                 const ttlQtyUomOpt = TtlQtyUOMoptions.value.find(option => option.id === ttlQtyUomId);
                 if (!ttlQtyUomOpt && result.maindata[0].status !== "DRAFT-SUBMIT") {
                     const newttlQtyUomOpt = { id: ttlQtyUomId, text: `${ttlQtyUomId}` };
@@ -4652,7 +4674,17 @@ const GetData = async () => {
                 // } else {
                 //     selectedNCCategory.value = ncCatissuerOpt;
                 // }
+                if (ncCategory == null ){
+                    const NCCategoryList = await getGlobalsetting('NCCategoryList');
+                        if(NCCategoryList != null){
+                            NCCategoryoptions.value = NCCategoryList.map((item, index) => ({
+                                id: item.settingValue, 
+                                text: item.settingValue,
+                                ncCategory : item.settingValue
 
+                            }));
+                        }
+                }
                 const ncCatissuerOpt = NCCategoryoptions.value.find(option => option.id === ncCategory);
                 if (!ncCatissuerOpt && result.maindata[0].status !== "DRAFT-SUBMIT") {
                     const newncCatissuerOpt = { id: `${ncCategory}`, text: `${ncCategory}`, ncCategory: `${ncCategory}`};
@@ -5108,39 +5140,56 @@ const customPaginatorTemplate = ref(`
         CurrentPageReport
     `);
 
-const GetWorkFlowHistory = async (formno) => {
-    const data = {
-        plant: store.getters['auth/getUserPlant'],
-        formno : formno
-    }
+  const GetWorkFlowHistory = async (formno) => {
+        const data = {
+            plant: store.getters['auth/getUserPlant'],
+            formno : formno
+        }
 
-const result = await store.dispatch('wlh/GetWorkFlowHistory', data);
-if (result != null) {
-    tableData.value = result.map((item) => ({
-            ID: item.id,
-            role: item.role,
-            status: item.status,
-            formno: item.formNo,
-            performedBy:item.performedBy,
-            performedon: item.performedOn
-                ? format(new Date(item.performedOn), 'dd-MM-yyyy HH:mm:ss')
-                : null,
-            decision: item.decision,
-            comment: item.comment
-        }))
-    }
-};
+    const result = await store.dispatch('wlh/GetWorkFlowHistory', data);
+    if (result != null) {
+        tableData.value = result.map((item) => ({
+                ID: item.id,
+                role: item.role,
+                status: item.status,
+                formno: item.formNo,
+                performedBy:item.performedBy,
+                performedon: item.performedOn
+                    ? format(new Date(item.performedOn), 'dd-MM-yyyy HH:mm:ss')
+                    : null,
+                decision: item.decision,
+                comment: item.comment
+            }))
+        }
+    };
 
-const filters = ref({
-    plant: { value: null, matchMode: FilterMatchMode.CONTAINS },
-    formno : { value: null, matchMode: FilterMatchMode.CONTAINS },
-    status: { value: null, matchMode: FilterMatchMode.CONTAINS },
-    role: { value: null, matchMode: FilterMatchMode.CONTAINS },
-    performedBy: { value: null, matchMode: FilterMatchMode.CONTAINS },
-    performedon: { value: null, matchMode: FilterMatchMode.CONTAINS },
-    decision: { value: null, matchMode: FilterMatchMode.CONTAINS },
-    comment: { value: null, matchMode: FilterMatchMode.CONTAINS }
+    const filters = ref({
+            plant: { value: null, matchMode: FilterMatchMode.CONTAINS },
+            formno : { value: null, matchMode: FilterMatchMode.CONTAINS },
+            status: { value: null, matchMode: FilterMatchMode.CONTAINS },
+            role: { value: null, matchMode: FilterMatchMode.CONTAINS },
+            performedBy: { value: null, matchMode: FilterMatchMode.CONTAINS },
+            performedon: { value: null, matchMode: FilterMatchMode.CONTAINS },
+            decision: { value: null, matchMode: FilterMatchMode.CONTAINS },
+            comment: { value: null, matchMode: FilterMatchMode.CONTAINS }
+        });
+
+//PPT Template in Corrective Action
+const CheckConditionTemplate = computed(() => {
+    if(store.getters['auth/getUserPlant'] == 2200 || store.getters['auth/getUserPlant'] == 2210)
+    {
+        return true
+    }else{
+        return false
+    }
 });
+const Template = async () => {
+        const response = await store.dispatch('ism/Template');
+        if (response && response.success) {
+            toast.success('NcTextSentence saved successfully');
+
+        }
+    };
 
 // ==== PICASA VIEWER STATE ====
 const pvContainer = ref(null);
@@ -5275,6 +5324,10 @@ const onImageLoad = () => {
   centerImage();
 };
 
+const resetImagePosition = () => {
+zoomLevel.value = 1;
+};
+
 onBeforeMount(async () => {
     if (!store.getters['auth/isLoggedIn']) return;
     await GetFormAuthorize();
@@ -5285,6 +5338,7 @@ let _ro;
 onMounted(async () => {
     if(store.getters['auth/getUserPlant']){
         await getFormType();
+        await resizeTextarea();
         await IsvendorAllowAllDataToAcc()
         document.addEventListener('keydown', handleKeydown);
         const ImgAtchExt = await getGlobalsetting('ImgAtchExtension');
@@ -5370,8 +5424,7 @@ onMounted(async () => {
         
         modalReject.value = new Modal(document.getElementById('rejectModal'));
     }
-
-    _ro = new ResizeObserver(() => {
+     _ro = new ResizeObserver(() => {
     const wasFit = Math.abs(scale.value - minScale.value) < 0.001;
     minScale.value = computeFit();
     if (wasFit) { scale.value = minScale.value; centerImage(); }
@@ -5702,7 +5755,97 @@ const IsvendorAllowAllDataToAcc = async () => {
             isSpAdmin.value = result;
         }
     }
+};
+
+const handleInput = (target) => {
+    debugger
+  resizeTextarea(target);
+};
+
+const resizeTextarea = async (textarea) => {
+       nextTick(() => {
+        // const textarea = acknowledgeCommentRef.value;
+        // Reset the height to 'auto' to correctly calculate the scroll height
+        if (textarea) {
+        textarea.style.height = 'auto';
+        // Set the height to the scroll height
+        textarea.style.height = `${textarea.scrollHeight}px`;
+        }
+    })
 }
 
 
+watch(AcknowledgeComment, () => {
+  resizeTextarea(acknowledgeCommentRef.value);
+});
+
+watch(IssueerComment, () => {
+  resizeTextarea(IssueerCommentRef.value);
+});
+
+watch(PDADecComment, () => {
+    nextTick(() => {
+  resizeTextarea(PdaDecCommentRef.value);
+    });
+});
+
+watch(PDAAprovalComment, () => {
+    nextTick(() => {
+  resizeTextarea(PDAAprovalCommentRef.value);
+    });
+});
+
+watch(ImmActRecDetail, () => {
+    nextTick(() => {
+  resizeTextarea(ImmActRecDetailRef.value);
+    });
+});
+
+watch(RootCauseDet, () => {
+    nextTick(() => {
+  resizeTextarea(RootCauseDetRef.value);
+    });
+});
+
+watch(CorrectiveAct, () => {
+    nextTick(() => {
+  resizeTextarea(CorrectiveActRef.value);
+    });
+});
+
+watch(ActionComment, () => {
+    nextTick(() => {
+  resizeTextarea(ActionCommentRef.value);
+    });
+});
+
+watch(ActionApprComment, () => {
+    nextTick(() => {
+  resizeTextarea(ActionApprCommentRef.value);
+    });
+});
+
+watch(PDAReviewComment, () => {
+    nextTick(() => {
+  resizeTextarea(PDAReviewCommentRef.value);
+    });
+});
+
+watch(ReviewMethod, () => {
+    nextTick(() => {
+  resizeTextarea(ReviewMethodRef.value);
+    });
+});
+
+watch(ReviewMethod, () => {
+    nextTick(() => {
+  resizeTextarea(ReviewMethodRef.value);
+    });
+});
+
+watch(ReviewComment, () => {
+    nextTick(() => {
+  resizeTextarea(ReviewCommentRef.value);
+    });
+});
 </script>
