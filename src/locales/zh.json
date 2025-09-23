@@ -693,5 +693,24 @@
         "AcceptedFileXls": "接受的文件类型：仅限 .xls, .xlsx",
         "Delete": "删除",
         "Upload": "上传"
+    },
+    "Process": {
+        "no": "编号",
+        "Plant": "工厂",
+        "Process": "过程",
+        "createdBy": "创建人",
+        "CreatedByName": "创建人名称",
+        "createdDate": "创建日期",
+        "UpdatedBy": "更新人",
+        "updatedByName": "更新人名称",
+        "UpdatedDate": "更新日期",
+        "filterPlant": "筛选工厂",
+        "filterProcess": "筛选过程",
+        "filtercreatedBy": "筛选创建人",
+        "filterCreatedByName": "筛选创建人名称",
+        "filtercreatedDate": "筛选创建日期",
+        "FilterUpdatedBy": "筛选更新人",
+        "filterupdatedByName": "筛选更新人名称",
+        "FilterUpdatedDate": "筛选更新日期"
     }
 }
