@@ -62,7 +62,8 @@ export default {
         store.dispatch('updateIssueData', { FormNumber: null, userAction: null });
 
         if(controllerName === 'issueFeedBackRpt'){
-          localStorage.removeItem("FromMenu"); 
+          localStorage.removeItem("PreviousData"); 
+          localStorage.setItem("FromIFBReport","true"); 
         }
 
         if (controllerName === 'issueSubmission' || controllerName === 'DynamicNewForm') {

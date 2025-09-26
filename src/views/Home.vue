@@ -555,7 +555,7 @@ const onClickAction = async (status) => {
         : selectedFormType.value?.id;
 
     store.dispatch('sendParamDashboardToReport', { paramStatus: status, formType: formType });
-    localStorage.setItem("FromMenu","true"); 
+      localStorage.removeItem("PreviousData"); 
     router.push({ name: 'issueFeedBackRpt' });
 };
 
@@ -829,16 +829,7 @@ watch(() => store.getters['auth/getUserPlant'], (newVal) => {
     }
 });
 
-// watch(
-//     () => selectedFormType.value,
-//     (newFields) => {
-//         GetTotalRecordForEachStts
-//     }
-// );
-
 onUnmounted(() => {
 });
-
-
 
 </script>
