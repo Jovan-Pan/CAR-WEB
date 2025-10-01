@@ -483,6 +483,7 @@
     "CARCategory": {
         "no": "编号",
         "Plant": "工厂",
+        "FormType": "表单类型",
         "CARCategory": "CAR类别",
         "createdBy": "创建人",
         "CreatedByName": "创建人名称",
