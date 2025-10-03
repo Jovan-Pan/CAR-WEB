@@ -4623,23 +4623,10 @@ const GetData = async () => {
                     selectedSuppOrDept.value = deptOpt;
                 }
 
-                if(deptId == "VEND"){
-                    const vendorId = result.maindata[0].vendorCode;
-                    const vendordesc = result.maindata[0].vendorDesc;
-                    const vendorOpt = Vendoroptions.value.find(option => option.id === vendorId);
-                    if (!vendorOpt && result.maindata[0].status !== "DRAFT-SUBMIT") {
-                        const newvendorOpt = { id: vendorId, text: `${vendorId+ ` - ` + vendordesc}`,vendDesc:`${vendordesc}` };
-                        Vendoroptions.value.push([newvendorOpt]);
-                        selectedVendor.value = newvendorOpt;
-                    } else {
-                        selectedVendor.value = vendorOpt;
-                    }
-                }
-
                 TotQty.value = result.maindata[0].tttlQty;
                 const ttlQtyUomId = result.maindata[0].tttlQtyUOM.trim();
 
-                if(ttlQtyUomId == "null" || TotQty.value == 0){
+                if((ttlQtyUomId == "null" || TotQty.value == 0) || result.maindata[0].status === "DRAFT-SUBMIT"){
                     const uomlist = await getGlobalsetting('CarUOMOption');
                         if(uomlist != null){
                             TtlQtyUOMoptions.value = uomlist.map((item, index) => ({
@@ -4648,6 +4635,23 @@ const GetData = async () => {
                             }));
                         }
                 }
+
+                if(deptId == "VEND"){
+                    const vendorId = result.maindata[0].vendorCode;
+                    const vendordesc = result.maindata[0].vendorDesc;
+                    const vendorOpt = Vendoroptions.value.find(option => option.id === vendorId);
+                    // if (!vendorOpt && result.maindata[0].status !== "DRAFT-SUBMIT") {
+                    //     const newvendorOpt = { id: vendorId, text: `${vendorId+ ` - ` + vendordesc}`,vendDesc:`${vendordesc}` };
+                    //     Vendoroptions.value.push([newvendorOpt]);
+                    //     selectedVendor.value = newvendorOpt;
+                    // } else {
+                    //     selectedVendor.value = vendorOpt;
+                    // }
+                    const newvendorOpt = { id: vendorId, text: `${vendorId+ ` - ` + vendordesc}`,vendDesc:`${vendordesc}` };
+                    Vendoroptions.value.push([newvendorOpt]);
+                        selectedVendor.value = newvendorOpt;
+                }
+
                 const ttlQtyUomOpt = TtlQtyUOMoptions.value.find(option => option.id === ttlQtyUomId);
                 if (!ttlQtyUomOpt && result.maindata[0].status !== "DRAFT-SUBMIT") {
                     const newttlQtyUomOpt = { id: ttlQtyUomId, text: `${ttlQtyUomId}` };
@@ -4674,17 +4678,17 @@ const GetData = async () => {
                 // } else {
                 //     selectedNCCategory.value = ncCatissuerOpt;
                 // }
-                if (ncCategory == null ){
+                if (ncCategory == null || result.maindata[0].status === "DRAFT-SUBMIT"){
                     const NCCategoryList = await getGlobalsetting('NCCategoryList');
                         if(NCCategoryList != null){
                             NCCategoryoptions.value = NCCategoryList.map((item, index) => ({
                                 id: item.settingValue, 
                                 text: item.settingValue,
                                 ncCategory : item.settingValue
-
                             }));
                         }
                 }
+
                 const ncCatissuerOpt = NCCategoryoptions.value.find(option => option.id === ncCategory);
                 if (!ncCatissuerOpt && result.maindata[0].status !== "DRAFT-SUBMIT") {
                     const newncCatissuerOpt = { id: `${ncCategory}`, text: `${ncCategory}`, ncCategory: `${ncCategory}`};

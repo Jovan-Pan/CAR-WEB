@@ -829,16 +829,7 @@ watch(() => store.getters['auth/getUserPlant'], (newVal) => {
     }
 });
 
-// watch(
-//     () => selectedFormType.value,
-//     (newFields) => {
-//         GetTotalRecordForEachStts
-//     }
-// );
-
 onUnmounted(() => {
 });
-
-
 
 </script>
