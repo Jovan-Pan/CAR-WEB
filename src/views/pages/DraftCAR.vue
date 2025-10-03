@@ -138,15 +138,8 @@
                                                             <i class="bi bi-eye" style="color: blue"></i>
                                                             {{ $t('issueFeedbckRpt.preview') }}
                                                         </button>
-                                                        <button
-                                                            type="button"
-                                                            class="btn btn-outline-primary btn-sm"
-                                                            v-if="isbtnActionAuthorize(slotProps.data, 'DRAFT-SUBMIT')"
-                                                            @click="onClickAction(slotProps.data.formNo, slotProps.data.formType, 'DRAFT-SUBMIT')"
-                                                        >
-                                                            <i class="bi bi-check" style="color: darkgreen"></i>
-                                                            {{ $t('DraftCAR.submission') }}
-                                                        </button>
+                                                        
+                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'DRAFT-SUBMIT')" @click="onClickAction(slotProps.data.formNo, slotProps.data.formType, 'DRAFT-SUBMIT')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.draft') }}</button>
                                                     </div>
                                                 </template>
                                             </Column>
@@ -535,6 +528,11 @@
                         <Column field="Plant" :header="$t('CARCategory.Plant')" sortable>
                             <template #filter>
                                 <InputText v-model="invalidDataFilters['Plant'].value" :placeholder="$t('CARCategory.Plant')" class="small-input" />
+                            </template>
+                        </Column>
+                        <Column field="FormType" :header="$t('CARCategory.FormType')" sortable>
+                            <template #filter>
+                                <InputText v-model="invalidDataFilters['formType'].value" :placeholder="$t('CARCategory.FormType')" class="small-input" />
                             </template>
                         </Column>
                         <Column field="Material Code" :header="$t('DraftCAR.matCode')" sortable>
@@ -1805,7 +1803,7 @@
         // Prepare data rows
         const excelRows = [
             ["(Please Don't Delete Highlighted Row)", '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', ''],
-            ['Mandatory', 'Mandatory', '', 'Mandatory', 'Mandatory', 'Mandatory', 'Mandatory', 'Mandatory', 'Mandatory', 'Mandatory', 'Mandatory', 'Mandatory', 'Mandatory', 'Mandatory', '', '', ''],
+            ['Mandatory', 'Mandatory', '', 'Mandatory', '', 'Mandatory', 'Mandatory', 'Mandatory', '', '', 'Mandatory', 'Mandatory', '', '', 'Mandatory', '', ''],
             [
                 'int',
                 'nvarchar(10)',
