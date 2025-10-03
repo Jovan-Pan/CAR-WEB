@@ -3626,7 +3626,7 @@ const submitValidation = async () => {
                 //  !isHaveImmActAtch.value|| 
                 !isRootCauseSelected.value|| 
                 !isHaveRootCauseDet.value|| 
-                !isProcessGroupSelected.value|| 
+                // !isProcessGroupSelected.value|| 
                 //  !isHaveRootCauseAtch.value|| 
                 //  !isHaveCorrectiveAct.value|| 
                 //  !isHaveCorrectiveActAtch.value|| 
