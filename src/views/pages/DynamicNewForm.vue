@@ -4282,7 +4282,8 @@ uniqueData.forEach(item => {
             let issuestts = "";
         if(!isHaveImmActRecDetail.value || !isHaveCostPerPc.value|| !isHaveActionResult.value
         //|| !isHaveImmActAtch.value
-        || !isRootCauseSelected.value|| !isHaveRootCauseDet.value|| !isProcessGroupSelected.value
+        || !isRootCauseSelected.value|| !isHaveRootCauseDet.value
+        // || !isProcessGroupSelected.value
         //|| !isHaveRootCauseAtch.value
         || !isHaveCorrectiveAct.value
         //|| !isHaveCorrectiveActAtch.value
