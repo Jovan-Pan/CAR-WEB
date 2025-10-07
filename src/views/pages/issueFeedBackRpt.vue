@@ -1518,12 +1518,10 @@ const pageinit = async () => {
             // add param Form Type before get data
             if (formTypeID) {
                 const _formType = formTypeOption.value.find(option => option.id === formTypeID);
-                if (_formType) {
-                    // If formType is an object with an 'id' property
+                    if (_formType) {
                     selectedFormType.value = _formType;
-                }
+                }                
             }
-
             await GetData(1);
             store.dispatch('sendParamDashboardToReport', { paramStatus: null });
         }
@@ -1678,15 +1676,13 @@ const GetData = async (pageNumber = 1) => {
 
         let _formType,_formNumber,_status,_mainstatus,_dept,_processGrp,_product,_model,_mattype,_material,_vendor,_datetype,_fromdate,_todate;
         if (selectedFormType.value) {
-        // Check if selectedFormType.value is an array or a single object
-        if (Array.isArray(selectedFormType.value)) {
-        // It's a multiple-select dropdown
-        _formType = selectedFormType.value.map(option => option.id);
-        } else {
-        // It's a single-select dropdown
-        _formType = selectedFormType.value.id;
+            if (Array.isArray(selectedFormType.value)) {
+            _formType = selectedFormType.value.map(option => option.id);
+            } else {
+            _formType = selectedFormType.value.id;
+            }
         }
-}
+
         if(selectedFormNumber.value){
             _formNumber = selectedFormNumber.value.map(option => option.id);
         }
