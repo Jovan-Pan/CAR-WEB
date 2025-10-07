@@ -761,5 +761,33 @@ export default {
                 globals.$store.commit('triggerLoading', false)
             }
         },
+        async Template(_) {
+            try {
+                globals.$store.commit('triggerLoading', true);
+                let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/IssueSubmission/GetPptTemplate`;
+        
+                const response = await globals.$axios.get(url, {
+                    responseType: 'blob', // Important for handling binary data like files
+                    headers: {
+                        'Content-Type': 'application/json' // Adjust this if you're sending any data in the request
+                    }
+                });
+        
+                // Handle file download
+                const blob = new Blob([response.data], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+                const downloadUrl = window.URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = downloadUrl;
+                link.setAttribute('download', 'Corrective Action Report-To be filled by responsible party.pptx'); // Filename
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+        
+            } catch (e) {
+                toast.error(e.message);
+            } finally {
+                globals.$store.commit('triggerLoading', false);
+            }
+        },
     }
 }

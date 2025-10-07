@@ -20,6 +20,8 @@
     "bootstrap-datepicker": "^1.10.0",
     "bootstrap-icons": "^1.11.3",
     "core-js": "^3.8.3",
+    "dropzone": "^5.9.3",
+    "dropzone-vue": "^0.1.11",
     "excel-utils-phuongdh": "^1.0.1",
     "exceljs": "^4.4.0",
     "feather-icons": "^4.29.0",

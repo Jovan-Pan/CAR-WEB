@@ -366,7 +366,7 @@
                                             </Multiselect>
                                         </div>
 
-                                        <div class="col-md-3">
+                                        <!-- <div class="col-md-3">
                                             <label for="ddlModel" v-text="$t('issueFeedbckRpt.model')"></label>
                                             <Multiselect id="ddlModel"
                                             v-model="selectedModel"
@@ -389,7 +389,7 @@
                                                 {{$t('global.nomatchingData')}}
                                             </template>
                                             </Multiselect>
-                                        </div>
+                                        </div> -->
 
                                         <div class="col-md-3">
                                             <label for="ddlMatType" v-text="$t('issueFeedbckRpt.materialType')"></label>
@@ -1152,6 +1152,9 @@ const columns = computed(() =>[
     { field: 'ncCategory', header: t('issueFeedbckRpt.nCCategory'), sortable: true },
     { field: 'ncReason', header: t('issueFeedbckRpt.nCReason'), sortable: true },
     { field: 'ncDescription', header: t('issueFeedbckRpt.nCDescription'), sortable: true },
+    { field: 'detectedby', header: t('issueFeedbckRpt.Detectedby'), sortable: true },
+    { field: 'platingLineNoName', header: t('issueFeedbckRpt.PlatingLineNo/Name'), sortable: true },
+    { field: 'checkingMethod', header: t('issueFeedbckRpt.CheckingMethod'), sortable: true },
     { field: 'issueBy', header: t('issueFeedbckRpt.issueBy'), sortable: true },
     { field: 'issueByName', header: t('issueFeedbckRpt.issueByName'), sortable: true },
     { field: 'issueDate', header: t('issueFeedbckRpt.issueDate'), format: 'formatDatefull', sortable: true },
@@ -1174,6 +1177,7 @@ const columns = computed(() =>[
     { field: 'pdaAprovalBy', header: t('issueFeedbckRpt.pDAAprovalBy'), sortable: true },
     { field: 'pdaAprovalByName', header: t('issueFeedbckRpt.pDAAprovalByName'), sortable: true },
     { field: 'pdaAprovalDate', header: t('issueFeedbckRpt.pDAAprovalDate'), format: 'formatDatefull', sortable: true },
+    { field: 'pdaAprovalComment', header: t('issueFeedbckRpt.pDAAprovalComment'), sortable: true},
     { field: 'immActRecDetail', header: t('issueFeedbckRpt.immActRecDetail'), sortable: true },
     { field: 'costPC', header: t('issueFeedbckRpt.costPC'), sortable: true },
     { field: 'curency', header: t('issueFeedbckRpt.curency'), sortable: true },
@@ -1445,11 +1449,13 @@ const pageinit = async () => {
 
     DateTypeOption.value = [
     { id: 'DetectionDate', text: t('issueFeedbckRpt.detectionDate') },
-    { id: 'EffectiveDate', text: t('issueFeedbckRpt.effectivedate') },
     { id: 'IssueDate', text: t('issueFeedbckRpt.issueDate') },
-    { id: 'IssueUpdatedDate', text: t('issuesubmission.acknowledgeApprOn') },
-    { id: 'ReceiveAprovalDate', text: t('issuesubmission.actionApprovedOn') },
-    { id: 'PDAReviewDate', text: t('issuesubmission.approveDate') },
+    { id: 'pdaAprovalDate', text: t('issueFeedbckRpt.pDAAprovalDate') },
+    { id: 'pdaReviewDate', text: t('issueFeedbckRpt.pDAReviewDate') },
+    { id: 'EffectiveDate', text: t('issueFeedbckRpt.effectivedate') },
+    { id: 'reviewDate', tezt: t('issueFeedbckRpt.reviewDate') },
+    // { id: 'IssueUpdatedDate', text: t('issuesubmission.acknowledgeApprOn') },
+    // { id: 'ReceiveAprovalDate', text: t('issuesubmission.actionApprovedOn') },
     ];
     selectedDateType.value ={ id: 'DetectionDate', text: t('issueFeedbckRpt.detectionDate') };
     await getDefToShow();
@@ -1569,8 +1575,8 @@ const GetData = async (pageNumber = 1) => {
             order: PreviousData.order,
             PageSize: tablerowsPerPage.value,
             pageNumber : pageNumber,
-            sortField: sortField.value,  
-            sortOrder: sortOrder.value
+            sortField: sortField.value, 
+            sortOrder: sortOrder.value  
         };
 
         if(PreviousData.formType){
@@ -1676,6 +1682,7 @@ const GetData = async (pageNumber = 1) => {
             _formType = selectedFormType.value.id;
             }
         }
+
         if(selectedFormNumber.value){
             _formNumber = selectedFormNumber.value.map(option => option.id);
         }
