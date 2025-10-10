@@ -67,11 +67,28 @@ export default {
         async Import(_, payload) {
             try {
                 globals.$store.commit('triggerLoading', true);
-                let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/DraftCAR/Import?UserId=${payload.UserId}&UserName=${payload.UserName}`;
+                //let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/DraftCAR/Import?UserId=${payload.UserId}&UserName=${payload.UserName}`;
         
+                let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/DraftCAR/Import`
+
                 const formData = new FormData();
                 formData.append('file', payload.file);
-        
+                formData.append('userId', payload.UserId);
+                formData.append('username', payload.UserName);
+                formData.append('plant', payload.plant);
+                
+                // formData.append('deptAuthList', payload.deptAuthList);
+                // formData.append('productAuthList', payload.productAuthList);
+                
+                payload.deptAuthList.forEach(item => {
+                    formData.append('deptAuthList', item); // kirim satu per satu
+                });
+
+                payload.productAuthList.forEach(item => {
+                    formData.append('productAuthList', item); // kirim satu per satu
+                });
+
+
                 const response = await globals.$axios.post(url, formData, {
                     headers: {
                         'Content-Type': 'multipart/form-data'
