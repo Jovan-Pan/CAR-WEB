@@ -1968,7 +1968,7 @@ const minEffectivedate = computed(() => {
 });
 
 const istxtDetectionDateEnabled = computed(() => {
-  return IssueStatus.value === 'NEW' || (userAction.value === "EDIT" && ['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value );
+  return IssueStatus.value === 'NEW' || (userAction.value === "EDIT" && ['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'DRAFT-SUBMIT'].includes(IssueStatus.value) && isUserStatusAuth.value );
 });
 
 const productAuthorize = ref([]);
@@ -1987,9 +1987,31 @@ const isddlStatusOfFindingEnabled = computed(() => {
 const ddlProduc_onChange = async () => {
     selectedModel.value = "";
     await getModel();
-    selectedMatType.value = "";
-    selectedMatCode.value = "";
-    MatCodeDesc.value = "";
+    const productauthrz = Productoptions.value.map(item => item.id);
+    const data = {
+        plant: store.getters['auth/getUserPlant'],
+        product: selectedProduct.value?.id,
+        productAuthList : productauthrz,
+        matgroup: selectedModel.value?.id,
+        mattype: selectedMatType.value?.id,
+        searchTerm: selectedMatCode.value.id
+    }
+
+    const result = await store.dispatch('ism/getMaterial', data);
+    if(result != null && result.length > 0){
+        MatCodeoptions.value = result.map((item, index) => ({
+            id: item.material, 
+            text: item.material + ' - ' + item.materialDesc,
+            desc: item.materialDesc, 
+            product: item.product, 
+            matgrp: item.matgrp, 
+            materialType: item.materialType
+        }));
+    } else {
+        selectedMatType.value = "";
+        selectedMatCode.value = "";
+        MatCodeDesc.value = "";
+    }
 };
 
 const selectedModel = ref('');
@@ -5545,6 +5567,18 @@ const fetchData = async () => {
         const FormTypeStatusRange = await getGlobalsetting('FormTypeStatusRange'); 
         if(FormTypeStatusRange != null){
             SetFormTypeStatusRange.value = FormTypeStatusRange[0].settingValue;
+        }
+
+        if(userAction.value === "DRAFT-SUBMIT") {
+            const detdate = await getGlobalsetting('DetectionDateLimit'); 
+            if(detdate != null){
+                SettDetectionDt.value = detdate[0].settingValue;
+            }
+            
+            const currentDate = new Date();
+            const pastDate = new Date(currentDate);
+            pastDate.setMonth(currentDate.getMonth() - SettDetectionDt.value);
+            minPastMonth.value = pastDate;
         }
         
         if(store.getters['auth/getUserDept'] !== "VEND"){
