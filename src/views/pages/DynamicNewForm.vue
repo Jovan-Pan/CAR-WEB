@@ -1448,7 +1448,7 @@
                         ref="pvImage"                  
                         :src="currentImage.previewUrl" 
                         class="pv-image"
-                        :style="imageStyle"            
+                        :style="imageStyle"             
                         draggable="false"
                         @load="onImageLoad"
                     />
@@ -3716,6 +3716,7 @@ const ProcessSubmit = async () => {
     }
     
     if(IssueStatus.value === "NEW"){
+        debugger
         url= 'dnf/ProcessSubmit';
         // data.append('Dept', selectedSuppOrDept.value!== undefined ? (selectedSuppOrDept.value?.id?.toString() || '') : null);
         // data.append('VendorCode', selectedVendor.value !== undefined ? (selectedVendor.value?.id?.toString() || '') : null);
@@ -3771,6 +3772,7 @@ uniqueData.forEach(item => {
         {
             data.append('IssueStatus', 'SUBMITED');
             data.append('MainStatus', "CAR RAISE");
+            data.append('sendmailUserAction', "Submitted");
         }
 
         // if( !selectedPICIssuerAuthotizeMail.value || selectedPICIssuerAuthotizeMail.value.length === 0 ||
@@ -3790,11 +3792,13 @@ uniqueData.forEach(item => {
                 data.append('IssueStatus', 'OPEN');
             }
             data.append('MainStatus', "CAR RAISE");
+            data.append('sendmailUserAction', "Updated");
         }
         else if(hasCarIssued)
         {
             data.append('IssueStatus', 'PDA-DECISION');
             data.append('MainStatus', "CAR RAISE");
+            data.append('sendmailUserAction', "Submit The Decision ");
         }
         else if(hasReceiver)
         {
@@ -3806,10 +3810,11 @@ uniqueData.forEach(item => {
 
                 data.append('mailWStatus', "ISSUED");
                 data.append('mailactionType', "ProcessSubmit");
-                data.append('sendmailUserAction', "PDA Decision Approved");
+                
             }
                 data.append('MainStatus', "CAR RAISE");
                 data.append('useraction', "RECEIVER-ACT");
+                data.append('sendmailUserAction', "Supplier Submitted");
                 
         }
         else if(hasReceiverApproval)
@@ -3834,17 +3839,20 @@ uniqueData.forEach(item => {
         
         data.append('IssueStatus', issuestts);
         data.append('MainStatus', "OPEN");
+        data.append('sendmailUserAction', "Supplier Action Approved");
 
         }
         else if(hasIssuerApproval)
         {
             data.append('IssueStatus', 'ANALYZE');
             data.append('MainStatus', "OPEN");
+            data.append('sendmailUserAction', "Review & Approved");
         }
         else if(hasVerification)
         {
             data.append('IssueStatus', 'REVIEW');
             data.append('MainStatus', "PENDING APPROVAL");
+            data.append('sendmailUserAction', "Issue Approve To Complete");
         }
         else
         {
@@ -3913,25 +3921,30 @@ uniqueData.forEach(item => {
                 data.append('IssueStatus', 'OPEN');
             }
             data.append('MainStatus', "CAR RAISE");
+            data.append('sendmailUserAction', "Updated");
         }
         else if(hasCarIssued)
         {
             data.append('IssueStatus', 'PDA-DECISION');
             data.append('MainStatus', "CAR RAISE");
+            data.append('sendmailUserAction', "Submit The Decision ");
         }
         else if(hasReceiver)
         {
-             if(IssueStatus.value == "SUBMITED-APPEAL"){
+            if(IssueStatus.value == "PDA-DECISION-APPEAL"){
                 data.append('IssueStatus', 'ISSUED-APPEAL');
             }
             else{
                 data.append('IssueStatus', 'ISSUED');
+
+                data.append('mailWStatus', "ISSUED");
+                data.append('mailactionType', "ProcessSubmit");
+                
             }
                 data.append('MainStatus', "CAR RAISE");
-
-                 data.append('mailWStatus', "ISSUED");
-                data.append('mailactionType', "pdaDecisionApprove");
-                data.append('sendmailUserAction', "PDA Decision Approved");
+                data.append('useraction', "RECEIVER-ACT");
+                data.append('sendmailUserAction', "Supplier Submitted");
+                
         }
         else if(hasReceiverApproval)
         {
@@ -3955,20 +3968,25 @@ uniqueData.forEach(item => {
         
         data.append('IssueStatus', issuestts);
         data.append('MainStatus', "OPEN");
+        data.append('sendmailUserAction', "Supplier Action Approved");
+
         }
         else if(hasIssuerApproval)
         {
             data.append('IssueStatus', 'ANALYZE');
             data.append('MainStatus', "OPEN");
+            data.append('sendmailUserAction', "Review & Approved");
         }
         else if(hasVerification)
         {
             data.append('IssueStatus', 'REVIEW');
             data.append('MainStatus', "PENDING APPROVAL");
+            data.append('sendmailUserAction', "Issue Approve To Complete");
         }
         else{
             data.append('IssueStatus', 'COMPLETE');
             data.append('MainStatus', "CLOSED");
+            data.append('sendmailUserAction', "Issue Approve To Complete");
         }
 
         // if(IssueStatus.value == "SUBMITED-APPEAL"){
@@ -3979,9 +3997,9 @@ uniqueData.forEach(item => {
         // }
         data.append('Comment', IssueerComment.value !== undefined && IssueerComment.value !== null ? IssueerComment.value : '');
 
-        data.append('mailWStatus', "RE-SUBMIT");
-        data.append('mailactionType', "issuerUpdate");
-        data.append('sendmailUserAction', "Re-Submit");
+        // data.append('mailWStatus', "RE-SUBMIT");
+        // data.append('mailactionType', "issuerUpdate");
+        // data.append('sendmailUserAction', "Re-Submit");
     }
     else if (userAction.value === 'ACKNOWLEDGE' && ['SUBMITED', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && buttonText.value == 'Approve'){
         url= 'dnf/issuerMngUpdate';
@@ -3995,11 +4013,13 @@ uniqueData.forEach(item => {
                 data.append('IssueStatus', 'OPEN');
             }
             data.append('MainStatus', "CAR RAISE");
+            data.append('sendmailUserAction', "Updated");
         }
         else if(hasCarIssued)
         {
             data.append('IssueStatus', 'PDA-DECISION');
             data.append('MainStatus', "CAR RAISE");
+            data.append('sendmailUserAction', "Submit The Decision ");
         }
         else if(hasReceiver)
         {
@@ -4008,8 +4028,15 @@ uniqueData.forEach(item => {
             }
             else{
                 data.append('IssueStatus', 'ISSUED');
+
+                data.append('mailWStatus', "ISSUED");
+                data.append('mailactionType', "ProcessSubmit");
+                
             }
-        data.append('MainStatus', "CAR RAISE");
+                data.append('MainStatus', "CAR RAISE");
+                data.append('useraction', "RECEIVER-ACT");
+                data.append('sendmailUserAction', "Supplier Submitted");
+                
         }
         else if(hasReceiverApproval)
         {
@@ -4032,21 +4059,26 @@ uniqueData.forEach(item => {
             }
         
         data.append('IssueStatus', issuestts);
-            data.append('MainStatus', "OPEN");
-        }  
+        data.append('MainStatus', "OPEN");
+        data.append('sendmailUserAction', "Supplier Action Approved");
+
+        }
         else if(hasIssuerApproval)
         {
             data.append('IssueStatus', 'ANALYZE');
             data.append('MainStatus', "OPEN");
+            data.append('sendmailUserAction', "Review & Approved");
         }
         else if(hasVerification)
         {
             data.append('IssueStatus', 'REVIEW');
             data.append('MainStatus', "PENDING APPROVAL");
+            data.append('sendmailUserAction', "Issue Approve To Complete");
         }
         else{
             data.append('IssueStatus', 'COMPLETE');
             data.append('MainStatus', "CLOSED");
+            data.append('sendmailUserAction', "Issue Approve To Complete");
         }
         // if(IssueStatus.value == "RE-SUBMIT-APPEAL"){
         //     data.append('IssueStatus', 'OPEN-APPEAL');
@@ -4057,9 +4089,9 @@ uniqueData.forEach(item => {
         
         data.append('Comment', AcknowledgeComment.value !== undefined && AcknowledgeComment.value !== null ? AcknowledgeComment.value : '');
 
-        data.append('mailWStatus', "OPEN");
-        data.append('mailactionType', "issuerMngUpdate");
-        data.append('sendmailUserAction', "Updated");
+        // data.append('mailWStatus', "OPEN");
+        // data.append('mailactionType', "issuerMngUpdate");
+        // data.append('sendmailUserAction', "Updated");
     }
     else if (userAction.value === 'PDA-DECISION' && IssueStatus.value === 'OPEN' && buttonText.value == 'Submit'){
     
@@ -4069,6 +4101,7 @@ uniqueData.forEach(item => {
         {
             data.append('IssueStatus', 'PDA-DECISION');
             data.append('MainStatus', "CAR RAISE");
+            data.append('sendmailUserAction', "Submit The Decision ");
         }
         else if(hasReceiver)
         {
@@ -4077,9 +4110,15 @@ uniqueData.forEach(item => {
             }
             else{
                 data.append('IssueStatus', 'ISSUED');
-            }
 
-        data.append('MainStatus', "CAR RAISE");
+                data.append('mailWStatus', "ISSUED");
+                data.append('mailactionType', "ProcessSubmit");
+                
+            }
+                data.append('MainStatus', "CAR RAISE");
+                data.append('useraction', "RECEIVER-ACT");
+                data.append('sendmailUserAction', "Supplier Submitted");
+                
         }
         else if(hasReceiverApproval)
         {
@@ -4102,37 +4141,42 @@ uniqueData.forEach(item => {
             }
         
         data.append('IssueStatus', issuestts);
-            data.append('MainStatus', "OPEN");
-        }     
+        data.append('MainStatus', "OPEN");
+        data.append('sendmailUserAction', "Supplier Action Approved");
+
+        }
         else if(hasIssuerApproval)
         {
             data.append('IssueStatus', 'ANALYZE');
             data.append('MainStatus', "OPEN");
+            data.append('sendmailUserAction', "Review & Approved");
         }
         else if(hasVerification)
         {
             data.append('IssueStatus', 'REVIEW');
             data.append('MainStatus', "PENDING APPROVAL");
+            data.append('sendmailUserAction', "Issue Approve To Complete");
         }
         else{
             data.append('IssueStatus', 'COMPLETE');
             data.append('MainStatus', "CLOSED");
+            data.append('sendmailUserAction', "Issue Approve To Complete");
         }
         // data.append('IssueStatus', 'PDA-DECISION');
         data.append('PDAImmediteAct', selectedImmediteActCatPDA.value !== undefined ? (selectedImmediteActCatPDA.value?.id?.toString() || '') : null);
         data.append('Comment', PDADecComment.value !== undefined && PDADecComment.value !== null ? PDADecComment.value : '');
 
-        data.append('mailWStatus', "PDA-DECISION");
-        data.append('mailactionType', "pdaDecision");
-        data.append('sendmailUserAction', "Submit The PDA Decision ");
+        // data.append('mailWStatus', "PDA-DECISION");
+        // data.append('mailactionType', "pdaDecision");
+        // data.append('sendmailUserAction', "Submit The PDA Decision ");
     }
     else if (userAction.value === 'PDA-DECISION' && ['OPEN-REJECT', 'OPEN-APPEAL'].includes(IssueStatus.value) && buttonText.value == 'Update'){
         url= 'dnf/pdaDecisionUpdate';
         if(hasCarIssued)
         {
-          
             data.append('IssueStatus', 'PDA-DECISION');
             data.append('MainStatus', "CAR RAISE");
+            data.append('sendmailUserAction', "Submit The Decision ");
         }
         else if(hasReceiver)
         {
@@ -4141,9 +4185,15 @@ uniqueData.forEach(item => {
             }
             else{
                 data.append('IssueStatus', 'ISSUED');
+
+                data.append('mailWStatus', "ISSUED");
+                data.append('mailactionType', "ProcessSubmit");
+                
             }
                 data.append('MainStatus', "CAR RAISE");
-        data.append('MainStatus', "CAR RAISE");
+                data.append('useraction', "RECEIVER-ACT");
+                data.append('sendmailUserAction', "Supplier Submitted");
+                
         }
         else if(hasReceiverApproval)
         {
@@ -4166,21 +4216,26 @@ uniqueData.forEach(item => {
             }
         
         data.append('IssueStatus', issuestts);
-            data.append('MainStatus', "OPEN");
-        }    
+        data.append('MainStatus', "OPEN");
+        data.append('sendmailUserAction', "Supplier Action Approved");
+
+        }
         else if(hasIssuerApproval)
         {
             data.append('IssueStatus', 'ANALYZE');
             data.append('MainStatus', "OPEN");
+            data.append('sendmailUserAction', "Review & Approved");
         }
         else if(hasVerification)
         {
             data.append('IssueStatus', 'REVIEW');
             data.append('MainStatus', "PENDING APPROVAL");
+            data.append('sendmailUserAction', "Issue Approve To Complete");
         }
         else{
             data.append('IssueStatus', 'COMPLETE');
             data.append('MainStatus', "CLOSED");
+            data.append('sendmailUserAction', "Issue Approve To Complete");
         }
         // if(IssueStatus.value == "OPEN-APPEAL"){
         //     data.append('IssueStatus', 'PDA-DECISION-APPEAL');
@@ -4191,9 +4246,9 @@ uniqueData.forEach(item => {
         data.append('PDAImmediteAct', selectedImmediteActCatPDA.value !== undefined ? (selectedImmediteActCatPDA.value?.id?.toString() || '') : null);
         data.append('Comment', PDADecComment.value !== undefined && PDADecComment.value !== null ? PDADecComment.value : '');
 
-        data.append('mailWStatus', "PDA-DECISION");
-        data.append('mailactionType', "pdaDecisionUpdate");
-        data.append('sendmailUserAction', "PDA Decision Update");
+        // data.append('mailWStatus', "PDA-DECISION");
+        // data.append('mailactionType', "pdaDecisionUpdate");
+        // data.append('sendmailUserAction', "PDA Decision Update");
     }
     else if (userAction.value === 'PDA-APPROVAL' && ['PDA-DECISION', 'PDA-DECISION-APPEAL'].includes(IssueStatus.value) && buttonText.value == 'Approve'){
         url= 'dnf/pdaApproval';
@@ -4204,10 +4259,17 @@ uniqueData.forEach(item => {
             }
             else{
                 data.append('IssueStatus', 'ISSUED');
+
+                data.append('mailWStatus', "ISSUED");
+                data.append('mailactionType', "ProcessSubmit");
+                
             }
-        data.append('MainStatus', "CAR RAISE");
+                data.append('MainStatus', "CAR RAISE");
+                data.append('useraction', "RECEIVER-ACT");
+                data.append('sendmailUserAction', "Supplier Submitted");
+                
         }
-        if(hasReceiverApproval)
+        else if(hasReceiverApproval)
         {
             let issuestts = "";
         if(!isHaveImmActRecDetail.value || !isHaveCostPerPc.value|| !isHaveActionResult.value
@@ -4228,20 +4290,26 @@ uniqueData.forEach(item => {
             }
         
         data.append('IssueStatus', issuestts);
-            data.append('MainStatus', "OPEN");
-        }  
+        data.append('MainStatus', "OPEN");
+        data.append('sendmailUserAction', "Supplier Action Approved");
+
+        }
         else if(hasIssuerApproval)
         {
             data.append('IssueStatus', 'ANALYZE');
             data.append('MainStatus', "OPEN");
+            data.append('sendmailUserAction', "Review & Approved");
         }
         else if(hasVerification)
         {
             data.append('IssueStatus', 'REVIEW');
             data.append('MainStatus', "PENDING APPROVAL");
-        }else{
+            data.append('sendmailUserAction', "Issue Approve To Complete");
+        }
+        else{
             data.append('IssueStatus', 'COMPLETE');
             data.append('MainStatus', "CLOSED");
+            data.append('sendmailUserAction', "Issue Approve To Complete");
         }
         // if(IssueStatus.value == "PDA-DECISION-APPEAL"){
         //     data.append('IssueStatus', 'ISSUED-APPEAL');
@@ -4252,14 +4320,13 @@ uniqueData.forEach(item => {
         
         data.append('Comment', PDAAprovalComment.value !== undefined && PDAAprovalComment.value !== null ? PDAAprovalComment.value : '');
 
-        data.append('mailWStatus', "ISSUED");
-        data.append('mailactionType', "pdaDecisionApprove");
-        data.append('sendmailUserAction', "PDA Decision Approved");
+        // data.append('mailWStatus', "ISSUED");
+        // data.append('mailactionType', "pdaDecisionApprove");
+        // data.append('sendmailUserAction', "PDA Decision Approved");
     }
     else if (userAction.value === 'RECEIVER-ACT' && ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) 
     && (buttonText.value == 'Submit' || buttonText.value == 'Update')){
-        
-        // let issuestts = "";
+        let issuestts = "";
         // if(!isHaveImmActRecDetail.value || !isHaveCostPerPc.value|| !isHaveActionResult.value
         // //|| !isHaveImmActAtch.value
         // || !isRootCauseSelected.value|| !isHaveRootCauseDet.value|| !isProcessGroupSelected.value
@@ -4276,7 +4343,6 @@ uniqueData.forEach(item => {
         // else{
         //     issuestts =  'ACTION-ISSUED';
         // }
-        let issuestts = "";
         if(hasReceiverApproval)
         {
             let issuestts = "";
@@ -4290,32 +4356,40 @@ uniqueData.forEach(item => {
         || !isEffectiveDateSelected.value){
             issendemail = false;
             issuestts =  'ISSUED';
-            data.append('MainStatus', "CAR RAISE");
             if(IssueStatus.value == 'ISSUED-REJECT'){
                 issuestts =  'ISSUED-REJECT';
                 }
             }
             else{
             issuestts =  'ACTION-ISSUED';
-            data.append('MainStatus', "OPEN");
             }
         
         data.append('IssueStatus', issuestts);
+        data.append('MainStatus', "OPEN");
+        data.append('sendmailUserAction', "Supplier Action Approved");
+        
+        data.append('IssueStatus', issuestts);
         data.append('useraction', "RECEIVER-APPROVAL");
-        }  
+        }
         else if(hasIssuerApproval)
         {
             data.append('IssueStatus', 'ANALYZE');
             data.append('MainStatus', "OPEN");
+            data.append('sendmailUserAction', "Review & Approved");
         }
         else if(hasVerification)
         {
             data.append('IssueStatus', 'REVIEW');
             data.append('MainStatus', "PENDING APPROVAL");
-        }else{
+            data.append('sendmailUserAction', "Issue Approve To Complete");
+        }
+        else{
             data.append('IssueStatus', 'COMPLETE');
             data.append('MainStatus', "CLOSED");
-        }
+            data.append('sendmailUserAction', "Issue Approve To Complete");
+        }  
+       
+        
         if(buttonText.value == 'Submit' && IssueStatus.value === 'ISSUED'){
             url= 'dnf/ReceiverAction';
             data.append('mailWStatus', "ACTION-ISSUED");
@@ -4375,21 +4449,24 @@ uniqueData.forEach(item => {
         {
             data.append('IssueStatus', 'ANALYZE');
             data.append('MainStatus', "OPEN");
-            data.append('useraction', "PDA-REVIEW");
+            data.append('sendmailUserAction', "Review & Approved");
         }
         else if(hasVerification)
         {
             data.append('IssueStatus', 'REVIEW');
             data.append('MainStatus', "PENDING APPROVAL");
-        }else{
+            data.append('sendmailUserAction', "Issue Approve To Complete");
+        }
+        else{
             data.append('IssueStatus', 'COMPLETE');
             data.append('MainStatus', "CLOSED");
-        }
+            data.append('sendmailUserAction', "Issue Approve To Complete");
+        } 
 
         data.append('Comment', ActionApprComment.value !== undefined && ActionApprComment.value !== null ? ActionApprComment.value : '');
 
         data.append('mailWStatus', "ANALYZE");
-        data.append('sendmailUserAction', "Supllier Action Approved");
+        // data.append('sendmailUserAction', "Supllier Action Approved");
         data.append('mailactionType', "ReceiverApproval");
     }
     else if (userAction.value === 'RECEIVER-APPROVAL' && IssueStatus.value === 'ISSUED-REJECTED (WA)' && buttonText.value == 'Approve To Reject'){
@@ -4403,15 +4480,17 @@ uniqueData.forEach(item => {
     else if (userAction.value === 'PDA-REVIEW' && IssueStatus.value === 'ANALYZE' && buttonText.value == 'Approve'){
         url= 'dnf/PDAReviewerAprove';
         // data.append('IssueStatus', 'REVIEW');
-        if(hasVerification)
+       if(hasVerification)
         {
             data.append('IssueStatus', 'REVIEW');
             data.append('MainStatus', "PENDING APPROVAL");
+            data.append('sendmailUserAction', "Issue Approve To Complete");
         }
         else{
             data.append('IssueStatus', 'COMPLETE');
             data.append('MainStatus', "CLOSED");
-        }
+            data.append('sendmailUserAction', "Issue Approve To Complete");
+        } 
         const dateStr = ReviewDate.value;
         const [day, month, year] = dateStr.split('-').map(Number);
         const date = new Date(year, month - 1, day);
