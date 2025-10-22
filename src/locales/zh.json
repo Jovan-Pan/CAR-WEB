@@ -201,7 +201,8 @@
         "menu_DynamicNewForm": "动态新表单",
         "menu_DynamicFlowConfiguration": "动态流程配置",
         "menu_TableMappingFieldName": "表字段映射",
-        "menu_DraftCAR" : "草拟并上传 CAR"
+        "menu_DraftCAR" : "草拟并上传 CAR",
+        "menu_Process" : "过程"
     },
 
     "homePage": {

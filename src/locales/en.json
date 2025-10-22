@@ -228,7 +228,8 @@
         "menu_TableMappingFieldName": "TableMappingFieldName",
         "menu_RaiseCAR": "Raise CAR",
         "menu_WorkFlowHistory": "WorkFlow History",
-        "menu_DraftCAR" : "Draft NCR/QFR"
+        "menu_DraftCAR" : "Draft NCR/QFR",
+        "menu_Process" : "Process"
     },
 
     "homePage": {
