@@ -2027,7 +2027,8 @@ const ddlModel_onChange = async () => {
 const selectedMatType = ref('');
 const MatTypeoptions = ref([]);
 const isddlMatTypeEnabled = computed(() => {
-    return IssueStatus.value === 'NEW';
+    //return IssueStatus.value === 'NEW';
+    return IssueStatus.value === 'NEW' && userAction.value !== 'DRAFT-SUBMIT';
 });
 const ddlMatType_onChange = async () => {
     selectedMatCode.value = "";
@@ -3673,7 +3674,7 @@ const submitValidation = async () => {
         }
     }
     if(valid == false){
-        toast.warning("Please Please Complete Mandatory Form Info");
+        toast.warning("Please Complete Mandatory Form Info");
     }
     return valid;
 };
@@ -4617,7 +4618,10 @@ const GetData = async () => {
                 const materialcode = result.maindata[0].materialCode;
                 console.log(materialcode)
                 const materialdesc = result.maindata[0].materialDesc;
+
+                await getMatType();
                 const materialopt = MatCodeoptions.value.find(option => option.id === materialcode);
+
                 if (!materialopt && result.maindata[0].status) {
                     const newmaterialopt = { id: materialcode, text: `${materialcode+ ` - ` + materialdesc}`,desc:materialdesc,product:productId,matgrp:modelId,materialType:materialTypeId };
                     MatCodeoptions.value.push(newmaterialopt);
@@ -4662,16 +4666,16 @@ const GetData = async () => {
                     const vendorId = result.maindata[0].vendorCode;
                     const vendordesc = result.maindata[0].vendorDesc;
                     const vendorOpt = Vendoroptions.value.find(option => option.id === vendorId);
-                    // if (!vendorOpt && result.maindata[0].status !== "DRAFT-SUBMIT") {
-                    //     const newvendorOpt = { id: vendorId, text: `${vendorId+ ` - ` + vendordesc}`,vendDesc:`${vendordesc}` };
-                    //     Vendoroptions.value.push([newvendorOpt]);
-                    //     selectedVendor.value = newvendorOpt;
-                    // } else {
-                    //     selectedVendor.value = vendorOpt;
-                    // }
-                    const newvendorOpt = { id: vendorId, text: `${vendorId+ ` - ` + vendordesc}`,vendDesc:`${vendordesc}` };
-                    Vendoroptions.value.push([newvendorOpt]);
+                    if (!vendorOpt && result.maindata[0].status !== "DRAFT-SUBMIT") {
+                        const newvendorOpt = { id: vendorId, text: `${vendorId+ ` - ` + vendordesc}`,vendDesc:`${vendordesc}` };
+                        Vendoroptions.value.push([newvendorOpt]);
                         selectedVendor.value = newvendorOpt;
+                    } else {
+                        selectedVendor.value = vendorOpt;
+                    }
+                    // const newvendorOpt = { id: vendorId, text: `${vendorId+ ` - ` + vendordesc}`,vendDesc:`${vendordesc}` };
+                    // Vendoroptions.value.push([newvendorOpt]);
+                    //     selectedVendor.value = newvendorOpt;
                 }
 
                 const ttlQtyUomOpt = TtlQtyUOMoptions.value.find(option => option.id === ttlQtyUomId);
@@ -5499,6 +5503,16 @@ watch(
                 await ddlMatType_onChange();
             }
         }
+        else if(userAction.value === "DRAFT-SUBMIT" && !selectedMatType.value && !newMatCode) {
+            // if(!MatTypeoptions.value || MatTypeoptions.value.length <=0) {
+            //     await getMatType();
+            // }
+            // selectedMatType.value = MatTypeoptions.value.find(p => p.id === newMatCode?.materialType) || '';
+
+            // if(selectedMatType.value || (!selectedMatType.value && isddlMatTypeEnabled.value === false)) {
+            //     isMatTypeSelected.value = true
+            // }
+        }
 
         if (newSuppOrDept !== oldSuppOrDept) {
             if (newSuppOrDept !== 'VEND') {
@@ -5574,7 +5588,7 @@ const fetchData = async () => {
             if(detdate != null){
                 SettDetectionDt.value = detdate[0].settingValue;
             }
-            
+
             const currentDate = new Date();
             const pastDate = new Date(currentDate);
             pastDate.setMonth(currentDate.getMonth() - SettDetectionDt.value);
