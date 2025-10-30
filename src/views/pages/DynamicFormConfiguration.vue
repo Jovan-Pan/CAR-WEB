@@ -1001,7 +1001,10 @@ const OptionsDataResource = [
 ];
 const dbResourceOptions = [
     { id: 'CAR', name: 'CAR' },
-    { id: 'MDM', name: 'MDM' }
+    { id: 'MDM', name: 'MDM' },
+    { id: 'sploeelot', name: 'LotCard' },
+    { id: 'sploee', name: 'OEE' },
+    { id: 'qmm', name: 'QMM' },
 ];
 
 const SelectedFormType = ref(null);
@@ -1941,7 +1944,7 @@ const isselectedFields = computed(() => {
         {
             return toast.warning("Please input Option Value First")
         }
-        if (selectOptionDataResource.value?.name === "Execute Query" && (selecteddbResource.value === null || selecteddbResource.value?.name === undefined || selecteddbResource.value === ''))
+        if (selectOptionDataResource.value?.name === "Execute Query" && (selecteddbResource.value === null || selecteddbResource.value?.id === undefined || selecteddbResource.value === ''))
         {
             return toast.warning("Please Select the Database Resource First")
         }
@@ -1974,7 +1977,7 @@ const isselectedFields = computed(() => {
         Mandatory: allowNull.value || false,
         FieldElement: selectedFieldElement.value.name,
         OptionDataResource: selectOptionDataResource.value?.name,
-        DBResource: selecteddbResource.value?.name,
+        DBResource: selecteddbResource.value?.id,
         query: txtquerymodel.value,
         dataOption: txtqueryoptionmodel.value,
         Sequence:selectedsequence.value?.name,
@@ -2031,7 +2034,7 @@ const validateQuery = (query) => {
         {
             return toast.warning("Please input Option Value First")
         }
-        if (selectOptionDataResource.value?.name === "Execute Query" && (selecteddbResource.value === null || selecteddbResource.value?.name === undefined || selecteddbResource.value === ''))
+        if (selectOptionDataResource.value?.name === "Execute Query" && (selecteddbResource.value === null || selecteddbResource.value?.id === undefined || selecteddbResource.value === ''))
         {
             return toast.warning("Please Select the Database Resource First")
         }
@@ -2059,7 +2062,7 @@ const validateQuery = (query) => {
             FormType: SelectedFormType.value.text,
             FieldElement: selectedFieldElement.value ? selectedFieldElement.value.name : "",
             OptionDataResource: selectOptionDataResource.value ? selectOptionDataResource.value.name : "",
-            DBResource: selecteddbResource.value ? selecteddbResource.value.name : "",
+            DBResource: selecteddbResource.value ? selecteddbResource.value.id : "",
             query: txtquerymodel.value && txtquerymodel.value.trim() !== "" ? txtquerymodel.value : "",
             dataOption: txtqueryoptionmodel.value && txtqueryoptionmodel.value.trim() !== "" ? txtqueryoptionmodel.value : "",
             Sequence:selectedsequence.value ? selectedsequence.value.name : "",
@@ -2364,7 +2367,7 @@ const initializeDropdownOptionss = async () => {
 
 const GetTestingQueryResult = async () => {
     
-    if (selectOptionDataResource.value?.name === "Execute Query" && (selecteddbResource.value === null || selecteddbResource.value?.name === undefined || selecteddbResource.value === ''))
+    if (selectOptionDataResource.value?.name === "Execute Query" && (selecteddbResource.value === null || selecteddbResource.value?.id === undefined || selecteddbResource.value === ''))
     {
         return toast.warning("Please Select the Database Resource First")
     }
@@ -2400,7 +2403,7 @@ const GetTestingQueryResult = async () => {
     }
 
     const data ={
-        DBResource: selecteddbResource.value.name,
+        DBResource: selecteddbResource.value.id,
         query: txtquerymodel.value,
         Plant : store.getters['auth/getUserPlant'],
         userid: store.getters['auth/getUserId']

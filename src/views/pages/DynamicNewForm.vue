@@ -1743,7 +1743,7 @@ const isddlIssueUserEnb = computed(() => {
 });
 
 const isddlPICIssuerAuthotizeMailEnb = computed(() => {
-  return ['NEW', 'DRAFT-SUBMIT','SUBMITED-APPEAL'].includes(IssueStatus.value);
+  return ['NEW', 'DRAFT-SUBMIT','SUBMITED-APPEAL'].includes(IssueStatus.value) && selectedSuppOrDept.value?.id !== 'VEND' && !!selectedSuppOrDept.value?.id;
 // return ['NEW', 'DRAFT-SUBMIT'].includes(IssueStatus.value) || (['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value));
 });
 
@@ -3607,7 +3607,7 @@ const submitValidation = async () => {
             (userAction.value === "EDIT" && IssueStatus.value === "SUBMITED") ||
             (userAction.value === "DRAFT-SUBMIT")) {
             
-            if (selectedSuppOrDept.value.length === 0 || (selectedVendor.value.length === 0 && selectedissueuser.value.length === 0) || selectedPICIssuerAuthotizeMail.value.length === 0 || selectedFinalApprovalIssueEmail.value.length === 0 ) {
+            if (selectedSuppOrDept.value.length === 0 || (selectedVendor.value.length === 0 && selectedissueuser.value.length === 0) ||  selectedFinalApprovalIssueEmail.value.length === 0 ) {
                 toast.warning("Please Complete Mandatory Form Info");
                 return true;
             }
@@ -6008,9 +6008,9 @@ onMounted(async () => {
         //     }
         // }
 
-        // if(isddlRootCauseReceiverEnabled){
-        //     await getRootCauseList();
-        // }
+        if(isddlRootCauseReceiverEnabled){
+            await getRootCauseList();
+        }
         
         // if(isddlProcessGrpEnb){
         //     await getProcessGrp();
