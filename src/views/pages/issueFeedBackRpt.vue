@@ -993,18 +993,27 @@ const getUserStatusAuthorize = async () => {
 }
 
 const isbtnActionAuthorize = (data, useraction) => {
-    if(data.formType !== "NCR" && data.formType !== "QFR" && data.formType !=="PNR" && data.formType !=="CAR")
-    {
-        const userid = store.getters['auth/getUserId'];
-        if(!data.emailRecipientsList.some(recipient => recipient.useID === userid && recipient.userLevel === "MailToCC")){
+    const userid = store.getters['auth/getUserId'];
+    
+    // **LOGIC BARU: Cek apakah user hanya punya role MailToCC**
+    const userRecipients = data.emailRecipientsList.filter(recipient => recipient.useID === userid);
+    const hasOnlyMailToCC = userRecipients.length > 0 && 
+                           userRecipients.every(recipient => recipient.userLevel === "MailToCC");
+    
+    // Jika user hanya ada di MailToCC, blokir semua aksi
+    if (hasOnlyMailToCC) {
+        return false;
+    }
 
+    if(data.formType !== "NCR" && data.formType !== "QFR" && data.formType !== "PNR" && data.formType !== "CAR")
+    {
         if(isviewOnly.value === false && data.status === 'DRAFT-SUBMIT' && UserStatusAuth.value.includes("SUBMITED") && useraction === "DRAFT-SUBMIT" && data.issueBy === userid){
             return true;
         }
         else if(isviewOnly.value === false && data.status === 'SUBMITED-REJECT' && UserStatusAuth.value.includes("NEW") && useraction === "EDIT"){
             return true;
         }
-        else if(isviewOnly.value === false && data.status === 'SUBMITED-APPEAL' && UserStatusAuth.value.includes("NEW") && useraction === "EDIT" && data.issueBy === userid && data.formType !== "NCR") {
+        else if(isviewOnly.value === false && data.status === 'SUBMITED-APPEAL' && UserStatusAuth.value.includes("NEW") && useraction === "EDIT" && data.issueBy === userid) {
             return true;
         }
         else if(isviewOnly.value === false && ['SUBMITED', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL'].includes(data.status) && UserStatusAuth.value.includes('SUBMITED') && useraction === "ACKNOWLEDGE" ){
@@ -1016,17 +1025,28 @@ const isbtnActionAuthorize = (data, useraction) => {
         else if(isviewOnly.value === false && ['PDA-DECISION','PDA-DECISION-APPEAL'].includes(data.status) && UserStatusAuth.value.includes(data.status) && useraction === "PDA-APPROVAL"){
             return true;
         }
-        else if( isviewOnly.value === false && ['ISSUED','ISSUED-REJECT','ISSUED-APPEAL'].includes(data.status) && UserStatusAuth.value.includes("ISSUED") && useraction === "RECEIVER-ACT" &&  data.emailRecipientsList.some(recipient => recipient.useID === userid && ["IssueUser", "IssueUserVendor"].includes(recipient.userLevel)) && data.formType !== "NCR") {
-            return true;
+       else if( isviewOnly.value === false && ['ISSUED','ISSUED-REJECT','ISSUED-APPEAL'].includes(data.status) && UserStatusAuth.value.includes("ISSUED") && useraction === "RECEIVER-ACT") {
+            const hasIssueUser = data.emailRecipientsList.some(recipient => recipient.useID === userid && recipient.userLevel === "IssueUser");
+            
+            const hasIssueUserVendor = data.emailRecipientsList.some(recipient => recipient.useID === userid && recipient.userLevel === "IssueUserVendor") && userid.toUpperCase().includes("CAR1");
+            
+            if (hasIssueUser || hasIssueUserVendor) {
+                return true;
+            }
         }
         else if( isviewOnly.value === false &&  (data.status === 'ISSUED-REJECTED (WA)' || data.status === 'ACTION-ISSUED')
-        && UserStatusAuth.value.includes(data.status) && useraction === "RECEIVER-APPROVAL" && data.emailRecipientsList.some(recipient => recipient.useID === userid && recipient.userLevel === "PIC")){
+        && UserStatusAuth.value.includes(data.status) && useraction === "RECEIVER-APPROVAL"){
+
+            const HasPIC = data.emailRecipientsList.some(recipient => recipient.useID === userid && recipient.userLevel === "PIC");
+            const HasVendorPIC = data.emailRecipientsList.some(recipient => recipient.useID === userid && recipient.userLevel === "IssueUserVendor") && userid.toUpperCase().includes("CAR2");
+            
+            if(HasPIC || HasVendorPIC)
             return true;
         }
-        else if(isviewOnly.value === false &&  data.status === 'ANALYZE' && UserStatusAuth.value.includes(data.status) && useraction === "PDA-REVIEW" && data.issueBy === userid && data.formType !== "NCR") {
+        else if(isviewOnly.value === false &&  data.status === 'ANALYZE' && UserStatusAuth.value.includes(data.status) && useraction === "PDA-REVIEW" && data.issueBy === userid) {
             return true;
         }
-        else if(isviewOnly.value === false && data.status === 'REVIEW' && UserStatusAuth.value.includes(data.status) && useraction === "REVIEWER-ACTION" && data.emailRecipientsList.some(recipient => recipient.useID === userid && recipient.userLevel === "Approval") && data.formType !== "NCR") {
+        else if(isviewOnly.value === false && data.status === 'REVIEW' && UserStatusAuth.value.includes(data.status) && useraction === "REVIEWER-ACTION" && data.emailRecipientsList.some(recipient => recipient.useID === userid && recipient.userLevel === "Approval")) {
             return true;
         }
         else if(isviewOnly.value === false && isSpAdmin.value === true && useraction === "ADMIN-EDIT"){
@@ -1035,10 +1055,9 @@ const isbtnActionAuthorize = (data, useraction) => {
         else{
             return false;
         }
-        }else{
-            return false
-        }
-    }else{
+    }
+    else // NCR, QFR, PNR, CAR
+    {
         if(isviewOnly.value === false && data.status === 'DRAFT-SUBMIT' && UserStatusAuth.value.includes("SUBMITED") && useraction === "DRAFT-SUBMIT"){
             return true;
         }
