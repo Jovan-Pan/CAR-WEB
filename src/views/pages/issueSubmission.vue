@@ -1968,7 +1968,7 @@ const minEffectivedate = computed(() => {
 });
 
 const istxtDetectionDateEnabled = computed(() => {
-  return IssueStatus.value === 'NEW' || (userAction.value === "EDIT" && ['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value );
+  return IssueStatus.value === 'NEW' || (userAction.value === "EDIT" && ['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'DRAFT-SUBMIT'].includes(IssueStatus.value) && isUserStatusAuth.value );
 });
 
 const productAuthorize = ref([]);
@@ -1987,9 +1987,31 @@ const isddlStatusOfFindingEnabled = computed(() => {
 const ddlProduc_onChange = async () => {
     selectedModel.value = "";
     await getModel();
-    selectedMatType.value = "";
-    selectedMatCode.value = "";
-    MatCodeDesc.value = "";
+    const productauthrz = Productoptions.value.map(item => item.id);
+    const data = {
+        plant: store.getters['auth/getUserPlant'],
+        product: selectedProduct.value?.id,
+        productAuthList : productauthrz,
+        matgroup: selectedModel.value?.id,
+        mattype: selectedMatType.value?.id,
+        searchTerm: selectedMatCode.value.id
+    }
+
+    const result = await store.dispatch('ism/getMaterial', data);
+    if(result != null && result.length > 0){
+        MatCodeoptions.value = result.map((item, index) => ({
+            id: item.material, 
+            text: item.material + ' - ' + item.materialDesc,
+            desc: item.materialDesc, 
+            product: item.product, 
+            matgrp: item.matgrp, 
+            materialType: item.materialType
+        }));
+    } else {
+        selectedMatType.value = "";
+        selectedMatCode.value = "";
+        MatCodeDesc.value = "";
+    }
 };
 
 const selectedModel = ref('');
@@ -2005,7 +2027,8 @@ const ddlModel_onChange = async () => {
 const selectedMatType = ref('');
 const MatTypeoptions = ref([]);
 const isddlMatTypeEnabled = computed(() => {
-    return IssueStatus.value === 'NEW';
+    //return IssueStatus.value === 'NEW';
+    return IssueStatus.value === 'NEW' && userAction.value !== 'DRAFT-SUBMIT';
 });
 const ddlMatType_onChange = async () => {
     selectedMatCode.value = "";
@@ -3651,7 +3674,7 @@ const submitValidation = async () => {
         }
     }
     if(valid == false){
-        toast.warning("Please Please Complete Mandatory Form Info");
+        toast.warning("Please Complete Mandatory Form Info");
     }
     return valid;
 };
@@ -4530,7 +4553,7 @@ const GetData = async () => {
                 }
 
                 const formTypeId = result.maindata[0].formType;
-                const FTOption = FormTypeoptions.value.find(option => option.id === formTypeId);
+                const FTOption = FormTypeoptions.value.find(option => option.id.toUpperCase() === formTypeId.toUpperCase());
                 if (!FTOption) {
                     const newopt = { id: formTypeId, text: `${formTypeId}` };
                     FormTypeoptions.value.push(newopt);
@@ -4545,7 +4568,7 @@ const GetData = async () => {
                 DetectionDate.value = localDate;
 
                 const productId = result.maindata[0].product;
-                const product = Productoptions.value.find(option => option.id === productId);
+                const product = Productoptions.value.find(option => option.id.toUpperCase() === productId.toUpperCase());
                 if (!product && result.maindata[0].status !== "DRAFT-SUBMIT" && productId !== null) {
                     const newProduct = { id: productId, text: `${productId}` };
                     Productoptions.value.push(newProduct);
@@ -4556,7 +4579,7 @@ const GetData = async () => {
 
                 const cartypeid = result.maindata[0].statusOfFinding;
                 if(cartypeid){
-                    const cartype = StatusOfFindingoptions.value.find(option => option.id === cartypeid);
+                    const cartype = StatusOfFindingoptions.value.find(option => option.id.toUpperCase() === cartypeid.toUpperCase());
                     if (!cartype && result.maindata[0].status !== "DRAFT-SUBMIT" ) {
                         const opt = { id: cartypeid, text: `${cartypeid}` };
                         StatusOfFindingoptions.value.push(opt);
@@ -4572,7 +4595,7 @@ const GetData = async () => {
                 }
 
                 const modelId = result.maindata[0].model;
-                const model = Modeloptions.value.find(option => option.id === modelId);
+                const model = Modeloptions.value.find(option => option.id.toUpperCase() === modelId.toUpperCase());
                 if (!model && result.maindata[0].status !== "DRAFT-SUBMIT") {
                     const newmodel = { id: modelId, text: `${modelId}` };
                     Modeloptions.value.push(newmodel);
@@ -4595,7 +4618,10 @@ const GetData = async () => {
                 const materialcode = result.maindata[0].materialCode;
                 console.log(materialcode)
                 const materialdesc = result.maindata[0].materialDesc;
+
+                await getMatType();
                 const materialopt = MatCodeoptions.value.find(option => option.id === materialcode);
+
                 if (!materialopt && result.maindata[0].status) {
                     const newmaterialopt = { id: materialcode, text: `${materialcode+ ` - ` + materialdesc}`,desc:materialdesc,product:productId,matgrp:modelId,materialType:materialTypeId };
                     MatCodeoptions.value.push(newmaterialopt);
@@ -4609,12 +4635,14 @@ const GetData = async () => {
                 SamplingCheck.value = result.maindata[0].samplingCheck;
                 NcRatio.value = result.maindata[0].ncRatio;
 
-                if(['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL','RE-SUBMIT-APPEAL','NEW'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE","DRAFT-SUBMIT"].includes(userAction.value)){
+                if(['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL','RE-SUBMIT-APPEAL','NEW'].includes(IssueStatus.value) 
+                    && ((isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE","DRAFT-SUBMIT"].includes(userAction.value)) || userAction.value == "PREVIEW")
+                ) {
                     await GetVendor();
                 }
                 const deptId = result.maindata[0].dept;
                 const deptdesc = result.maindata[0].deptName;
-                const deptOpt = SuppOrDeptoptions.value.find(option => option.id === deptId);
+                const deptOpt = SuppOrDeptoptions.value.find(option => option.id.toUpperCase() === deptId.toUpperCase());
                 if (!deptOpt && result.maindata[0].status !== "DRAFT-SUBMIT") {
                     const newdeptOpt = { id: deptId, text: `${deptId+ ` - ` + deptdesc}` };
                     SuppOrDeptoptions.value.push(newdeptOpt);
@@ -4639,20 +4667,20 @@ const GetData = async () => {
                 if(deptId == "VEND"){
                     const vendorId = result.maindata[0].vendorCode;
                     const vendordesc = result.maindata[0].vendorDesc;
-                    const vendorOpt = Vendoroptions.value.find(option => option.id === vendorId);
-                    // if (!vendorOpt && result.maindata[0].status !== "DRAFT-SUBMIT") {
-                    //     const newvendorOpt = { id: vendorId, text: `${vendorId+ ` - ` + vendordesc}`,vendDesc:`${vendordesc}` };
-                    //     Vendoroptions.value.push([newvendorOpt]);
-                    //     selectedVendor.value = newvendorOpt;
-                    // } else {
-                    //     selectedVendor.value = vendorOpt;
-                    // }
-                    const newvendorOpt = { id: vendorId, text: `${vendorId+ ` - ` + vendordesc}`,vendDesc:`${vendordesc}` };
-                    Vendoroptions.value.push([newvendorOpt]);
+                    const vendorOpt = Vendoroptions.value.find(option => option.id.toUpperCase() === vendorId.toUpperCase());
+                    if (!vendorOpt && result.maindata[0].status !== "DRAFT-SUBMIT") {
+                        const newvendorOpt = { id: vendorId, text: `${vendorId+ ` - ` + vendordesc}`,vendDesc:`${vendordesc}` };
+                        Vendoroptions.value.push([newvendorOpt]);
                         selectedVendor.value = newvendorOpt;
+                    } else {
+                        selectedVendor.value = vendorOpt;
+                    }
+                    // const newvendorOpt = { id: vendorId, text: `${vendorId+ ` - ` + vendordesc}`,vendDesc:`${vendordesc}` };
+                    // Vendoroptions.value.push([newvendorOpt]);
+                    //     selectedVendor.value = newvendorOpt;
                 }
 
-                const ttlQtyUomOpt = TtlQtyUOMoptions.value.find(option => option.id === ttlQtyUomId);
+                const ttlQtyUomOpt = TtlQtyUOMoptions.value.find(option => option.id.toUpperCase() === ttlQtyUomId.toUpperCase());
                 if (!ttlQtyUomOpt && result.maindata[0].status !== "DRAFT-SUBMIT") {
                     const newttlQtyUomOpt = { id: ttlQtyUomId, text: `${ttlQtyUomId}` };
                     TtlQtyUOMoptions.value.push(newttlQtyUomOpt);
@@ -4689,7 +4717,7 @@ const GetData = async () => {
                         }
                 }
 
-                const ncCatissuerOpt = NCCategoryoptions.value.find(option => option.id === ncCategory);
+                const ncCatissuerOpt = NCCategoryoptions.value.find(option => option.id.toUpperCase() === ncCategory.toUpperCase());
                 if (!ncCatissuerOpt && result.maindata[0].status !== "DRAFT-SUBMIT") {
                     const newncCatissuerOpt = { id: `${ncCategory}`, text: `${ncCategory}`, ncCategory: `${ncCategory}`};
                     NCCategoryoptions.value.push(newncCatissuerOpt);
@@ -5477,6 +5505,16 @@ watch(
                 await ddlMatType_onChange();
             }
         }
+        else if(userAction.value === "DRAFT-SUBMIT" && !selectedMatType.value && !newMatCode) {
+            // if(!MatTypeoptions.value || MatTypeoptions.value.length <=0) {
+            //     await getMatType();
+            // }
+            // selectedMatType.value = MatTypeoptions.value.find(p => p.id === newMatCode?.materialType) || '';
+
+            // if(selectedMatType.value || (!selectedMatType.value && isddlMatTypeEnabled.value === false)) {
+            //     isMatTypeSelected.value = true
+            // }
+        }
 
         if (newSuppOrDept !== oldSuppOrDept) {
             if (newSuppOrDept !== 'VEND') {
@@ -5545,6 +5583,18 @@ const fetchData = async () => {
         const FormTypeStatusRange = await getGlobalsetting('FormTypeStatusRange'); 
         if(FormTypeStatusRange != null){
             SetFormTypeStatusRange.value = FormTypeStatusRange[0].settingValue;
+        }
+
+        if(userAction.value === "DRAFT-SUBMIT") {
+            const detdate = await getGlobalsetting('DetectionDateLimit'); 
+            if(detdate != null){
+                SettDetectionDt.value = detdate[0].settingValue;
+            }
+
+            const currentDate = new Date();
+            const pastDate = new Date(currentDate);
+            pastDate.setMonth(currentDate.getMonth() - SettDetectionDt.value);
+            minPastMonth.value = pastDate;
         }
         
         if(store.getters['auth/getUserDept'] !== "VEND"){

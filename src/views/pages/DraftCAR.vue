@@ -181,7 +181,7 @@
                                         <div class="col-md-3" v-show="!isUserVendor">
                                             <label for="ddldept" v-text="$t('issueFeedbckRpt.dept')"></label>
                                             <Multiselect
-                                                id="ddlFormType"
+                                                id="ddlDept"
                                                 v-model="selectedDept"
                                                 :options="deptOption"
                                                 :multiple="true"
@@ -221,8 +221,7 @@
                                                 label="text"
                                                 track-by="id"
                                                 :allow-clear="true"
-                                                class="custom-multiselect"
-                                            >
+                                                class="custom-multiselect">
                                                 <template #noResult>
                                                     {{ $t('global.nomatchingData') }}
                                                 </template>
@@ -1932,9 +1931,6 @@
 
     const fileInputKey = ref(0);
     const Import = async () => {
-        const formData = new FormData();
-        formData.append('file', file.value);
-
         if (!file.value) {
             toast.error('Please select a file to import');
             return;
@@ -1952,6 +1948,9 @@
             file: file.value,
             UserId: store.getters['auth/getUserId'],
             UserName: store.getters['auth/getUserName'],
+            plant: store.getters['auth/getUserPlant'],
+            deptAuthList: SuppOrDeptoptions.value,
+            productAuthList: productAuthList.value,
         };
 
         const importResult = await store.dispatch('DraftCAR/Import', data);
