@@ -3813,7 +3813,7 @@ uniqueData.forEach(item => {
                 
             }
                 data.append('MainStatus', "CAR RAISE");
-                data.append('useraction', "RECEIVER-ACT");
+                // data.append('useraction', "RECEIVER-ACT");
                 data.append('sendmailUserAction', "Supplier Submitted");
                 
         }
