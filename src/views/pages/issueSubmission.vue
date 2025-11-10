@@ -1287,11 +1287,38 @@
                                                 </div>
                                             </div>
                                         </div>
+
+                                        <div class="col-md-12 row-space">
+                                            <div class="col-md-12 line-border-task">
+                                            </div>
+                                        </div>
                                     </div>
+
+                                    <div class="row row-space-section">
+                                            <div class="col-md-6">
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="row row-space">
+                                                    <div class="col-md-5">
+                                                        <label for="txtPDAReviewBy">{{ ReviewMngByText }}</label>
+                                                    </div>
+                                                    <div class="col-md-7">
+                                                        <input class="form-control form-control-sm text-black" v-model="MngPDAReviewBy" id="txtPDAReviewBy" autocomplete="off" readonly/>
+                                                    </div>
+                                                </div>
+                                                <div class="row row-space">
+                                                    <div class="col-md-5">
+                                                        <label for="txtPDAReviewOn">{{ReviewMngOnText}}</label>
+                                                    </div>
+                                                    <div class="col-md-7">
+                                                        <input class="form-control form-control-sm text-black" v-model="MngPDAReviewOn" id="txtReviewOn" autocomplete="off" readonly/>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
                                 </fieldset>
                             </div>
                         </div>
-
                         <div class="row row-space-section" v-if="isShowSectionE">
                             <div class="col-md-12">
                                 <fieldset class="custom-fieldset">
@@ -1550,7 +1577,7 @@
                 <div class="col-md-12 row-space">
                     <Multiselect id="ddlRejectReason"
                     v-model="selectedRejectReason"
-                    :options="Rejectoptions"
+                    :options="Rejectoptions"    
                     :multiple="false"
                     :close-on-select="true"
                     :preserve-selection="true"
@@ -1773,9 +1800,9 @@ const isShowSectionD = computed(() => {
     let isShow = true; 
     if (['NEW', 'SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL','DRAFT-SUBMIT'
     ,'OPEN','OPEN-REJECT','OPEN-APPEAL'
-    ,'PDA-DECISION','PDA-DECISION-APPEAL','ISSUED','ISSUED-APPEAL','ACTION-ISSUED','ISSUED-REJECTED (WA)'].includes(IssueStatus.value))
+    ,'PDA-DECISION','PDA-DECISION-APPEAL','ISSUED','ISSUED-APPEAL','ACTION-ISSUED','ISSUED-REJECTED (WA)','ANALYZE-MANAGEMENT'].includes(IssueStatus.value))
     {
-        if(PDAReviewBy.value && (IssueStatus.value === 'ACTION-ISSUED' || IssueStatus.value === 'ANALYZE') ){
+        if(PDAReviewBy.value && (IssueStatus.value === 'ACTION-ISSUED' || IssueStatus.value === 'ANALYZE' || IssueStatus.value === 'ANALYZE-MANAGEMENT' ) ){
             isShow = true;
         }
         else{
@@ -1789,7 +1816,7 @@ const isShowSectionE = computed(() => {
     if (['NEW'
     , 'SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL','DRAFT-SUBMIT'
     ,'OPEN','OPEN-REJECT','OPEN-APPEAL'
-    ,'PDA-DECISION','PDA-DECISION-APPEAL','ISSUED','ISSUED-APPEAL','ISSUED-REJECT','ACTION-ISSUED','ISSUED-REJECTED (WA)','ISSUED-REJECT','ANALYZE'].includes(IssueStatus.value))
+    ,'PDA-DECISION','PDA-DECISION-APPEAL','ISSUED','ISSUED-APPEAL','ISSUED-REJECT','ACTION-ISSUED','ISSUED-REJECTED (WA)','ISSUED-REJECT','ANALYZE','ANALYZE-MANAGEMENT'].includes(IssueStatus.value))
     {
         isShow = false;
     }else if(store.getters['auth/getUserPlant'] == 2100 && (FormType.value?.id === "NCR" || FormType.value?.id === "QFR")){
@@ -1842,15 +1869,18 @@ const FormStatusTitle = computed(() => {
 
 const UserStatusAuth = ref([]);
 const isUserStatusAuth = computed(() => {
+    debugger
     return UserStatusAuth.value.includes(IssueStatus.value) && userAction.value !== "PREVIEW" && buttonText.value !== 'Unknown Status';
 });
 const isUserStatusAuthReject = computed(() => {
+debugger
     return UserStatusAuth.value.includes(IssueStatus.value) 
     && 
     (
        (userAction.value === 'ACKNOWLEDGE') || (userAction.value === 'PDA-APPROVAL')
     || (userAction.value === 'RECEIVER-APPROVAL' && IssueStatus.value === 'ACTION-ISSUED' )
-    || (userAction.value === 'PDA-REVIEW' && isUserStatusAuth.value && IssueStatus.value === 'ANALYZE') 
+    || (userAction.value === 'PDA-REVIEW' && isUserStatusAuth.value && IssueStatus.value === 'ANALYZE')
+    || (userAction.value === 'ANALYZE-MANAGEMENT' && isUserStatusAuth.value && IssueStatus.value === 'ANALYZE-MANAGEMENT') 
     || (userAction.value === 'REVIEWER-ACTION' && isUserStatusAuth.value && IssueStatus.value === 'REVIEW') 
     
     );
@@ -2764,6 +2794,53 @@ const PDAReviewOnText = computed(() => {
     }
     return text;
 });
+
+
+const ReviewMngByText = computed(() => {
+    let text = '';
+    debugger
+    if (IssueStatus.value === 'VOID') {
+        text = t('issuesubmission.reviewVoidMngBy');
+    } 
+    else if (IssueStatus.value === 'NOT EFFECTIVE') {
+        text = t('issuesubmission.reviewRejectMngBy');
+    } 
+    else if (IssueStatus.value === 'REVIEW') {
+        text = t('issuesubmission.ApproveMngBy');
+    } 
+     else if (IssueStatus.value === 'ISSUED-REJECT') {
+        text = t('issuesubmission.reviewRejectMngBy');
+    } 
+    else{
+        text = t('issuesubmission.reviewMngBy');
+    }
+    return text;
+});
+
+const ReviewMngOnText = computed(() => {
+    let text = '';
+    if (IssueStatus.value === 'VOID') {
+        text = t('issuesubmission.reviewVoidMngDate');
+    } 
+    else if (IssueStatus.value === 'NOT EFFECTIVE') {
+        text = t('issuesubmission.reviewRejectDate');
+    } 
+    else if (
+        (IssueStatus.value === 'ACTION-ISSUED' && PDAReviewBy.value) 
+        || (IssueStatus.value === 'ISSUED-REJECT') 
+        || (IssueStatus.value === 'ANALYZE' && userAction.value === "PREVIEW" && PDAReviewBy.value)
+        || (IssueStatus.value === 'ANALYZE-MANAGEMENT' && userAction.value === "PREVIEW" && PDAReviewBy.value) ) {
+        text = t('issuesubmission.reviewRejectMngDate');
+    }
+    else if (IssueStatus.value === 'REVIEW') {
+        text = t('issuesubmission.approveMngDate');
+    } 
+    else{
+        text = t('issuesubmission.reviewSubmitMngDate');
+    }
+    return text;
+});
+
 const PDAReviewBy = computed(() => {
     if(IssueFeedbackdata.value){
         if(IssueFeedbackdata.value.pdaReviewBy){
@@ -2775,6 +2852,22 @@ const PDAReviewOn = computed(() => {
     if(IssueFeedbackdata.value){
         if(IssueFeedbackdata.value.pdaReviewBy){
             return moment(IssueFeedbackdata.value.pdaReviewDate).format('DD-MM-YYYY HH:mm:ss');
+        }
+    }
+});
+
+const MngPDAReviewBy = computed(() => {
+    debugger
+    if(IssueFeedbackdata.value){
+        if(IssueFeedbackdata.value.mngReviewBy){
+            return IssueFeedbackdata.value.mngReviewBy + '-' + IssueFeedbackdata.value.mngReviewByName;
+        }
+    }
+});
+const MngPDAReviewOn = computed(() => {
+    if(IssueFeedbackdata.value){
+        if(IssueFeedbackdata.value.mngReviewDate){
+            return moment(IssueFeedbackdata.value.mngReviewDate).format('DD-MM-YYYY HH:mm:ss');
         }
     }
 });
@@ -2993,6 +3086,9 @@ const buttonText = computed(() => {
         text = 'Approve';
     }
     else if (userAction.value === 'PDA-REVIEW' && IssueStatus.value === 'ANALYZE') {
+        text = 'Approve';
+    }
+    else if (userAction.value === 'ANALYZE-MANAGEMENT' && IssueStatus.value === 'ANALYZE-MANAGEMENT') {
         text = 'Approve';
     }else if (userAction.value === 'REVIEWER-ACTION' && IssueStatus.value === 'REVIEW') {
         text = 'Approve';
@@ -3716,6 +3812,7 @@ const ProcessSubmit = async () => {
     data.append('NCDescription', NCDescription.value !== undefined && NCDescription.value !== null ? NCDescription.value : '');
     data.append('Detectedby', Detectedby.value !== undefined && Detectedby.value !== null ? Detectedby.value : '');
     data.set('buttonText',buttonText.value !==undefined && buttonText.value !== null ? buttonText.value : '');
+    debugger
     if(IssueStatus.value === "NEW"){
         url= 'ism/ProcessSubmit';
         Issuerimages.value.forEach(image => {
@@ -3965,10 +4062,10 @@ const ProcessSubmit = async () => {
         data.append('FlowStatus', "RECEIVER APPROVAL");
     }
     else if (userAction.value === 'PDA-REVIEW' && IssueStatus.value === 'ANALYZE' && buttonText.value == 'Approve'){
-        if(store.getters['auth/getUserPlant'] != 2100 && store.getters['auth/getUserPlant'] != 2300 && store.getters['auth/getUserPlant'] != 2320 )
+        if(store.getters['auth/getUserPlant'] == 2200)
         {
             url= 'ism/PDAReviewerAprove';
-            data.append('IssueStatus', 'REVIEW');
+            data.append('IssueStatus', 'ANALYZE-MANAGEMENT');
             
             const dateStr = ReviewDate.value;
             const [day, month, year] = dateStr.split('-').map(Number);
@@ -3978,7 +4075,7 @@ const ProcessSubmit = async () => {
             data.append('ReviewDate', date.toISOString());
             data.append('Comment', PDAReviewComment.value !== undefined && PDAReviewComment.value !== null ? PDAReviewComment.value : '');
 
-            data.append('mailWStatus', "REVIEW");
+            data.append('mailWStatus', "Issuer Management");
             data.append('sendmailUserAction', "Review & Approved");
             data.append('mailactionType', "PDAReviewerAprove");
             data.append('FlowStatus', "ISSUER APPROVAL");
@@ -4002,6 +4099,25 @@ const ProcessSubmit = async () => {
             data.append('useraction', "PREVIEW");
         }
     }
+    else if (userAction.value === 'ANALYZE-MANAGEMENT' && IssueStatus.value === 'ANALYZE-MANAGEMENT' && buttonText.value == 'Approve' && store.getters['auth/getUserPlant'] == 2200){
+        debugger
+                url= 'ism/PDAReviewerAproveMng';
+                data.append('IssueStatus', 'REVIEW');
+                
+                const dateStr = ReviewDate.value;
+                const [day, month, year] = dateStr.split('-').map(Number);
+                const date = new Date(year, month - 1, day);
+                date.setHours(23, 59, 59, 999);
+                
+                data.append('ReviewDate', date.toISOString());
+                data.append('Comment', PDAReviewComment.value !== undefined && PDAReviewComment.value !== null ? PDAReviewComment.value : '');
+    
+                data.append('mailWStatus', "REVIEW");
+                data.append('sendmailUserAction', "Review & Approved");
+                data.append('mailactionType', "PDAReviewerAprove");
+                data.append('FlowStatus', "ISSUER MANAGEMENT");
+                data.append('useraction', "REVIEWER-ACTION");
+        }
     else if (userAction.value === 'REVIEWER-ACTION' && IssueStatus.value === 'REVIEW' && buttonText.value == 'Approve'){
         url= 'ism/ReviewerSubmit';
         data.append('IssueStatus', 'COMPLETE');
@@ -4403,6 +4519,16 @@ const SubmitRejectOrVoid = async () => {
         data.append('mailactionType', "PDAReviewerVoid");
         data.append('sendmailUserAction', "VOID (Review)");
         data.append('FlowStatus', "ISSUER APPROVAL");
+    } 
+    else if( IssueStatus.value === 'ANALYZE-MANAGEMENT' && userAction.value =="ANALYZE-MANAGEMENT" && RejectOrVoid.value == "REJECT"){
+        url = 'ism/MngPDAReviewerReject';
+        data.append('IssueStatus', 'REJECT');
+
+        data.append('mailWStatus', "PDA-REVIEW-REJECT");
+        data.append('mailactionType', "PDAReviewerReject");
+        data.append('sendmailUserAction', "Reject (Review)");
+        data.append('FlowStatus', "ISSUER MANAGEMENT");
+        data.append('useraction', "RECEIVER-ACT");
     } 
     else if( IssueStatus.value === 'REVIEW' && userAction.value =="REVIEWER-ACTION" && RejectOrVoid.value == "REJECT"){
         url = 'ism/ReviewerReject';
