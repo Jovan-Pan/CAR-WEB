@@ -633,7 +633,6 @@ const DynamicFlow = ref([]);
     const hasReceiver = ref(true);
     const hasReceiverApproval = ref(true);
     const hasIssuerApproval = ref(true);
-    const hasIssuerManagement = ref(true);
     const hasVerification = ref(true);
 
     const RaiseCarSeqNo = ref(1);
@@ -642,10 +641,23 @@ const DynamicFlow = ref([]);
     const ReceiverSeqNo = ref(4);
     const ReceiverApprovalSeqNo = ref(5);
     const IssuerApprovalSeqNo = ref(6);
-    const IssuerManagementSeqNo = ref(7);
     const VerificationSeqNo = ref(8);
 
+const hasIssuerManagement = ref(false);
+const IssuerManagementSeqNo = ref(0);
+
+if (store.getters[`auth/getUserPlant`] === 2200) {
+    hasIssuerManagement.value = true;
+    IssuerManagementSeqNo.value = 7;
+    VerificationSeqNo.value = 8; 
+} else {
+    hasIssuerManagement.value = false;
+    IssuerManagementSeqNo.value = 0; 
+    VerificationSeqNo.value = 7; 
+}
+
 const AllFlow = async () => {
+debugger
   await GetDynamicFlowConfiguration();
   if (selectedFormType.value && selectedFormType.value?.id?.length > 0) {
     let currentFormTypeId = selectedFormType.value.id;
@@ -763,7 +775,14 @@ const AllFlow = async () => {
     hasReceiverApproval.value = true;
     hasIssuerApproval.value = true;
     hasIssuerManagement.value = true;
-    hasVerification.value = true;
+
+    if (store.getters[`auth/getUserPlant`] == 2200) {
+        hasIssuerManagement.value = true;
+        hasVerification.value = true;
+    } else {
+        hasIssuerManagement.value = false; // or true, depending on desired default for non-plant-2200
+        hasVerification.value = true;
+    }
 
     //Default SeqNO
     RaiseCarSeqNo.value = ref(1);
@@ -772,8 +791,14 @@ const AllFlow = async () => {
     ReceiverSeqNo.value = ref(4);
     ReceiverApprovalSeqNo.value = ref(5);
     IssuerApprovalSeqNo.value = ref(6);
-    IssuerManagementSeqNo.value = ref(7);
-    VerificationSeqNo.value = ref(8);
+    
+    if (store.getters[`auth/getUserPlant`] == 2200) {
+            IssuerManagementSeqNo.value = 7;
+            VerificationSeqNo.value = 8;
+    } else {
+        IssuerManagementSeqNo.value = 0; // Reset to 0 or appropriate default
+        VerificationSeqNo.value = 7;
+    }
   }
 };
 
