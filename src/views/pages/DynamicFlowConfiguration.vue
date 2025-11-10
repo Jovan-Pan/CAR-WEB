@@ -248,6 +248,10 @@
                                                                     <input type="checkbox" id="ISSUERAPPROVAL" v-model="editForm.ISSUERAPPROVAL" @change="updateFlow" >
                                                                     {{ $t('DynamicFlowConfiguration.ISSUERAPPROVAL') }}
                                                                 </label>
+                                                                 <label class="col-md-12 ml-2" for="ISSUERMANAGEMENT" >
+                                                                    <input type="checkbox" id="ISSUERMANAGEMENT" v-model="editForm.ISSUERMANAGEMENT" @change="updateFlow" >
+                                                                    {{ $t('DynamicFlowConfiguration.ISSUERAPPROVALMNG') }}
+                                                                </label>
                                                                 <label class="col-md-12 ml-2" for="VERIFICATION">
                                                                     <input type="checkbox" id="VERIFICATION" v-model="editForm.VERIFICATION" @change="updateFlow" >
                                                                     {{ $t('DynamicFlowConfiguration.VERIFICATION') }}
@@ -428,9 +432,9 @@
                                                             <input type="checkbox" id="RECEIVERAPPROVAL" v-model="editFormADV.RECEIVERAPPROVAL" @change="updateFlowADV" >
                                                             {{ $t('DynamicFlowConfiguration.RECEIVERAPPROVAL') }}
                                                         </label>
-                                                        <label class="col-md-12 ml-2" for="ISSUERAPPROVAL" >
-                                                            <input type="checkbox" id="ISSUERAPPROVAL" v-model="editFormADV.ISSUERAPPROVAL" @change="updateFlowADV" >
-                                                            {{ $t('DynamicFlowConfiguration.ISSUERAPPROVAL') }}
+                                                        <label class="col-md-12 ml-2" for="ISSUERMANAGEMENT" >
+                                                            <input type="checkbox" id="ISSUERMANAGEMENT" v-model="editFormADV.ISSUERMANAGEMENT" @change="updateFlowADV" >
+                                                            {{ $t('DynamicFlowConfiguration.ISSUERAPPROVALMNG') }}
                                                         </label>
                                                         <label class="col-md-12 ml-2" for="VERIFICATION">
                                                             <input type="checkbox" id="VERIFICATION" v-model="editFormADV.VERIFICATION" @change="updateFlowADV" >
@@ -588,6 +592,7 @@
     RECEIVER : '',
     RECEIVERAPPROVAL : '',
     ISSUERAPPROVAL : '',
+    ISSUERMANAGEMENT : '',
     VERIFICATION : ''
     });
     const editFormADV = ref({
@@ -598,6 +603,7 @@
     RECEIVER : '',
     RECEIVERAPPROVAL : '',
     ISSUERAPPROVAL : '',
+    ISSUERMANAGEMENT : '',
     VERIFICATION : ''
     });
     const SelectedFormType = ref([]);
@@ -672,6 +678,7 @@
                             RECEIVER : '',
                             RECEIVERAPPROVAL : '',
                             ISSUERAPPROVAL : '',
+                            ISSUERMANAGEMENT : '',
                             VERIFICATION : ''
                             };
     };
@@ -751,6 +758,7 @@
                             RECEIVER : '',
                             RECEIVERAPPROVAL : '',
                             ISSUERAPPROVAL : '',
+                            ISSUERMANAGEMENT : '',
                             VERIFICATION : ''
          };
                             // selectedRecord = null;
@@ -773,6 +781,7 @@ editForm.value.CARISSUED = flowValues.includes('CAR ISSUED');
 editForm.value.RECEIVER = flowValues.includes('RECEIVER');
 editForm.value.RECEIVERAPPROVAL = flowValues.includes('RECEIVER APPROVAL');
 editForm.value.ISSUERAPPROVAL = flowValues.includes('ISSUER APPROVAL');
+editForm.value.ISSUERMANAGEMENT = flowValues.includes('ISSUER MANAGEMENT');
 editForm.value.VERIFICATION = flowValues.includes('VERIFICATION');
         // selectedID.value = record.ID;
         selectedRecord = record;
@@ -790,6 +799,7 @@ editForm.value.VERIFICATION = flowValues.includes('VERIFICATION');
             if (editForm.value.RECEIVER) flowItems.value.push('RECEIVER');
             if (editForm.value.RECEIVERAPPROVAL) flowItems.value.push('RECEIVER APPROVAL');
             if (editForm.value.ISSUERAPPROVAL) flowItems.value.push('ISSUER APPROVAL');
+            if (editForm.value.ISSUERMANAGEMENT) flowItems.value.push('ISSUER MANAGEMENT');
             if (editForm.value.VERIFICATION) flowItems.value.push('VERIFICATION');
             // editForm.value.flow = flowItems.value.join(', ');
             flowString.value = flowItems.value.join(', ');
@@ -802,7 +812,7 @@ editForm.value.VERIFICATION = flowValues.includes('VERIFICATION');
             if (editFormADV.value.CARISSUED) flowItemsADV.value.push('CAR ISSUED');
             if (editFormADV.value.RECEIVER) flowItemsADV.value.push('RECEIVER');
             if (editFormADV.value.RECEIVERAPPROVAL) flowItemsADV.value.push('RECEIVER APPROVAL');
-            if (editFormADV.value.ISSUERAPPROVAL) flowItemsADV.value.push('ISSUER APPROVAL');
+            if (editFormADV.value.ISSUERMANAGEMENT) flowItemsADV.value.push('ISSUER MANAGEMENT');
             if (editFormADV.value.VERIFICATION) flowItemsADV.value.push('VERIFICATION');
             // editForm.value.flow = flowItemsADV.value.join(', ');
             flowStringADV.value = flowItemsADV.value.join(', ');

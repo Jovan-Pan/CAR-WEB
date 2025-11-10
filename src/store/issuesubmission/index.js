@@ -681,6 +681,42 @@ export default {
                 globals.$store.commit('triggerLoading', false)
             }
         },
+        async PDAReviewerAproveMng(_, payload) {
+            try {
+                globals.$store.commit('triggerLoading', true);
+                var url = globals.$store.getters['config/getTransactionApiUrl'] + '/api/IssueSubmission/PDAReviewerAproveMng'
+                const response = await globals.$axios.post(url, payload, {
+                headers: {
+                    'Content-Type': 'multipart/form-data'
+                }
+                });
+                return response.data;
+            }
+            catch (e) {
+                toast.error(e.message)
+            }
+            finally {
+                globals.$store.commit('triggerLoading', false)
+            }
+        },
+        async MngPDAReviewerReject(_, payload) {
+            try {
+                globals.$store.commit('triggerLoading', true);
+                var url = globals.$store.getters['config/getTransactionApiUrl'] + '/api/IssueSubmission/MngPDAReviewerReject'
+                const response = await globals.$axios.post(url, payload, {
+                headers: {
+                    'Content-Type': 'multipart/form-data'
+                }
+                });
+                return response.data;
+            }
+            catch (e) {
+                toast.error(e.message)
+            }
+            finally {
+                globals.$store.commit('triggerLoading', false)
+            }
+        },
         async ReviewerSubmit(_, payload) {
             try {
                 globals.$store.commit('triggerLoading', true);
