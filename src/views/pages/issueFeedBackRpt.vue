@@ -167,8 +167,8 @@
                                                     <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'RECEIVER-ACT')" @click="onClickAction(slotProps.data.formNo, slotProps.data.formType, 'RECEIVER-ACT')"><i class="bi bi-pencil-square" style="color: orangered;"></i> {{ $t('issueFeedbckRpt.recAction') }}</button>
                                                     <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'RECEIVER-APPROVAL')" @click="onClickAction(slotProps.data.formNo, slotProps.data.formType, 'RECEIVER-APPROVAL')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.recApproval') }}</button>
                                                     <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'PDA-REVIEW')" @click="onClickAction(slotProps.data.formNo, slotProps.data.formType, 'PDA-REVIEW')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.pdaReview') }}</button>
+                                                    <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'ANALYZE-MANAGEMENT')" @click="onClickAction(slotProps.data.formNo, slotProps.data.formType, 'ANALYZE-MANAGEMENT')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.ReviewMng') }}</button>
                                                     <button type="button" class="btn btn-outline-primary btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'REVIEWER-ACTION')" @click="onClickAction(slotProps.data.formNo, slotProps.data.formType, 'REVIEWER-ACTION')"><i class="bi bi-check" style="color: darkgreen;"></i> {{ $t('issueFeedbckRpt.revAction') }}</button>
-                                                    <button type="button" class="btn btn-outline-warning btn-sm" v-if="isbtnActionAuthorize(slotProps.data, 'ADMIN-EDIT')" @click="onClicEditSpAdmin(slotProps.data.formNo, slotProps.data.formType, 'ADMIN-EDIT')"><i class="bi bi-pencil-square" style="color: coral;"></i> {{ $t('issueFeedbckRpt.adminEdit') }}</button>
                                                     </div>
                                                 </template>
                                             </Column>
@@ -999,7 +999,7 @@ const isbtnActionAuthorize = (data, useraction) => {
     const userRecipients = data.emailRecipientsList.filter(recipient => recipient.useID === userid);
     const hasOnlyMailToCC = userRecipients.length > 0 && 
                            userRecipients.every(recipient => recipient.userLevel === "MailToCC");
-    
+    debugger
     // Jika user hanya ada di MailToCC, blokir semua aksi
     if (hasOnlyMailToCC) {
         return false;
@@ -1084,6 +1084,9 @@ const isbtnActionAuthorize = (data, useraction) => {
             return true;
         }
         else if(isviewOnly.value === false &&  data.status === 'ANALYZE' && UserStatusAuth.value.includes(data.status) && useraction === "PDA-REVIEW") {
+            return true;
+        }
+        else if(isviewOnly.value === false &&  data.status === 'ANALYZE-MANAGEMENT' && UserStatusAuth.value.includes(data.status) && useraction === "ANALYZE-MANAGEMENT") {
             return true;
         }
         else if(isviewOnly.value === false && data.status === 'REVIEW' && UserStatusAuth.value.includes(data.status) && useraction === "REVIEWER-ACTION") {
@@ -1369,6 +1372,7 @@ onUnmounted(() => {
 });
 
 const pageinit = async () => {
+    debugger
     const usrSttsAuth= await getUserStatusAuthorize();
     if(usrSttsAuth){
         if (usrSttsAuth.includes('ACTION-ISSUED')) {
@@ -1451,6 +1455,7 @@ const pageinit = async () => {
     { id: 'ISSUED-REJECT', text: 'ISSUED-REJECT' },
     { id: 'ISSUED-APPEAL', text: 'ISSUED-APPEAL' },
     { id: 'ANALYZE', text: 'ANALYZE' },
+    { id: 'ANALYZE-MANAGEMENT', text: 'ANALYZE-MANAGEMENT' },
     { id: 'VOID', text: 'VOID' },
     { id: 'REJECT', text: 'REJECT' },
     { id: 'REVIEW', text: 'REVIEW' },
@@ -1492,6 +1497,7 @@ const pageinit = async () => {
     if(ReportParam.value){
         const sttsID = ReportParam.value?.paramStatus;
         const formTypeID = ReportParam.value?.formType;
+        debugger
         if(sttsID){
             if(sttsID === 'SUBMITED' || sttsID === 'SUBMITED-REJECT' || sttsID === 'SUBMITED-APPEAL' || sttsID === 'RE-SUBMIT' || sttsID ==='DRAFT-SUBMIT'){
                 const opt = statusOption.value.filter(option => option.id === 'SUBMITED' || option.id === 'SUBMITED-REJECT' || option.id === 'SUBMITED-APPEAL' || option.id === 'RE-SUBMIT'|| option.id === 'RE-SUBMIT-APPEAL'|| option.id === 'DRAFT-SUBMIT');
@@ -1521,7 +1527,7 @@ const pageinit = async () => {
                 const mainsttsopt = mainstatusOption.value.filter(option => option.id === 'CAR RAISE');
                 selectedmainStatus.value = mainsttsopt;
             }
-            else if(['ACTION-ISSUED','ANALYZE'].includes(sttsID)){
+            else if(['ACTION-ISSUED','ANALYZE','ANALYZE-MANAGEMENT'].includes(sttsID)){
                 const mainsttsopt = mainstatusOption.value.filter(option => option.id === 'OPEN');
                 selectedmainStatus.value = mainsttsopt;
             }

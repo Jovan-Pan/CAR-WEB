@@ -187,7 +187,7 @@
                         <div class="row">
                             
                             <div class="col-md-1 d-flex justify-content-center align-items-center">
-                                <h5 class="text-center" v-show="hasIssuerApproval || hasVerification" v-html="$t('homePage.boxaRowGrpIssueApprove') + '<br />' + $t('homePage.boxaRowGrpIssueApproveDet')"></h5>
+                                <h5 class="text-center" v-show="hasIssuerApproval || hasVerification || hasIssuerManagement" v-html="$t('homePage.boxaRowGrpIssueApprove') + '<br />' + $t('homePage.boxaRowGrpIssueApproveDet')"></h5>
                             </div>
                             
                             <div class="col-md-11">
@@ -205,6 +205,23 @@
                                                     {{ $t('homePage.boxanalizeRemark') }}
                                                 </p>
                                                 <p class="d-flex justify-content-end ttlRecord-Sty mt-auto">{{ttlAnalize}}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- ANALYZE MANAGMENT-->
+                                    <div class="col-md-3 row-space" @click="onClickAction('ANALYZE-MANAGEMENT')" v-show ="hasIssuerManagement" >
+                                        <div class="card custom-shadow">
+                                            <div class="d-flex flex-column cb-home3">
+                                                <div class="card-title d-flex align-items-center justify-content-between w-100">
+                                                    <h5 class="card-title-font mb-0 me-2">{{ IssuerManagementSeqNo }}</h5>
+                                                    <h5 class="card-title-font mb-0 flex-grow-1 text-center">{{ $t('homePage.boxanalizeMngTitle') }}</h5>
+                                                </div>
+                                                <hr class="glowing-hr"/>
+                                                <p class="card-text  text-center">
+                                                    {{ $t('homePage.boxanalizeMngRemark') }}
+                                                </p>
+                                                <p class="d-flex justify-content-end ttlRecord-Sty mt-auto">{{ttlAnalizeMNG}}</p>
                                             </div>
                                         </div>
                                     </div>
@@ -403,6 +420,7 @@ const ttlissued = ref(0);
 const ttliActIssued = ref(0);
 const ttlActIssuedRejecWA = ref(0);
 const ttlAnalize = ref(0);
+const ttlAnalizeMNG = ref(0);
 const ttlreview  = ref(0);
 const ttlComplete = ref(0);
 const setDefDataShow = ref(1);
@@ -523,6 +541,7 @@ const GetTotalRecordForEachStts = async () => {
 
         const result = await store.dispatch('ifbr/GetTotalRecordForEachStts', data);
         if(result != null){
+            debugger
             ttlSubmitted.value = result.submitted;
             ttlOpen.value = result.open;
             ttlPdaDecision.value = result.pdaDecision;
@@ -531,6 +550,7 @@ const GetTotalRecordForEachStts = async () => {
             ttlActIssuedRejecWA.value = result.actIssuedRejecWA;
             ttlAnalize.value = result.analize;
             ttlreview.value = result.review;
+            ttlAnalizeMNG.value = result.analizeManagement;
             ttlComplete.value = result.complete;
         }   
     }
@@ -621,9 +641,23 @@ const DynamicFlow = ref([]);
     const ReceiverSeqNo = ref(4);
     const ReceiverApprovalSeqNo = ref(5);
     const IssuerApprovalSeqNo = ref(6);
-    const VerificationSeqNo = ref(7);
+    const VerificationSeqNo = ref(8);
+
+const hasIssuerManagement = ref(false);
+const IssuerManagementSeqNo = ref(0);
+
+if (store.getters[`auth/getUserPlant`] === 2200) {
+    hasIssuerManagement.value = true;
+    IssuerManagementSeqNo.value = 7;
+    VerificationSeqNo.value = 8; 
+} else {
+    hasIssuerManagement.value = false;
+    IssuerManagementSeqNo.value = 0; 
+    VerificationSeqNo.value = 7; 
+}
 
 const AllFlow = async () => {
+debugger
   await GetDynamicFlowConfiguration();
   if (selectedFormType.value && selectedFormType.value?.id?.length > 0) {
     let currentFormTypeId = selectedFormType.value.id;
@@ -649,6 +683,9 @@ const AllFlow = async () => {
     );
     hasIssuerApproval.value = DynamicFlow.value.some(item =>
       selectedFormType.value && item.FormType === currentFormTypeId && item.flow.map(f => f.trim()).includes("ISSUER APPROVAL")
+    );
+    hasIssuerManagement.value = DynamicFlow.value.some(item =>
+      selectedFormType.value && item.FormType === currentFormTypeId && item.flow.map(f => f.trim()).includes("ISSUER MANAGEMENT")
     );
     hasVerification.value = DynamicFlow.value.some(item =>
       selectedFormType.value && item.FormType === currentFormTypeId && item.flow.map(f => f.trim()).includes("VERIFICATION")
@@ -713,6 +750,14 @@ const AllFlow = async () => {
             }
         }
 
+         if(hasIssuerManagement.value){
+            const menuData = dynamicFlowSeq.filter(item => item.flow.includes("ISSUER MANAGEMENT"));
+            if(menuData.length > 0)
+            {
+                IssuerManagementSeqNo.value = menuData[0].id;
+            }
+        }
+
         if(hasVerification.value){
             const menuData = dynamicFlowSeq.filter(item => item.flow.includes("VERIFICATION"));
             if(menuData.length > 0)
@@ -729,7 +774,15 @@ const AllFlow = async () => {
     hasReceiver.value = true;
     hasReceiverApproval.value = true;
     hasIssuerApproval.value = true;
-    hasVerification.value = true;
+    hasIssuerManagement.value = true;
+
+    if (store.getters[`auth/getUserPlant`] == 2200) {
+        hasIssuerManagement.value = true;
+        hasVerification.value = true;
+    } else {
+        hasIssuerManagement.value = false; // or true, depending on desired default for non-plant-2200
+        hasVerification.value = true;
+    }
 
     //Default SeqNO
     RaiseCarSeqNo.value = ref(1);
@@ -738,7 +791,14 @@ const AllFlow = async () => {
     ReceiverSeqNo.value = ref(4);
     ReceiverApprovalSeqNo.value = ref(5);
     IssuerApprovalSeqNo.value = ref(6);
-    VerificationSeqNo.value = ref(7);
+    
+    if (store.getters[`auth/getUserPlant`] == 2200) {
+            IssuerManagementSeqNo.value = 7;
+            VerificationSeqNo.value = 8;
+    } else {
+        IssuerManagementSeqNo.value = 0; // Reset to 0 or appropriate default
+        VerificationSeqNo.value = 7;
+    }
   }
 };
 
