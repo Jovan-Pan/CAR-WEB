@@ -3447,9 +3447,12 @@ const GetUsr = async () => {
 
 const GetissueUsr = async () => {
     
+    const vendorId = selectedVendor.value?.id || '';
+    const deptId = selectedSuppOrDept.value?.id || '';
+
     const data = {
-            VendorCode: selectedVendor.value?.id ||'',
-            Dept: selectedSuppOrDept.value?.id||'',
+           VendorCode: encodeURIComponent(vendorId), 
+        Dept: encodeURIComponent(deptId),
             plant: store.getters['auth/getUserPlant']
         }
     const result = await store.dispatch('dnf/GetUsr',data);
@@ -7467,6 +7470,7 @@ const MaterialTypeoptions =ref([]);
 //     }
 // );
 watch(() => selectedSuppOrDept.value, async () => {
+    debugger
     console.log("Dept changed:", selectedSuppOrDept.value);
     await GetissueUsr();
     //selectedissueuser.value = '';
@@ -7547,7 +7551,7 @@ watch(
                 if (newSuppOrDept !== 'VEND') {
                     // dynamicModels.value['VendorCode'].value = ''; // Clear selectedVendor if selectedSuppOrDept is not 'VEND'
                     selectedVendor.value = '';
-                    // await GetissueUsr();
+                    await GetissueUsr();
                 }else{
                     selectedissueuser.value = '';
                 }
@@ -7601,7 +7605,7 @@ watch(
                 selectedVendor.value = '';
                 selectedissueuser.value = '';
                 selectedPICIssuerAuthotizeMail.value = '';
-                // await GetissueUsr();
+                await GetissueUsr();
                 }}
              }
             else{
