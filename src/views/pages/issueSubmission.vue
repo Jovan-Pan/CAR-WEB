@@ -1600,7 +1600,7 @@
                 <div class="col-md-12">
                     <textarea class="form-control form-control-sm text-black" v-model="RejectRemark" 
                     id="txtRejectReasonRemark" rows="2" v-if="isRejectRemarkVisible" 
-                    maxlength="150" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
+                    maxlength="500" :placeholder="$t('issuesubmission.maxInputComment500')"></textarea>
                     <small v-if="isRejectRemarkVisible">{{ isRejectRemarkCharractersLeft }} character left</small>
 
                     <p v-if="!isHaveRejectRemark && isRejectRemarkVisible" class="error-message">
@@ -5833,6 +5833,7 @@ const IsvendorAllowAllDataToAcc = async () => {
     const maxLengthAffectedCavityNO = ref(50);
     const maxLengthPlatingLineNoName = ref(50);
     const maxLengthComment = ref(150);
+    const maxLengthComment500 = ref(500);
 
     //Section D
     const charactersLeft = computed(() => {
@@ -5917,7 +5918,7 @@ const IsvendorAllowAllDataToAcc = async () => {
     });
 
     const isRejectRemarkCharractersLeft = computed(() => {
-        return maxLengthComment.value - (RejectRemark.value?.length || 0);
+        return maxLengthComment500.value - (RejectRemark.value?.length || 0);
     })
 
     // chk Appeal button Only for User Have GetisSpAdmin to ACC
