@@ -4081,6 +4081,7 @@ const ProcessSubmit = async () => {
             data.append('FlowStatus', "ISSUER APPROVAL");
             data.append('useraction', "REVIEWER-ACTION");
         }else{
+        if(store.getters['auth/getUserPlant'] == 2100){
             url= 'ism/PDAReviewerAprove';
             data.append('IssueStatus', 'COMPLETE');
             
@@ -4097,6 +4098,25 @@ const ProcessSubmit = async () => {
             data.append('mailactionType', "PDAReviewerAprove");
             data.append('FlowStatus', "ISSUER APPROVAL");
             data.append('useraction', "PREVIEW");
+            }else{
+
+            url= 'ism/PDAReviewerAproveMng';
+            data.append('IssueStatus', 'REVIEW');
+            
+            const dateStr = ReviewDate.value;
+            const [day, month, year] = dateStr.split('-').map(Number);
+            const date = new Date(year, month - 1, day);
+            date.setHours(23, 59, 59, 999);
+            
+            data.append('ReviewDate', date.toISOString());
+            data.append('Comment', PDAReviewComment.value !== undefined && PDAReviewComment.value !== null ? PDAReviewComment.value : '');
+
+            data.append('mailWStatus', "REVIEW");
+            data.append('sendmailUserAction', "Review & Approved");
+            data.append('mailactionType', "PDAReviewerAproveMng");
+            data.append('FlowStatus', "ISSUER APPROVAL");
+            data.append('useraction', "PREVIEW");
+            }
         }
     }
     else if (userAction.value === 'ANALYZE-MANAGEMENT' && IssueStatus.value === 'ANALYZE-MANAGEMENT' && buttonText.value == 'Approve' && store.getters['auth/getUserPlant'] == 2200){
