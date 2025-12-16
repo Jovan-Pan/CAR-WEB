@@ -1869,11 +1869,11 @@ const FormStatusTitle = computed(() => {
 
 const UserStatusAuth = ref([]);
 const isUserStatusAuth = computed(() => {
-    debugger
+    
     return UserStatusAuth.value.includes(IssueStatus.value) && userAction.value !== "PREVIEW" && buttonText.value !== 'Unknown Status';
 });
 const isUserStatusAuthReject = computed(() => {
-debugger
+
     return UserStatusAuth.value.includes(IssueStatus.value) 
     && 
     (
@@ -2798,7 +2798,7 @@ const PDAReviewOnText = computed(() => {
 
 const ReviewMngByText = computed(() => {
     let text = '';
-    debugger
+    
     if (IssueStatus.value === 'VOID') {
         text = t('issuesubmission.reviewVoidMngBy');
     } 
@@ -2857,7 +2857,7 @@ const PDAReviewOn = computed(() => {
 });
 
 const MngPDAReviewBy = computed(() => {
-    debugger
+    
     if(IssueFeedbackdata.value){
         if(IssueFeedbackdata.value.mngReviewBy){
             return IssueFeedbackdata.value.mngReviewBy + '-' + IssueFeedbackdata.value.mngReviewByName;
@@ -3812,7 +3812,7 @@ const ProcessSubmit = async () => {
     data.append('NCDescription', NCDescription.value !== undefined && NCDescription.value !== null ? NCDescription.value : '');
     data.append('Detectedby', Detectedby.value !== undefined && Detectedby.value !== null ? Detectedby.value : '');
     data.set('buttonText',buttonText.value !==undefined && buttonText.value !== null ? buttonText.value : '');
-    debugger
+    
     if(IssueStatus.value === "NEW"){
         url= 'ism/ProcessSubmit';
         Issuerimages.value.forEach(image => {
@@ -4120,7 +4120,7 @@ const ProcessSubmit = async () => {
         }
     }
     else if (userAction.value === 'ANALYZE-MANAGEMENT' && IssueStatus.value === 'ANALYZE-MANAGEMENT' && buttonText.value == 'Approve' && store.getters['auth/getUserPlant'] == 2200){
-        debugger
+        
                 url= 'ism/PDAReviewerAproveMng';
                 data.append('IssueStatus', 'REVIEW');
                 
@@ -5721,7 +5721,7 @@ onUnmounted(() => {
 
 const fetchData = async () => {
     // if(route.params.useraction){
-    debugger
+    
     userAction.value = issueData.value.userAction || 'NEW';
     // }
     if ((issueData.value.FormNumber || '') !== '') {
@@ -5997,7 +5997,7 @@ const IsvendorAllowAllDataToAcc = async () => {
 };
 
 const handleInput = (target) => {
-    debugger
+    
   resizeTextarea(target);
 };
 

@@ -3730,7 +3730,7 @@ const ProcessSubmit = async () => {
     }
     
     if(IssueStatus.value === "NEW"){
-        debugger
+        
         url= 'dnf/ProcessSubmit';
         // data.append('Dept', selectedSuppOrDept.value!== undefined ? (selectedSuppOrDept.value?.id?.toString() || '') : null);
         // data.append('VendorCode', selectedVendor.value !== undefined ? (selectedVendor.value?.id?.toString() || '') : null);
@@ -7482,7 +7482,7 @@ const MaterialTypeoptions =ref([]);
 //     }
 // );
 watch(() => selectedSuppOrDept.value, async () => {
-    debugger
+    
     console.log("Dept changed:", selectedSuppOrDept.value);
     await GetissueUsr();
     //selectedissueuser.value = '';
