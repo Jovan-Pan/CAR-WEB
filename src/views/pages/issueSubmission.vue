@@ -5721,6 +5721,7 @@ onUnmounted(() => {
 
 const fetchData = async () => {
     // if(route.params.useraction){
+    debugger
     userAction.value = issueData.value.userAction || 'NEW';
     // }
     if ((issueData.value.FormNumber || '') !== '') {
@@ -5741,6 +5742,43 @@ const fetchData = async () => {
             const pastDate = new Date(currentDate);
             pastDate.setMonth(currentDate.getMonth() - SettDetectionDt.value);
             minPastMonth.value = pastDate;
+
+             const uomlist = await getGlobalsetting('CarUOMOption');
+            if(uomlist != null){
+                TtlQtyUOMoptions.value = uomlist.map((item, index) => ({
+                    id: item.settingValue, 
+                    text: item.settingValue
+                }));
+            }
+
+            const defaultUOM = await getGlobalsetting('defaultUOM'); 
+            if(defaultUOM != null){
+                if(defaultUOM.length > 0){
+                    const ttlQtyUomOpt = TtlQtyUOMoptions.value.find(option => option.id === defaultUOM[0].settingValue);
+                    if (!ttlQtyUomOpt) {
+                        const newttlQtyUomOpt = { id: 'PC', text: 'PC' };
+                        TtlQtyUOMoptions.value.push(newttlQtyUomOpt);
+                        selectedTtlQtyUOM.value = newttlQtyUomOpt;
+                    } else {
+                        selectedTtlQtyUOM.value = ttlQtyUomOpt;
+                    }
+                }
+            }
+
+             await getModel();
+            await getMatType();
+            // await getNCCategory();
+            const NCCategoryList = await getGlobalsetting('NCCategoryList');
+            if(NCCategoryList != null){
+                NCCategoryoptions.value = NCCategoryList.map((item, index) => ({
+                    id: item.settingValue, 
+                    text: item.settingValue,
+                    ncCategory : item.settingValue
+
+                }));
+            }
+            await GetVendor();
+
         }
         
         if(store.getters['auth/getUserDept'] !== "VEND"){

@@ -3463,6 +3463,17 @@ const GetissueUsr = async () => {
             UseNam : item.useNam,
             UseEmail :item.useEmail
         }));
+    }
+}
+
+const GetissueUsrPIC = async () => {
+    const data = {
+           VendorCode: '', 
+            Dept: '',
+            plant: store.getters['auth/getUserPlant']
+        }
+    const result = await store.dispatch('dnf/GetUsr',data);
+    if(result != null){
         PICIssuerAuthotizeMailoptions.value = result.map((item, index) => ({
             id: item.useID, 
             text: item.useID + ' - ' + item.useNam,
@@ -5914,6 +5925,7 @@ onMounted(async () => {
         // await initializeFormTypeDropdownOptions();
         await GetUsr();
         await GetissueUsr();
+        await GetissueUsrPIC();
         document.addEventListener('keydown', handleKeydown);
         const ImgAtchExt = await getGlobalsetting('ImgAtchExtension');
         if(ImgAtchExt != null){
