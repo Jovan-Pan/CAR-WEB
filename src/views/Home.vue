@@ -541,7 +541,7 @@ const GetTotalRecordForEachStts = async () => {
 
         const result = await store.dispatch('ifbr/GetTotalRecordForEachStts', data);
         if(result != null){
-            debugger
+            
             ttlSubmitted.value = result.submitted;
             ttlOpen.value = result.open;
             ttlPdaDecision.value = result.pdaDecision;
@@ -657,7 +657,7 @@ if (store.getters[`auth/getUserPlant`] === 2200) {
 }
 
 const AllFlow = async () => {
-debugger
+
   await GetDynamicFlowConfiguration();
   if (selectedFormType.value && selectedFormType.value?.id?.length > 0) {
     let currentFormTypeId = selectedFormType.value.id;

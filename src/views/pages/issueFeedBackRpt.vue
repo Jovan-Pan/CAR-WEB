@@ -1000,7 +1000,7 @@ const isbtnActionAuthorize = (data, useraction) => {
     const userRecipients = data.emailRecipientsList.filter(recipient => recipient.useID === userid);
     const hasOnlyMailToCC = userRecipients.length > 0 && 
                            userRecipients.every(recipient => recipient.userLevel === "MailToCC");
-    debugger
+    
     // Jika user hanya ada di MailToCC, blokir semua aksi
     if (hasOnlyMailToCC) {
         return false;
@@ -1373,7 +1373,7 @@ onUnmounted(() => {
 });
 
 const pageinit = async () => {
-    debugger
+    
     const usrSttsAuth= await getUserStatusAuthorize();
     if(usrSttsAuth){
         if (usrSttsAuth.includes('ACTION-ISSUED')) {
@@ -1498,7 +1498,7 @@ const pageinit = async () => {
     if(ReportParam.value){
         const sttsID = ReportParam.value?.paramStatus;
         const formTypeID = ReportParam.value?.formType;
-        debugger
+        
         if(sttsID){
             if(sttsID === 'SUBMITED' || sttsID === 'SUBMITED-REJECT' || sttsID === 'SUBMITED-APPEAL' || sttsID === 'RE-SUBMIT' || sttsID ==='DRAFT-SUBMIT'){
                 const opt = statusOption.value.filter(option => option.id === 'SUBMITED' || option.id === 'SUBMITED-REJECT' || option.id === 'SUBMITED-APPEAL' || option.id === 'RE-SUBMIT'|| option.id === 'RE-SUBMIT-APPEAL'|| option.id === 'DRAFT-SUBMIT');

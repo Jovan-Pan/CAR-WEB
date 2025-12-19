@@ -1869,11 +1869,11 @@ const FormStatusTitle = computed(() => {
 
 const UserStatusAuth = ref([]);
 const isUserStatusAuth = computed(() => {
-    debugger
+    
     return UserStatusAuth.value.includes(IssueStatus.value) && userAction.value !== "PREVIEW" && buttonText.value !== 'Unknown Status';
 });
 const isUserStatusAuthReject = computed(() => {
-debugger
+
     return UserStatusAuth.value.includes(IssueStatus.value) 
     && 
     (
@@ -2798,7 +2798,7 @@ const PDAReviewOnText = computed(() => {
 
 const ReviewMngByText = computed(() => {
     let text = '';
-    debugger
+    
     if (IssueStatus.value === 'VOID') {
         text = t('issuesubmission.reviewVoidMngBy');
     } 
@@ -2857,7 +2857,7 @@ const PDAReviewOn = computed(() => {
 });
 
 const MngPDAReviewBy = computed(() => {
-    debugger
+    
     if(IssueFeedbackdata.value){
         if(IssueFeedbackdata.value.mngReviewBy){
             return IssueFeedbackdata.value.mngReviewBy + '-' + IssueFeedbackdata.value.mngReviewByName;
@@ -3812,7 +3812,7 @@ const ProcessSubmit = async () => {
     data.append('NCDescription', NCDescription.value !== undefined && NCDescription.value !== null ? NCDescription.value : '');
     data.append('Detectedby', Detectedby.value !== undefined && Detectedby.value !== null ? Detectedby.value : '');
     data.set('buttonText',buttonText.value !==undefined && buttonText.value !== null ? buttonText.value : '');
-    debugger
+    
     if(IssueStatus.value === "NEW"){
         url= 'ism/ProcessSubmit';
         Issuerimages.value.forEach(image => {
@@ -4120,7 +4120,7 @@ const ProcessSubmit = async () => {
         }
     }
     else if (userAction.value === 'ANALYZE-MANAGEMENT' && IssueStatus.value === 'ANALYZE-MANAGEMENT' && buttonText.value == 'Approve' && store.getters['auth/getUserPlant'] == 2200){
-        debugger
+        
                 url= 'ism/PDAReviewerAproveMng';
                 data.append('IssueStatus', 'REVIEW');
                 
@@ -5721,6 +5721,7 @@ onUnmounted(() => {
 
 const fetchData = async () => {
     // if(route.params.useraction){
+    
     userAction.value = issueData.value.userAction || 'NEW';
     // }
     if ((issueData.value.FormNumber || '') !== '') {
@@ -5741,6 +5742,43 @@ const fetchData = async () => {
             const pastDate = new Date(currentDate);
             pastDate.setMonth(currentDate.getMonth() - SettDetectionDt.value);
             minPastMonth.value = pastDate;
+
+             const uomlist = await getGlobalsetting('CarUOMOption');
+            if(uomlist != null){
+                TtlQtyUOMoptions.value = uomlist.map((item, index) => ({
+                    id: item.settingValue, 
+                    text: item.settingValue
+                }));
+            }
+
+            const defaultUOM = await getGlobalsetting('defaultUOM'); 
+            if(defaultUOM != null){
+                if(defaultUOM.length > 0){
+                    const ttlQtyUomOpt = TtlQtyUOMoptions.value.find(option => option.id === defaultUOM[0].settingValue);
+                    if (!ttlQtyUomOpt) {
+                        const newttlQtyUomOpt = { id: 'PC', text: 'PC' };
+                        TtlQtyUOMoptions.value.push(newttlQtyUomOpt);
+                        selectedTtlQtyUOM.value = newttlQtyUomOpt;
+                    } else {
+                        selectedTtlQtyUOM.value = ttlQtyUomOpt;
+                    }
+                }
+            }
+
+             await getModel();
+            await getMatType();
+            // await getNCCategory();
+            const NCCategoryList = await getGlobalsetting('NCCategoryList');
+            if(NCCategoryList != null){
+                NCCategoryoptions.value = NCCategoryList.map((item, index) => ({
+                    id: item.settingValue, 
+                    text: item.settingValue,
+                    ncCategory : item.settingValue
+
+                }));
+            }
+            await GetVendor();
+
         }
         
         if(store.getters['auth/getUserDept'] !== "VEND"){
@@ -5959,7 +5997,7 @@ const IsvendorAllowAllDataToAcc = async () => {
 };
 
 const handleInput = (target) => {
-    debugger
+    
   resizeTextarea(target);
 };
 

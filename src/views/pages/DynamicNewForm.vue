@@ -3463,6 +3463,17 @@ const GetissueUsr = async () => {
             UseNam : item.useNam,
             UseEmail :item.useEmail
         }));
+    }
+}
+
+const GetissueUsrPIC = async () => {
+    const data = {
+           VendorCode: '', 
+            Dept: '',
+            plant: store.getters['auth/getUserPlant']
+        }
+    const result = await store.dispatch('dnf/GetUsr',data);
+    if(result != null){
         PICIssuerAuthotizeMailoptions.value = result.map((item, index) => ({
             id: item.useID, 
             text: item.useID + ' - ' + item.useNam,
@@ -3719,7 +3730,7 @@ const ProcessSubmit = async () => {
     }
     
     if(IssueStatus.value === "NEW"){
-        debugger
+        
         url= 'dnf/ProcessSubmit';
         // data.append('Dept', selectedSuppOrDept.value!== undefined ? (selectedSuppOrDept.value?.id?.toString() || '') : null);
         // data.append('VendorCode', selectedVendor.value !== undefined ? (selectedVendor.value?.id?.toString() || '') : null);
@@ -5914,6 +5925,7 @@ onMounted(async () => {
         // await initializeFormTypeDropdownOptions();
         await GetUsr();
         await GetissueUsr();
+        await GetissueUsrPIC();
         document.addEventListener('keydown', handleKeydown);
         const ImgAtchExt = await getGlobalsetting('ImgAtchExtension');
         if(ImgAtchExt != null){
@@ -7470,7 +7482,7 @@ const MaterialTypeoptions =ref([]);
 //     }
 // );
 watch(() => selectedSuppOrDept.value, async () => {
-    debugger
+    
     console.log("Dept changed:", selectedSuppOrDept.value);
     await GetissueUsr();
     //selectedissueuser.value = '';
