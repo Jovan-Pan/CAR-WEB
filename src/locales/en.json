@@ -210,7 +210,11 @@
         "issueDate": "Raise Date",
         "issueByComment": "Raise By Comment",
 
-        "PlatingLineNo/Name": "Enter Plating Line No/Name"
+        "PlatingLineNo/Name": "Enter Plating Line No/Name",
+
+        "sourceOfSupply" : "Source of Supply",
+        "SelectSourceOfSupply" : "Please Select Source of Supply",
+        "plant" : "Plant"
     },
 
     "menu": {
