@@ -825,5 +825,32 @@ export default {
                 globals.$store.commit('triggerLoading', false);
             }
         },
+
+        async GetPlant(_, payload) {
+            try {
+                globals.$store.commit('triggerLoading', true);
+                let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/MasterData/GetPlant?plant=${payload.plant}`;
+    
+                const response = await globals.$axios.get(url);
+                if (!response.data.success) {
+                    toast.error(response.data.message)
+                    return;
+                }
+                return response.data.content;
+            }
+            catch (e) {
+                if (e.response) {
+                    if (e.response.status === 404) {
+                        toast.warning(`Data Not Found`);
+                        return false;
+                    }
+                }
+    
+                toast.error(e.message)
+            }
+            finally {
+                globals.$store.commit('triggerLoading', false)
+            }
+        },
     }
 }
