@@ -214,7 +214,7 @@
 
         "sourceOfSupply" : "Source of Supply",
         "SelectSourceOfSupply" : "Please Select Source of Supply",
-        "plant" : "Plant"
+        "plant" : "Plant Abbreviation"
     },
 
     "menu": {
