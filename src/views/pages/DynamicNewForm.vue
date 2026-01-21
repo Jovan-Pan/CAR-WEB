@@ -1507,6 +1507,51 @@
                             </div>
                         </div>
 
+                        <div class="row row-space-section" v-if="isShowWorkFlowHistory">
+                            <div class="col-md-12">
+                                <DataTable ref=dt :value="tableData" :filters="filters" filterDisplay="row" paginator :rows="rowsPerPage"
+                                            :paginatorTemplate="customPaginatorTemplate" class="small-input" dataKey="id"
+                                            :currentPageReportTemplate="
+                                             $t('showing') + ' {first} ' +
+                                             $t('to') + ' {last} ' +
+                                             $t('of') + ' {totalRecords} ' +
+                                             $t('Masterdata.entries')
+                                           "
+                                            tableStyle="min-width: 100%" >
+                                            <Column field="status" :header="$t('WorkFlowHistory.status')" sortable  >
+                                                <template #filter>
+                                                    <InputText v-model="filters['status'].value" :placeholder="$t('DynamicFlowConfiguration.filterFormType')" class="small-input"/>
+                                                </template>
+                                            </Column>
+                                            <!-- <Column field="role" :header="$t('WorkFlowHistory.role')" sortable  >
+                                                <template #filter>
+                                                    <InputText v-model="filters['role'].value" :placeholder="$t('DynamicFlowConfiguration.filterFormType')" class="small-input"/>
+                                                </template>
+                                            </Column> -->
+                                            <Column field="performedBy" :header="$t('WorkFlowHistory.performedBy')" sortable  >
+                                                <template #filter>
+                                                    <InputText v-model="filters['performedBy'].value" :placeholder="$t('DynamicFlowConfiguration.filterFormType')" class="small-input"/>
+                                                </template>
+                                            </Column>
+                                            <Column field="performedon" :header="$t('WorkFlowHistory.performedOn')" sortable  >
+                                                <template #filter>
+                                                    <InputText v-model="filters['performedon'].value" :placeholder="$t('DynamicFlowConfiguration.filterFormType')" class="small-input"/>
+                                                </template>
+                                            </Column>
+                                            <Column field="decision" :header="$t('WorkFlowHistory.Decision')" sortable  >
+                                                <template #filter>
+                                                    <InputText v-model="filters['decision'].value" :placeholder="$t('DynamicFlowConfiguration.filterFormType')" class="small-input"/>
+                                                </template>
+                                            </Column> 
+                                            <Column field="comment" :header="$t('WorkFlowHistory.Comment')" sortable  >
+                                                <template #filter>
+                                                    <InputText v-model="filters['comment'].value" :placeholder="$t('DynamicFlowConfiguration.filterFormType')" class="small-input"/>
+                                                </template>
+                                            </Column>
+                                </DataTable>
+                            </div>
+                        </div>
+
                         <div class="row">
                             <div class="col-md-12">
                                 <button type="button" v-if="isUserStatusAuth" class="btn btn-primary float-end" @click="onClickSubmit">{{ buttonText }}</button>
@@ -1739,6 +1784,7 @@ import '@vuepic/vue-datepicker/dist/main.css';
 import { format } from 'date-fns';
 import Swal from 'sweetalert2';
 import { Modal } from 'bootstrap';
+import { FilterMatchMode } from 'primevue/api';
 
 const components = {
     VueDatePicker
@@ -1832,6 +1878,15 @@ const isShowSectionE = computed(() => {
     , 'SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL','DRAFT-SUBMIT'
     ,'OPEN','OPEN-REJECT','OPEN-APPEAL'
     ,'PDA-DECISION','PDA-DECISION-APPEAL','ISSUED','ISSUED-APPEAL','ISSUED-REJECT','ACTION-ISSUED','ISSUED-REJECTED (WA)','ISSUED-REJECT','ANALYZE'].includes(IssueStatus.value))
+    {
+        isShow = false;
+    }
+    return isShow;
+});
+
+const isShowWorkFlowHistory = computed(() => {
+    let isShow = true; 
+    if (['NEW'].includes(IssueStatus.value))
     {
         isShow = false;
     }
@@ -3804,6 +3859,9 @@ const ProcessSubmit = async () => {
     data.append('VendorDesc', selectedVendor.value !== undefined ? (selectedVendor.value?.vendDesc?.toString() || '') : null);
     data.append('SourceofSupply', selectedSourceOfSupply.value !== undefined ? (selectedSourceOfSupply.value?.id?.toString() || '') : null);
     data.append('TeamSeaPlant', selectedSourcePlant.value !== undefined ? (selectedSourcePlant.value?.id?.toString() || '') : null);
+   ;
+    data.set('buttonText',buttonText.value !==undefined && buttonText.value !== null ? buttonText.value : '');
+        
     let dynamicIndex = 0;
     Object.entries(dynamicModels.value).forEach(([key, { value, fieldType }]) => {
     let fieldValue = value;
@@ -3943,6 +4001,7 @@ uniqueData.forEach(item => {
                 data.append('MainStatus', "CAR RAISE");
                 // data.append('useraction', "RECEIVER-ACT");
                 data.append('sendmailUserAction', "Supplier Submitted");
+                data.append('FlowStatus', "RAISE CAR");
                 
         }
         else if(hasReceiverApproval)
@@ -4072,6 +4131,7 @@ uniqueData.forEach(item => {
                 data.append('MainStatus', "CAR RAISE");
                 data.append('useraction', "RECEIVER-ACT");
                 data.append('sendmailUserAction', "Supplier Submitted");
+                data.append('FlowStatus', "RAISE CAR");
                 
         }
         else if(hasReceiverApproval)
@@ -4498,6 +4558,7 @@ uniqueData.forEach(item => {
         
         data.append('IssueStatus', issuestts);
         data.append('useraction', "RECEIVER-APPROVAL");
+        data.append('FlowStatus', "RECEIVER");
         }
         else if(hasIssuerApproval)
         {
@@ -4578,6 +4639,7 @@ uniqueData.forEach(item => {
             data.append('IssueStatus', 'ANALYZE');
             data.append('MainStatus', "OPEN");
             data.append('sendmailUserAction', "Review & Approved");
+            data.append('FlowStatus', "RECEIVER APPROVAL");
         }
         else if(hasVerification)
         {
@@ -4613,6 +4675,7 @@ uniqueData.forEach(item => {
             data.append('IssueStatus', 'REVIEW');
             data.append('MainStatus', "PENDING APPROVAL");
             data.append('sendmailUserAction', "Issue Approve To Complete");
+            data.append('FlowStatus', "ISSUER APPROVAL");
         }
         else{
             data.append('IssueStatus', 'COMPLETE');
@@ -4650,6 +4713,7 @@ uniqueData.forEach(item => {
         data.append('sendmailUserAction', "Issue Approve To Complete");
         data.append('mailactionType', "ReviewerSubmit");
         data.append('useraction', "PREVIEW");
+        data.append('FlowStatus', "VERIFICATION");
     }
 
     if(url != ''){
@@ -4714,6 +4778,7 @@ const SaveASDraft = async () => {
     data.append('VendorDesc', selectedVendor.value !== undefined ? (selectedVendor.value?.vendDesc?.toString() || '') : null);
     data.append('SourceofSupply', selectedSourceOfSupply.value !== undefined ? (selectedSourceOfSupply.value?.id?.toString() || '') : null);
     data.append('TeamSeaPlant', selectedSourcePlant.value !== undefined ? (selectedSourcePlant.value?.id?.toString() || '') : null);
+    data.set('buttonText',buttonText.value !==undefined && buttonText.value !== null ? buttonText.value : '');
     let dynamicIndex = 0;
     
     Object.entries(dynamicModels.value).forEach(([key, { value, fieldType }]) => {
@@ -4817,6 +4882,7 @@ const SaveASDraft = async () => {
             issendemail = false;
             data.append('IssueStatus', 'DRAFT-SUBMIT');
             data.append('MainStatus', "CAR RAISE");
+            data.append('FlowStatus', "RAISE CAR");
             url= 'dnf/ProcessSubmit';
         }
     // }
@@ -4889,7 +4955,7 @@ const SaveASDraft = async () => {
             formattedDate = EffectiveDate.value?.toISOString();
             data.append('EffectiveDate', formattedDate);
         }
-        
+        data.append('FlowStatus', "RECEIVER");
         data.append('Comment', ActionComment.value !== undefined && ActionComment.value !== null ? ActionComment.value : '');
         ReceveiverImmediteActimages.value.forEach(image => {
             data.append('immediteActReceiverImgFiles', image.file);
@@ -4976,6 +5042,8 @@ const SubmitRejectOrVoid = async () => {
     data.append('UserName', store.getters['auth/getUserName']);
     data.append('UserPlant', store.getters['auth/getUserPlant']);
     data.append('IssueType', selectedNCStatus.value);
+   
+    data.append('buttonText',RejectOrVoid.value !==undefined && RejectOrVoid.value !== null ? RejectOrVoid.value : '');
     
     let dynamicIndex = 0;
     Object.entries(dynamicModels.value).forEach(([key, { value, fieldType }]) => {
@@ -5018,6 +5086,7 @@ const SubmitRejectOrVoid = async () => {
         data.append('mailactionType', "IssuerMgrReject");
         data.append('sendmailUserAction', "Reject (ISSUER MGR)");
         data.append('useraction', "EDIT");
+        data.append('FlowStatus', "RAISE CAR");
     }
     else if (['SUBMITED', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && userAction.value === 'ACKNOWLEDGE' && RejectOrVoid.value == "VOID"){
         url = 'dnf/issuerMgrVoid';
@@ -5027,6 +5096,7 @@ const SubmitRejectOrVoid = async () => {
         data.append('mailactionType', "IssuerMgrVoid");
         data.append('sendmailUserAction', "VOID (ISSUER MGR)");
         data.append('useraction', "PREVIEW");
+        data.append('FlowStatus', "RAISE CAR");
     }
     else if(['PDA-DECISION', 'PDA-DECISION-APPEAL'].includes(IssueStatus.value) && userAction.value =="PDA-APPROVAL" && RejectOrVoid.value == "REJECT"){
         url = 'dnf/pdaActionReject';
@@ -5059,6 +5129,7 @@ const SubmitRejectOrVoid = async () => {
         data.append('mailactionType', "ReceiverIssueAppeal");
         data.append('sendmailUserAction', "Appeal (Supplier)");
         data.append('useraction', "EDIT");
+        data.append('FlowStatus', "RECEIVER");
     }
     else if(IssueStatus.value === 'ISSUED' && userAction.value =="RECEIVER-ACT" && RejectOrVoid.value == "REJECT"){
         url = 'dnf/ReceiverActionReject';
@@ -5084,6 +5155,7 @@ const SubmitRejectOrVoid = async () => {
         data.append('mailWStatus', "RECEIVER-MNG-REJECT");
         data.append('mailactionType', "ReceiverMngReject");
         data.append('sendmailUserAction', "Reject (Supplier)");
+        data.append('FlowStatus', "RECEIVER APPROVAL");
         data.append('useraction', "RECEIVER-ACT");
     }
     else if( IssueStatus.value === 'ANALYZE' && userAction.value =="PDA-REVIEW" && RejectOrVoid.value == "REJECT"){
@@ -5103,6 +5175,7 @@ const SubmitRejectOrVoid = async () => {
         data.append('mailactionType', "PDAReviewerReject");
         data.append('sendmailUserAction', "Reject (PDA Review)");
         data.append('useraction', "RECEIVER-ACT");
+        data.append('FlowStatus', "ISSUER APPROVAL");
     } 
     else if( IssueStatus.value === 'ANALYZE' && userAction.value =="PDA-REVIEW" && RejectOrVoid.value == "VOID"){
         url = 'dnf/PDAReviewerVoid';
@@ -5111,6 +5184,7 @@ const SubmitRejectOrVoid = async () => {
         data.append('mailWStatus', "PDA-REVIEW-REJECT");
         data.append('mailactionType', "PDAReviewerVoid");
         data.append('sendmailUserAction', "VOID (PDA Review)");
+        data.append('FlowStatus', "ISSUER APPROVAL");
     } 
     else if( IssueStatus.value === 'REVIEW' && userAction.value =="REVIEWER-ACTION" && RejectOrVoid.value == "REJECT"){
         url = 'dnf/ReviewerReject';
@@ -5125,6 +5199,7 @@ const SubmitRejectOrVoid = async () => {
         data.append('mailactionType', "ReviewerReject");
         data.append('sendmailUserAction', "REJECT (Issue Reviewer)");
         data.append('useraction', "PDA-DECISION");
+        data.append('FlowStatus', "VERIFICATION");
     } 
     else if( ['SUBMITED-APPEAL', 'SUBMITED-REJECT'].includes(IssueStatus.value) && userAction.value =="EDIT" && RejectOrVoid.value == "VOID"){
         url= 'dnf/issuerVoid';
@@ -5134,6 +5209,7 @@ const SubmitRejectOrVoid = async () => {
         data.append('mailactionType', "issuerUpdate");
         data.append('sendmailUserAction', "VOID (ISSUER)");
         data.append('useraction', "PREVIEW");
+        data.append('FlowStatus', "RAISE CAR");
     } 
 
     if( selectedRejectReason.value?.id !== "OTHERS"){
@@ -5423,7 +5499,7 @@ if (fieldConfig?.length) {
                 } else {
                     selectedSourceOfSupply.value = SourceOfSupply;
                 }
-                debugger
+               
                 const PlantAbbreviation = result.maindata[0].plantAbbreviation;
                 const SourcePlantId = result.maindata[0].teamSeaPlant;
                 const SourcePlant = SourcePlantOptions.value.find(option => option.id?.toUpperCase() === SourcePlantId?.toUpperCase());
@@ -5551,6 +5627,7 @@ if (fieldConfig?.length) {
 
                 ReviewComment.value = result.maindata[0].reviewComment;
                 ReviewMethod.value = result.maindata[0].reviewMethod;
+                await GetWorkFlowHistory(FormNumber.value);
             }
             else{
                 toast.error("Data Not Found");
@@ -5910,6 +5987,48 @@ const GetFormAuthorize = async () => {
     }
 }
 
+const rowsPerPage = ref(100);
+const tableData = ref([]);
+const customPaginatorTemplate = ref(`
+        FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink
+        <span class="p-mx-3">Rows per page: </span>
+        <InputText v-model="rowsPerPage" @input="updateRowsPerPage" class="p-ml-2" style="width: 50px;" />
+        CurrentPageReport
+    `);
+
+  const GetWorkFlowHistory = async (formno) => {
+        const data = {
+            plant: store.getters['auth/getUserPlant'],
+            formno : formno
+        }
+
+    const result = await store.dispatch('wlh/GetWorkFlowHistory', data);
+    if (result != null) {
+        tableData.value = result.map((item) => ({
+                ID: item.id,
+                role: item.role,
+                status: item.status,
+                formno: item.formNo,
+                performedBy:item.performedBy,
+                performedon: item.performedOn
+                    ? format(new Date(item.performedOn), 'dd-MM-yyyy HH:mm:ss')
+                    : null,
+                decision: item.decision,
+                comment: item.comment
+            }))
+        }
+    };
+
+    const filters = ref({
+            plant: { value: null, matchMode: FilterMatchMode.CONTAINS },
+            formno : { value: null, matchMode: FilterMatchMode.CONTAINS },
+            status: { value: null, matchMode: FilterMatchMode.CONTAINS },
+            role: { value: null, matchMode: FilterMatchMode.CONTAINS },
+            performedBy: { value: null, matchMode: FilterMatchMode.CONTAINS },
+            performedon: { value: null, matchMode: FilterMatchMode.CONTAINS },
+            decision: { value: null, matchMode: FilterMatchMode.CONTAINS },
+            comment: { value: null, matchMode: FilterMatchMode.CONTAINS }
+        });
 
 // ==== PICASA VIEWER STATE ====
 const pvContainer = ref(null);
@@ -6056,6 +6175,7 @@ onBeforeMount(async () => {
 let _ro;
 onMounted(async () => {
     if(store.getters['auth/getUserPlant']){
+        await GetSourceOfSupplyOptions()
         await GetDynamicFormConfiguration();
         await GetTableMappingFieldName();
         await GetDynamicFlowConfiguration();
@@ -6275,7 +6395,7 @@ onUnmounted(() => {
 });
 
 const fetchData = async () => {
-    debugger
+   
         userAction.value = issueData.value.userAction || 'NEW';
 
     if ((issueData.value.FormNumber || '') !== '') {
@@ -7993,9 +8113,6 @@ const selectedSourceOfSupply = ref('');
 const selectedSourcePlant = ref('');
 // Hardcode options langsung di frontend
 const SourceOfSupplyOptions = ref([
-    { id: 'Inhouse Dept', text: 'Inhouse Dept' },
-    { id: 'TEAM SEA Plant', text: 'TEAM SEA Plant' },
-    { id: 'Vendor', text: 'Vendor' }
 ]);
 const SourcePlantOptions = ref([]);
 
@@ -8076,7 +8193,7 @@ const GetPlant = async () => {
 
     const result = await store.dispatch('ism/GetPlant', data);
     if(result != null){
-        debugger
+       
         SourcePlantOptions.value = result.map((item, index) => ({
             id: item.plant, 
             text: (item.plant + ' - ' + item.plantAbbreviation),
@@ -8110,5 +8227,19 @@ watch(() => selectedSourcePlant.value, async (newVal) => {
         // SuppOrDeptoptions.value = [];
     }
 });
+
+const GetSourceOfSupplyOptions = async () => {
+    const data = {
+        plant: store.getters['auth/getUserPlant']
+    }
+
+    const result = await store.dispatch('ism/GetSourceOfSupplyOptions', data);
+    if(result != null){
+        SourceOfSupplyOptions.value = result.map((item, index) => ({
+            id: item, 
+            text: item,
+        }));
+    }
+}
 
 </script>
