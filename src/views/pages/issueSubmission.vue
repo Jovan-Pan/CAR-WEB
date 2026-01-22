@@ -3851,7 +3851,7 @@ const submitValidation = async () => {
 };
 
 const ProcessSubmit = async () => {
-    debugger
+   
     var data = new FormData();
     let url= '';
     let issendemail = true;
@@ -4924,7 +4924,7 @@ const GetData = async () => {
                 } else {
                     selectedSourceOfSupply.value = SourceOfSupply;
                 }
-                debugger
+               
                 const PlantAbbreviation = result.maindata[0].plantAbbreviation;
                 const SourcePlantId = result.maindata[0].teamSeaPlant;
                 const SourcePlant = SourcePlantOptions.value.find(option => option.id?.toUpperCase() === SourcePlantId?.toUpperCase());
@@ -5616,6 +5616,7 @@ onBeforeMount(async () => {
 let _ro;
 onMounted(async () => {
     if(store.getters['auth/getUserPlant']){
+        await GetSourceOfSupplyOptions()
         await getFormType();
         await resizeTextarea();
         await IsvendorAllowAllDataToAcc()
@@ -6195,9 +6196,6 @@ const selectedSourceOfSupply = ref('');
 const selectedSourcePlant = ref('');
 // Hardcode options langsung di frontend
 const SourceOfSupplyOptions = ref([
-    { id: 'Inhouse Dept', text: 'Inhouse Dept' },
-    { id: 'TEAM SEA Plant', text: 'TEAM SEA Plant' },
-    { id: 'Vendor', text: 'Vendor' }
 ]);
 const SourcePlantOptions = ref([]);
 
@@ -6278,7 +6276,7 @@ const GetPlant = async () => {
 
     const result = await store.dispatch('ism/GetPlant', data);
     if(result != null){
-        debugger
+       
         SourcePlantOptions.value = result.map((item, index) => ({
             id: item.plant, 
             text: (item.plant + ' - ' + item.plantAbbreviation),
@@ -6312,4 +6310,18 @@ watch(() => selectedSourcePlant.value, async (newVal) => {
         SuppOrDeptoptions.value = [];
     }
 });
+
+const GetSourceOfSupplyOptions = async () => {
+    const data = {
+        plant: store.getters['auth/getUserPlant']
+    }
+
+    const result = await store.dispatch('ism/GetSourceOfSupplyOptions', data);
+    if(result != null){
+        SourceOfSupplyOptions.value = result.map((item, index) => ({
+            id: item, 
+            text: item,
+        }));
+    }
+}
 </script>
