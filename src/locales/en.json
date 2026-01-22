@@ -44,6 +44,7 @@
     "export_to_excel_raw": "Export to Excel (Raw)",
     "en": "English",
     "zh": "中文",
+    "kh": "កម្ពុជា",
     "username": "USER ID",
     "input_username": "Please input userid",
     "password": "PASSWORD",
@@ -212,8 +213,8 @@
 
         "PlatingLineNo/Name": "Enter Plating Line No/Name",
 
-        "sourceOfSupply" : "Source of Supply",
-        "SelectSourceOfSupply" : "Please Select Source of Supply",
+        "sourceOfSupply" : "Issue To",
+        "SelectSourceOfSupply" : "Please Select Issue To",
         "plant" : "Plant Abbreviation"
     },
 

@@ -66,7 +66,8 @@ export default new createStore({
         isLoading:false,
         countryList: [
             { code: 'zh', name: 'Chinese' },
-            { code: 'en', name: 'English' }
+            { code: 'en', name: 'English' },
+            { code: 'kh', name: 'Cambodia' }
         ],
         issueData: {
             FormNumber: null,
