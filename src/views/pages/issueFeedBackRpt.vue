@@ -1168,6 +1168,8 @@ const columns = computed(() =>[
     { field: 'dept', header: t('issueFeedbckRpt.dept'), sortable: true },
     { field: 'vendorCode', header: t('issueFeedbckRpt.vendorCode'), sortable: true },
     { field: 'vendorDesc', header: t('issueFeedbckRpt.vendorDesc'), sortable: true },
+    { field: 'sourceofSupply', header: t('issuesubmission.sourceOfSupply'), sortable: true },
+    { field: 'plantAbbreviation', header: t('issuesubmission.plant'), sortable: true },
     { field: 'tttlQty', header: t('issueFeedbckRpt.tttlQty'), sortable: true },
     { field: 'tttlQtyUOM', header: t('issueFeedbckRpt.tttlQtyUOM'), sortable: true },
     { field: 'affectedCavity', header: t('issueFeedbckRpt.affectedCavity'), sortable: true },

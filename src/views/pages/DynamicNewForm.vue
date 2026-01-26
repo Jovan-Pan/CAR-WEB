@@ -287,7 +287,7 @@
                                         <div class="row">
                                             <div class="col-md-6">
                                                 <!-- <div class="row row-space"> -->
-                                                    <div class="row">
+                                                    <!-- <div class="row">
                                                         <div class="col-md-5">
                                                             <label for="ddlSuppOrDept">{{$t('issuesubmission.issueto')}} {{$t('issueFeedbckRpt.dept')}} <span class="text-danger">*</span> </label>
                                                         </div>
@@ -313,7 +313,118 @@
                                                                 {{$t('issuesubmission.SlectSupplier')}}
                                                             </p>
                                                         </div>
-                                                    </div>
+                                                    </div> -->
+
+                                                    <div class="row row-space">
+                                                <div class="col-md-5">
+                                                    <label for="ddlSourceOfSupply">{{$t('issuesubmission.sourceOfSupply')}}<span class="text-danger"> *</span></label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <Multiselect id="ddlSourceOfSupply"
+                                                        v-model="selectedSourceOfSupply"
+                                                        :options="SourceOfSupplyOptions"
+                                                        :multiple="false"
+                                                        :close-on-select="true"
+                                                        :preserve-selection="true"
+                                                        :placeholder="$t('global.selectoptions')"
+                                                        label="text"
+                                                        track-by="id"
+                                                        :disabled="!isSourceOfSupplyEnabled"
+                                                        class="custom-multiselect"
+                                                        @open="onUserInteraction"
+                                                        @update:modelValue="onSourceOfSupplyChange">
+                                                        <template #noResult>
+                                                            {{$t('global.nomatchingData')}}
+                                                        </template>
+                                                    </Multiselect>
+                                                    <p v-if="!isSourceOfSupplySelected" class="error-message">
+                                                        {{$t('issuesubmission.SelectSourceOfSupply')}}
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <div class="row row-space"v-if="showPlant">
+                                                <div class="col-md-5">
+                                                    <label for="ddlSourcePlant">{{$t('issuesubmission.plant')}}<span class="text-danger"> *</span></label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <Multiselect id="ddlSourcePlant"
+                                                        v-model="selectedSourcePlant"
+                                                        :options="SourcePlantOptions"
+                                                        :multiple="false"
+                                                        :close-on-select="true"
+                                                        :preserve-selection="true"
+                                                        :placeholder="$t('global.selectoptions')"
+                                                        label="text"
+                                                        track-by="id"
+                                                        :disabled="!isSourcePlantEnabled"
+                                                        class="custom-multiselect"
+                                                        @open="onUserInteraction">
+                                                        <template #noResult>
+                                                            {{$t('global.nomatchingData')}}
+                                                        </template>
+                                                    </Multiselect>
+                                                    <p v-if="!isSourcePlantSelected" class="error-message">
+                                                        {{$t('issuesubmission.SelectSourceOfSupply')}}
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <div class="row row-space" v-if="showIssueToDept">
+                                                <div class="col-md-5">
+                                                    <label for="ddlSuppOrDept">{{$t('issuesubmission.issueto')}} {{$t('issueFeedbckRpt.dept')}} <span class="text-danger">*</span> </label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <Multiselect id="ddlSuppOrDept"
+                                                        v-model="selectedSuppOrDept"
+                                                        :options="SuppOrDeptoptions"
+                                                        :multiple="false"
+                                                        :close-on-select="true"
+                                                        :preserve-selection="true"
+                                                        :placeholder="$t('global.selectoptions')"
+                                                        label="text"
+                                                        track-by="id"
+                                                        :disabled="!isddlSuppOrDeptEnabled"
+                                                        class="custom-multiselect"
+                                                        @open="onUserInteraction"
+                                                        >
+                                                        <template #noResult>
+                                                            {{$t('global.nomatchingData')}}
+                                                        </template>
+                                                    </Multiselect>
+                                                    <p v-if="!isSuppOrDeptSelected" class="error-message">
+                                                        {{$t('issuesubmission.SlectSupplier')}}
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <div class="row row-space" v-if="showVendorField">
+                                                <div class="col-md-5">
+                                                    <label for="ddlVendor">{{$t('issuesubmission.issueto')}} {{$t('issueFeedbckRpt.vendor')}}</label>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <Multiselect id="ddlVendor"
+                                                        v-model="selectedVendor"
+                                                        :options="Vendoroptions"
+                                                        :multiple="false"
+                                                        :close-on-select="true"
+                                                        :preserve-selection="true"
+                                                        :placeholder="$t('global.selectoptions')"
+                                                        label="text"
+                                                        track-by="id"
+                                                        :disabled="!isVendorEnabled"
+                                                        class="custom-multiselect"
+                                                        @open="onUserInteraction"
+                                                        >
+                                                        <template #noResult>
+                                                            {{$t('global.nomatchingData')}}
+                                                        </template>
+                                                    </Multiselect>
+                                                    <p v-if="!isVendorSelected" class="error-message">
+                                                        Please select Vendor option from the list.
+                                                    </p>
+                                                </div>
+                                            </div> 
+
                                                     <!-- FinalApprovalIssueEmail -->
                                                     <div class="row">
                                                         <div class="col-md-5">
@@ -370,7 +481,7 @@
                                                 <!-- </div> -->
                                             </div>
                                             <div class="col-md-6">
-                                                <div class="row">
+                                                <!-- <div class="row">
                                                     <div class="col-md-5">
                                                         <label for="ddlVendor">{{$t('issuesubmission.issueto')}} {{$t('issueFeedbckRpt.vendor')}}</label>
                                                     </div>
@@ -393,11 +504,10 @@
                                                             </template>
                                                         </Multiselect>
                                                         <p v-if="!isVendorSelected" class="error-message">
-                                                            <!-- Please select Vendor option from the list. -->
                                                             {{$t('issuesubmission.SlectSuppliervendor')}}
                                                         </p>
                                                     </div>
-                                                </div>
+                                                </div> -->
                                                 <!-- IssueUser-->
                                                 <!-- <div class="col-md-6"> -->
                                                     <div class="row">
@@ -1397,6 +1507,51 @@
                             </div>
                         </div>
 
+                        <div class="row row-space-section" v-if="isShowWorkFlowHistory">
+                            <div class="col-md-12">
+                                <DataTable ref=dt :value="tableData" :filters="filters" filterDisplay="row" paginator :rows="rowsPerPage"
+                                            :paginatorTemplate="customPaginatorTemplate" class="small-input" dataKey="id"
+                                            :currentPageReportTemplate="
+                                             $t('showing') + ' {first} ' +
+                                             $t('to') + ' {last} ' +
+                                             $t('of') + ' {totalRecords} ' +
+                                             $t('Masterdata.entries')
+                                           "
+                                            tableStyle="min-width: 100%" >
+                                            <Column field="status" :header="$t('WorkFlowHistory.status')" sortable  >
+                                                <template #filter>
+                                                    <InputText v-model="filters['status'].value" :placeholder="$t('DynamicFlowConfiguration.filterFormType')" class="small-input"/>
+                                                </template>
+                                            </Column>
+                                            <!-- <Column field="role" :header="$t('WorkFlowHistory.role')" sortable  >
+                                                <template #filter>
+                                                    <InputText v-model="filters['role'].value" :placeholder="$t('DynamicFlowConfiguration.filterFormType')" class="small-input"/>
+                                                </template>
+                                            </Column> -->
+                                            <Column field="performedBy" :header="$t('WorkFlowHistory.performedBy')" sortable  >
+                                                <template #filter>
+                                                    <InputText v-model="filters['performedBy'].value" :placeholder="$t('DynamicFlowConfiguration.filterFormType')" class="small-input"/>
+                                                </template>
+                                            </Column>
+                                            <Column field="performedon" :header="$t('WorkFlowHistory.performedOn')" sortable  >
+                                                <template #filter>
+                                                    <InputText v-model="filters['performedon'].value" :placeholder="$t('DynamicFlowConfiguration.filterFormType')" class="small-input"/>
+                                                </template>
+                                            </Column>
+                                            <Column field="decision" :header="$t('WorkFlowHistory.Decision')" sortable  >
+                                                <template #filter>
+                                                    <InputText v-model="filters['decision'].value" :placeholder="$t('DynamicFlowConfiguration.filterFormType')" class="small-input"/>
+                                                </template>
+                                            </Column> 
+                                            <Column field="comment" :header="$t('WorkFlowHistory.Comment')" sortable  >
+                                                <template #filter>
+                                                    <InputText v-model="filters['comment'].value" :placeholder="$t('DynamicFlowConfiguration.filterFormType')" class="small-input"/>
+                                                </template>
+                                            </Column>
+                                </DataTable>
+                            </div>
+                        </div>
+
                         <div class="row">
                             <div class="col-md-12">
                                 <button type="button" v-if="isUserStatusAuth" class="btn btn-primary float-end" @click="onClickSubmit">{{ buttonText }}</button>
@@ -1629,6 +1784,7 @@ import '@vuepic/vue-datepicker/dist/main.css';
 import { format } from 'date-fns';
 import Swal from 'sweetalert2';
 import { Modal } from 'bootstrap';
+import { FilterMatchMode } from 'primevue/api';
 
 const components = {
     VueDatePicker
@@ -1722,6 +1878,15 @@ const isShowSectionE = computed(() => {
     , 'SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL','DRAFT-SUBMIT'
     ,'OPEN','OPEN-REJECT','OPEN-APPEAL'
     ,'PDA-DECISION','PDA-DECISION-APPEAL','ISSUED','ISSUED-APPEAL','ISSUED-REJECT','ACTION-ISSUED','ISSUED-REJECTED (WA)','ISSUED-REJECT','ANALYZE'].includes(IssueStatus.value))
+    {
+        isShow = false;
+    }
+    return isShow;
+});
+
+const isShowWorkFlowHistory = computed(() => {
+    let isShow = true; 
+    if (['NEW'].includes(IssueStatus.value))
     {
         isShow = false;
     }
@@ -2029,7 +2194,7 @@ const isddlSuppOrDeptEnabled = computed(() => {
 const selectedVendor = ref('');
 const Vendoroptions = ref([]);
 const isVendorEnabled = computed(() => {
-  return selectedSuppOrDept.value?.id === 'VEND' && (['NEW', 'DRAFT-SUBMIT'].includes(IssueStatus.value) || (['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value))) ;
+  return selectedSourceOfSupply.value?.id === 'Vendor' && (['NEW', 'DRAFT-SUBMIT'].includes(IssueStatus.value) || (['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value))) ;
 });
 
 const TotQty = ref(null);
@@ -2812,10 +2977,10 @@ const isSuppOrDeptSelected = computed(() => {
 
     return selectedSuppOrDept.value || (!selectedSuppOrDept.value && isddlSuppOrDeptEnabled.value === false)
 });
-const isVendorSelected = computed(() => {
-  return selectedSuppOrDept.value?.id !== 'VEND' 
-  || (isSuppOrDeptSelected.value && selectedSuppOrDept.value?.id === 'VEND' && selectedVendor.value)
-});
+//const isVendorSelected = computed(() => {
+//  return selectedSuppOrDept.value?.id !== 'VEND' 
+//  || (isSuppOrDeptSelected.value && selectedSuppOrDept.value?.id === 'VEND' && selectedVendor.value)
+//});
 const isIssueUserSelected = computed(() => {
     if (!selectedSuppOrDept.value) return true;
     // return selectedissueuser.value || (!selectedissueuser.value && isddlIssueUserEnb.value === false)
@@ -3608,71 +3773,73 @@ const ddlProcessGrponChange = async () => {
 }
 
 const submitValidation = async () => {
-    let valid = true;
-
-    if (FormType.value === '') {
+    // 1. Validasi awal Form Type
+    if (!FormType.value) {
         toast.warning("Please Select Form Type First");
         return false;
     }
 
-    const isInvalid = sortedAndFilteredDynamicFormData.value.some(selectedField => {
-    
-        if ((userAction.value === "NEW" && IssueStatus.value === "NEW") ||
-            (userAction.value === "EDIT" && IssueStatus.value === "SUBMITED") ||
-            (userAction.value === "DRAFT-SUBMIT")) {
+    // Helper untuk memanggil toast dan mengembalikan nilai true (bahwa data invalid)
+    const setInvalid = () => {
+        toast.warning("Please Complete Mandatory Form Info");
+        return true; 
+    };
+
+    const action = userAction.value;
+    const status = IssueStatus.value;
+
+    // 2. Gunakan .some() untuk mencari apakah ada kondisi yang melanggar (invalid)
+    const isInvalid = sortedAndFilteredDynamicFormData.value.some(() => {
+        
+        // --- BLOK: NEW / EDIT / DRAFT ---
+        if ((action === "NEW" && status === "NEW") ||
+            (action === "EDIT" && status === "SUBMITED") ||
+            (action === "DRAFT-SUBMIT")) {
             
-            if (selectedSuppOrDept.value.length === 0 || (selectedVendor.value.length === 0 && selectedissueuser.value.length === 0) ||  selectedFinalApprovalIssueEmail.value.length === 0 ) {
-                toast.warning("Please Complete Mandatory Form Info");
-                return true;
-            }
-        } 
-        else if (userAction.value === "PDA-DECISION" && ['OPEN', 'OPEN-REJECT', 'OPEN-APPEAL'].includes(IssueStatus.value)) {
-            if (!isImmediteActCatPDASelected.value) {
-                toast.warning("Please Complete Mandatory Form Info");
-                return true;
-            }
-        } 
-        else if ((userAction.value === "RECEIVER-ACT" && IssueStatus.value === "ISSUED") ||
-                 (userAction.value === "RECEIVER-ACT" && IssueStatus.value === "ACTION-ISSUED")) {
-            if(!isHaveImmActRecDetail.value || 
-                !isHaveCostPerPc.value||
-                !isHaveActionResult.value|| 
-                //  !isHaveImmActAtch.value|| 
-                !isRootCauseSelected.value|| 
-                !isHaveRootCauseDet.value|| 
-                // !isProcessGroupSelected.value|| 
-                //  !isHaveRootCauseAtch.value|| 
-                //  !isHaveCorrectiveAct.value|| 
-                //  !isHaveCorrectiveActAtch.value|| 
-                !isEffectiveDateSelected.value){
-                toast.warning("Please Complete Mandatory Form Info");
-                return true;
-            }
-        } 
-        else if (userAction.value === "RECEIVER-APPROVAL" && IssueStatus.value === "ACTION-ISSUED" && buttonText.value === "Approve") {
-            if (!isHaveImmActRecDetail.value || !isHaveCostPerPc.value || !isHaveActionResult.value
-                || !isRootCauseSelected.value || !isHaveRootCauseDet.value || !isProcessGroupSelected.value
-                || !isHaveCorrectiveAct.value || !isEffectiveDateSelected.value) {
-                toast.warning("Please Complete Mandatory Form Info");
-                return true;
-            }
-        } 
-        else if (userAction.value === "PDA-REVIEW" && IssueStatus.value === "ANALYZE") {
-            if (!isHaveReviewDate.value) {
-                toast.warning("Please Complete Mandatory Form Info");
-                return true;
-            }
-        } 
-        else if (userAction.value === "REVIEWER-ACTION" && IssueStatus.value === "REVIEW") {
-            if (!isHaveReviewMethod.value) {
-                toast.warning("Please Complete Mandatory Form Info");
-                return true;
+            // Jika supply belum dipilih
+            if (!isSourceOfSupplySelected.value) return setInvalid();
+
+            const supplyId = selectedSourceOfSupply.value?.id;
+            
+            if (supplyId === 'Inhouse Dept' && !isSuppOrDeptSelected.value) return setInvalid();
+            if (supplyId === 'Vendor' && !isVendorSelected.value) return setInvalid();
+            if (supplyId === 'TEAM SEA Plant' && (!isSourcePlantSelected.value || !isSuppOrDeptSelected.value)) return setInvalid();
+        }
+
+        // --- BLOK: PDA DECISION ---
+        else if (action === "PDA-DECISION" && ['OPEN', 'OPEN-REJECT', 'OPEN-APPEAL'].includes(status)) {
+            if (!isImmediteActCatPDASelected.value) return setInvalid();
+        }
+
+        // --- BLOK: RECEIVER ACTION ---
+        else if (action === "RECEIVER-ACT" && ["ISSUED", "ACTION-ISSUED"].includes(status)) {
+            if (!isHaveImmActRecDetail.value || !isHaveCostPerPc.value || !isHaveActionResult.value || 
+                !isRootCauseSelected.value || !isHaveRootCauseDet.value || !isEffectiveDateSelected.value) {
+                return setInvalid();
             }
         }
 
-        return false;
+        // --- BLOK: RECEIVER APPROVAL ---
+        else if (action === "RECEIVER-APPROVAL" && status === "ACTION-ISSUED" && buttonText.value === "Approve") {
+            if (!isHaveImmActRecDetail.value || !isHaveCostPerPc.value || !isHaveActionResult.value || 
+                !isRootCauseSelected.value || !isHaveRootCauseDet.value || !isProcessGroupSelected.value || 
+                !isHaveCorrectiveAct.value || !isEffectiveDateSelected.value) {
+                return setInvalid();
+            }
+        }
+
+        // --- BLOK: REVIEW ---
+        else if (action === "PDA-REVIEW" && status === "ANALYZE") {
+            if (!isHaveReviewDate.value) return setInvalid();
+        } 
+        else if (action === "REVIEWER-ACTION" && status === "REVIEW") {
+            if (!isHaveReviewMethod.value) return setInvalid();
+        }
+
+        return false; // Lolos validasi untuk baris ini
     });
 
+    // Jika isInvalid bernilai true, maka submitValidation mengembalikan false
     return !isInvalid; 
 };
 
@@ -3690,6 +3857,11 @@ const ProcessSubmit = async () => {
     data.append('Dept', selectedSuppOrDept.value!== undefined ? (selectedSuppOrDept.value?.id?.toString() || '') : null);
     data.append('VendorCode', selectedVendor.value !== undefined ? (selectedVendor.value?.id?.toString() || '') : null);
     data.append('VendorDesc', selectedVendor.value !== undefined ? (selectedVendor.value?.vendDesc?.toString() || '') : null);
+    data.append('SourceofSupply', selectedSourceOfSupply.value !== undefined ? (selectedSourceOfSupply.value?.id?.toString() || '') : null);
+    data.append('TeamSeaPlant', selectedSourcePlant.value !== undefined ? (selectedSourcePlant.value?.id?.toString() || '') : null);
+   ;
+    data.set('buttonText',buttonText.value !==undefined && buttonText.value !== null ? buttonText.value : '');
+        
     let dynamicIndex = 0;
     Object.entries(dynamicModels.value).forEach(([key, { value, fieldType }]) => {
     let fieldValue = value;
@@ -3829,6 +4001,7 @@ uniqueData.forEach(item => {
                 data.append('MainStatus', "CAR RAISE");
                 // data.append('useraction', "RECEIVER-ACT");
                 data.append('sendmailUserAction', "Supplier Submitted");
+                data.append('FlowStatus', "RAISE CAR");
                 
         }
         else if(hasReceiverApproval)
@@ -3958,6 +4131,7 @@ uniqueData.forEach(item => {
                 data.append('MainStatus', "CAR RAISE");
                 data.append('useraction', "RECEIVER-ACT");
                 data.append('sendmailUserAction', "Supplier Submitted");
+                data.append('FlowStatus', "RAISE CAR");
                 
         }
         else if(hasReceiverApproval)
@@ -4384,6 +4558,7 @@ uniqueData.forEach(item => {
         
         data.append('IssueStatus', issuestts);
         data.append('useraction', "RECEIVER-APPROVAL");
+        data.append('FlowStatus', "RECEIVER");
         }
         else if(hasIssuerApproval)
         {
@@ -4464,6 +4639,7 @@ uniqueData.forEach(item => {
             data.append('IssueStatus', 'ANALYZE');
             data.append('MainStatus', "OPEN");
             data.append('sendmailUserAction', "Review & Approved");
+            data.append('FlowStatus', "RECEIVER APPROVAL");
         }
         else if(hasVerification)
         {
@@ -4499,6 +4675,7 @@ uniqueData.forEach(item => {
             data.append('IssueStatus', 'REVIEW');
             data.append('MainStatus', "PENDING APPROVAL");
             data.append('sendmailUserAction', "Issue Approve To Complete");
+            data.append('FlowStatus', "ISSUER APPROVAL");
         }
         else{
             data.append('IssueStatus', 'COMPLETE');
@@ -4536,6 +4713,7 @@ uniqueData.forEach(item => {
         data.append('sendmailUserAction', "Issue Approve To Complete");
         data.append('mailactionType', "ReviewerSubmit");
         data.append('useraction', "PREVIEW");
+        data.append('FlowStatus', "VERIFICATION");
     }
 
     if(url != ''){
@@ -4598,6 +4776,9 @@ const SaveASDraft = async () => {
     data.append('Dept', selectedSuppOrDept.value!== undefined ? (selectedSuppOrDept.value?.id?.toString() || '') : null);
     data.append('VendorCode', selectedVendor.value !== undefined ? (selectedVendor.value?.id?.toString() || '') : null);
     data.append('VendorDesc', selectedVendor.value !== undefined ? (selectedVendor.value?.vendDesc?.toString() || '') : null);
+    data.append('SourceofSupply', selectedSourceOfSupply.value !== undefined ? (selectedSourceOfSupply.value?.id?.toString() || '') : null);
+    data.append('TeamSeaPlant', selectedSourcePlant.value !== undefined ? (selectedSourcePlant.value?.id?.toString() || '') : null);
+    data.set('buttonText',buttonText.value !==undefined && buttonText.value !== null ? buttonText.value : '');
     let dynamicIndex = 0;
     
     Object.entries(dynamicModels.value).forEach(([key, { value, fieldType }]) => {
@@ -4701,6 +4882,7 @@ const SaveASDraft = async () => {
             issendemail = false;
             data.append('IssueStatus', 'DRAFT-SUBMIT');
             data.append('MainStatus', "CAR RAISE");
+            data.append('FlowStatus', "RAISE CAR");
             url= 'dnf/ProcessSubmit';
         }
     // }
@@ -4773,7 +4955,7 @@ const SaveASDraft = async () => {
             formattedDate = EffectiveDate.value?.toISOString();
             data.append('EffectiveDate', formattedDate);
         }
-        
+        data.append('FlowStatus', "RECEIVER");
         data.append('Comment', ActionComment.value !== undefined && ActionComment.value !== null ? ActionComment.value : '');
         ReceveiverImmediteActimages.value.forEach(image => {
             data.append('immediteActReceiverImgFiles', image.file);
@@ -4860,6 +5042,8 @@ const SubmitRejectOrVoid = async () => {
     data.append('UserName', store.getters['auth/getUserName']);
     data.append('UserPlant', store.getters['auth/getUserPlant']);
     data.append('IssueType', selectedNCStatus.value);
+   
+    data.append('buttonText',RejectOrVoid.value !==undefined && RejectOrVoid.value !== null ? RejectOrVoid.value : '');
     
     let dynamicIndex = 0;
     Object.entries(dynamicModels.value).forEach(([key, { value, fieldType }]) => {
@@ -4902,6 +5086,7 @@ const SubmitRejectOrVoid = async () => {
         data.append('mailactionType', "IssuerMgrReject");
         data.append('sendmailUserAction', "Reject (ISSUER MGR)");
         data.append('useraction', "EDIT");
+        data.append('FlowStatus', "RAISE CAR");
     }
     else if (['SUBMITED', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && userAction.value === 'ACKNOWLEDGE' && RejectOrVoid.value == "VOID"){
         url = 'dnf/issuerMgrVoid';
@@ -4911,6 +5096,7 @@ const SubmitRejectOrVoid = async () => {
         data.append('mailactionType', "IssuerMgrVoid");
         data.append('sendmailUserAction', "VOID (ISSUER MGR)");
         data.append('useraction', "PREVIEW");
+        data.append('FlowStatus', "RAISE CAR");
     }
     else if(['PDA-DECISION', 'PDA-DECISION-APPEAL'].includes(IssueStatus.value) && userAction.value =="PDA-APPROVAL" && RejectOrVoid.value == "REJECT"){
         url = 'dnf/pdaActionReject';
@@ -4943,6 +5129,7 @@ const SubmitRejectOrVoid = async () => {
         data.append('mailactionType', "ReceiverIssueAppeal");
         data.append('sendmailUserAction', "Appeal (Supplier)");
         data.append('useraction', "EDIT");
+        data.append('FlowStatus', "RECEIVER");
     }
     else if(IssueStatus.value === 'ISSUED' && userAction.value =="RECEIVER-ACT" && RejectOrVoid.value == "REJECT"){
         url = 'dnf/ReceiverActionReject';
@@ -4968,6 +5155,7 @@ const SubmitRejectOrVoid = async () => {
         data.append('mailWStatus', "RECEIVER-MNG-REJECT");
         data.append('mailactionType', "ReceiverMngReject");
         data.append('sendmailUserAction', "Reject (Supplier)");
+        data.append('FlowStatus', "RECEIVER APPROVAL");
         data.append('useraction', "RECEIVER-ACT");
     }
     else if( IssueStatus.value === 'ANALYZE' && userAction.value =="PDA-REVIEW" && RejectOrVoid.value == "REJECT"){
@@ -4987,6 +5175,7 @@ const SubmitRejectOrVoid = async () => {
         data.append('mailactionType', "PDAReviewerReject");
         data.append('sendmailUserAction', "Reject (PDA Review)");
         data.append('useraction', "RECEIVER-ACT");
+        data.append('FlowStatus', "ISSUER APPROVAL");
     } 
     else if( IssueStatus.value === 'ANALYZE' && userAction.value =="PDA-REVIEW" && RejectOrVoid.value == "VOID"){
         url = 'dnf/PDAReviewerVoid';
@@ -4995,6 +5184,7 @@ const SubmitRejectOrVoid = async () => {
         data.append('mailWStatus', "PDA-REVIEW-REJECT");
         data.append('mailactionType', "PDAReviewerVoid");
         data.append('sendmailUserAction', "VOID (PDA Review)");
+        data.append('FlowStatus', "ISSUER APPROVAL");
     } 
     else if( IssueStatus.value === 'REVIEW' && userAction.value =="REVIEWER-ACTION" && RejectOrVoid.value == "REJECT"){
         url = 'dnf/ReviewerReject';
@@ -5009,6 +5199,7 @@ const SubmitRejectOrVoid = async () => {
         data.append('mailactionType', "ReviewerReject");
         data.append('sendmailUserAction', "REJECT (Issue Reviewer)");
         data.append('useraction', "PDA-DECISION");
+        data.append('FlowStatus', "VERIFICATION");
     } 
     else if( ['SUBMITED-APPEAL', 'SUBMITED-REJECT'].includes(IssueStatus.value) && userAction.value =="EDIT" && RejectOrVoid.value == "VOID"){
         url= 'dnf/issuerVoid';
@@ -5018,6 +5209,7 @@ const SubmitRejectOrVoid = async () => {
         data.append('mailactionType', "issuerUpdate");
         data.append('sendmailUserAction', "VOID (ISSUER)");
         data.append('useraction', "PREVIEW");
+        data.append('FlowStatus', "RAISE CAR");
     } 
 
     if( selectedRejectReason.value?.id !== "OTHERS"){
@@ -5272,17 +5464,17 @@ if (fieldConfig?.length) {
                 if(['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL','RE-SUBMIT-APPEAL','NEW'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE","DRAFT-SUBMIT"].includes(userAction.value)){
                     await GetVendor();
                 }
-                const deptId = result.maindata[0].dept;
-                const deptdesc = result.maindata[0].deptName;
-                const deptOpt = SuppOrDeptoptions.value.find(option => option.id === deptId);
-                if (!deptOpt) {
-                    // const newdeptOpt = { id: deptId, text: `${deptId+ ` - ` + deptdesc}` };
-                    // SuppOrDeptoptions.value.push(newdeptOpt);
-                    // selectedSuppOrDept.value = newdeptOpt;
-                } else {
-                    selectedSuppOrDept.value = deptOpt;
-                }
-                if(deptId == "VEND"){
+               const deptId = result.maindata[0].dept;
+                             const deptdesc = result.maindata[0].deptName;
+                             const deptOpt = SuppOrDeptoptions.value.find(option => option.id?.toUpperCase() === deptId?.toUpperCase());
+                             if (!deptOpt && result.maindata[0].status !== "DRAFT-SUBMIT") {
+                                 const newdeptOpt = { id: deptId, text: `${deptId+ ` - ` + deptdesc}` };
+                                 SuppOrDeptoptions.value.push(newdeptOpt);
+                                 selectedSuppOrDept.value = newdeptOpt;
+                             } else {
+                                 selectedSuppOrDept.value = deptOpt;
+                             }
+                if(result.maindata[0].sourceofSupply == "Vendor"){
                     const vendorId = result.maindata[0].vendorCode;
                     const vendordesc = result.maindata[0].vendorDesc;
                     if(vendorId && vendordesc)
@@ -5296,6 +5488,27 @@ if (fieldConfig?.length) {
                             selectedVendor.value = vendorOpt;
                         }
                     }
+                }
+
+                const SourceOfSupplyId = result.maindata[0].sourceofSupply;
+                const SourceOfSupply = SourceOfSupplyOptions.value.find(option => option.id?.toUpperCase() === SourceOfSupplyId?.toUpperCase());
+                if (!SourceOfSupply && result.maindata[0].status !== "DRAFT-SUBMIT" && SourceOfSupplyId !== null) {
+                    const newSourceOfSupply = { id: SourceOfSupplyId, text: `${SourceOfSupplyId}` };
+                    SourceOfSupplyOptions.value.push(newSourceOfSupply);
+                    selectedSourceOfSupply.value = newSourceOfSupply;
+                } else {
+                    selectedSourceOfSupply.value = SourceOfSupply;
+                }
+               
+                const PlantAbbreviation = result.maindata[0].plantAbbreviation;
+                const SourcePlantId = result.maindata[0].teamSeaPlant;
+                const SourcePlant = SourcePlantOptions.value.find(option => option.id?.toUpperCase() === SourcePlantId?.toUpperCase());
+                if (!SourcePlant && result.maindata[0].status !== "DRAFT-SUBMIT" && SourcePlantId !== null) {
+                    const newSourcePlant = { id: SourcePlantId, text: `${SourcePlantId} - ${PlantAbbreviation}` };
+                    SourcePlantOptions.value.push(newSourcePlant);
+                    selectedSourcePlant.value = newSourcePlant;
+                } else {
+                    selectedSourcePlant.value = SourcePlant;
                 }
 
                 TotQty.value = result.maindata[0].tttlQty;
@@ -5414,6 +5627,7 @@ if (fieldConfig?.length) {
 
                 ReviewComment.value = result.maindata[0].reviewComment;
                 ReviewMethod.value = result.maindata[0].reviewMethod;
+                await GetWorkFlowHistory(FormNumber.value);
             }
             else{
                 toast.error("Data Not Found");
@@ -5773,6 +5987,48 @@ const GetFormAuthorize = async () => {
     }
 }
 
+const rowsPerPage = ref(100);
+const tableData = ref([]);
+const customPaginatorTemplate = ref(`
+        FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink
+        <span class="p-mx-3">Rows per page: </span>
+        <InputText v-model="rowsPerPage" @input="updateRowsPerPage" class="p-ml-2" style="width: 50px;" />
+        CurrentPageReport
+    `);
+
+  const GetWorkFlowHistory = async (formno) => {
+        const data = {
+            plant: store.getters['auth/getUserPlant'],
+            formno : formno
+        }
+
+    const result = await store.dispatch('wlh/GetWorkFlowHistory', data);
+    if (result != null) {
+        tableData.value = result.map((item) => ({
+                ID: item.id,
+                role: item.role,
+                status: item.status,
+                formno: item.formNo,
+                performedBy:item.performedBy,
+                performedon: item.performedOn
+                    ? format(new Date(item.performedOn), 'dd-MM-yyyy HH:mm:ss')
+                    : null,
+                decision: item.decision,
+                comment: item.comment
+            }))
+        }
+    };
+
+    const filters = ref({
+            plant: { value: null, matchMode: FilterMatchMode.CONTAINS },
+            formno : { value: null, matchMode: FilterMatchMode.CONTAINS },
+            status: { value: null, matchMode: FilterMatchMode.CONTAINS },
+            role: { value: null, matchMode: FilterMatchMode.CONTAINS },
+            performedBy: { value: null, matchMode: FilterMatchMode.CONTAINS },
+            performedon: { value: null, matchMode: FilterMatchMode.CONTAINS },
+            decision: { value: null, matchMode: FilterMatchMode.CONTAINS },
+            comment: { value: null, matchMode: FilterMatchMode.CONTAINS }
+        });
 
 // ==== PICASA VIEWER STATE ====
 const pvContainer = ref(null);
@@ -5919,6 +6175,7 @@ onBeforeMount(async () => {
 let _ro;
 onMounted(async () => {
     if(store.getters['auth/getUserPlant']){
+        await GetSourceOfSupplyOptions()
         await GetDynamicFormConfiguration();
         await GetTableMappingFieldName();
         await GetDynamicFlowConfiguration();
@@ -6138,6 +6395,7 @@ onUnmounted(() => {
 });
 
 const fetchData = async () => {
+   
         userAction.value = issueData.value.userAction || 'NEW';
 
     if ((issueData.value.FormNumber || '') !== '') {
@@ -6156,7 +6414,9 @@ const fetchData = async () => {
             DeptAuth.value.push("VEND");
             productAuthorize.value.push("ALL");
         }
-        
+        await GetVendor();
+        await GetSystemDeptVsUser()
+        await GetPlant();
         await GetData();
 
     }
@@ -7847,4 +8107,139 @@ watch(ReviewComment, () => {
   resizeTextarea(ReviewCommentRef.value);
     });
 });
+
+// ==== VARIABEL BARU (Hardcode Source of Supply) ====
+const selectedSourceOfSupply = ref('');
+const selectedSourcePlant = ref('');
+// Hardcode options langsung di frontend
+const SourceOfSupplyOptions = ref([
+]);
+const SourcePlantOptions = ref([]);
+
+const showIssueToDept = computed(() => {
+    const supplyType = selectedSourceOfSupply.value?.id;
+
+    if (supplyType === 'Inhouse Dept') {
+        return true;
+    }
+
+    if (supplyType === 'TEAM SEA Plant') {
+        return !!selectedSourcePlant.value?.id; 
+    }
+
+    return false;
+});
+
+const showVendorField = computed(() => {
+    return selectedSourceOfSupply.value?.id === 'Vendor';
+});
+
+const showPlant = computed(() => {
+    return selectedSourceOfSupply.value?.id === 'TEAM SEA Plant';
+});
+
+const selectedIssueToDept = ref('');
+const IssueToDeptOptions = ref([]);
+const isIssueToDeptEnabled = computed(() => {
+    return showIssueToDept.value && (IssueStatus.value === 'NEW' || (userAction.value === "EDIT" && ['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value));
+});
+
+// Validasi
+const isSourceOfSupplySelected = computed(() => {
+    return selectedSourceOfSupply.value || (!selectedSourceOfSupply.value && isSourceOfSupplyEnabled.value === false);
+});
+
+const isSourcePlantSelected = computed(() => {
+    return selectedSourcePlant.value || (!selectedSourcePlant.value && isSourcePlantEnabled.value === false);
+});
+
+const isVendorSelected = computed(() => {
+    return selectedVendor.value || (!selectedVendor.value && isVendorEnabled.value === false);
+});
+
+const isSourceOfSupplyEnabled = computed(() => {
+    return IssueStatus.value === 'NEW' || (userAction.value === "EDIT" && ['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value);
+});
+
+const isSourcePlantEnabled = computed(() => {
+    return IssueStatus.value === 'NEW' || (userAction.value === "EDIT" && ['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value);
+});
+
+// ==== METHODS ====
+const onSourceOfSupplyChange = async (newValue) => {
+    // Reset field terkait saat sumber berubah
+    selectedSuppOrDept.value = '';
+    selectedVendor.value = '';
+    selectedSourcePlant.value = '';
+    // VendorOptions.value = [];
+    
+    // Load data berdasarkan pilihan
+    if (newValue?.id === 'Inhouse Dept') {
+        // await getIssueToDept();
+        await GetSystemDeptVsUser()
+    } else if (newValue?.id === 'TEAM SEA Plant') {
+        await GetPlant();
+        // await GetSystemDeptVsPlant();
+    } else if (newValue?.id === 'Vendor') {
+        // Untuk Vendor reguler
+        await GetVendor();
+    }
+};
+
+const GetPlant = async () => {
+    const data = {
+        plant: store.getters['auth/getUserPlant']
+    }
+
+    const result = await store.dispatch('ism/GetPlant', data);
+    if(result != null){
+       
+        SourcePlantOptions.value = result.map((item, index) => ({
+            id: item.plant, 
+            text: (item.plant + ' - ' + item.plantAbbreviation),
+            vendDesc: item.plantAbbreviation,
+        }));
+    }
+}
+
+const GetSystemDeptVsPlant = async () => {
+    if(store.getters['auth/getUserPlant']){
+        const data = {
+            plant: selectedSourcePlant.value?.id,
+            Userid: store.getters['auth/getUserId']
+        }
+
+        const result = await store.dispatch('ism/GetSystemDeptVsUser', data);
+        if(result != null){
+            SuppOrDeptoptions.value = result.map((item, index) => ({
+                id: item.dept, 
+                text: (item.dept + ' - ' + item.deptName),
+            }));
+            DeptAuth.value = result.map((item) => item.dept);
+        }
+    }
+}
+
+watch(() => selectedSourcePlant.value, async (newVal) => {
+    if (newVal && newVal.id) {
+        await GetSystemDeptVsPlant();
+    } else {
+        // SuppOrDeptoptions.value = [];
+    }
+});
+
+const GetSourceOfSupplyOptions = async () => {
+    const data = {
+        plant: store.getters['auth/getUserPlant']
+    }
+
+    const result = await store.dispatch('ism/GetSourceOfSupplyOptions', data);
+    if(result != null){
+        SourceOfSupplyOptions.value = result.map((item, index) => ({
+            id: item, 
+            text: item,
+        }));
+    }
+}
+
 </script>
