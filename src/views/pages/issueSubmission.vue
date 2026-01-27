@@ -1946,6 +1946,7 @@ const isUserStatusAuthVoid = computed(() => {
         (userAction.value === 'EDIT' && ['SUBMITED', 'SUBMITED-APPEAL', 'SUBMITED-REJECT'].includes(IssueStatus.value) )
         || (userAction.value === 'ACKNOWLEDGE'  && ['SUBMITED', 'SUBMITED-REJECT'].includes(IssueStatus.value) ) 
         || (userAction.value === 'PDA-APPROVAL'  && ['PDA-DECISION', 'PDA-DECISION-APPEAL'].includes(IssueStatus.value) ) 
+        || (isSpAdminVoid.value === true && !['NEW', 'DRAFT-SUBMIT'].includes(IssueStatus.value))
         //|| (userAction.value === 'PDA-REVIEW'  && IssueStatus.value === 'ANALYZE')
     )
      ;
@@ -5611,6 +5612,7 @@ onBeforeMount(async () => {
     if (!store.getters['auth/isLoggedIn']) return;
     await GetFormAuthorize();
     await GetisSpAdmin();
+    await GetisSpAdminVoid();
 });
 
 let _ro;
@@ -6095,6 +6097,21 @@ const IsvendorAllowAllDataToAcc = async () => {
         const result = await store.dispatch('common/GetisSpAdmin', data);
         if(result !== null){
             isSpAdmin.value = result;
+        }
+    }
+};
+
+    const isSpAdminVoid = ref(false);
+    const GetisSpAdminVoid = async () => {
+    if(store.getters['auth/getUserPlant']){
+        const data = {
+            plant: store.getters['auth/getUserPlant'],
+            userId:store.getters['auth/getUserId']
+        }
+
+        const result = await store.dispatch('common/GetisSpAdminVoid', data);
+        if(result !== null){
+            isSpAdminVoid.value = result;
         }
     }
 };
