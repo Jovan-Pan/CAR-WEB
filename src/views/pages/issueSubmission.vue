@@ -4017,6 +4017,8 @@ const ProcessSubmit = async () => {
         data.append('sendmailUserAction', "Decision Approved");
         data.append('FlowStatus', "CAR ISSUED");
         data.append('useraction', "RECEIVER-ACT");
+        const Language = localStorage.getItem('i18n_locale');
+        data.append('FiveWhyLang', Language);
     }
     
     else if (userAction.value === 'RECEIVER-ACT' && ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) 
