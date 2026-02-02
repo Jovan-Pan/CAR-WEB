@@ -42,8 +42,9 @@
 "export_template": "ទាញយកគំរូ",
 "export_to_excel": "ទាញយកទៅ Excel",
 "export_to_excel_raw": "ទាញយកទៅ Excel (ទិន្នន័យធម្មតា)",
-"en": "អង់គ្លេស",
-"zh": "ចិន",
+"en": "English",
+"zh": "中文",
+"kh": "កម្ពុជា",
 "username": "អត្តសញ្ញាណអ្នកប្រើ",
 "input_username": "សូមបញ្ចូលអត្តសញ្ញាណអ្នកប្រើ",
 "password": "ពាក្យសម្ងាត់",
@@ -795,5 +796,14 @@
     "FilterUpdatedBy": "ត្រងបានធ្វើបច្ចុប្បន្នភាពដោយ",
     "filterupdatedByName": "ត្រងឈ្មោះអ្នកធ្វើបច្ចុប្បន្នភាព",
     "FilterUpdatedDate": "ត្រងកាលបរិច្ឆេទធ្វើបច្ចុប្បន្នភាព"
-}
+},
+  "FiveWhyAnalysis": {
+        "5Why": "ការវិភាគ 5 ហេតុ",
+        "Man": "បុគ្គលិក",
+        "Machine": "ម៉ាស៊ីន", 
+        "Material": "វត្ថុធាតុ",
+        "Method": "វិធីសាស្រ្ត",
+        "Measurement": "ការវាស់វែង",
+        "Environment": "បរិស្ថាន"
+    }
 }
