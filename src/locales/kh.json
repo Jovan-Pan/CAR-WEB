@@ -796,5 +796,14 @@
     "FilterUpdatedBy": "ត្រងបានធ្វើបច្ចុប្បន្នភាពដោយ",
     "filterupdatedByName": "ត្រងឈ្មោះអ្នកធ្វើបច្ចុប្បន្នភាព",
     "FilterUpdatedDate": "ត្រងកាលបរិច្ឆេទធ្វើបច្ចុប្បន្នភាព"
-}
+},
+  "FiveWhyAnalysis": {
+        "5Why": "ការវិភាគ 5 ហេតុ",
+        "Man": "បុគ្គលិក",
+        "Machine": "ម៉ាស៊ីន", 
+        "Material": "វត្ថុធាតុ",
+        "Method": "វិធីសាស្រ្ត",
+        "Measurement": "ការវាស់វែង",
+        "Environment": "បរិស្ថាន"
+    }
 }

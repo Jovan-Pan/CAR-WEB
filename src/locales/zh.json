@@ -782,5 +782,14 @@
         "FilterUpdatedBy": "筛选更新人",
         "filterupdatedByName": "筛选更新人姓名",
         "FilterUpdatedDate": "筛选更新日期"
+    },
+    "FiveWhyAnalysis": {
+        "5Why": "5Why分析法",
+        "Man": "人员",
+        "Machine": "设备", 
+        "Material": "物料",
+        "Method": "方法",
+        "Measurement": "测量",
+        "Environment": "环境"
     }
 }

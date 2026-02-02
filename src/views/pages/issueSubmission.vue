@@ -1074,6 +1074,12 @@
                                                 </fieldset>
                                             </div>
                                         </div>
+                                        <!-- Five Why Analysis Section - Komponen Terpisah -->
+                                        <div class="row row-space-section" v-if="fiveWhyData && isShowWhysReason">
+                                            <div class="col-md-12">
+                                                <FiveWhyAnalysis :data="fiveWhyData" :is-dark-mode="isDarkMode" />
+                                            </div>
+                                        </div>
                                     </div>
                                     
                                     <div class="row row-space-section">
@@ -1782,8 +1788,14 @@ import { Modal } from 'bootstrap';
 import { FilterMatchMode } from 'primevue/api';
 import { format } from 'date-fns';
 
+//For UI in Section D
+import FiveWhyAnalysis from '@/components/FiveWhyAnalysis.vue';
+
+const fiveWhyData = ref(null);
+
 const components = {
-    VueDatePicker
+    VueDatePicker,
+    FiveWhyAnalysis
 };
 
 const route = useRoute()
@@ -5069,6 +5081,19 @@ const GetData = async () => {
                 }
                 else{
                     PDAReviewComment.value = result.maindata[0].pdaReviewComment;
+                }
+
+                // Parse FiveWhyOutput (tetap di issueSubmission)
+                if (IssueFeedbackdata.value?.fiveWhyOutput) {
+                    try {
+                        fiveWhyData.value = JSON.parse(IssueFeedbackdata.value.fiveWhyOutput);
+                        console.log('FiveWhy Data loaded:', fiveWhyData.value);
+                    } catch (e) {
+                        console.error('Error parsing FiveWhyOutput:', e);
+                        fiveWhyData.value = null;
+                    }
+                } else {
+                    fiveWhyData.value = null;
                 }
 
                 ReviewComment.value = result.maindata[0].reviewComment;

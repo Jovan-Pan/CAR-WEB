@@ -796,5 +796,14 @@
         "FilterUpdatedBy": "Filter Updated By",
         "filterupdatedByName": "Filter updatedByName",
         "FilterUpdatedDate": "Filter Updated Date"
+    },
+    "FiveWhyAnalysis" :{
+        "5Why" : "5 Why Analysis",
+        "Man": "Man",
+        "Machine": "Machine",
+        "Material": "Material",
+        "Method": "Method",
+        "Measurement": "Measurement",
+        "Environment": "Environment"
     }
 }
