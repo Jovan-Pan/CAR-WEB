@@ -42,8 +42,9 @@
     "export_template": "导出模板",
     "export_to_excel": "导出至Excel",
     "export_to_excel_raw": "导出至Excel（原始数据）",
-    "en": "英文",
+    "en": "English",
     "zh": "中文",
+    "kh": "កម្ពុជា",
     "username": "用户ID",
     "input_username": "请输入用户ID",
     "password": "密码",
@@ -781,5 +782,14 @@
         "FilterUpdatedBy": "筛选更新人",
         "filterupdatedByName": "筛选更新人姓名",
         "FilterUpdatedDate": "筛选更新日期"
+    },
+    "FiveWhyAnalysis": {
+        "5Why": "5Why分析法",
+        "Man": "人员",
+        "Machine": "设备", 
+        "Material": "物料",
+        "Method": "方法",
+        "Measurement": "测量",
+        "Environment": "环境"
     }
 }
