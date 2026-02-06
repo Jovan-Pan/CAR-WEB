@@ -120,8 +120,10 @@ const categoryIcon = computed(() => ({
   box-shadow: 0 0.125rem 0.25rem rgba(0,0,0,0.05);
   border: 1px solid #e9ecef;
   border-left: 4px solid currentColor;
-  padding: 1.25rem;
-  height: 100%;
+  /* padding: 1.25rem;
+  height: 100%; */
+  padding: 0.8rem;
+  height: auto;
   transition: all 0.3s;
 }
 
