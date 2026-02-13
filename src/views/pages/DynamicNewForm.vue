@@ -3953,12 +3953,13 @@ uniqueData.forEach(item => {
     console.log(`IssueFeedBackEmailRecipients[${index}]`, item.id, item.UseNam, item.UseEmail, item.UserLevel);
     index++;
 });
-
         if(hasRaiseCar)
         {
             data.append('IssueStatus', 'SUBMITED');
             data.append('MainStatus', "CAR RAISE");
             data.append('sendmailUserAction', "Submitted");
+            data.append('FlowStatus', "RAISE CAR");
+            data.append('mailactionType', "ProcessSubmit");
         }
 
         // if( !selectedPICIssuerAuthotizeMail.value || selectedPICIssuerAuthotizeMail.value.length === 0 ||
@@ -4224,6 +4225,7 @@ uniqueData.forEach(item => {
                 data.append('MainStatus', "CAR RAISE");
                 data.append('useraction', "RECEIVER-ACT");
                 data.append('sendmailUserAction', "Supplier Submitted");
+                data.append('FlowStatus', "RAISE CAR");
                 
         }
         else if(hasReceiverApproval)
