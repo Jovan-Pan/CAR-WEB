@@ -4296,209 +4296,170 @@ const ProcessSubmit = async () => {
     }
 };
 const SaveASDraft = async () => {
-    
     var data = new FormData();
-    let url= '';
+    let url = '';
     let issendemail = true;
-    data.append('FormType', FormType.value?.id);
-    data.append('FormNumber', FormNumber.value !== undefined ? FormNumber.value : null);
-    data.append('UserId', store.getters['auth/getUserId']);
-    data.append('UserName', store.getters['auth/getUserName']);
-    data.append('UserPlant', store.getters['auth/getUserPlant']);
-    const formattedDetectionDate = DetectionDate.value.toISOString();
-    
+
+    // Helper Function to prevent "null" string conversion
+    const safeAppend = (key, value) => {
+        if (value === undefined || value === null || value === 'null') {
+            data.append(key, ''); // Sending empty string is safer for Backend INT parsing
+        } else {
+            data.append(key, value.toString());
+        }
+    };
+
+    // 1. Basic Form Info
+    safeAppend('FormType', FormType.value?.id);
+    safeAppend('FormNumber', FormNumber.value);
+    safeAppend('UserId', store.getters['auth/getUserId']);
+    safeAppend('UserName', store.getters['auth/getUserName']);
+    safeAppend('UserPlant', store.getters['auth/getUserPlant']);
+
+    // 2. Dates
+    const formattedDetectionDate = DetectionDate.value ? DetectionDate.value.toISOString() : '';
     data.append('DetectionDate', formattedDetectionDate);
-    data.append('Product', selectedProduct.value?.id !== undefined ? (selectedProduct.value?.id?.toString() || '') : '');
-    data.append('StatusOfFinding', selectedStatusOfFinding.value?.id);
-    data.append('Model', selectedModel.value?.id !== undefined ? (selectedModel.value?.id?.toString() || '') : '');
-    data.append('MaterialType', selectedMatType.value?.id !== undefined ? (selectedMatType.value?.id?.toString() || '') : '');
-    data.append('MaterialCode', selectedMatCode.value?.id !== undefined ? (selectedMatCode.value?.id?.toString() || '') : '');
-    data.append('MaterialDesc', selectedMatCode.value?.desc !== undefined ? (selectedMatCode.value?.desc?.toString() || '') : '');
-    data.append('NcQty', NcQty.value !== undefined ? (NcQty.value?.toString() || '') : null);
-    data.append('SamplingCheck', SamplingCheck.value !== undefined ? (SamplingCheck.value?.toString() || '') : null);
-    data.append('NcRatio', NcRatio.value !== undefined ? (NcRatio.value?.toString() || '') : null);
-    data.append('Dept', selectedSuppOrDept.value?.id !== undefined ? (selectedSuppOrDept.value?.id?.toString() || '') : '');
-    data.append('VendorCode', selectedVendor.value !== undefined ? (selectedVendor.value?.id?.toString() || '') : null);
-    data.append('VendorDesc', selectedVendor.value !== undefined ? (selectedVendor.value?.vendDesc?.toString() || '') : null);
-    data.append('SourceofSupply', selectedSourceOfSupply.value !== undefined ? (selectedSourceOfSupply.value?.id?.toString() || '') : null);
-    data.append('TeamSeaPlant', selectedSourcePlant.value !== undefined ? (selectedSourcePlant.value?.id?.toString() || '') : null);
-    data.append('TttlQty', TotQty.value !== undefined ? (TotQty.value?.toString() || '') :null );
-    data.append('TttlQtyUOM', selectedTtlQtyUOM.value !== undefined ? selectedTtlQtyUOM.value?.id :null);
-    data.append('AffectedCavity', AffectedCavity.value !== undefined ? (AffectedCavity.value?.toString() || '') : null);
-    data.append('AffectedCavityNO', AffectedCavityNO.value !== undefined ? (AffectedCavityNO.value?.toString() || '') : null);
-    data.append('PlatingLineNoName', PlatingLineNoName.value !== undefined ? (PlatingLineNoName.value?.toString() || '') : null);
-    data.append('CheckingMethod', CheckingMethod.value !== undefined ? (CheckingMethod.value?.toString() || '') : null);
-    data.append('IssueType', selectedNCStatus.value);
-    // data.append('NCCode', selectedNCCategory.value?.ncCode);
-    data.append('NCCategory', selectedNCCategory.value?.ncCategory !== undefined ? (selectedNCCategory.value?.ncCategory.toString() || '') : '');
-    // data.append('NCReason', selectedNCCategory.value?.ncReason);
-    data.append('NCDescription', NCDescription.value !== undefined && NCDescription.value !== null ? NCDescription.value : '');
-    data.append('Detectedby', Detectedby.value !== undefined && Detectedby.value !== null ? Detectedby.value : '');
-    data.set('buttonText',buttonText.value !==undefined && buttonText.value !== null ? buttonText.value : '');
 
-    if (userAction.value === 'RECEIVER-ACT' && ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) 
-    && (buttonTextSaveAsDraft.value == 'Save As Draft')){
+    // 3. Product & Material Info
+    data.append('Product', selectedProduct.value?.id?.toString() || '');
+    data.append('StatusOfFinding', selectedStatusOfFinding.value?.id || '');
+    data.append('Model', selectedModel.value?.id?.toString() || '');
+    data.append('MaterialType', selectedMatType.value?.id?.toString() || '');
+    data.append('MaterialCode', selectedMatCode.value?.id?.toString() || '');
+    data.append('MaterialDesc', selectedMatCode.value?.desc?.toString() || '');
+
+    // 4. Numeric / Int Fields (Fixed with safeAppend)
+    safeAppend('NcQty', NcQty.value);
+    safeAppend('SamplingCheck', SamplingCheck.value);
+    safeAppend('NcRatio', NcRatio.value);
+    safeAppend('TttlQty', TotQty.value);
+    safeAppend('AffectedCavity', AffectedCavity.value);
+    safeAppend('AffectedCavityNO', AffectedCavityNO.value);
+    safeAppend('CheckingMethod', CheckingMethod.value);
+
+    // 5. Vendor & Dept Info
+    data.append('Dept', selectedSuppOrDept.value?.id?.toString() || '');
+    safeAppend('VendorCode', selectedVendor.value?.id);
+    safeAppend('VendorDesc', selectedVendor.value?.vendDesc);
+    safeAppend('SourceofSupply', selectedSourceOfSupply.value?.id);
+    safeAppend('TeamSeaPlant', selectedSourcePlant.value?.id);
+    data.append('TttlQtyUOM', selectedTtlQtyUOM.value?.id || '');
+    data.append('PlatingLineNoName', PlatingLineNoName.value || '');
+
+    // 6. NC Details
+    data.append('IssueType', selectedNCStatus.value || '');
+    data.append('NCCategory', selectedNCCategory.value?.ncCategory?.toString() || '');
+    data.append('NCDescription', NCDescription.value || '');
+    data.append('Detectedby', Detectedby.value || '');
+    data.set('buttonText', buttonText.value || '');
+
+    // 7. Logic for RECEIVER-ACT
+    if (userAction.value === 'RECEIVER-ACT' && ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value) && (buttonTextSaveAsDraft.value == 'Save As Draft')) {
         
-        let issuestts = "";
-        // if(!isHaveImmActRecDetail.value || !isHaveCostPerPc.value|| !isHaveActionResult.value
-        // //|| !isHaveImmActAtch.value
-        // || !isRootCauseSelected.value|| !isHaveRootCauseDet.value|| !isProcessGroupSelected.value
-        // //|| !isHaveRootCauseAtch.value
-        // || !isHaveCorrectiveAct.value
-        // //|| !isHaveCorrectiveActAtch.value
-        // || !isEffectiveDateSelected.value){
-            issendemail = false;
-            issuestts =  'ISSUED';
-            data.set('buttonText','Save as Draft');
-            if(IssueStatus.value == 'ISSUED-REJECT'){
-                issuestts =  'ISSUED-REJECT';
-            }
-        // }
-        // else{
-        //     issuestts =  'ACTION-ISSUED';
-        // }
-
-        // if(buttonTextSaveAsDraft.value == 'Save As Draft' && IssueStatus.value === 'ISSUED'){
-        //     url= 'ism/ReceiverAction';
-        //     data.append('mailWStatus', "ACTION-ISSUED");
-        //     data.append('sendmailUserAction', "Supllier Submited");
-        //     data.append('mailactionType', "ReceiverAction");
-        // } 
-        if(buttonTextSaveAsDraft.value == "Save As Draft" && ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value)){
-            url= 'ism/ReceiverActionUpdate';
+        issendemail = false;
+        let issuestts = IssueStatus.value == 'ISSUED-REJECT' ? 'ISSUED-REJECT' : 'ISSUED';
+        
+        if (buttonTextSaveAsDraft.value == "Save As Draft" && ['ISSUED', 'ISSUED-REJECT', 'ISSUED-APPEAL'].includes(IssueStatus.value)) {
+            url = 'ism/ReceiverActionUpdate';
             data.append('mailWStatus', "ISSUED");
             data.append('sendmailUserAction', "Supplier Action Update");
             data.append('mailactionType', "ReceiverActionUpdate");
         }
 
+        data.set('buttonText', 'Save as Draft');
         data.append('useraction', "RECEIVER-APPROVAL");
         data.append('FlowStatus', "RECEIVER");
         data.append('IssueStatus', issuestts);
-        data.append('ImmActRecDetail', ImmActRecDetail.value !== undefined && ImmActRecDetail.value !== null ? ImmActRecDetail.value : '');
-        data.append('CostPC', CostPC.value !== undefined ? (CostPC.value?.toString() || '') :null );
-        data.append('Curency', CurencySelected.value !== undefined ? (CurencySelected.value?.id?.toString() || '') : null);
-        data.append('ActionResult', ActionResult.value !== undefined ? (ActionResult.value?.toString() || '') :null );
-        data.append('rootcause', SelectedRootCause.value !== undefined ? (SelectedRootCause.value?.id?.toString() || '') : null);
+        data.append('ImmActRecDetail', ImmActRecDetail.value || '');
+        
+        // Fixed Numeric fields in Receiver Act
+        safeAppend('CostPC', CostPC.value);
+        safeAppend('Curency', CurencySelected.value?.id);
+        safeAppend('ActionResult', ActionResult.value);
+        safeAppend('rootcause', SelectedRootCause.value?.id);
 
-        function getAdjustedLength(str) {
+        // String cleaning logic
+        const getAdjustedLength = (str) => {
             if (!str) return 0;
             const extraCR = (str.match(/\n/g) || []).length;
             return str.length + extraCR;
-        }
+        };
 
-        let cleanRootCause = RootCauseDet.value ?? '';
-        cleanRootCause = cleanRootCause.replace(/\u200B/g, '').trim();
-
-        const adjustedRootCauseLength = getAdjustedLength(cleanRootCause);
-        
-        if (adjustedRootCauseLength > 1100) {
+        let cleanRootCause = (RootCauseDet.value ?? '').replace(/\u200B/g, '').trim();
+        if (getAdjustedLength(cleanRootCause) > 1100) {
             toast.error("Root Cause Detail currently over the limit.");
             return;
         }
-        data.append('RootCauseDetail', cleanRootCause !== undefined && cleanRootCause !== null ? cleanRootCause : '');
-        data.append('procecessGrpCode', ProcessGroupSelected.value !== undefined ? (ProcessGroupSelected.value?.id?.toString() || '') : null);
-        
-        let cleancorrectiveAct = CorrectiveAct.value ?? '';
-        cleancorrectiveAct = cleancorrectiveAct.replace(/\u200B/g, '').trim();
+        data.append('RootCauseDetail', cleanRootCause);
+        safeAppend('procecessGrpCode', ProcessGroupSelected.value?.id);
 
-        const adjustedcorrectiveActLength = getAdjustedLength(cleancorrectiveAct);
-        if (adjustedcorrectiveActLength > 1100) {
+        let cleancorrectiveAct = (CorrectiveAct.value ?? '').replace(/\u200B/g, '').trim();
+        if (getAdjustedLength(cleancorrectiveAct) > 1100) {
             toast.error("Corrective Action Detail currently over the limit.");
             return;
         }
+        data.append('correctiveAct', cleancorrectiveAct);
 
-        data.append('correctiveAct', cleancorrectiveAct !== undefined && cleancorrectiveAct !== null ? cleancorrectiveAct : '');
-        let formattedDate = EffectiveDate.value;
-        if(formattedDate){
-            formattedDate = EffectiveDate.value?.toISOString();
-            data.append('EffectiveDate', formattedDate);
+        if (EffectiveDate.value) {
+            data.append('EffectiveDate', EffectiveDate.value.toISOString());
         }
+
+        data.append('Comment', ActionComment.value || '');
+
+        // Handle File Iterations
+        ReceveiverImmediteActimages.value.forEach(img => data.append('immediteActReceiverImgFiles', img.file));
+        ReceiverFileImmedieteAct.value.forEach(f => data.append('immediteActReceiverFiles', f.file));
+        ReceveiverRootCauseimages.value.forEach(img => data.append('rootCauseReceiverImgFiles', img.file));
+        ReceiverFileRootCause.value.forEach(f => data.append('rootCauseReceiverFiles', f.file));
+        ReceveiverCorrectiveActimages.value.forEach(img => data.append('correctiveActReceiverImgFiles', img.file));
+        ReceiverFileCorrectiveAct.value.forEach(f => data.append('correctiveActReceiverFiles', f.file));
+    }
+
+    // 8. Logic for NEW Status
+    if (['NEW'].includes(IssueStatus.value) && (buttonTextSaveAsDraft.value == 'Save As Draft')) {
+        url = 'ism/ProcessSubmit';
+        Issuerimages.value.forEach(img => data.append('NCCategoryImgFiles', img.file));
+        IssuerFileNC.value.forEach(f => data.append('NCCategoryFiles', f.file));
         
-        data.append('Comment', ActionComment.value !== undefined && ActionComment.value !== null ? ActionComment.value : '');
-        ReceveiverImmediteActimages.value.forEach(image => {
-            data.append('immediteActReceiverImgFiles', image.file);
-        });
-        ReceiverFileImmedieteAct.value.forEach(files => {
-            data.append('immediteActReceiverFiles', files.file);
-        });
-
-        ReceveiverRootCauseimages.value.forEach(image => {
-            data.append('rootCauseReceiverImgFiles', image.file);
-        });
-        ReceiverFileRootCause.value.forEach(files => {
-            data.append('rootCauseReceiverFiles', files.file);
-        });
-
-        ReceveiverCorrectiveActimages.value.forEach(image => {
-            data.append('correctiveActReceiverImgFiles', image.file);
-        });
-        ReceiverFileCorrectiveAct.value.forEach(files => {
-            data.append('correctiveActReceiverFiles', files.file);
-        });
-    }
-
-    if (['NEW'].includes(IssueStatus.value) && (buttonTextSaveAsDraft.value == 'Save As Draft')){
-        url= 'ism/ProcessSubmit';
-        Issuerimages.value.forEach(image => {
-            data.append('NCCategoryImgFiles', image.file);
-        });
-
-        IssuerFileNC.value.forEach(files => {
-            data.append('NCCategoryFiles', files.file);
-        });
         data.append('IssueStatus', 'DRAFT-SUBMIT');
-        data.append('Comment', IssueerComment.value !== undefined && IssueerComment.value !== null ? IssueerComment.value : '');
-
+        data.append('Comment', IssueerComment.value || '');
         issendemail = false;
-
-        // data.append('mailWStatus', "SUBMITED");
         data.append('mailactionType', "DRAFT-SUBMIT");
-        // data.append('sendmailUserAction', "Submitted");
         data.append('FlowStatus', "RAISE CAR");
-        data.set('buttonText','Save as Draft');
-        // data.append('useraction', "ACKNOWLEDGE");
+        data.set('buttonText', 'Save as Draft');
     }
 
-    if(url != ''){
+    // 9. API Dispatch
+    if (url != '') {
         var result = await store.dispatch(url, data);
-        if(result){
-            if(result.success ==true){
-                if(!FormNumber.value){
-                    data.set('FormNumber', result.content);
+        if (result && result.success == true) {
+            if (!FormNumber.value) {
+                data.set('FormNumber', result.content);
+            }
+            
+            // Email Logic
+            if (issendemail == true) {
+                let urlsendemail = 'sms/sendemail';
+                var sendmailresult = await store.dispatch(urlsendemail, data);
+                if (sendmailresult?.success == true) {
+                    if (!sendmailresult.message) toast.success("Mail notif Sent");
+                    else toast.warning(sendmailresult.message);
+                } else if (sendmailresult) {
+                    toast.warning(sendmailresult.message);
                 }
-                if(issendemail == true){
-                    let urlsendemail= 'sms/sendemail';
-                    var sendmailresult = await store.dispatch(urlsendemail, data);
-                    if(sendmailresult){
-                        if(sendmailresult.success ==true){
-                            if(!sendmailresult.message){
-                                toast.success("Mail notif Sent");
-                            }
-                            else{
-                                toast.warning(sendmailresult.message);
-                            }
-                        }
-                        else{
-                            toast.warning(sendmailresult.message);
-                        }
-                    }
-                }
+            }
 
-                Swal.fire({
-                    title: 'Success!',
-                    text: result.message,
-                    icon: 'success',
-                    confirmButtonText: 'OK',
-                    allowOutsideClick: false 
-                }).then((result) => {
-                    if (result.isConfirmed) {
-                        navigateHome();
-                    }
-                });
-            }
-            else{
-                toast.error(result.message);
-            }
+            Swal.fire({
+                title: 'Success!',
+                text: result.message,
+                icon: 'success',
+                confirmButtonText: 'OK',
+                allowOutsideClick: false 
+            }).then((res) => {
+                if (res.isConfirmed) navigateHome();
+            });
+        } else if (result) {
+            toast.error(result.message);
         }
     }
 }
