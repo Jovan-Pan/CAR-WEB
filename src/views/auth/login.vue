@@ -9,7 +9,7 @@
                                  alt="logo" />
                             <p class="">CAR {{ $t('system') }}</p>
 
-                            <form class="text-start" v-on:submit.prevent="submitForm">
+                            <form v-if="!enableSSO" class="text-start" v-on:submit.prevent="submitForm">
                                 <div class="form">
                                     <div id="username-field" class="field-wrapper input">
                                         <label for="username">{{ $t('username') }}</label>
@@ -76,6 +76,8 @@
                                     <br />
                                 </div>
                             </form>
+                            <p v-else>Signing In...</p>
+
                             <div v-if="showLanguageToggle" style="font-size:x-small;">
                                 <a href="#;" @click="changeLanguage('en')">{{ $t('en') }}</a>
                                 | <a href="#" @click="changeLanguage('zh')">{{ $t('zh') }}</a>
@@ -97,6 +99,7 @@
     import { useI18n } from 'vue-i18n';
     import Multiselect from '@suadelabs/vue3-multiselect';
     import '@suadelabs/vue3-multiselect/dist/vue3-multiselect.css';
+    import router from '@/router';
 
     const i18n = useI18n();
 
@@ -111,6 +114,7 @@
     const submitting = ref(false);
 
     const appVersion = computed(() => store.getters[`appVersion`]);
+    const enableSSO = computed(() => store.getters['config/getEnableSSO']);
 
     useMeta({ title: 'Login' });
     const pwd_type = ref('password');
@@ -150,6 +154,31 @@
     };
 
     onMounted(async () => {
+        if (enableSSO.value) {
+            // SSO enabled: check OIDC login status using getUser()
+            if (window.$appSetting.oidcManager) {
+                const oidcUser = await window.$appSetting.oidcManager.getUser();
+                if (oidcUser) {
+                    window.$appSetting.setOIDCUser(oidcUser);
+
+                    await store.dispatch('auth/oidcLoginSuccess', oidcUser);
+
+                    const data = {
+                        plant: oidcUser.profile.plant,
+                        userId: oidcUser.profile.sub
+                    }
+
+                    router.push({ name: 'home' })
+                } else {
+                    window.$appSetting.oidcLogin();
+                }
+            } else {
+                // Fallback: redirect to OIDC login if manager not ready
+                window.$appSetting.oidcLogin();
+            }
+            return;
+        }
+        // SSO not enabled: normal login logic
         await onUserChange();
     });
 

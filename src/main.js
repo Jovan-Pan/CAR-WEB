@@ -15,6 +15,12 @@ import VueFeather from 'vue-feather';
 import Toast from "vue-toastification";
 import "vue-toastification/dist/index.css";
 
+// set default settings
+import appSetting from './utils/app-setting';
+
+window.$appSetting = appSetting;
+window.$appSetting.init();
+
 const app = createApp(App);
 
 //Global Axios Instance For Transaction API
@@ -23,59 +29,95 @@ const axiosInstance = axios.create({});
 let isTokenRegenerating = false;
 let tokenRegenerationPromise = null;
 
-await store.dispatch('config/fetchTransactionApiUrl');
+await store.dispatch('config/fetchAndSetConfig');
 let transactionApiUrl = store.getters['config/getTransactionApiUrl'];
+let enableSSO = store.getters['config/getEnableSSO'];
 
-axiosInstance.interceptors.request.use(function (config) {
+axiosInstance.interceptors.request.use(async function (config) {
     if (config.url.includes(transactionApiUrl))
         config.withCredentials = true;
 
     // config.headers['Accept-Language'] = i18n.global.locale;
-    config.headers['Accept-Language'] = store.getters.locale;    
+    config.headers['Accept-Language'] = store.getters.locale;
+
+    if (enableSSO && window.$appSetting.oidcManager) {
+        // Get OIDC user and token
+        let user = await window.$appSetting.oidcManager.getUser();
+        if (user && user.access_token) {
+            config.headers['Authorization'] = `Bearer ${user.access_token}`;
+        }
+    }
+
     return config;
 });
 
-axiosInstance.interceptors.response.use(response => {
-    return response;
-}, async error => {
-    if (error.config && error.response && error.response.status === 401) {
-        if (!isTokenRegenerating) {
-            isTokenRegenerating = true;
-            tokenRegenerationPromise = new Promise(async (resolve, reject) => {
-                try {
-                    const userId = store.getters['auth/getUserId'];
-                    const userPlant = store.getters['auth/getUserPlant'];
+axiosInstance.interceptors.response.use(
+    (response) => {
+        return response;
+    },
+    async (error) => {
+        if (error.config && error.response && error.response.status === 401) {
+            // SSO logic
+            if (enableSSO) {
+                if (window.$appSetting.oidcManager) {
+                    try {
+                        // Check if OIDC user exists and is expired
+                        let user = await window.$appSetting.oidcManager.getUser();
 
-                    if (!userId) {
-                        await store.dispatch('auth/logout');
-                        // reject(new Error('Session Expired'));
-                        return;
+                        if (!user || user.expired) {
+                            // Try silent renew
+                            user = await window.$appSetting.oidcManager.signinSilent();
+                            store.dispatch('auth/oidcLoginSuccess', user);
+                        }
+                        // Retry the original request with renewed token if needed
+                        return await axiosInstance.request(error.config);
+                    } catch (e) {
+                        // Silent renew failed, redirect to OIDC login
+                        await window.$appSetting.oidcManager.signinRedirect();
+                        return Promise.reject(e);
                     }
-
-                    var data = { plant: userPlant };
-
-                    await store.dispatch('auth/regenerateTokenForUser', data);
-
-                    isTokenRegenerating = false;
-                    resolve();
-                } catch (err) {
-                    isTokenRegenerating = false;
-                    await store.dispatch('auth/logout');
                 }
-            });
-        }
+            } else {
+                // Local auth logic (existing)
+                if (!isTokenRegenerating) {
+                    isTokenRegenerating = true;
+                    tokenRegenerationPromise = new Promise(async (resolve, reject) => {
+                        try {
+                            const userId = store.getters['auth/getUserId'];
+                            const userPlant = store.getters['auth/getUserPlant'];
 
-        try {
-            // Wait for token regeneration to complete
-            await tokenRegenerationPromise;
-            return await axiosInstance.request(error.config);
-        } catch (waitError) {
-            return Promise.reject(waitError);
+                            if (!userId) {
+                                await store.dispatch('auth/logout');
+                                // reject(new Error('Session Expired'));
+                                return;
+                            }
+
+                            const data = { plant: userPlant };
+
+                            await store.dispatch('auth/regenerateTokenForUser', data);
+
+                            isTokenRegenerating = false;
+                            resolve();
+                        } catch (err) {
+                            isTokenRegenerating = false;
+                            await store.dispatch('auth/logout');
+                        }
+                    });
+                }
+
+                try {
+                    // Wait for token regeneration to complete
+                    await tokenRegenerationPromise;
+                    return await axiosInstance.request(error.config);
+                } catch (waitError) {
+                    return Promise.reject(waitError);
+                }
+            }
         }
+        else
+            return Promise.reject(error);
     }
-    else
-        return Promise.reject(error);
-});
+);
 
 app.config.globalProperties.$axios = { ...axiosInstance }
 
@@ -108,15 +150,10 @@ import Maska from 'maska';
 //vue-i18n
 import i18n from './i18n';
 
-// set default settings
-import appSetting from './utils/app-setting';
-
 import FloatingVue from 'floating-vue'
 import 'floating-vue/dist/style.css'
 
 import './registerServiceWorker'
-window.$appSetting = appSetting;
-window.$appSetting.init();
 
 import PrimeVue from "primevue/config";
 import ConfirmationService from 'primevue/confirmationservice';
