@@ -51,6 +51,17 @@ export default {
 
         await loginBase(context, payload, url, data);
     },
+    // OIDC login action
+    oidcLoginSuccess(context, oidcUser) {
+        const profile = oidcUser.profile || {};
+        context.commit('setUserSession', {
+            userId: profile.sub || profile.email,
+            userName: profile.name || profile.email,
+            userDep: profile.department || '',
+            plant: profile.plant,
+            userEmail: profile.email
+        });
+    },
     async regenerateTokenForUser(context) {
         try {
             const url = store.getters['config/getTransactionApiUrl'] + '/api/Account/RegenerateTokenForUser';
