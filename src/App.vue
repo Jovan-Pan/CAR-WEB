@@ -1,7 +1,7 @@
 <template>
     <!-- LOADING  -->
-    <loadingOverlay v-if="isLoading"></loadingOverlay>
-    <div :class="[$store.state.layout_style, $store.state.menu_style]">
+    <loadingOverlay v-if="isLoading || isInitializingOIDC"></loadingOverlay>
+    <div v-if="!isInitializingOIDC" :class="[$store.state.layout_style, $store.state.menu_style]">
         <component v-bind:is="layout"></component>
     </div>
 </template>
@@ -17,7 +17,7 @@ body {
 </style>
 
 <script setup>
-import { computed, onMounted } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 
 import '@/assets/sass/app.scss';
 
@@ -30,21 +30,73 @@ useMeta({ title: 'CAR Form' });
 const store = useStore();
 const PrimeVue  = usePrimeVue();
 
-const layout = computed(() => {
-    return store.getters.layout;
-});
+const layout = computed(() => store.getters.layout);
+const isLoading = computed(() => store.state.isLoading);
+const enableSSO = computed(() => store.getters['config/getEnableSSO']);
 
-const isLoading = computed(() => {
-    return store.state.isLoading;
-});
+const oidcUser = ref(window.$appSetting?.oidcUser || null);
+const isInitializingOIDC = ref(true);
 
-onMounted(() => {
+async function initializeOIDC() {
+    if (!enableSSO.value) {
+        return true;
+    }
+
+    let attempts = 0;
+    const maxAttempts = 20;
+
+    while (!window.$appSetting?.oidcManager && attempts < maxAttempts) {
+        await new Promise(resolve => setTimeout(resolve, 100));
+        attempts++;
+    }
+
+    if (!window.$appSetting?.oidcManager) {
+        console.error('❌ OIDC Manager not available after waiting');
+        return false;
+    }
+
+    try {
+        const user = await window.$appSetting.initializeOIDC();
+
+        if (user) {
+            oidcUser.value = user;
+        }
+
+        return true;
+    } catch (error) {
+        console.error('❌ OIDC initialization failed:', error);
+        return false;
+    }
+}
+
+onMounted(async () => {
+    if (enableSSO.value) {
+        const timeoutId = setTimeout(() => {
+            isInitializingOIDC.value = false;
+        }, 5000);
+
+        try {
+            await initializeOIDC();
+        } catch (error) {
+            console.error('❌ OIDC initialization error:', error);
+        } finally {
+            clearTimeout(timeoutId);
+            isInitializingOIDC.value = false;
+        }
+    } else {
+        isInitializingOIDC.value = false;
+    }
+
     var isDarkMode = store.getters['isDarkMode'];
 
     if (isDarkMode) 
         PrimeVue.changeTheme('lara-light-green', 'lara-dark-green', 'primevue-theme-link', () => {});    
     else
-        PrimeVue.changeTheme('lara-dark-green', 'lara-light-green', 'primevue-theme-link', () => {});   
+        PrimeVue.changeTheme('lara-dark-green', 'lara-light-green', 'primevue-theme-link', () => {});
+
+    window.addEventListener('oidcUserChanged', (event) => {
+        oidcUser.value = event.detail || window.$appSetting?.oidcUser || null;
+    });
 });
 
 </script>

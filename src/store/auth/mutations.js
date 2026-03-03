@@ -3,13 +3,15 @@ import { globals } from '../../main'
 
 export default {
     setUserSession(state, payload) {
-        state.userId = payload.userId;
-        state.userName = payload.userName;
-        state.userDep = payload.userDep;
-        state.plant = payload.plant;
-        state.userEmail = payload.userEmail;
-        state.vendorcode = payload.vendor;
-        state.vendorname = payload.vendorDescription;
+        state.userId = payload.userId ?? state.userId;
+        state.userName = payload.userName ?? state.userName;
+        state.userDep = payload.userDep ?? state.userDep;
+        state.plant = payload.plant ?? state.plant;
+        state.userEmail = payload.userEmail ?? state.userEmail;
+        state.vendorcode = payload.vendor ?? state.vendorcode;
+        state.vendorname = payload.vendorDescription ?? state.vendorname;
+        state.userDeptAccess = payload.userDeptAccess ?? state.userDeptAccess;
+        state.plantList = payload.plantList ?? state.plantList;
 
         const userData = {
             userId: state.userId,
@@ -24,13 +26,14 @@ export default {
         window.$cookies.remove('carformUserData' + state.userId)
         //SAVE USER SESSION IN COOKIE
         window.$cookies.set('carformUserData' + state.userId, JSON.stringify(userData))
-        //REDIRECT TO DASHBOARD
-        
-        // router.push({name:'home'})
-        const queryString = window.location.search;
-        const urlParams = new URLSearchParams(queryString);
-        const redirectPath = urlParams.get('redirect') || '/';
-        router.push(redirectPath);
+
+        // Only redirect when userId was provided in payload (full login)
+        if (payload.userId) {
+            const queryString = window.location.search;
+            const urlParams = new URLSearchParams(queryString);
+            const redirectPath = urlParams.get('redirect') || '/';
+            router.push(redirectPath);
+        }
     },
     getUserSession(state) {
         //CLEAR OTPUSER LOCALSTORAGE
@@ -73,5 +76,5 @@ export default {
 
     redirectToLogin(_) {
         router.push({ name: 'login' })
-    }
+    },
 }
