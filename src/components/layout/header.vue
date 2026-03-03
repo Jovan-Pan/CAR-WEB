@@ -88,7 +88,7 @@
                                     <vue-feather type="log-out" size="18" tag="svg"></vue-feather>
                                     {{ $t('sign_out') }}
                                 </router-link> -->
-                                <span class="dropdown-item" v-on:click="logout" style="padding-left: 20px;cursor: pointer;">
+                                <span class="dropdown-item" v-on:click="handleLogout" style="padding-left: 20px;cursor: pointer;">
                                     <vue-feather type="log-out" size="18" tag="svg"></vue-feather>
                                     {{ $t('sign_out') }}
                                 </span>
@@ -164,15 +164,12 @@ export default {
         }
     },
     methods: {
-        logout() {
-            this.$store.dispatch('logout')
-        },
     }
 }
 </script>
 
 <script setup>
-import { onMounted, ref } from 'vue';
+import { onMounted, ref, computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useStore } from 'vuex';
@@ -183,6 +180,16 @@ const i18n = useI18n();
 
 const store = useStore();
 const router = useRouter();
+const enableSSO = computed(() => store.getters['config/getEnableSSO']);
+
+const handleLogout = () => {
+    if (enableSSO.value) {
+        window.$appSetting.oidcLogout();
+    } else {
+        store.dispatch('logout');
+    }
+};
+
 const selectedLang = ref(store.state.locale);
 const showLanguageToggle = process.env.VUE_APP_SHOW_LANGUAGE_TOGGLE == 'true';
 const selectedPlant = ref(store.getters[`auth/getUserPlant`]);
