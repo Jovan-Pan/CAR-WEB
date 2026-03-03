@@ -4557,6 +4557,68 @@ const SubmitRejectOrVoid = async () => {
         data.append('sendmailUserAction', "Appeal (Supplier)");
         data.append('FlowStatus', "RECEIVER");
         data.append('useraction', "EDIT");
+
+        //Also Add Data
+        data.append('ImmActRecDetail', ImmActRecDetail.value !== undefined && ImmActRecDetail.value !== null ? ImmActRecDetail.value : '');
+        data.append('CostPC', CostPC.value !== undefined ? (CostPC.value?.toString() || '') :null );
+        data.append('Curency', CurencySelected.value !== undefined ? (CurencySelected.value?.id?.toString() || '') : null);
+        data.append('ActionResult', ActionResult.value !== undefined ? (ActionResult.value?.toString() || '') :null );
+        data.append('rootcause', SelectedRootCause.value !== undefined ? (SelectedRootCause.value?.id?.toString() || '') : null);
+
+        function getAdjustedLength(str) {
+            if (!str) return 0;
+            const extraCR = (str.match(/\n/g) || []).length;
+            return str.length + extraCR;
+        }
+
+        let cleanRootCause = RootCauseDet.value ?? '';
+        cleanRootCause = cleanRootCause.replace(/\u200B/g, '').trim();
+
+        const adjustedRootCauseLength = getAdjustedLength(cleanRootCause);
+        if (adjustedRootCauseLength > 1100) {
+            toast.error("Root Cause Detail currently over the limit.");
+            return;
+        }
+        data.append('RootCauseDetail', cleanRootCause !== undefined && cleanRootCause !== null ? cleanRootCause : '');
+        data.append('procecessGrpCode', ProcessGroupSelected.value !== undefined ? (ProcessGroupSelected.value?.id?.toString() || '') : null);
+        
+        let cleancorrectiveAct = CorrectiveAct.value ?? '';
+        cleancorrectiveAct = cleancorrectiveAct.replace(/\u200B/g, '').trim();
+
+        const adjustedcorrectiveActLength = getAdjustedLength(cleancorrectiveAct);
+        if (adjustedcorrectiveActLength > 1100) {
+            toast.error("Corrective Action Detail currently over the limit.");
+            return;
+        }
+
+        data.append('correctiveAct', cleancorrectiveAct !== undefined && cleancorrectiveAct !== null ? cleancorrectiveAct : '');
+        let formattedDate = EffectiveDate.value;
+        if(formattedDate){
+            formattedDate = EffectiveDate.value?.toISOString();
+            data.append('EffectiveDate', formattedDate);
+        }
+        
+        data.append('Comment', ActionComment.value !== undefined && ActionComment.value !== null ? ActionComment.value : '');
+        ReceveiverImmediteActimages.value.forEach(image => {
+            data.append('immediteActReceiverImgFiles', image.file);
+        });
+        ReceiverFileImmedieteAct.value.forEach(files => {
+            data.append('immediteActReceiverFiles', files.file);
+        });
+
+        ReceveiverRootCauseimages.value.forEach(image => {
+            data.append('rootCauseReceiverImgFiles', image.file);
+        });
+        ReceiverFileRootCause.value.forEach(files => {
+            data.append('rootCauseReceiverFiles', files.file);
+        });
+
+        ReceveiverCorrectiveActimages.value.forEach(image => {
+            data.append('correctiveActReceiverImgFiles', image.file);
+        });
+        ReceiverFileCorrectiveAct.value.forEach(files => {
+            data.append('correctiveActReceiverFiles', files.file);
+        });
     }
     else if(IssueStatus.value === 'ISSUED' && userAction.value =="RECEIVER-ACT" && RejectOrVoid.value == "REJECT"){
         url = 'ism/ReceiverActionReject';
@@ -4985,7 +5047,8 @@ const GetData = async () => {
                     PDAAprovalComment.value = '';
                 }
                 
-                if(!['SUBMITED-APPEAL','OPEN-APPEAL','PDA-DECISION-APPEAL','ISSUED-APPEAL'].includes(IssueStatus.value)){
+                if(!['OPEN-APPEAL','PDA-DECISION-APPEAL','ISSUED-APPEAL'].includes(IssueStatus.value)){
+                // if(!['SUBMITED-APPEAL','OPEN-APPEAL','PDA-DECISION-APPEAL','ISSUED-APPEAL'].includes(IssueStatus.value)){
                 ImmActRecDetail.value = result.maindata[0].immActRecDetail;
                 CostPC.value = result.maindata[0].costPC;
                 const curencyid = result.maindata[0].curency;
@@ -5070,7 +5133,8 @@ const GetData = async () => {
                 let RecImActAtch = [];
                 let RootCauseAtch = [];
                 let CorrectvActAtch = [];
-                 if(!['SUBMITED-APPEAL','OPEN-APPEAL','PDA-DECISION-APPEAL','ISSUED-APPEAL'].includes(IssueStatus.value)){
+                //  if(!['SUBMITED-APPEAL','OPEN-APPEAL','PDA-DECISION-APPEAL','ISSUED-APPEAL'].includes(IssueStatus.value)){
+                if(!['OPEN-APPEAL','PDA-DECISION-APPEAL','ISSUED-APPEAL'].includes(IssueStatus.value)){
                  RecImActAtch = result.maindata[0].dataAtch.filter(item => item.actionType === "RECEIVER IMMIDIATE ACTION");
                  RootCauseAtch = result.maindata[0].dataAtch.filter(item => item.actionType === "ROOT CAUSE");
                  CorrectvActAtch = result.maindata[0].dataAtch.filter(item => item.actionType === "CORRECTIVE ACTION");
