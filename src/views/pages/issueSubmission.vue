@@ -3864,46 +3864,58 @@ const submitValidation = async () => {
 };
 
 const ProcessSubmit = async () => {
-   
     var data = new FormData();
-    let url= '';
-    let issendemail = true;
-    data.append('FormType', FormType.value?.id);
-    data.append('FormNumber', FormNumber.value !== undefined ? FormNumber.value : null);
-    data.append('UserId', store.getters['auth/getUserId']);
-    data.append('UserName', store.getters['auth/getUserName']);
-    data.append('UserPlant', store.getters['auth/getUserPlant']);
-    const formattedDetectionDate = DetectionDate.value.toISOString();
+    let url = '';
+       let issendemail = true;
+
+    // Helper function to handle the 'null' string conversion issue
+    const appendIfValid = (key, value) => {
+        if (value !== undefined && value !== null) {
+            data.append(key, value);
+        }
+        // If it's null/undefined, we don't append it at all, 
+        // allowing the backend to treat it as a true NULL.
+    };
+
+    appendIfValid('FormType', FormType.value?.id);
+    appendIfValid('FormNumber', FormNumber.value);
+    appendIfValid('UserId', store.getters['auth/getUserId']);
+    appendIfValid('UserName', store.getters['auth/getUserName']);
+    appendIfValid('UserPlant', store.getters['auth/getUserPlant']);
+
+    const formattedDetectionDate = DetectionDate.value ? DetectionDate.value.toISOString() : null;
+    appendIfValid('DetectionDate', formattedDetectionDate);
+
+    appendIfValid('Product', selectedProduct.value?.id);
+    appendIfValid('StatusOfFinding', selectedStatusOfFinding.value?.id);
+    appendIfValid('Model', selectedModel.value?.id);
+    appendIfValid('MaterialType', selectedMatType.value?.id);
+    appendIfValid('MaterialCode', selectedMatCode.value?.id);
+    appendIfValid('MaterialDesc', selectedMatCode.value?.desc);
+
+    // For numeric fields, ensure we send a string representation of the number or nothing
+    appendIfValid('NcQty', NcQty.value);
+    appendIfValid('SamplingCheck', SamplingCheck.value);
+    appendIfValid('NcRatio', NcRatio.value);
     
-    data.append('DetectionDate', formattedDetectionDate);
-    data.append('Product', selectedProduct.value?.id);
-    data.append('StatusOfFinding', selectedStatusOfFinding.value?.id);
-    data.append('Model', selectedModel.value?.id);
-    data.append('MaterialType', selectedMatType.value?.id);
-    data.append('MaterialCode', selectedMatCode.value?.id);
-    data.append('MaterialDesc', selectedMatCode.value?.desc);
-    data.append('NcQty', NcQty.value !== undefined ? (NcQty.value?.toString() || '') : null);
-    data.append('SamplingCheck', SamplingCheck.value !== undefined ? (SamplingCheck.value?.toString() || '') : null);
-    data.append('NcRatio', NcRatio.value !== undefined ? (NcRatio.value?.toString() || '') : null);
-    data.append('Dept', selectedSuppOrDept.value !== undefined ? (selectedSuppOrDept.value?.id?.toString() || '') : null);
-    data.append('VendorCode', selectedVendor.value !== undefined ? (selectedVendor.value?.id?.toString() || '') : null);
-    data.append('VendorDesc', selectedVendor.value !== undefined ? (selectedVendor.value?.vendDesc?.toString() || '') : null);
-    data.append('SourceofSupply', selectedSourceOfSupply.value !== undefined ? (selectedSourceOfSupply.value?.id?.toString() || '') : null);
-    data.append('TeamSeaPlant', selectedSourcePlant.value !== undefined ? (selectedSourcePlant.value?.id?.toString() || '') : null);
-    data.append('TttlQty', TotQty.value !== undefined ? (TotQty.value?.toString() || '') :null );
-    data.append('TttlQtyUOM', selectedTtlQtyUOM.value !== undefined ? selectedTtlQtyUOM.value?.id :null);
-    data.append('AffectedCavity', AffectedCavity.value !== undefined ? (AffectedCavity.value?.toString() || '') : null);
-    data.append('AffectedCavityNO', AffectedCavityNO.value !== undefined ? (AffectedCavityNO.value?.toString() || '') : null);
-    data.append('PlatingLineNoName', PlatingLineNoName.value !== undefined ? (PlatingLineNoName.value?.toString() || '') : null);
-    data.append('CheckingMethod', CheckingMethod.value !== undefined ? (CheckingMethod.value?.toString() || '') : null);
-    data.append('IssueType', selectedNCStatus.value);
-    // data.append('NCCode', selectedNCCategory.value?.ncCode);
-    data.append('NCCategory', selectedNCCategory.value?.ncCategory);
-    // data.append('NCReason', selectedNCCategory.value?.ncReason);
-    data.append('NCDescription', NCDescription.value !== undefined && NCDescription.value !== null ? NCDescription.value : '');
-    data.append('Detectedby', Detectedby.value !== undefined && Detectedby.value !== null ? Detectedby.value : '');
-    data.set('buttonText',buttonText.value !==undefined && buttonText.value !== null ? buttonText.value : '');
+    appendIfValid('Dept', selectedSuppOrDept.value?.id);
+    appendIfValid('VendorCode', selectedVendor.value?.id);
+    appendIfValid('VendorDesc', selectedVendor.value?.vendDesc);
+    appendIfValid('SourceofSupply', selectedSourceOfSupply.value?.id);
+    appendIfValid('TeamSeaPlant', selectedSourcePlant.value?.id);
     
+    appendIfValid('TttlQty', TotQty.value);
+    appendIfValid('TttlQtyUOM', selectedTtlQtyUOM.value?.id);
+    appendIfValid('AffectedCavity', AffectedCavity.value);
+    appendIfValid('AffectedCavityNO', AffectedCavityNO.value);
+    appendIfValid('PlatingLineNoName', PlatingLineNoName.value);
+    appendIfValid('CheckingMethod', CheckingMethod.value);
+    
+    data.append('IssueType', selectedNCStatus.value || '');
+    data.append('NCCategory', selectedNCCategory.value?.ncCategory || '');
+    data.append('NCDescription', NCDescription.value || '');
+    data.append('Detectedby', Detectedby.value || '');
+    data.append('buttonText', buttonText.value || '');
     if(IssueStatus.value === "NEW"){
         url= 'ism/ProcessSubmit';
         Issuerimages.value.forEach(image => {
