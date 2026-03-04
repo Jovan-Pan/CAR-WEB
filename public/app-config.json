@@ -1,3 +1,4 @@
 {
-    "TRANSACTION_API_URL":"https://localhost:60132"
+    "TRANSACTION_API_URL":"https://localhost:60132",
+    "ENABLE_SSO":"true"
 }

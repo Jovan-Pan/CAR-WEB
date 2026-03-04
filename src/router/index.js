@@ -186,6 +186,18 @@ const routes = [
         component: () => import('../views/auth/login.vue'),
         meta: { layout: 'auth' },
     },
+    {
+        path: '/oidc-callback',
+        name: 'oidc-callback',
+        component: () => import('../views/auth/oidc-callback.vue'),
+        meta: { layout: 'auth' },
+    },
+    {
+        path: '/oidc-signout-callback',
+        name: 'oidc-signout-callback',
+        component: () => import('../views/auth/oidc-signout-callback.vue'),
+        meta: { layout: 'auth' },
+    },
     //not found
     {
         name: 'notfound',
