@@ -1355,24 +1355,24 @@
                                         </div>
                                     </div>
 
-                                    <div class="row row-space-section">
+                                    <div class="row row-space-section" v-if="isShowSectionMNG">
                                             <div class="col-md-6">
                                             </div>
                                             <div class="col-md-6">
                                                 <div class="row row-space">
                                                     <div class="col-md-5">
-                                                        <label for="txtPDAReviewBy">{{ ReviewMngByText }}</label>
+                                                        <label for="txtPDAReviewByMNG">{{ ReviewMngByText }}</label>
                                                     </div>
                                                     <div class="col-md-7">
-                                                        <input class="form-control form-control-sm text-black" v-model="MngPDAReviewBy" id="txtPDAReviewBy" autocomplete="off" readonly/>
+                                                        <input class="form-control form-control-sm text-black" v-model="MngPDAReviewBy" id="txtPDAReviewByMNG" autocomplete="off" readonly/>
                                                     </div>
                                                 </div>
                                                 <div class="row row-space">
                                                     <div class="col-md-5">
-                                                        <label for="txtPDAReviewOn">{{ReviewMngOnText}}</label>
+                                                        <label for="txtPDAReviewOnMNG">{{ReviewMngOnText}}</label>
                                                     </div>
                                                     <div class="col-md-7">
-                                                        <input class="form-control form-control-sm text-black" v-model="MngPDAReviewOn" id="txtReviewOn" autocomplete="off" readonly/>
+                                                        <input class="form-control form-control-sm text-black" v-model="MngPDAReviewOn" id="txtPDAReviewOnMNG" autocomplete="off" readonly/>
                                                     </div>
                                                 </div>
                                             </div>
@@ -1878,6 +1878,26 @@ const isShowSectionD = computed(() => {
     }
     return isShow;
 });
+
+const isShowSectionMNG = computed(() => {
+    let isShow = true;
+     
+    if (['NEW', 'SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT', 'RE-SUBMIT-APPEAL','DRAFT-SUBMIT'
+    ,'OPEN','OPEN-REJECT','OPEN-APPEAL'
+    ,'PDA-DECISION','PDA-DECISION-APPEAL','ISSUED','ISSUED-APPEAL','ACTION-ISSUED','ISSUED-REJECTED (WA)','ANALYZE-MANAGEMENT'].includes(IssueStatus.value) && store.getters['auth/getUserPlant'] == 2200)
+    {
+        if(PDAReviewBy.value && (IssueStatus.value === 'ACTION-ISSUED' || IssueStatus.value === 'ANALYZE' || IssueStatus.value === 'ANALYZE-MANAGEMENT' ) ){
+            isShow = true;
+        }
+        else{
+            isShow = false;
+        }
+    }else if(store.getters['auth/getUserPlant'] != 2200){
+            isShow = false;
+    }
+    return isShow;
+});
+
 const isShowSectionE = computed(() => {
     let isShow = true; 
     if (['NEW'
