@@ -5213,7 +5213,16 @@ const SubmitRejectOrVoid = async () => {
         data.append('useraction', "PREVIEW");
         data.append('FlowStatus', "RAISE CAR");
     } 
+    else if (isSpAdminVoid.value === true && RejectOrVoid.value === 'VOID' && !['NEW', 'DRAFT-SUBMIT'].includes(IssueStatus.value)) {
+        url = 'ism/issuerMgrVoid';
+        data.append('IssueStatus', 'VOID');
 
+        data.append('mailWStatus', "ISSUER-MGR-VOID");
+        data.append('mailactionType', "IssuerMgrVoid");
+        data.append('sendmailUserAction', "VOID (SP ADMIN)");
+        data.append('FlowStatus', "RAISE CAR");
+        data.append('useraction', "PREVIEW");
+    }
     if( selectedRejectReason.value?.id !== "OTHERS"){
         data.append('rejectReason', selectedRejectReason.value !== undefined ? selectedRejectReason.value?.id : null);
     }
