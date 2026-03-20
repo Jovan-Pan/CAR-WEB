@@ -4741,6 +4741,7 @@ const SubmitRejectOrVoid = async () => {
         data.append('sendmailUserAction', "VOID (SP ADMIN)");
         data.append('FlowStatus', "RAISE CAR");
         data.append('useraction', "PREVIEW");
+        
     }
     if( selectedRejectReason.value?.id !== "OTHERS"){
         data.append('rejectReason', selectedRejectReason.value !== undefined ? selectedRejectReason.value?.id : null);
