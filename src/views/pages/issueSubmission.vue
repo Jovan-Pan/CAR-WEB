@@ -1788,6 +1788,7 @@ import { Modal } from 'bootstrap';
 import { FilterMatchMode } from 'primevue/api';
 import { format } from 'date-fns';
 
+
 //For UI in Section D
 import FiveWhyAnalysis from '@/components/FiveWhyAnalysis.vue';
 
@@ -1973,12 +1974,13 @@ const isUserStatusAuthReject = computed(() => {
     );
 });
 const isUserStatusAuthVoid = computed(() => {
+    debugger
     return UserStatusAuth.value.includes(IssueStatus.value) && isUserStatusAuth.value
     && (
         (userAction.value === 'EDIT' && ['SUBMITED', 'SUBMITED-APPEAL', 'SUBMITED-REJECT'].includes(IssueStatus.value) )
         || (userAction.value === 'ACKNOWLEDGE'  && ['SUBMITED', 'SUBMITED-REJECT'].includes(IssueStatus.value) ) 
         || (userAction.value === 'PDA-APPROVAL'  && ['PDA-DECISION', 'PDA-DECISION-APPEAL'].includes(IssueStatus.value) ) 
-        || (isSpAdminVoid.value === true && !['NEW', 'DRAFT-SUBMIT'].includes(IssueStatus.value))
+        || (isSpAdminVoid.value == true && !['NEW', 'DRAFT-SUBMIT'].includes(IssueStatus.value))
         //|| (userAction.value === 'PDA-REVIEW'  && IssueStatus.value === 'ANALYZE')
     )
      ;
@@ -4730,7 +4732,17 @@ const SubmitRejectOrVoid = async () => {
         data.append('FlowStatus', "RAISE CAR");
         data.append('useraction', "PREVIEW");
     } 
+    else if (isSpAdminVoid.value === true && RejectOrVoid.value === 'VOID' && !['NEW', 'DRAFT-SUBMIT'].includes(IssueStatus.value)) {
+        url = 'ism/issuerMgrVoid';
+        data.append('IssueStatus', 'VOID');
 
+        data.append('mailWStatus', "ISSUER-MGR-VOID");
+        data.append('mailactionType', "IssuerMgrVoid");
+        data.append('sendmailUserAction', "VOID (SP ADMIN)");
+        data.append('FlowStatus', "RAISE CAR");
+        data.append('useraction', "PREVIEW");
+        
+    }
     if( selectedRejectReason.value?.id !== "OTHERS"){
         data.append('rejectReason', selectedRejectReason.value !== undefined ? selectedRejectReason.value?.id : null);
     }
@@ -4777,6 +4789,7 @@ const SubmitRejectOrVoid = async () => {
     }
 };
 const openModalreject = async (btnsource) => {
+    debugger
     Rejectoptions.value = [];
     if(btnsource == 'Reject'){
         const resonforReject= await getReason('REJECTION');
