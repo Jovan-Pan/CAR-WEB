@@ -54,11 +54,17 @@ export default {
     // OIDC login action
     oidcLoginSuccess(context, oidcUser) {
         const profile = oidcUser.profile || {};
+        const userId = profile.sub || profile.email;
+
+        // Preserve user-selected plant from cookie if it exists; fall back to OIDC profile plant
+        const savedCookie = window.$cookies.get('carformUserData' + userId);
+        const plant = savedCookie?.plant || profile.plant;
+
         context.commit('setUserSession', {
-            userId: profile.sub || profile.email,
+            userId,
             userName: profile.name || profile.email,
             userDep: profile.department || '',
-            plant: profile.plant,
+            plant,
             userEmail: profile.email
         });
     },
