@@ -111,16 +111,7 @@ export default {
 
             if (user && user.access_token && !user.expired) {
                 this.setOIDCUser(user);
-
-                if (window.store || store) {
-                    const storeInstance = window.store || store;
-                    await storeInstance.dispatch('auth/oidcLoginSuccess', user);
-                } else {
-                    console.warn('⚠️ Store not available for oidcLoginSuccess dispatch');
-                }
-
                 window.dispatchEvent(new CustomEvent('oidcUserChanged', { detail: user }));
-
                 return user;
             }
 
