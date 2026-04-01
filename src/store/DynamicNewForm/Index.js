@@ -759,6 +759,36 @@ export default {
                 globals.$store.commit('triggerLoading', false)
             }
         },
+        async AIFiveWhyRootCause(_, payload) {
+            try {
+                globals.$store.commit('triggerLoading', true);
+                let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/DynamicNewForm/AIFiveWhyRootCause`;
+
+                const response = await globals.$axios.post(url, payload, {
+                headers: {
+                    'Content-Type': 'multipart/form-data'
+                    }
+                });
+                if (!response.data.success) {
+                    toast.error(response.data.message)
+                    return;
+                }
+                return response.data.content;
+            }
+            catch (e) {
+                if (e.response) {
+                    if (e.response.status === 404) {
+                        toast.warning(`Data Not Found`);
+                        return false;
+                    }
+                }
+
+                toast.error(e.message)
+            }
+            finally {
+                globals.$store.commit('triggerLoading', false)
+            }
+        },
         async ReviewerReject(_, payload) {
             try {
                 globals.$store.commit('triggerLoading', true);

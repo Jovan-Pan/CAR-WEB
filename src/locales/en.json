@@ -215,7 +215,9 @@
 
         "sourceOfSupply" : "Issue To",
         "SelectSourceOfSupply" : "Please Select Issue To",
-        "plant" : "Plant Abbreviation"
+        "plant" : "Plant Abbreviation",
+
+        "Horizontalexpansion" : "Horizontal expansion"
     },
 
     "menu": {
