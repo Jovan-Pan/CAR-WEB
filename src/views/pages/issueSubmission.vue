@@ -1228,7 +1228,7 @@
                                                 </div>
                                                 <div class="col-md-7">
                                                     <textarea ref="ActionCommentRef" class="form-control form-control-sm text-black" v-model="ActionComment" id="txtActionComment" maxlength="150"
-                                                    rows="2" :disabled="!isActionCommentEnabled" :placeholder="$t('issuesubmission.maxInputComment')"></textarea>
+                                                    rows="2" :disabled="!isActionCommentEnabled" :placeholder="$t('issuesubmission.Horizontalexpansion')"></textarea>
                                                     <small v-if="isActionCommentEnabled">{{ ActionCommentcharactersLeft }} character left</small>
                                                 </div>
                                             </div>
@@ -4172,6 +4172,12 @@ const ProcessSubmit = async () => {
         url= 'ism/ReceiverApproval';
         data.append('IssueStatus', 'ANALYZE');
 
+            const dateStr = ReviewDate.value;
+            const [day, month, year] = dateStr.split('-').map(Number);
+            const date = new Date(year, month - 1, day);
+            date.setHours(23, 59, 59, 999);
+            
+            data.append('ReviewDate', date.toISOString());
         data.append('Comment', ActionApprComment.value !== undefined && ActionApprComment.value !== null ? ActionApprComment.value : '');
         data.append('mailWStatus', "ANALYZE");
         data.append('sendmailUserAction', "Supplier Action Approved");

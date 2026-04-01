@@ -1111,6 +1111,11 @@
                                                 </fieldset>
                                             </div>
                                         </div>
+                                        <div class="row row-space-section" v-if="fiveWhyData && isShowWhysReason">
+                                            <div class="col-md-12">
+                                                <FiveWhyAnalysis :data="fiveWhyData" :is-dark-mode="isDarkMode" />
+                                            </div>
+                                        </div>
                                     </div>
                                     
                                     <div class="row row-space-section">
@@ -1786,8 +1791,13 @@ import Swal from 'sweetalert2';
 import { Modal } from 'bootstrap';
 import { FilterMatchMode } from 'primevue/api';
 
+//For UI in Section D
+import FiveWhyAnalysis from '@/components/FiveWhyAnalysis.vue';
+const fiveWhyData = ref(null);
+
 const components = {
-    VueDatePicker
+    VueDatePicker,
+    FiveWhyAnalysis
 };
 
 const route = useRoute()
@@ -3859,9 +3869,12 @@ const ProcessSubmit = async () => {
     data.append('VendorDesc', selectedVendor.value !== undefined ? (selectedVendor.value?.vendDesc?.toString() || '') : null);
     data.append('SourceofSupply', selectedSourceOfSupply.value !== undefined ? (selectedSourceOfSupply.value?.id?.toString() || '') : null);
     data.append('TeamSeaPlant', selectedSourcePlant.value !== undefined ? (selectedSourcePlant.value?.id?.toString() || '') : null);
+
+    const Language = localStorage.getItem('i18n_locale');
+    data.append('FiveWhyLang', Language);
    ;
     data.set('buttonText',buttonText.value !==undefined && buttonText.value !== null ? buttonText.value : '');
-        
+    
     let dynamicIndex = 0;
     Object.entries(dynamicModels.value).forEach(([key, { value, fieldType }]) => {
     let fieldValue = value;
@@ -4684,6 +4697,7 @@ uniqueData.forEach(item => {
             data.append('MainStatus', "CLOSED");
             data.append('sendmailUserAction', "Issue Approve To Complete");
         } 
+        debugger
         const dateStr = ReviewDate.value;
         const [day, month, year] = dateStr.split('-').map(Number);
         const date = new Date(year, month - 1, day);
@@ -4717,7 +4731,6 @@ uniqueData.forEach(item => {
         data.append('useraction', "PREVIEW");
         data.append('FlowStatus', "VERIFICATION");
     }
-
     if(url != ''){
     
         var result = await store.dispatch(url, data);
@@ -4743,7 +4756,6 @@ uniqueData.forEach(item => {
                         }
                     }
                 }
-
                 Swal.fire({
                     title: 'Success!',
                     text: result.message,
@@ -5635,6 +5647,19 @@ if (fieldConfig?.length) {
                 }
                 else{
                     PDAReviewComment.value = result.maindata[0].pdaReviewComment;
+                }
+
+                // Parse FiveWhyOutput (tetap di issueSubmission)
+                if (IssueFeedbackdata.value?.fiveWhyOutput) {
+                    try {
+                        fiveWhyData.value = JSON.parse(IssueFeedbackdata.value.fiveWhyOutput);
+                        console.log('FiveWhy Data loaded:', fiveWhyData.value);
+                    } catch (e) {
+                        console.error('Error parsing FiveWhyOutput:', e);
+                        fiveWhyData.value = null;
+                    }
+                } else {
+                    fiveWhyData.value = null;
                 }
 
                 ReviewComment.value = result.maindata[0].reviewComment;
@@ -8253,5 +8278,17 @@ const GetSourceOfSupplyOptions = async () => {
         }));
     }
 }
+// const AIFiveWhyRootCause = async (FormType,IssueStatus) => {
+//     const Language = localStorage.getItem('i18n_locale');
+//     const payload = {
+//         Userplant: store.getters['auth/getUserPlant'],
+//         FiveWhyLang: Language,
+//         FormType : FormType,
+//         IssueStatus : IssueStatus,
+//         FormNumber : FormNumber
+//     }
+
+//     const result = await store.dispatch('dnf/AIFiveWhyRootCause', payload);
+// }
 
 </script>
