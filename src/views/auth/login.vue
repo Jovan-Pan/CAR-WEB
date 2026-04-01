@@ -162,18 +162,15 @@
                     window.$appSetting.setOIDCUser(oidcUser);
 
                     await store.dispatch('auth/oidcLoginSuccess', oidcUser);
-
-                    const data = {
-                        plant: oidcUser.profile.plant,
-                        userId: oidcUser.profile.sub
-                    }
-
-                    router.push({ name: 'home' })
                 } else {
+                    const redirectPath = new URLSearchParams(window.location.search).get('redirect') || '/';
+                    sessionStorage.setItem('oidc_redirect', redirectPath);
                     window.$appSetting.oidcLogin();
                 }
             } else {
                 // Fallback: redirect to OIDC login if manager not ready
+                const redirectPath = new URLSearchParams(window.location.search).get('redirect') || '/';
+                sessionStorage.setItem('oidc_redirect', redirectPath);
                 window.$appSetting.oidcLogin();
             }
             return;

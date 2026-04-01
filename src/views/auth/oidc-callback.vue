@@ -32,12 +32,9 @@ onMounted(async () => {
       window.dispatchEvent(new Event('oidcUserChanged'));
 
       store.dispatch('auth/oidcLoginSuccess', user);
-      const data = {
-        plant: user.profile.plant,
-        userId: user.profile.sub
-      }
-
-      router.replace('/');
+      const redirectTo = sessionStorage.getItem('oidc_redirect') || '/';
+      sessionStorage.removeItem('oidc_redirect');
+      router.replace(redirectTo);
     } catch (e) {
       router.replace('/auth/login');
     }
