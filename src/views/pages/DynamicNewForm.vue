@@ -4897,6 +4897,7 @@ const SaveASDraft = async () => {
             data.append('IssueStatus', 'DRAFT-SUBMIT');
             data.append('MainStatus', "CAR RAISE");
             data.append('FlowStatus', "RAISE CAR");
+            data.append('mailactionType', "NewFormSaveAsDraft");
             url= 'dnf/ProcessSubmit';
         }
     // }
