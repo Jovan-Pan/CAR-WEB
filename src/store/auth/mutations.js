@@ -27,8 +27,8 @@ export default {
         //SAVE USER SESSION IN COOKIE
         window.$cookies.set('carformUserData' + state.userId, JSON.stringify(userData))
 
-        // Only redirect when userId was provided in payload (full login)
-        if (payload.userId) {
+        // Only redirect when userId was provided in payload (full login) and not suppressed
+        if (payload.userId && !payload.skipRedirect) {
             const queryString = window.location.search;
             const urlParams = new URLSearchParams(queryString);
             const redirectPath = urlParams.get('redirect') || '/';
