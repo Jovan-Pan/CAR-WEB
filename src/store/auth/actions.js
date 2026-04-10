@@ -51,7 +51,7 @@ export default {
 
         await loginBase(context, payload, url, data);
     },
-    // OIDC login action
+    // OIDC login action (redirects after setting session)
     oidcLoginSuccess(context, oidcUser) {
         const profile = oidcUser.profile || {};
         const userId = profile.sub || profile.email;
@@ -66,6 +66,25 @@ export default {
             userDep: profile.department || '',
             plant,
             userEmail: profile.email
+        });
+    },
+    // OIDC silent session refresh — updates Vuex state without redirecting.
+    // Used during App.vue initialization so stale persisted state is replaced
+    // before any page component mounts and makes API calls.
+    oidcSilentRefresh(context, oidcUser) {
+        const profile = oidcUser.profile || {};
+        const userId = profile.sub || profile.email;
+
+        const savedCookie = window.$cookies.get('carformUserData' + userId);
+        const plant = savedCookie?.plant || profile.plant;
+
+        context.commit('setUserSession', {
+            userId,
+            userName: profile.name || profile.email,
+            userDep: profile.department || '',
+            plant,
+            userEmail: profile.email,
+            skipRedirect: true
         });
     },
     async regenerateTokenForUser(context) {

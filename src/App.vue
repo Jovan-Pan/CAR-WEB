@@ -60,6 +60,7 @@ async function initializeOIDC() {
 
         if (user) {
             oidcUser.value = user;
+            await store.dispatch('auth/oidcSilentRefresh', user);
         }
 
         return true;
