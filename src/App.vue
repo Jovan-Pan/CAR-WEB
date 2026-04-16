@@ -74,7 +74,7 @@ onMounted(async () => {
     if (enableSSO.value) {
         const timeoutId = setTimeout(() => {
             isInitializingOIDC.value = false;
-        }, 5000);
+        }, 12000); // Must exceed OIDC silentRequestTimeout (10000ms) to avoid race condition
 
         try {
             await initializeOIDC();
