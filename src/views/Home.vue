@@ -832,38 +832,34 @@ onBeforeMount(async () => {
 });
 
 const loadDashboardData = async () => {
-    await GetFormAuthorize();
-    await initializeFormTypeDropdownOptions();
-    await AllFlow();
-    if(store.getters['auth/getUserDept'] === 'VEND')
-    {
-    await IsvendorAllowAllDataToAcc();
-    }
-    const usrSttsAuth= await getUserStatusAuthorize();
-    if(usrSttsAuth){
-        if (usrSttsAuth.includes('ACTION-ISSUED')) {
-            usrSttsAuth.push('ISSUED-REJECTED (WA)');
-        }
-        if (usrSttsAuth.includes('SUBMITED-EDIT')) {
-            usrSttsAuth.push('SUBMITED-REJECT');
-            usrSttsAuth.push('SUBMITED-APPEAL');
-        }
-        if (usrSttsAuth.includes('SUBMITED')) {
-            usrSttsAuth.push('RE-SUBMIT');
-            usrSttsAuth.push('RE-SUBMIT-APPEAL');
-        }
+    const isVend = store.getters['auth/getUserDept'] === 'VEND';
 
-        UserStatusAuth.value = usrSttsAuth;
-    }
+    // Phase 1: fire all independent requests in parallel.
+    // The form-type chain (initializeFormTypeDropdownOptions → AllFlow) runs as a unit
+    // alongside the other independent calls.
+    const phase1 = [
+        GetFormAuthorize(),
+        getUserStatusAuthorize().then(usrSttsAuth => {
+            if (usrSttsAuth) {
+                if (usrSttsAuth.includes('ACTION-ISSUED')) usrSttsAuth.push('ISSUED-REJECTED (WA)');
+                if (usrSttsAuth.includes('SUBMITED-EDIT')) { usrSttsAuth.push('SUBMITED-REJECT'); usrSttsAuth.push('SUBMITED-APPEAL'); }
+                if (usrSttsAuth.includes('SUBMITED')) { usrSttsAuth.push('RE-SUBMIT'); usrSttsAuth.push('RE-SUBMIT-APPEAL'); }
+                UserStatusAuth.value = usrSttsAuth;
+            }
+        }),
+        initializeFormTypeDropdownOptions().then(() => AllFlow()),
+    ];
+    if (isVend) phase1.push(IsvendorAllowAllDataToAcc());
+    await Promise.all(phase1);
 
-    if(vendorAllowAllDataToAcc.value || store.getters['auth/getUserDept'] !== 'VEND'){
-        await GetSystemDeptVsUser();
-        await getProduct();
+    // Phase 2: dept and product lists are independent of each other, but both need
+    // vendorAllowAllDataToAcc (set in phase 1) to determine whether to run.
+    if (vendorAllowAllDataToAcc.value || !isVend) {
+        await Promise.all([GetSystemDeptVsUser(), getProduct()]);
     }
 
-    // if(SuppOrDeptoptions.value && Productoptions.value){
-        await GetTotalRecordForEachStts();
-    // }
+    // Phase 3: stats query depends on SuppOrDeptoptions and Productoptions from phase 2.
+    await GetTotalRecordForEachStts();
 };
 
 onMounted(async () => {
