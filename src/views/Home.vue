@@ -840,50 +840,58 @@ onBeforeMount(async () => {
     
 });
 
+const loadDashboardData = async () => {
+    await GetFormAuthorize();
+    await initializeFormTypeDropdownOptions();
+    await AllFlow();
+    if(store.getters['auth/getUserDept'] === 'VEND')
+    {
+    await IsvendorAllowAllDataToAcc();
+    }
+    const usrSttsAuth= await getUserStatusAuthorize();
+    if(usrSttsAuth){
+        if (usrSttsAuth.includes('ACTION-ISSUED')) {
+            usrSttsAuth.push('ISSUED-REJECTED (WA)');
+        }
+        if (usrSttsAuth.includes('SUBMITED-EDIT')) {
+            usrSttsAuth.push('SUBMITED-REJECT');
+            usrSttsAuth.push('SUBMITED-APPEAL');
+        }
+        if (usrSttsAuth.includes('SUBMITED')) {
+            usrSttsAuth.push('RE-SUBMIT');
+            usrSttsAuth.push('RE-SUBMIT-APPEAL');
+        }
+
+        UserStatusAuth.value = usrSttsAuth;
+    }
+
+    if(vendorAllowAllDataToAcc.value || store.getters['auth/getUserDept'] !== 'VEND'){
+        await GetSystemDeptVsUser();
+        await getProduct();
+    }
+
+    const DefDataShow = await getGlobalsetting('DefDataShow');
+    if(DefDataShow != null){
+        setDefDataShow.value = DefDataShow[0].settingValue;
+    }
+
+    // if(SuppOrDeptoptions.value && Productoptions.value){
+        await GetTotalRecordForEachStts();
+    // }
+};
+
 onMounted(async () => {
     if(store.getters['auth/getUserPlant']){
-        await GetFormAuthorize();
-        await initializeFormTypeDropdownOptions();
-        await AllFlow();
-        if(store.getters['auth/getUserDept'] === 'VEND')
-        {
-        await IsvendorAllowAllDataToAcc();
-        }
-        const usrSttsAuth= await getUserStatusAuthorize();
-        if(usrSttsAuth){
-            if (usrSttsAuth.includes('ACTION-ISSUED')) {
-                usrSttsAuth.push('ISSUED-REJECTED (WA)');
-            }
-            if (usrSttsAuth.includes('SUBMITED-EDIT')) {
-                usrSttsAuth.push('SUBMITED-REJECT');
-                usrSttsAuth.push('SUBMITED-APPEAL');
-            }
-            if (usrSttsAuth.includes('SUBMITED')) {
-                usrSttsAuth.push('RE-SUBMIT');
-                usrSttsAuth.push('RE-SUBMIT-APPEAL');
-            }
-            
-            UserStatusAuth.value = usrSttsAuth;
-        }
-
-        if(vendorAllowAllDataToAcc.value || store.getters['auth/getUserDept'] !== 'VEND'){
-            await GetSystemDeptVsUser();
-            await getProduct();
-        }
-
-        const DefDataShow = await getGlobalsetting('DefDataShow'); 
-        if(DefDataShow != null){
-            setDefDataShow.value = DefDataShow[0].settingValue;
-        }
-        
-        // if(SuppOrDeptoptions.value && Productoptions.value){
-            await GetTotalRecordForEachStts();
-        // }
+        await loadDashboardData();
     }
 });
 
 
-watch(() => store.getters['auth/getUserPlant'], (newVal) => {
+watch(() => store.getters['auth/getUserPlant'], async (newVal, oldVal) => {
+    if (newVal && !oldVal) {
+        // Plant became available after mount (OIDC completed late) — run initialization now
+        await loadDashboardData();
+    }
     if (!newVal) {
         router.push({ name: 'login' });
     }
