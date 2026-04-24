@@ -594,15 +594,6 @@ const GetFormAuthorize = async () => {
     }
 }
 
-const getGlobalsetting = async (settingid) => {
-    const data = {
-        plant: store.getters['auth/getUserPlant'],
-        settingID: settingid,
-        system: "CAR",
-    }
-    return await store.dispatch('common/GetGlobalsetting', data);
-    
-}
 
 const DynamicFlow = ref([]);
     const GetDynamicFlowConfiguration = async () => {
@@ -868,11 +859,6 @@ const loadDashboardData = async () => {
     if(vendorAllowAllDataToAcc.value || store.getters['auth/getUserDept'] !== 'VEND'){
         await GetSystemDeptVsUser();
         await getProduct();
-    }
-
-    const DefDataShow = await getGlobalsetting('DefDataShow');
-    if(DefDataShow != null){
-        setDefDataShow.value = DefDataShow[0].settingValue;
     }
 
     // if(SuppOrDeptoptions.value && Productoptions.value){
