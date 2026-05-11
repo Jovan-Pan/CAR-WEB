@@ -67,7 +67,7 @@ axiosInstance.interceptors.response.use(
                         if (!user || user.expired) {
                             // Try silent renew
                             user = await window.$appSetting.oidcManager.signinSilent();
-                            store.dispatch('auth/oidcLoginSuccess', user);
+                            store.dispatch('auth/oidcSilentRefresh', user);
                         }
                         // Retry the original request with renewed token if needed
                         return await axiosInstance.request(error.config);
