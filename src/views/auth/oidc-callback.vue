@@ -25,6 +25,9 @@ import '@/assets/sass/authentication/auth-boxed.scss';
 const store = useStore();
 const router = useRouter();
 onMounted(async () => {
+  const savedRedirect = sessionStorage.getItem('oidc_redirect') || '/';
+  sessionStorage.removeItem('oidc_redirect');
+
   if (window.$appSetting.oidcManager) {
     try {
       const user = await window.$appSetting.oidcManager.signinRedirectCallback();
@@ -32,20 +35,23 @@ onMounted(async () => {
       window.dispatchEvent(new Event('oidcUserChanged'));
 
       await store.dispatch('auth/oidcSilentRefresh', user);
-      const redirectTo = sessionStorage.getItem('oidc_redirect') || '/';
-      sessionStorage.removeItem('oidc_redirect');
-      router.replace(redirectTo);
+      router.replace(savedRedirect);
     } catch (e) {
-      // Preserve the intended destination so login.vue can redirect there after re-auth
-      const storedRedirect = sessionStorage.getItem('oidc_redirect');
-      if (storedRedirect && storedRedirect !== '/') {
-        router.replace({ path: '/auth/login', query: { redirect: storedRedirect } });
+      // Re-store redirect so login.vue can pick it up after re-auth
+      if (savedRedirect !== '/') {
+        sessionStorage.setItem('oidc_redirect', savedRedirect);
+        router.replace({ path: '/auth/login', query: { redirect: savedRedirect } });
       } else {
         router.replace('/auth/login');
       }
     }
   } else {
-    router.replace('/auth/login');
+    if (savedRedirect !== '/') {
+      sessionStorage.setItem('oidc_redirect', savedRedirect);
+      router.replace({ path: '/auth/login', query: { redirect: savedRedirect } });
+    } else {
+      router.replace('/auth/login');
+    }
   }
 });
 </script>
