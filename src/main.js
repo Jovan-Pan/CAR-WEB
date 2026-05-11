@@ -59,6 +59,10 @@ axiosInstance.interceptors.response.use(
         if (error.config && error.response && error.response.status === 401) {
             // SSO logic
             if (enableSSO) {
+                if (error.config._retry) {
+                    return Promise.reject(error);
+                }
+                error.config._retry = true;
                 if (window.$appSetting.oidcManager) {
                     try {
                         // Check if OIDC user exists and is expired
@@ -76,6 +80,8 @@ axiosInstance.interceptors.response.use(
                         await window.$appSetting.oidcManager.signinRedirect();
                         return Promise.reject(e);
                     }
+                } else {
+                    return Promise.reject(error);
                 }
             } else {
                 // Local auth logic (existing)
