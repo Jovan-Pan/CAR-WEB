@@ -99,10 +99,11 @@
     import { useI18n } from 'vue-i18n';
     import Multiselect from '@suadelabs/vue3-multiselect';
     import '@suadelabs/vue3-multiselect/dist/vue3-multiselect.css';
+    import { useRoute } from 'vue-router';
     import router from '@/router';
 
     const i18n = useI18n();
-
+    const route = useRoute();
     const store = useStore();
 
     const showLanguageToggle = process.env.VUE_APP_SHOW_LANGUAGE_TOGGLE === 'true';
@@ -161,21 +162,18 @@
                 if (oidcUser && !oidcUser.expired) {
                     window.$appSetting.setOIDCUser(oidcUser);
                     await store.dispatch('auth/oidcSilentRefresh', oidcUser);
-                    // Check URL ?redirect= first, then fall back to sessionStorage (set by oidc-callback error path)
-                    const redirectPath = new URLSearchParams(window.location.search).get('redirect')
+                    const redirectPath = route.query.redirect
                         || sessionStorage.getItem('oidc_redirect')
                         || '/';
                     sessionStorage.removeItem('oidc_redirect');
                     router.replace(redirectPath);
                 } else {
-                    // No user or expired token — do a fresh OIDC redirect, preserving the target URL
-                    const redirectPath = new URLSearchParams(window.location.search).get('redirect') || '/';
+                    const redirectPath = route.query.redirect || sessionStorage.getItem('oidc_redirect') || '/';
                     sessionStorage.setItem('oidc_redirect', redirectPath);
                     window.$appSetting.oidcLogin();
                 }
             } else {
-                // Fallback: redirect to OIDC login if manager not ready
-                const redirectPath = new URLSearchParams(window.location.search).get('redirect') || '/';
+                const redirectPath = route.query.redirect || sessionStorage.getItem('oidc_redirect') || '/';
                 sessionStorage.setItem('oidc_redirect', redirectPath);
                 window.$appSetting.oidcLogin();
             }

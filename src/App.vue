@@ -42,6 +42,13 @@ async function initializeOIDC() {
         return true;
     }
 
+    // Callback pages handle their own OIDC flow — skip init to avoid signinSilent
+    // invalidating the authorization code already in the URL
+    const path = window.location.pathname;
+    if (path.includes('oidc-callback') || path.includes('oidc-signout')) {
+        return true;
+    }
+
     let attempts = 0;
     const maxAttempts = 20;
 
