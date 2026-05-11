@@ -158,11 +158,11 @@
             // SSO enabled: check OIDC login status using getUser()
             if (window.$appSetting.oidcManager) {
                 const oidcUser = await window.$appSetting.oidcManager.getUser();
-                if (oidcUser) {
+                if (oidcUser && !oidcUser.expired) {
                     window.$appSetting.setOIDCUser(oidcUser);
-
                     await store.dispatch('auth/oidcLoginSuccess', oidcUser);
                 } else {
+                    // No user or expired token — do a fresh OIDC redirect, preserving the target URL
                     const redirectPath = new URLSearchParams(window.location.search).get('redirect') || '/';
                     sessionStorage.setItem('oidc_redirect', redirectPath);
                     window.$appSetting.oidcLogin();

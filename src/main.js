@@ -76,7 +76,11 @@ axiosInstance.interceptors.response.use(
                         // Retry the original request with renewed token if needed
                         return await axiosInstance.request(error.config);
                     } catch (e) {
-                        // Silent renew failed, redirect to OIDC login
+                        // Silent renew failed — save current route so the callback can return here
+                        const currentPath = router.currentRoute.value.fullPath;
+                        if (!currentPath.startsWith('/auth/') && !currentPath.startsWith('/oidc')) {
+                            sessionStorage.setItem('oidc_redirect', currentPath);
+                        }
                         await window.$appSetting.oidcManager.signinRedirect();
                         return Promise.reject(e);
                     }
