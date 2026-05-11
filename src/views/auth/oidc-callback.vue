@@ -31,7 +31,7 @@ onMounted(async () => {
       window.$appSetting.setOIDCUser(user);
       window.dispatchEvent(new Event('oidcUserChanged'));
 
-      store.dispatch('auth/oidcLoginSuccess', user);
+      await store.dispatch('auth/oidcSilentRefresh', user);
       const redirectTo = sessionStorage.getItem('oidc_redirect') || '/';
       sessionStorage.removeItem('oidc_redirect');
       router.replace(redirectTo);
