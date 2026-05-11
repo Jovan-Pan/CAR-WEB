@@ -160,7 +160,13 @@
                 const oidcUser = await window.$appSetting.oidcManager.getUser();
                 if (oidcUser && !oidcUser.expired) {
                     window.$appSetting.setOIDCUser(oidcUser);
-                    await store.dispatch('auth/oidcLoginSuccess', oidcUser);
+                    await store.dispatch('auth/oidcSilentRefresh', oidcUser);
+                    // Check URL ?redirect= first, then fall back to sessionStorage (set by oidc-callback error path)
+                    const redirectPath = new URLSearchParams(window.location.search).get('redirect')
+                        || sessionStorage.getItem('oidc_redirect')
+                        || '/';
+                    sessionStorage.removeItem('oidc_redirect');
+                    router.replace(redirectPath);
                 } else {
                     // No user or expired token — do a fresh OIDC redirect, preserving the target URL
                     const redirectPath = new URLSearchParams(window.location.search).get('redirect') || '/';

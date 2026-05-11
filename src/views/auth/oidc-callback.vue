@@ -36,7 +36,13 @@ onMounted(async () => {
       sessionStorage.removeItem('oidc_redirect');
       router.replace(redirectTo);
     } catch (e) {
-      router.replace('/auth/login');
+      // Preserve the intended destination so login.vue can redirect there after re-auth
+      const storedRedirect = sessionStorage.getItem('oidc_redirect');
+      if (storedRedirect && storedRedirect !== '/') {
+        router.replace({ path: '/auth/login', query: { redirect: storedRedirect } });
+      } else {
+        router.replace('/auth/login');
+      }
     }
   } else {
     router.replace('/auth/login');

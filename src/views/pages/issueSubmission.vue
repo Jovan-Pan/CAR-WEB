@@ -1974,7 +1974,7 @@ const isUserStatusAuthReject = computed(() => {
     );
 });
 const isUserStatusAuthVoid = computed(() => {
-    debugger
+    
     return UserStatusAuth.value.includes(IssueStatus.value) && isUserStatusAuth.value
     && (
         (userAction.value === 'EDIT' && ['SUBMITED', 'SUBMITED-APPEAL', 'SUBMITED-REJECT'].includes(IssueStatus.value) )
@@ -4795,7 +4795,7 @@ const SubmitRejectOrVoid = async () => {
     }
 };
 const openModalreject = async (btnsource) => {
-    debugger
+    
     Rejectoptions.value = [];
     if(btnsource == 'Reject'){
         const resonforReject= await getReason('REJECTION');
