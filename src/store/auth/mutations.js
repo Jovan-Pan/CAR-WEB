@@ -68,10 +68,13 @@ export default {
         state.userEmail = null
         state.vendorcode = null
         state.vendorname = null
-        
-        // //REDIRECT TO LOGIN
-        router.push({ name: 'login' })
-        
+
+        const currentPath = router.currentRoute.value.fullPath;
+        if (currentPath && !currentPath.startsWith('/auth/')) {
+            router.push({ name: 'login', query: { redirect: currentPath } });
+        } else {
+            router.push({ name: 'login' });
+        }
     },
 
     redirectToLogin(_) {
