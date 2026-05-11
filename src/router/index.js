@@ -256,6 +256,10 @@ const router = new createRouter({
     },
 });
 
+router.afterEach((to, from) => {
+    console.log('[router]', from?.fullPath ?? '(init)', '->', to.fullPath);
+});
+
 router.beforeEach((to, from, next) => {
     
     if (to.meta && to.meta.layout && to.meta.layout == 'auth') {
