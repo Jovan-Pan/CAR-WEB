@@ -82,9 +82,15 @@ axiosInstance.interceptors.response.use(
                             sessionStorage.setItem('oidc_redirect', currentPath);
                         }
                         await window.$appSetting.oidcManager.signinRedirect();
-                        return Promise.reject(e);
+                        // Page is navigating away — return a never-settling promise
+                        // so callers don't receive a rejection and show an error toast
+                        return new Promise(() => {});
                     }
                 } else {
+                    // No OIDC manager yet — suppress 401 on auth pages, reject elsewhere
+                    if (router.currentRoute.value.fullPath.startsWith('/auth/')) {
+                        return new Promise(() => {});
+                    }
                     return Promise.reject(error);
                 }
             } else {
