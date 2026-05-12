@@ -4697,7 +4697,7 @@ uniqueData.forEach(item => {
             data.append('MainStatus', "CLOSED");
             data.append('sendmailUserAction', "Issue Approve To Complete");
         } 
-        debugger
+        
         const dateStr = ReviewDate.value;
         const [day, month, year] = dateStr.split('-').map(Number);
         const date = new Date(year, month - 1, day);
