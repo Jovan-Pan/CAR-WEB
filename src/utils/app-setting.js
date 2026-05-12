@@ -33,21 +33,23 @@ export default {
                 this.toggleLanguage(item);
             }
         }
-        // OIDC SSO initialization using Vuex config
-        const enableSSO = store.state.config && store.getters['config/getEnableSSO'];
-        if (enableSSO) {
-            const baseUrl = window.location.origin + (process.env.VUE_APP_BASE_PATH || '/');
-            this.initOIDC({
-                OIDC_AUTHORITY: process.env.VUE_APP_OIDC_AUTHORITY,
-                OIDC_CLIENT_ID: process.env.VUE_APP_OIDC_CLIENT_ID,
-                OIDC_REDIRECT_URI: baseUrl + (process.env.VUE_APP_OIDC_REDIRECT_URI.startsWith('/') ? process.env.VUE_APP_OIDC_REDIRECT_URI : '/' + process.env.VUE_APP_OIDC_REDIRECT_URI),
-                OIDC_SILENT_REDIRECT_URI:
-                    baseUrl + (process.env.VUE_APP_OIDC_SILENT_REDIRECT_URI.startsWith('/') ? process.env.VUE_APP_OIDC_SILENT_REDIRECT_URI : '/' + process.env.VUE_APP_OIDC_SILENT_REDIRECT_URI),
-                OIDC_SIGNOUT_REDIRECT_URI:
-                    baseUrl + (process.env.VUE_APP_OIDC_SIGNOUT_REDIRECT_URI.startsWith('/') ? process.env.VUE_APP_OIDC_SIGNOUT_REDIRECT_URI : '/' + process.env.VUE_APP_OIDC_SIGNOUT_REDIRECT_URI),
-                OIDC_SCOPE: process.env.VUE_APP_OIDC_SCOPE || 'openid profile email splapi1.scope',
-            });
-        }
+        this.initOIDCFromConfig();
+    },
+
+    initOIDCFromConfig() {
+        if (this.oidcManager) return; // already initialized
+        const enableSSO = store.getters['config/getEnableSSO'];
+        if (!enableSSO) return;
+        const baseUrl = window.location.origin + (process.env.VUE_APP_BASE_PATH || '/');
+        const toAbsolute = (p) => baseUrl + (p.startsWith('/') ? p : '/' + p);
+        return this.initOIDC({
+            OIDC_AUTHORITY: process.env.VUE_APP_OIDC_AUTHORITY,
+            OIDC_CLIENT_ID: process.env.VUE_APP_OIDC_CLIENT_ID,
+            OIDC_REDIRECT_URI: toAbsolute(process.env.VUE_APP_OIDC_REDIRECT_URI),
+            OIDC_SILENT_REDIRECT_URI: toAbsolute(process.env.VUE_APP_OIDC_SILENT_REDIRECT_URI),
+            OIDC_SIGNOUT_REDIRECT_URI: toAbsolute(process.env.VUE_APP_OIDC_SIGNOUT_REDIRECT_URI),
+            OIDC_SCOPE: process.env.VUE_APP_OIDC_SCOPE || 'openid profile email splapi1.scope',
+        });
     },
 
     toggleLanguage(item) {
