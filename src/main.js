@@ -33,6 +33,10 @@ await store.dispatch('config/fetchAndSetConfig');
 let transactionApiUrl = store.getters['config/getTransactionApiUrl'];
 let enableSSO = store.getters['config/getEnableSSO'];
 
+// Ensure OIDC is initialized even when config wasn't cached (e.g. incognito/first-load)
+// init() runs before fetchAndSetConfig, so enableSSO may have been false at that point
+await window.$appSetting.initOIDCFromConfig();
+
 axiosInstance.interceptors.request.use(async function (config) {
     if (config.url.includes(transactionApiUrl))
         config.withCredentials = true;
