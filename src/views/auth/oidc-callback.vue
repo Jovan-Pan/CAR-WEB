@@ -31,12 +31,17 @@ onMounted(async () => {
   if (window.$appSetting.oidcManager) {
     try {
       const user = await window.$appSetting.oidcManager.signinRedirectCallback();
+      console.log('[oidc-callback] savedRedirect:', savedRedirect);
+      console.log('[oidc-callback] profile:', JSON.stringify(user?.profile));
       window.$appSetting.setOIDCUser(user);
       window.dispatchEvent(new Event('oidcUserChanged'));
 
       await store.dispatch('auth/oidcSilentRefresh', user);
+      console.log('[oidc-callback] after oidcSilentRefresh — isLoggedIn:', store.getters['auth/isLoggedIn'], '| userId:', store.state.auth?.userId);
+      console.log('[oidc-callback] navigating to:', savedRedirect);
       router.replace(savedRedirect);
     } catch (e) {
+      console.error('[oidc-callback] CATCH:', e?.message || e, '| savedRedirect:', savedRedirect);
       // Re-store redirect so login.vue can pick it up after re-auth
       if (savedRedirect !== '/') {
         sessionStorage.setItem('oidc_redirect', savedRedirect);
