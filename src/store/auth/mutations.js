@@ -32,8 +32,6 @@ export default {
             const queryString = window.location.search;
             const urlParams = new URLSearchParams(queryString);
             const redirectPath = urlParams.get('redirect') || '/';
-            console.warn('[setUserSession] navigating to:', redirectPath, '| current URL:', window.location.href);
-            console.trace('[setUserSession] navigation stack trace');
             router.push(redirectPath);
         }
     },
