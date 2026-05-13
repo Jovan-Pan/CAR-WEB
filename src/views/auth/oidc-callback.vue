@@ -25,26 +25,23 @@ import '@/assets/sass/authentication/auth-boxed.scss';
 const store = useStore();
 const router = useRouter();
 onMounted(async () => {
+  // Read but do NOT remove — leave it so login.vue can consume it if this callback
+  // triggers a secondary navigation to /auth/login (e.g. from layout guards or watchers)
   const savedRedirect = sessionStorage.getItem('oidc_redirect') || '/';
-  sessionStorage.removeItem('oidc_redirect');
 
   if (window.$appSetting.oidcManager) {
     try {
       const user = await window.$appSetting.oidcManager.signinRedirectCallback();
-      console.log('[oidc-callback] savedRedirect:', savedRedirect);
-      console.log('[oidc-callback] profile:', JSON.stringify(user?.profile));
       window.$appSetting.setOIDCUser(user);
       window.dispatchEvent(new Event('oidcUserChanged'));
-
       await store.dispatch('auth/oidcSilentRefresh', user);
-      console.log('[oidc-callback] after oidcSilentRefresh — isLoggedIn:', store.getters['auth/isLoggedIn'], '| userId:', store.state.auth?.userId);
-      console.log('[oidc-callback] navigating to:', savedRedirect);
+      // Do NOT remove oidc_redirect here — login.vue owns the cleanup.
+      // If a secondary navigation to /auth/login fires (e.g. from layout guards),
+      // login.vue must still be able to find the correct destination.
       router.replace(savedRedirect);
     } catch (e) {
-      console.error('[oidc-callback] CATCH:', e?.message || e, '| savedRedirect:', savedRedirect);
-      // Re-store redirect so login.vue can pick it up after re-auth
+      // sessionStorage.oidc_redirect is still set — login.vue will read it
       if (savedRedirect !== '/') {
-        sessionStorage.setItem('oidc_redirect', savedRedirect);
         router.replace({ path: '/auth/login', query: { redirect: savedRedirect } });
       } else {
         router.replace('/auth/login');
@@ -52,7 +49,6 @@ onMounted(async () => {
     }
   } else {
     if (savedRedirect !== '/') {
-      sessionStorage.setItem('oidc_redirect', savedRedirect);
       router.replace({ path: '/auth/login', query: { redirect: savedRedirect } });
     } else {
       router.replace('/auth/login');

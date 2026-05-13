@@ -156,32 +156,24 @@
 
     onMounted(async () => {
         if (enableSSO.value) {
-            console.log('[login] route.query.redirect:', route.query.redirect);
-            console.log('[login] sessionStorage.oidc_redirect:', sessionStorage.getItem('oidc_redirect'));
+            // Capture redirect destination synchronously before any await —
+            // concurrent login.vue mounts both grab the value before either removes it
+            const intendedRedirect = route.query.redirect || sessionStorage.getItem('oidc_redirect') || '/';
+
             // SSO enabled: check OIDC login status using getUser()
             if (window.$appSetting.oidcManager) {
                 const oidcUser = await window.$appSetting.oidcManager.getUser();
-                console.log('[login] oidcUser sub:', oidcUser?.profile?.sub, '| email:', oidcUser?.profile?.email, '| expired:', oidcUser?.expired);
                 if (oidcUser && !oidcUser.expired) {
                     window.$appSetting.setOIDCUser(oidcUser);
                     await store.dispatch('auth/oidcSilentRefresh', oidcUser);
-                    console.log('[login] after oidcSilentRefresh — isLoggedIn:', store.getters['auth/isLoggedIn'], '| userId:', store.state.auth?.userId);
-                    const redirectPath = route.query.redirect
-                        || sessionStorage.getItem('oidc_redirect')
-                        || '/';
                     sessionStorage.removeItem('oidc_redirect');
-                    console.log('[login] navigating to:', redirectPath);
-                    router.replace(redirectPath);
+                    router.replace(intendedRedirect);
                 } else {
-                    const redirectPath = route.query.redirect || sessionStorage.getItem('oidc_redirect') || '/';
-                    sessionStorage.setItem('oidc_redirect', redirectPath);
-                    console.log('[login] no valid oidcUser — starting oidcLogin, redirectPath saved:', redirectPath);
+                    sessionStorage.setItem('oidc_redirect', intendedRedirect);
                     window.$appSetting.oidcLogin();
                 }
             } else {
-                const redirectPath = route.query.redirect || sessionStorage.getItem('oidc_redirect') || '/';
-                sessionStorage.setItem('oidc_redirect', redirectPath);
-                console.log('[login] no oidcManager — starting oidcLogin, redirectPath saved:', redirectPath);
+                sessionStorage.setItem('oidc_redirect', intendedRedirect);
                 window.$appSetting.oidcLogin();
             }
             return;
