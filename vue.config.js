@@ -31,7 +31,11 @@ module.exports = {
         appleMobileWebAppCapable: 'yes',
         appleMobileWebAppStatusBarStyle: 'black',
         workboxOptions: {
-            exclude: ['_redirects', 'web.config'],
+            exclude: [
+                '_redirects',
+                'web.config',
+                /\.map$/, // source maps are too large to precache and not needed by users
+            ],
         }
     },
     css: {
