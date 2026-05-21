@@ -831,7 +831,11 @@ onBeforeMount(async () => {
     
 });
 
+let dashboardLoaded = false;
+
 const loadDashboardData = async () => {
+    if (dashboardLoaded) return;
+    dashboardLoaded = true;
     const isVend = store.getters['auth/getUserDept'] === 'VEND';
 
     // Phase 1: fire all independent requests in parallel.
