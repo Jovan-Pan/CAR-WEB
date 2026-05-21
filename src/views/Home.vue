@@ -525,6 +525,19 @@ const getProduct = async () => {
     }
 }
 
+const GetDefDataShow = async () => {
+    if(store.getters['auth/getUserPlant']){
+        const data = {
+            plant: store.getters['auth/getUserPlant']
+        }
+
+        const result = await store.dispatch('ifbr/GetDefDataShow', data);
+        if(result != null){
+            setDefDataShow.value = result[0];
+        }
+    }   
+}
+
 const GetTotalRecordForEachStts = async () => {
     if(store.getters['auth/getUserPlant']){
         const data = {
@@ -861,7 +874,7 @@ const loadDashboardData = async () => {
     if (vendorAllowAllDataToAcc.value || !isVend) {
         await Promise.all([GetSystemDeptVsUser(), getProduct()]);
     }
-
+    await GetDefDataShow();
     // Phase 3: stats query depends on SuppOrDeptoptions and Productoptions from phase 2.
     await GetTotalRecordForEachStts();
 };

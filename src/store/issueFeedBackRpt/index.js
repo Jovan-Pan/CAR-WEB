@@ -50,6 +50,29 @@ export default {
                 globals.$store.commit('triggerLoading', false)
             }
         },
+        async GetDefDataShow(_, payload) {
+            try {
+                globals.$store.commit('triggerLoading', true);
+                let url = globals.$store.getters['config/getTransactionApiUrl'] + `/api/IssueFeedbackReport/GetDefDataShow`;
+    
+                const response = await globals.$axios.post(url, payload, {
+                    headers: {
+                      'Content-Type': 'multipart/form-data'
+                    }
+                  });
+                if (!response.data.success) {
+                    toast.error(response.data.message)
+                    return;
+                }
+                return response.data.content;
+            }
+            catch (e) {
+                toast.error(e.message)
+            }
+            finally {
+                globals.$store.commit('triggerLoading', false)
+            }
+        },
         async GetFormNumberListFilter(_, payload) {
             try {
                 globals.$store.commit('triggerLoading', true);
