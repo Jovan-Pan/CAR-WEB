@@ -52,7 +52,7 @@ export default {
         await loginBase(context, payload, url, data);
     },
     // OIDC login action (redirects after setting session)
-    oidcLoginSuccess(context, oidcUser) {
+    async oidcLoginSuccess(context, oidcUser) {
         const profile = oidcUser.profile || {};
         const userId = profile.sub || profile.email;
 
@@ -67,11 +67,27 @@ export default {
             plant,
             userEmail: profile.email
         });
+
+        // Fetch vendor info for SSO users — not included in OIDC profile claims
+        if (plant && userId) {
+            try {
+                const url = store.getters['config/getTransactionApiUrl'] + '/api/MasterData/GetUserVendorInfo';
+                const response = await globals.$axios.get(url, { params: { plant, userId } });
+                if (response.data.success && response.data.content) {
+                    context.commit('setUserSession', {
+                        vendor: response.data.content.vendorcode,
+                        vendorDescription: response.data.content.vendorname
+                    });
+                }
+            } catch {
+                // Non-vendor users won't have vendor info — that's fine
+            }
+        }
     },
     // OIDC silent session refresh — updates Vuex state without redirecting.
     // Used during App.vue initialization so stale persisted state is replaced
     // before any page component mounts and makes API calls.
-    oidcSilentRefresh(context, oidcUser) {
+    async oidcSilentRefresh(context, oidcUser) {
         const profile = oidcUser.profile || {};
         const userId = profile.sub || profile.email;
 
@@ -86,6 +102,22 @@ export default {
             userEmail: profile.email,
             skipRedirect: true
         });
+
+        // Fetch vendor info for SSO users — not included in OIDC profile claims
+        if (plant && userId) {
+            try {
+                const url = store.getters['config/getTransactionApiUrl'] + '/api/MasterData/GetUserVendorInfo';
+                const response = await globals.$axios.get(url, { params: { plant, userId } });
+                if (response.data.success && response.data.content) {
+                    context.commit('setUserSession', {
+                        vendor: response.data.content.vendorcode,
+                        vendorDescription: response.data.content.vendorname
+                    });
+                }
+            } catch {
+                // Non-vendor users won't have vendor info — that's fine
+            }
+        }
     },
     async regenerateTokenForUser(context) {
         try {
