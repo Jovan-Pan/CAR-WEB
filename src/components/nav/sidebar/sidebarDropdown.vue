@@ -51,25 +51,23 @@ import { useStore } from 'vuex';
 import { useRouter } from 'vue-router';
 
 export default {
-    setup() {
-        const store = useStore(); 
-        const router = useRouter(); 
+    setup(props) {
+        const store = useStore();
+        const router = useRouter();
 
         onMounted(() => {
             const selector = document.querySelector('#sidebar a[href="' + window.location.pathname + '"]');
-            if (selector) {
-                const ul = selector.closest('ul.collapse');
-                if (ul) {
-                    let ele = ul.closest('li.menu')?.querySelectorAll('.dropdown-toggle');
-                    if (ele && ele.length > 0) { 
-                        ele = ele[0];
-                        setTimeout(() => {
-                            ele.click();
-                        });
-                    }
-                } else {
-                    selector.click();
-                }
+            if (!selector) return;
+            const ul = selector.closest('ul.collapse');
+            if (!ul) return;
+            // Only expand the dropdown that owns this URL's submenu.
+            // Each sidebarDropdown instance runs this hook — guard ensures only
+            // the matching one calls show(), preventing multiple Bootstrap toggles
+            // on the same element which corrupt animation state.
+            if (ul.id !== 'pages-' + props.menuId) return;
+            if (window.bootstrap?.Collapse) {
+                const bsCollapse = window.bootstrap.Collapse.getOrCreateInstance(ul, { toggle: false });
+                bsCollapse.show();
             }
         });
 
