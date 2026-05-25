@@ -14,28 +14,7 @@
 </template>
 
 <script>
-import { onMounted } from 'vue';
-
 export default {
-    setup() {
-        onMounted(() => {
-            const selector = document.querySelector('#sidebar a[href="' + window.location.pathname + '"]');
-            if (selector) {
-                const ul = selector.closest('ul.collapse');
-                if (ul) {
-                    let ele = ul.closest('li.menu').querySelectorAll('.dropdown-toggle');
-                    if (ele) {
-                        ele = ele[0];
-                        setTimeout(() => {
-                            ele.click();
-                        });
-                    }
-                } else {
-                    selector.click();
-                }
-            }
-        });
-    },
     props: ['menuName', 'controllerName', 'icon', 'menuId'],
     methods :{
         toggleMobileMenu () {
