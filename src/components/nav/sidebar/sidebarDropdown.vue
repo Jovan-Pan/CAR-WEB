@@ -56,6 +56,7 @@ export default {
         const router = useRouter();
 
         onMounted(() => {
+            console.log('[sidebarDropdown] FIXED version mounted — menuId:', props.menuId);
             const selector = document.querySelector('#sidebar a[href="' + window.location.pathname + '"]');
             if (!selector) return;
             const ul = selector.closest('ul.collapse');
@@ -65,6 +66,7 @@ export default {
             // the matching one calls show(), preventing multiple Bootstrap toggles
             // on the same element which corrupt animation state.
             if (ul.id !== 'pages-' + props.menuId) return;
+            console.log('[sidebarDropdown] Expanding dropdown for:', ul.id);
             if (window.bootstrap?.Collapse) {
                 const bsCollapse = window.bootstrap.Collapse.getOrCreateInstance(ul, { toggle: false });
                 bsCollapse.show();
