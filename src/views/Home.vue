@@ -528,6 +528,20 @@ const getProduct = async () => {
     }
 }
 
+const GetDefDataShow = async () => {
+    if(store.getters['auth/getUserPlant']){
+        const data = {
+            plant: store.getters['auth/getUserPlant']
+        }
+
+        const result = await store.dispatch('ifbr/GetDefDataShow', data);
+        if (isUnmounted) return;
+        if(result != null){
+            setDefDataShow.value = result[0];
+        }
+    }   
+}
+
 const GetTotalRecordForEachStts = async () => {
     if(store.getters['auth/getUserPlant']){
         const data = {
@@ -875,6 +889,8 @@ const loadDashboardData = async () => {
         await Promise.all([GetSystemDeptVsUser(), getProduct()]);
     }
     if (isUnmounted) return;
+
+    await GetDefDataShow();
 
     // Phase 3: stats query depends on SuppOrDeptoptions and Productoptions from phase 2.
     await GetTotalRecordForEachStts();
