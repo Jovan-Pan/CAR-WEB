@@ -370,7 +370,7 @@ const { t } = useI18n();
 
 useMeta({ title: t('home') });
 
-import { ref,onBeforeMount, onMounted,onUnmounted , computed,watch  } from 'vue';
+import { ref,onBeforeMount, onMounted,onUnmounted,onBeforeUnmount, computed,watch  } from 'vue';
 import { useToast } from 'vue-toastification';
 
 import { useStore } from 'vuex';
@@ -459,6 +459,7 @@ const initializeFormTypeDropdownOptions = async () => {
     };
 
     const result = await store.dispatch('dfl/GetDynamicFlowConfiguration', data);
+    if (isUnmounted) return;
 
     if (result != null) {
         DynamicFlow.value = result.map((item) => ({
@@ -505,6 +506,7 @@ const GetSystemDeptVsUser = async () => {
         }else{
             result = await store.dispatch('dnf/GetSystemDeptVsUserDynamic', data);
         }
+        if (isUnmounted) return;
         if(result != null && result !=""){
             SuppOrDeptoptions.value = result.map((item) => item.dept);
         }
@@ -519,6 +521,7 @@ const getProduct = async () => {
         }
 
         const result = await store.dispatch('ism/GetProduct', data);
+        if (isUnmounted) return;
         if(result != null){
             Productoptions.value = result.map((item) => item.product);
         }
@@ -532,6 +535,7 @@ const GetDefDataShow = async () => {
         }
 
         const result = await store.dispatch('ifbr/GetDefDataShow', data);
+        if (isUnmounted) return;
         if(result != null){
             setDefDataShow.value = result[0];
         }
@@ -553,8 +557,9 @@ const GetTotalRecordForEachStts = async () => {
         }
 
         const result = await store.dispatch('ifbr/GetTotalRecordForEachStts', data);
+        if (isUnmounted) return; // navigated away while request was in-flight
         if(result != null){
-            
+
             ttlSubmitted.value = result.submitted;
             ttlOpen.value = result.open;
             ttlPdaDecision.value = result.pdaDecision;
@@ -576,6 +581,7 @@ const IsvendorAllowAllDataToAcc = async () => {
         }
 
         const result = await store.dispatch('ifbr/AllowAllDataToAcc', data);
+        if (isUnmounted) return;
         if(result != null){
             vendorAllowAllDataToAcc.value = result.content
         }
@@ -601,9 +607,10 @@ const GetFormAuthorize = async () => {
         }
 
         const result = await store.dispatch('common/GetFormAuthorize', data);
+        if (isUnmounted) return; // navigated away while request was in-flight
         if(result === null){
-            router.push({ name: 'unauthorized' }); 
-        } 
+            router.push({ name: 'unauthorized' });
+        }
     }
 }
 
@@ -620,6 +627,7 @@ const DynamicFlow = ref([]);
         }
 
     const result = await store.dispatch('dfl/GetDynamicFlowConfiguration', data);
+    if (isUnmounted) return;
 
     if (result != null) {
         DynamicFlow.value = result.map((item) => ({
@@ -845,6 +853,7 @@ onBeforeMount(async () => {
 });
 
 let dashboardLoaded = false;
+let isUnmounted = false;
 
 const loadDashboardData = async () => {
     if (dashboardLoaded) return;
@@ -857,6 +866,7 @@ const loadDashboardData = async () => {
     const phase1 = [
         GetFormAuthorize(),
         getUserStatusAuthorize().then(usrSttsAuth => {
+            if (isUnmounted) return;
             if (usrSttsAuth) {
                 if (usrSttsAuth.includes('ACTION-ISSUED')) usrSttsAuth.push('ISSUED-REJECTED (WA)');
                 if (usrSttsAuth.includes('SUBMITED-EDIT')) { usrSttsAuth.push('SUBMITED-REJECT'); usrSttsAuth.push('SUBMITED-APPEAL'); }
@@ -864,17 +874,24 @@ const loadDashboardData = async () => {
                 UserStatusAuth.value = usrSttsAuth;
             }
         }),
-        initializeFormTypeDropdownOptions().then(() => AllFlow()),
+        initializeFormTypeDropdownOptions().then(() => {
+            if (isUnmounted) return;
+            return AllFlow();
+        }),
     ];
     if (isVend) phase1.push(IsvendorAllowAllDataToAcc());
     await Promise.all(phase1);
+    if (isUnmounted) return;
 
     // Phase 2: dept and product lists are independent of each other, but both need
     // vendorAllowAllDataToAcc (set in phase 1) to determine whether to run.
     if (vendorAllowAllDataToAcc.value || !isVend) {
         await Promise.all([GetSystemDeptVsUser(), getProduct()]);
     }
+    if (isUnmounted) return;
+
     await GetDefDataShow();
+
     // Phase 3: stats query depends on SuppOrDeptoptions and Productoptions from phase 2.
     await GetTotalRecordForEachStts();
 };
@@ -887,6 +904,7 @@ onMounted(async () => {
 
 
 watch(() => store.getters['auth/getUserPlant'], async (newVal, oldVal) => {
+    if (isUnmounted) return;
     if (newVal && !oldVal) {
         // Plant became available after mount (OIDC completed late) — run initialization now
         await loadDashboardData();
@@ -896,7 +914,15 @@ watch(() => store.getters['auth/getUserPlant'], async (newVal, oldVal) => {
     }
 });
 
+onBeforeUnmount(() => {
+    // Set flag BEFORE Vue starts removing DOM nodes so any in-flight async
+    // callbacks don't update reactive refs and trigger re-renders mid-teardown
+    // (which leaves VNodes with el=null and crashes Teleport unmounting).
+    isUnmounted = true;
+});
+
 onUnmounted(() => {
+    isUnmounted = true; // redundant safety net
 });
 
 </script>
