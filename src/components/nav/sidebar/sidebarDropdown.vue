@@ -56,21 +56,20 @@ export default {
         const router = useRouter();
 
         onMounted(() => {
-            console.log('[sidebarDropdown] FIXED version mounted — menuId:', props.menuId);
+            console.log('[sidebarDropdown] v2 mounted — menuId:', props.menuId);
             const selector = document.querySelector('#sidebar a[href="' + window.location.pathname + '"]');
             if (!selector) return;
             const ul = selector.closest('ul.collapse');
             if (!ul) return;
             // Only expand the dropdown that owns this URL's submenu.
-            // Each sidebarDropdown instance runs this hook — guard ensures only
-            // the matching one calls show(), preventing multiple Bootstrap toggles
-            // on the same element which corrupt animation state.
+            // Guard ensures only one instance expands — others return early.
             if (ul.id !== 'pages-' + props.menuId) return;
             console.log('[sidebarDropdown] Expanding dropdown for:', ul.id);
-            if (window.bootstrap?.Collapse) {
-                const bsCollapse = window.bootstrap.Collapse.getOrCreateInstance(ul, { toggle: false });
-                bsCollapse.show();
-            }
+            // Add Bootstrap's 'show' class directly via CSS — do NOT use
+            // Collapse.show() which triggers the accordion (data-bs-parent)
+            // and calls hide() on siblings, causing Bootstrap's transitionend
+            // listeners to conflict with Vue's DOM unmounting (parentNode null crash).
+            ul.classList.add('show');
         });
 
         const handleSubmenuRouterLinkClick = (menuId, controllerName) => {
