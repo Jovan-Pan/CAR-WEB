@@ -553,8 +553,9 @@ const GetTotalRecordForEachStts = async () => {
         }
 
         const result = await store.dispatch('ifbr/GetTotalRecordForEachStts', data);
+        if (isUnmounted) return; // navigated away while request was in-flight
         if(result != null){
-            
+
             ttlSubmitted.value = result.submitted;
             ttlOpen.value = result.open;
             ttlPdaDecision.value = result.pdaDecision;
@@ -601,9 +602,10 @@ const GetFormAuthorize = async () => {
         }
 
         const result = await store.dispatch('common/GetFormAuthorize', data);
+        if (isUnmounted) return; // navigated away while request was in-flight
         if(result === null){
-            router.push({ name: 'unauthorized' }); 
-        } 
+            router.push({ name: 'unauthorized' });
+        }
     }
 }
 
@@ -845,6 +847,7 @@ onBeforeMount(async () => {
 });
 
 let dashboardLoaded = false;
+let isUnmounted = false;
 
 const loadDashboardData = async () => {
     if (dashboardLoaded) return;
@@ -887,6 +890,7 @@ onMounted(async () => {
 
 
 watch(() => store.getters['auth/getUserPlant'], async (newVal, oldVal) => {
+    if (isUnmounted) return;
     if (newVal && !oldVal) {
         // Plant became available after mount (OIDC completed late) — run initialization now
         await loadDashboardData();
@@ -897,6 +901,7 @@ watch(() => store.getters['auth/getUserPlant'], async (newVal, oldVal) => {
 });
 
 onUnmounted(() => {
+    isUnmounted = true;
 });
 
 </script>
