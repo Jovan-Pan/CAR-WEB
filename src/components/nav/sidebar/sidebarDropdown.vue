@@ -27,16 +27,16 @@
             <ul v-if="item.nature === 'Dropdown'" :id="'pages-' + item.menuId"
                 class="collapse list-unstyled sub-submenu">
                 <li v-for="menu in item.subMenus" :key="menu.menuId"> <router-link :to="{ name: menu.controllerName }"
-                        @click="handleSubmenuRouterLinkClick(menu.menuId, menu.controllerName)"> {{ this.$t('menu.menu_' + menu.menuName) }}
+                        @click="(e) => handleSubmenuRouterLinkClick(e, menu.menuId, menu.controllerName)"> {{ this.$t('menu.menu_' + menu.menuName) }}
                     </router-link>
                 </li>
             </ul>
 
-            <router-link v-else-if="item.visible" 
-            :id="item.controllerName" 
-            :target="item.nature === 'ExternalLink' ? '_blank' : '' " 
-            :to="{ name: item.controllerName }" 
-            @click="handleSubmenuRouterLinkClick(item.menuId, item.controllerName)"  :key="item.menuId"
+            <router-link v-else-if="item.visible"
+            :id="item.controllerName"
+            :target="item.nature === 'ExternalLink' ? '_blank' : '' "
+            :to="{ name: item.controllerName }"
+            @click="(e) => handleSubmenuRouterLinkClick(e, item.menuId, item.controllerName)"  :key="item.menuId"
             :class="item.controllerName == 'powerbi' ? 'powerbi-link' : ''"
             >
                 {{ this.$t('menu.menu_' + item.menuName) }}
@@ -72,7 +72,7 @@ export default {
             ul.classList.add('show');
         });
 
-        const handleSubmenuRouterLinkClick = (menuId, controllerName) => {
+        const handleSubmenuRouterLinkClick = (event, menuId, controllerName) => {
             if (window.innerWidth < 991) {
                 store.commit('toggleSideBar', store.state.is_show_sidebar);
             }
@@ -81,22 +81,21 @@ export default {
                 store.dispatch('updateIssueData', { FormNumber: null, userAction: null });
 
                 if (controllerName === 'issueSubmission' || controllerName === 'DynamicNewForm') {
+                    // Prevent router-link from navigating; we need to add forceReload query param.
+                    event.preventDefault();
                     router.push({
                         name: controllerName,
                         query: { forceReload: new Date().getTime() }
                     }).catch(err => {
-                        
-                        if (err.name !== 'NavigationDuplicated') {
-                            console.error(err);
-                        }
-                    });
-                } else {
-                    router.push({ name: controllerName }).catch(err => {
                         if (err.name !== 'NavigationDuplicated') {
                             console.error(err);
                         }
                     });
                 }
+                // For all other routes: let router-link handle navigation naturally.
+                // Do NOT call router.push() here — that would cause double navigation,
+                // putting Vue components into a half-mounted state (subTree=null) and
+                // crashing with 'Cannot read properties of null (reading parentNode/subTree)'.
             }
         };
 
