@@ -19,10 +19,10 @@
 </template>
 
 <script setup>
-import { onBeforeMount, onMounted, ref } from 'vue'
+import { onBeforeMount, onMounted, ref, watch } from 'vue'
 import { useToast } from "vue-toastification";
 import { useStore } from 'vuex'
-
+import { useRoute } from 'vue-router';
 
 import Header from '@/components/layout/header.vue';
 import Sidebar from '@/components/layout/sidebar.vue';
@@ -30,7 +30,12 @@ import Footer from '@/components/layout/footer.vue';
 
 const store = useStore();
 const toast = useToast();
+const route = useRoute();
 const navItems = ref([]);
+
+watch(() => route.fullPath, (newPath, oldPath) => {
+    console.log(`[app-layout] route changed: ${oldPath} → ${newPath}`);
+});
 
 onBeforeMount(async () => {
     try {
