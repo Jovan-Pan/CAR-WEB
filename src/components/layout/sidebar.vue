@@ -20,7 +20,6 @@
 <script>
 import sidebarItem from '../nav/sidebar/sidebarNavList.vue';
 import { useStore } from 'vuex';
-import { useRouter } from 'vue-router';
 
 export default {
     props: ['_navItems'],
@@ -29,18 +28,13 @@ export default {
     },
     setup() {
         const store = useStore();
-        const router = useRouter();
 
-        const onMenuClick = (menuId,controllerName) => {
+        const onMenuClick = (menuId, controllerName) => {
             if (menuId && controllerName) {
                 store.dispatch('updateIssueData', { FormNumber: null, userAction: null });
-
-                if (controllerName === 'issueSubmission' || controllerName === 'DynamicNewForm') {
-                    router.push({
-                        name: controllerName,
-                        query: { forceReload: new Date().getTime() } // Add a unique timestamp
-                    });
-                }
+                // Navigation is handled by sidebarLink.vue / sidebarDropdown.vue.
+                // Do NOT call router.push() here — it would fire concurrently with the
+                // child's router-link navigation and crash Vue (parentNode null / __vnode null).
             }
         };
 
