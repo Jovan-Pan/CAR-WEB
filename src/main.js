@@ -206,6 +206,29 @@ app.component('ConfirmDialog', ConfirmDialog);
 
 app.component(VueFeather.name, VueFeather);
 
+// Establish the OIDC session BEFORE mounting so <router-view> mounts with a token
+// already present — mirroring the post-login path. This previously ran in App.vue's
+// onMounted behind a v-if that hid <router-view> during silent sign-in; on refresh
+// that delayed RouterView's mount until after the route had already resolved, which
+// desynced the router/teleport DOM and crashed the first navigation with
+// "Cannot read properties of null (reading 'parentNode')".
+if (enableSSO && window.$appSetting.oidcManager) {
+    const path = window.location.pathname;
+    const isOidcCallback = path.includes('oidc-callback') || path.includes('oidc-signout');
+    // Skip on callback routes: that component exchanges the auth code itself, and
+    // calling signinSilent here would invalidate the code already in the URL.
+    if (!isOidcCallback) {
+        try {
+            const user = await window.$appSetting.initializeOIDC();
+            if (user) {
+                await store.dispatch('auth/oidcSilentRefresh', user);
+            }
+        } catch (error) {
+            console.error('OIDC initialization failed:', error);
+        }
+    }
+}
+
 app.use(store)
     .use(router)
     .use(PrimeVue)
