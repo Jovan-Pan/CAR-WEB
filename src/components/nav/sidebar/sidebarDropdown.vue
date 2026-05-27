@@ -56,7 +56,6 @@ export default {
         const router = useRouter();
 
         onMounted(() => {
-            console.log('[sidebarDropdown] v2 mounted — menuId:', props.menuId);
             const selector = document.querySelector('#sidebar a[href="' + window.location.pathname + '"]');
             if (!selector) return;
             const ul = selector.closest('ul.collapse');
@@ -64,7 +63,6 @@ export default {
             // Only expand the dropdown that owns this URL's submenu.
             // Guard ensures only one instance expands — others return early.
             if (ul.id !== 'pages-' + props.menuId) return;
-            console.log('[sidebarDropdown] Expanding dropdown for:', ul.id);
             // Add Bootstrap's 'show' class directly via CSS — do NOT use
             // Collapse.show() which triggers the accordion (data-bs-parent)
             // and calls hide() on siblings, causing Bootstrap's transitionend

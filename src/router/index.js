@@ -257,8 +257,6 @@ const router = new createRouter({
 });
 
 router.beforeEach((to, from, next) => {
-    console.log(`[router] ${from.fullPath} → ${to.fullPath} | isLoggedIn=${store.getters['auth/isLoggedIn']}`);
-
     if (to.meta && to.meta.layout && to.meta.layout == 'auth') {
         store.commit('setLayout', 'auth');
     } else {
@@ -269,7 +267,6 @@ router.beforeEach((to, from, next) => {
         // this route requires auth, check if logged in
         // if not, redirect to login page.
         if (!store.getters['auth/isLoggedIn']) {
-            console.log('[router] → redirect to login (not logged in)');
             next({ name: 'login' , query: { redirect: to.fullPath } });
             return;
         }
@@ -280,7 +277,6 @@ router.beforeEach((to, from, next) => {
         if (menuSetting) {
             for (var menu of menuSetting) {
                 if (menu.controllerName && menu.controllerName == to.name) {
-                    console.log('[router] → next(true) via top-level menu match');
                     next(true);
                     return;
                 };
@@ -289,7 +285,6 @@ router.beforeEach((to, from, next) => {
                 if (menu.subMenus) {
                     for (var subMenu of menu.subMenus)
                         if (subMenu.controllerName && subMenu.controllerName == to.name) {
-                            console.log('[router] → next(true) via submenu match');
                             next(true);
                             return;
                         }
@@ -297,13 +292,11 @@ router.beforeEach((to, from, next) => {
             }
 
             //go to unauthorized page if no matching menu is found
-            console.log('[router] → redirect to unauthorized (route not in menu)');
             next({ name: 'unauthorized' })
             return;
         }
     }
 
-    console.log('[router] → next(true) fallthrough');
     next(true);
 });
 
