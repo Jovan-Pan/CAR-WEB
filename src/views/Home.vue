@@ -374,7 +374,7 @@ import { ref,onBeforeMount, onMounted,onUnmounted,onBeforeUnmount, computed,watc
 import { useToast } from 'vue-toastification';
 
 import { useStore } from 'vuex';
-import { useRouter } from 'vue-router'; // Correct import
+import { useRouter, onBeforeRouteLeave } from 'vue-router'; // Correct import
 
 import Multiselect from '@suadelabs/vue3-multiselect';
 import '@suadelabs/vue3-multiselect/dist/vue3-multiselect.css';
@@ -854,6 +854,16 @@ onBeforeMount(async () => {
 
 let dashboardLoaded = false;
 let isUnmounted = false;
+
+// onBeforeRouteLeave fires at navigation-guard step 2, BEFORE Vue starts any DOM
+// updates or component unmounting. Setting isUnmounted here ensures that any
+// in-flight async API callbacks (which resume as microtasks between guard steps)
+// see the flag and bail out before touching reactive refs — preventing Vue from
+// scheduling a component-update on a component that is about to be unmounted,
+// which would crash inside finalizeNavigation with "uncaught error during route navigation".
+onBeforeRouteLeave(() => {
+    isUnmounted = true;
+});
 
 const loadDashboardData = async () => {
     if (dashboardLoaded) return;

@@ -28,11 +28,11 @@
         </ul>
       </li>
       <li v-else-if="item.visible">
-        <router-link 
-          :id="item.controllerName" 
+        <router-link
+          :id="item.controllerName"
           :class="{ 'powerbi-link': item.controllerName === 'powerbi' }"
           :target="item.nature === 'ExternalLink' ? '_blank' : ''"
-          @click="onMenuClick(item.menuId, item.controllerName)"
+          @click="(e) => onMenuClick(e, item.menuId, item.controllerName)"
           :to="{ name: item.controllerName }">
           {{ $t('menu.menu_' + item.menuName) }}
         </router-link>
@@ -57,23 +57,28 @@ export default {
     const store = useStore();
     const router = useRouter();
 
-    const onMenuClick = (menuId, controllerName) => {
+    const onMenuClick = (event, menuId, controllerName) => {
       if (menuId && controllerName) {
         store.dispatch('updateIssueData', { FormNumber: null, userAction: null });
 
-        if(controllerName === 'issueFeedBackRpt'){
-          localStorage.removeItem("PreviousData"); 
-          localStorage.setItem("FromIFBReport","true"); 
+        if (controllerName === 'issueFeedBackRpt') {
+          localStorage.removeItem("PreviousData");
+          localStorage.setItem("FromIFBReport", "true");
         }
 
         if (controllerName === 'issueSubmission' || controllerName === 'DynamicNewForm') {
+          // Prevent router-link from navigating — we need the forceReload query param.
+          event.preventDefault();
           router.push({
             name: controllerName,
             query: { forceReload: new Date().getTime() }
+          }).catch(err => {
+            if (err.name !== 'NavigationDuplicated') { console.error(err); }
           });
-        } else {
-          router.push({ name: controllerName });
         }
+        // For all other routes: let router-link handle navigation naturally.
+        // Calling router.push() AND letting router-link navigate causes double navigation
+        // which crashes Vue with 'Cannot read properties of null (reading parentNode)'.
       }
     };
 

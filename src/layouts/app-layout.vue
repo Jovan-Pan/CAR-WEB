@@ -11,7 +11,17 @@
             <Sidebar :_navItems="navItems"></Sidebar>
 
             <div id="content" class="main-content">
-                <router-view :key="$route.fullPath" />
+                <!-- Use the v-slot pattern so RouterView itself is NEVER destroyed on
+                     navigation. Putting :key directly on <router-view> causes Vue to
+                     destroy and recreate RouterView on every route change — at the exact
+                     same moment Vue Router's own internal watcher is swapping components
+                     inside it — resulting in concurrent mount+unmount of the page
+                     component, which crashes with 'parentNode null' / '__vnode null'.
+                     The :key on the inner <component> still forces a fresh component
+                     instance on every navigation (needed for forceReload). -->
+                <router-view v-slot="{ Component }">
+                    <component :is="Component" :key="$route.fullPath" />
+                </router-view>
                 <Footer></Footer>
             </div>
         </div>
@@ -22,7 +32,6 @@
 import { onBeforeMount, onMounted, ref } from 'vue'
 import { useToast } from "vue-toastification";
 import { useStore } from 'vuex'
-
 
 import Header from '@/components/layout/header.vue';
 import Sidebar from '@/components/layout/sidebar.vue';

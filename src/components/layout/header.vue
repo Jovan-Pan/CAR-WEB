@@ -245,13 +245,16 @@ const changeLanguage = (item) => {
   i18n.locale.value = item.code;
 };
 
-const onMenuClick = (menuId,controllerName) => {
-    if(controllerName === 'issueSubmission'|| controllerName === 'DynamicNewForm'){
-        store.dispatch('updateIssueData', { FormNumber: null, userAction: null }); 
-        router.push({
-            name: controllerName,
-            query: { forceReload: new Date().getTime() } // Add a unique timestamp
-        });
+const onMenuClick = (menuId, controllerName) => {
+    if (menuId && controllerName) {
+        store.dispatch('updateIssueData', { FormNumber: null, userAction: null });
+        if (controllerName === 'issueFeedBackRpt') {
+            localStorage.removeItem("PreviousData");
+            localStorage.setItem("FromIFBReport", "true");
+        }
+        // Navigation is handled by headerLink.vue / headerDropdown.vue child components.
+        // Do NOT call router.push() here — it fires concurrently with router-link navigation
+        // and crashes Vue (parentNode null / __vnode null during concurrent unmounting).
     }
 };
 </script>

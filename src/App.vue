@@ -1,7 +1,7 @@
 <template>
     <!-- LOADING  -->
-    <loadingOverlay v-if="isLoading || isInitializingOIDC"></loadingOverlay>
-    <div v-if="!isInitializingOIDC" :class="[$store.state.layout_style, $store.state.menu_style]">
+    <loadingOverlay v-if="isLoading"></loadingOverlay>
+    <div :class="[$store.state.layout_style, $store.state.menu_style]">
         <component v-bind:is="layout"></component>
     </div>
 </template>
@@ -17,7 +17,7 @@ body {
 </style>
 
 <script setup>
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted } from 'vue';
 
 import '@/assets/sass/app.scss';
 
@@ -32,80 +32,16 @@ const PrimeVue  = usePrimeVue();
 
 const layout = computed(() => store.getters.layout);
 const isLoading = computed(() => store.state.isLoading);
-const enableSSO = computed(() => store.getters['config/getEnableSSO']);
 
-const oidcUser = ref(window.$appSetting?.oidcUser || null);
-const isInitializingOIDC = ref(true);
-
-async function initializeOIDC() {
-    if (!enableSSO.value) {
-        return true;
-    }
-
-    let attempts = 0;
-    const maxAttempts = 20;
-
-    while (!window.$appSetting?.oidcManager && attempts < maxAttempts) {
-        await new Promise(resolve => setTimeout(resolve, 100));
-        attempts++;
-    }
-
-    if (!window.$appSetting?.oidcManager) {
-        console.error('❌ OIDC Manager not available after waiting');
-        return false;
-    }
-
-    // On callback pages, oidcManager is now ready but skip signinSilent —
-    // the callback component exchanges the code; calling signinSilent here
-    // can invalidate the authorization code already in the URL
-    const path = window.location.pathname;
-    if (path.includes('oidc-callback') || path.includes('oidc-signout')) {
-        return true;
-    }
-
-    try {
-        const user = await window.$appSetting.initializeOIDC();
-
-        if (user) {
-            oidcUser.value = user;
-            await store.dispatch('auth/oidcSilentRefresh', user);
-        }
-
-        return true;
-    } catch (error) {
-        console.error('❌ OIDC initialization failed:', error);
-        return false;
-    }
-}
-
-onMounted(async () => {
-    if (enableSSO.value) {
-        const timeoutId = setTimeout(() => {
-            isInitializingOIDC.value = false;
-        }, 12000); // Must exceed OIDC silentRequestTimeout (10000ms) to avoid race condition
-
-        try {
-            await initializeOIDC();
-        } catch (error) {
-            console.error('❌ OIDC initialization error:', error);
-        } finally {
-            clearTimeout(timeoutId);
-            isInitializingOIDC.value = false;
-        }
-    } else {
-        isInitializingOIDC.value = false;
-    }
-
+// OIDC silent sign-in runs in main.js before mount, so <router-view> mounts with a
+// token already present and the route already resolved.
+onMounted(() => {
     var isDarkMode = store.getters['isDarkMode'];
 
-    if (isDarkMode) 
-        PrimeVue.changeTheme('lara-light-green', 'lara-dark-green', 'primevue-theme-link', () => {});    
+    if (isDarkMode)
+        PrimeVue.changeTheme('lara-light-green', 'lara-dark-green', 'primevue-theme-link', () => {});
     else
         PrimeVue.changeTheme('lara-dark-green', 'lara-light-green', 'primevue-theme-link', () => {});
-
-    window.addEventListener('oidcUserChanged', (event) => {
-        oidcUser.value = event.detail || window.$appSetting?.oidcUser || null;
-    });
 });
 
 </script>
