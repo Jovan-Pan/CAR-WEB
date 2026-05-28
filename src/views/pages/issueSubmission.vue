@@ -4057,7 +4057,8 @@ const ProcessSubmit = async () => {
         }
         
         data.append('Comment', PDAAprovalComment.value !== undefined && PDAAprovalComment.value !== null ? PDAAprovalComment.value : '');
-
+        data.append('PDAAprovalComment', PDAAprovalComment.value !== undefined && PDAAprovalComment.value !== null ? PDAAprovalComment.value : '');
+        
         data.append('mailWStatus', "ISSUED");
         data.append('mailactionType', "pdaDecisionApprove");
         data.append('sendmailUserAction', "Decision Approved");
