@@ -4015,6 +4015,8 @@ const ProcessSubmit = async () => {
         data.append('sendmailUserAction', "Updated");
         data.append('FlowStatus', "CAR ISSUED");
         data.append('useraction', "RECEIVER-ACT");
+         const Language = localStorage.getItem('i18n_locale');
+        data.append('FiveWhyLang', Language);
         }
     }
     else if (userAction.value === 'PDA-DECISION' && IssueStatus.value === 'OPEN' && buttonText.value == 'Submit'){
