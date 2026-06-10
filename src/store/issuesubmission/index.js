@@ -877,6 +877,64 @@ export default {
             finally {
                 globals.$store.commit('triggerLoading', false)
             }
+        },
+
+        async checkFormPlantAndSwitch(_, { formNumber, currentPlant, userId }) {
+            try {
+                globals.$store.commit('triggerLoading', true);
+                const apiUrl = globals.$store.getters['config/getTransactionApiUrl'];
+
+                if (!apiUrl) return { action: 'error' };
+
+                // ── STEP 1: Dapatkan plant dari Form Number via API ──
+                const formPlantResponse = await globals.$axios.get(
+                    `${apiUrl}/api/IssueFeedbackReport/GetFormPlantByFormNumber?formNumber=${encodeURIComponent(formNumber)}`
+                );
+
+                if (!formPlantResponse.data?.success || formPlantResponse.data?.plant == null) {
+                    // Form tidak ditemukan, biarkan halaman yang handle "Data Not Found"
+                    return { action: 'continue' };
+                }
+
+                const formPlant = formPlantResponse.data.plant;
+
+                // ── STEP 2: Jika plant sama, tidak perlu switch ──
+                if (Number(formPlant) === Number(currentPlant)) {
+                    return { action: 'same_plant' };
+                }
+
+                // ── STEP 3: Cek apakah user punya akses ke plant form ini ──
+                const plantListResponse = await globals.$axios.get(
+                    `${apiUrl}/api/MasterData/GetPlantListForCRCUSystemByUserId?userId=${encodeURIComponent(userId)}`
+                );
+
+                if (plantListResponse.data?.content) {
+                    const accessiblePlants = plantListResponse.data.content;
+                    // Plant list dari API berupa array of string, contoh: ["2100", "2200", "2210"]
+                    const hasAccess = accessiblePlants.some(
+                        p => Number(p) === Number(formPlant)
+                    );
+
+                    if (hasAccess) {
+                        // ── STEP 4: Switch plant di store/cookie TANPA redirect ──
+                        // Hanya kirim plant, JANGAN kirim userId agar tidak trigger redirect di mutation
+                        globals.$store.commit('auth/setUserSession', {
+                            plant: formPlant
+                        });
+                        return { action: 'switch', plant: formPlant };
+                    } else {
+                        // User tidak punya akses ke plant ini
+                        return { action: 'no_access', plant: formPlant };
+                    }
+                }
+
+                return { action: 'no_access', plant: formPlant };
+            } catch (e) {
+                console.error('checkFormPlantAndSwitch error:', e);
+                return { action: 'error' };
+            } finally {
+                globals.$store.commit('triggerLoading', false);
+            }
         }
     }
 }

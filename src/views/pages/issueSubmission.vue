@@ -3984,12 +3984,12 @@ const ProcessSubmit = async () => {
         if(store.getters[`auth/getUserPlant`] !=2200 && store.getters[`auth/getUserPlant`] !=2210){
 
         url= 'ism/issuerMngUpdate';
-        if(IssueStatus.value == "RE-SUBMIT-APPEAL"){
-            data.append('IssueStatus', 'OPEN-APPEAL');
-        }
-        else{
-            data.append('IssueStatus', 'OPEN');
-        }
+            if(IssueStatus.value == "RE-SUBMIT-APPEAL"){
+                data.append('IssueStatus', 'OPEN-APPEAL');
+            }
+            else{
+                data.append('IssueStatus', 'OPEN');
+            }
         
         data.append('Comment', AcknowledgeComment.value !== undefined && AcknowledgeComment.value !== null ? AcknowledgeComment.value : '');
 
@@ -3998,6 +3998,9 @@ const ProcessSubmit = async () => {
         data.append('sendmailUserAction', "Updated");
         data.append('FlowStatus', "RAISE CAR");
         data.append('useraction', "PDA-DECISION");
+        
+         const Language = localStorage.getItem('i18n_locale');
+        data.append('FiveWhyLang', Language);
         }else{
 
         url= 'ism/issuerMngUpdate';
@@ -4236,7 +4239,7 @@ const ProcessSubmit = async () => {
             data.append('useraction', "PREVIEW");
             }else{
 
-            url= 'ism/PDAReviewerAproveMng';
+            url= 'ism/PDAReviewerAprove';
             data.append('IssueStatus', 'REVIEW');
             
             const dateStr = ReviewDate.value;
@@ -5819,6 +5822,8 @@ onMounted(async () => {
     else { clampPan(); }
   });
   if (pvContainer.value) _ro.observe(pvContainer.value);
+
+  
 });
 
 
