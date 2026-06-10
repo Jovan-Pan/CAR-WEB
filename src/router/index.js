@@ -256,7 +256,20 @@ const router = new createRouter({
     },
 });
 
-router.beforeEach((to, from, next) => {
+let isPlantSwitching = false;
+
+router.beforeEach(async (to, from, next) => {
+    // ❌ JANGAN pakai useStore() / useToast() di router guard
+    // ✅ Pakai store yang sudah di-import di atas
+    // const store = useStore();  // HAPUS INI
+    // const toast = useToast();  // HAPUS INI
+
+    // ── SKIP jika sedang dalam proses switch plant ──
+    if (isPlantSwitching) {
+        next();
+        return;
+    }
+
     if (to.meta && to.meta.layout && to.meta.layout == 'auth') {
         store.commit('setLayout', 'auth');
     } else {
@@ -264,12 +277,36 @@ router.beforeEach((to, from, next) => {
     }
 
     if (to.matched.some(record => record.meta.requiresAuth)) {
-        // this route requires auth, check if logged in
-        // if not, redirect to login page.
         if (!store.getters['auth/isLoggedIn']) {
-            next({ name: 'login' , query: { redirect: to.fullPath } });
+            next({ name: 'login', query: { redirect: to.fullPath } });
             return;
         }
+
+        // ══════════════════════════════════════════════════════════════
+        // ── AUTO PLANT SWITCH: Deteksi mismatch plant dari URL ──
+        // ══════════════════════════════════════════════════════════════
+        if (to.query.formnumber && store.getters['auth/getUserPlant']) {
+            try {
+                const result = await store.dispatch('ism/checkFormPlantAndSwitch', {
+                    formNumber: to.query.formnumber,
+                    currentPlant: store.getters['auth/getUserPlant'],
+                    userId: store.getters['auth/getUserId']
+                });
+
+                if (result?.action === 'switch') {
+                    console.info(`Plant automatically adjusted to ${result.plant} for this form.`);
+                    window.location.href = to.fullPath;  // ← Reload page, Header baca cookie baru
+                    return;
+                } else if (result?.action === 'no_access') {
+                    console.warn(`You do not have access to Plant ${result.plant}. Redirecting to Homepage.`);
+                    next({ name: 'home' });
+                    return;
+                }
+            } catch (error) {
+                console.error('Auto plant switch check failed:', error);
+            }
+        }
+        // ══════════════════════════════════════════════════════════════
 
         //loop through menu to check for authorization
         var menuSetting = store.getters['common/getMenuSetting'];
@@ -281,7 +318,6 @@ router.beforeEach((to, from, next) => {
                     return;
                 };
 
-                //loop submenus if any
                 if (menu.subMenus) {
                     for (var subMenu of menu.subMenus)
                         if (subMenu.controllerName && subMenu.controllerName == to.name) {
@@ -291,7 +327,6 @@ router.beforeEach((to, from, next) => {
                 }
             }
 
-            //go to unauthorized page if no matching menu is found
             next({ name: 'unauthorized' })
             return;
         }
