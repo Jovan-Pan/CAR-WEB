@@ -219,8 +219,16 @@ if (enableSSO && window.$appSetting.oidcManager) {
     // calling signinSilent here would invalidate the code already in the URL.
     if (!isOidcCallback) {
         try {
-            const user = await window.$appSetting.initializeOIDC();
-            if (user) {
+            // Only read the locally-cached OIDC user (getUser) before mount, so authed
+            // routes mount with user state present (prevents the refresh navigation
+            // desync crash). Do NOT call signinSilent() here: its renew iframe loads the
+            // full SPA at the silent_redirect_uri and never signals completion, so it
+            // blocks for the full silentRequestTimeout (~10s) on first load — the
+            // "stuck white page". Background renewal still happens via automaticSilentRenew
+            // and the 401 response interceptor.
+            const user = await window.$appSetting.oidcManager.getUser();
+            if (user && !user.expired && user.access_token) {
+                window.$appSetting.setOIDCUser(user);
                 await store.dispatch('auth/oidcSilentRefresh', user);
             }
         } catch (error) {
