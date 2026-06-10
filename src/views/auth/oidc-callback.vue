@@ -25,6 +25,21 @@ import '@/assets/sass/authentication/auth-boxed.scss';
 const store = useStore();
 const router = useRouter();
 onMounted(async () => {
+  // Silent token renewal (automaticSilentRenew / the 401 interceptor) loads this
+  // route inside a hidden iframe. In that case complete the SILENT handshake and
+  // stop — calling signinRedirectCallback() below would never resolve the parent
+  // window's signinSilent() promise, so it waits the full silentRequestTimeout and
+  // then falls back to a full-page signinRedirect(): the visible "reload a few
+  // seconds after Home appears".
+  if (window.parent !== window && window.$appSetting.oidcManager) {
+    try {
+      await window.$appSetting.oidcManager.signinSilentCallback();
+    } catch (e) {
+      // The error is surfaced to the parent window's signinSilent() promise.
+    }
+    return; // never navigate the router inside the hidden renew iframe
+  }
+
   // Read but do NOT remove — leave it so login.vue can consume it if this callback
   // triggers a secondary navigation to /auth/login (e.g. from layout guards or watchers)
   const savedRedirect = sessionStorage.getItem('oidc_redirect') || '/';
