@@ -2042,6 +2042,11 @@ const onUserInteraction = () => {
     userInteraction.value = true;
 };
 
+// Flag to prevent ddlProduc_onChange / ddlModel_onChange / ddlMatType_onChange
+// from running when Product/Model/MaterialType was auto-filled because a
+// material code was selected. Mirrors the pattern in issueSubmission.vue.
+let isMatCodeDrivingChange = ref(false);
+
 const validateInput = (event, inputName) => {
     const value = event.target.value;
     if (value <= 0) {
@@ -3554,9 +3559,35 @@ const getMatType = async () => {
 //         await GetMaterial();
 //     }
 // }, 500);
+// Helper: derive the product authorization list from the dynamic Product
+// field's ExecutedQueryResult. Falls back to the (legacy) Productoptions ref
+// so the API still works even if the dynamic field hasn't been configured.
+const getProductAuthList = () => {
+    if (Productoptions.value && Productoptions.value.length > 0) {
+        return Productoptions.value.map(item => item.id);
+    }
+    const productField = (sortedAndFilteredDynamicFormData.value || [])
+        .find(f => f.FieldNameForModel === 'Product');
+    if (productField && Array.isArray(productField.ExecutedQueryResult)) {
+        // Each row may expose the product code under `product`, `id`, or `label`.
+        const seen = new Set();
+        const list = [];
+        productField.ExecutedQueryResult.forEach(row => {
+            const code = row.product || row.id || row.label;
+            if (code && !seen.has(code)) {
+                seen.add(code);
+                list.push({ id: code, text: code });
+            }
+        });
+        // Cache into Productoptions so subsequent calls skip the recompute.
+        Productoptions.value = list;
+        return list.map(item => item.id);
+    }
+    return [];
+};
+
 const GetMaterial = async () => {
-    
-    const productauthrz = Productoptions.value.map(item => item.id);
+    const productauthrz = getProductAuthList();
     const data = {
         plant: store.getters['auth/getUserPlant'],
         product: selectedProduct.value?.id,
@@ -3568,12 +3599,19 @@ const GetMaterial = async () => {
 
     const result = await store.dispatch('dnf/getMaterial', data);
     if(result != null){
+        // IMPORTANT: include BOTH `label` (used by <Multiselect label="label">)
+        // and `text` (used by legacy code paths). Use lowercase `materialtype`
+        // so the watch can match against MaterialType options which use the
+        // same lowercase key from the dynamic field's ExecutedQueryResult.
         MatCodeoptions.value = result.map((item, index) => ({
-            id: item.material, 
+            id: item.material,
+            label: item.material + ' - ' + item.materialDesc,
             text: item.material + ' - ' + item.materialDesc,
-            desc: item.materialDesc, 
-            product: item.product, 
-            matgrp: item.matgrp, 
+            desc: item.materialDesc,
+            materialdesc: item.materialDesc,
+            product: item.product,
+            matgrp: item.matgrp,
+            materialtype: item.materialType,
             materialType: item.materialType
         }));
     }
@@ -5474,7 +5512,22 @@ if (fieldConfig?.length) {
                 const materialdesc = result.maindata[0].materialDesc;
                 const materialopt = MatCodeoptions.value.find(option => option.id === materialcode);
                 if (!materialopt) {
-                    const newmaterialopt = { id: materialcode, text: `${materialcode+ ` - ` + materialdesc}`,desc:materialdesc,product:productId,matgrp:modelId,materialType:materialTypeId };
+                    // Build a synthetic option that matches the shape produced by
+                    // GetMaterial() so the watch's auto-fill logic (which reads
+                    // newMatCode.product / matgrp / materialtype / materialdesc)
+                    // works consistently for both NEW and loaded issues.
+                    const label = `${materialcode} - ${materialdesc}`;
+                    const newmaterialopt = {
+                        id: materialcode,
+                        label: label,
+                        text: label,
+                        desc: materialdesc,
+                        materialdesc: materialdesc,
+                        product: productId,
+                        matgrp: modelId,
+                        materialtype: materialTypeId,
+                        materialType: materialTypeId
+                    };
                     MatCodeoptions.value.push(newmaterialopt);
                     selectedMatCode.value = newmaterialopt;
                 } else {
@@ -6822,19 +6875,11 @@ const DynamicFlow = ref([]);
              const selectedProduct = dynamicModels.value['Product']?.value?.id; // Gunakan optional chaining untuk keamanan
 
         if (desiredColumn === 'MaterialCode') {
-            // Jika ada nilai product yang dipilih, filter data berdasarkan product tersebut
-            if (selectedProduct) {
-                return selectedField.ExecutedQueryResult
-                    .filter(option => option.product === selectedProduct) // <-- Filter berdasarkan product
-                    .filter(option => {
-                        const searchTerm = searchTermMatcode.value.toLowerCase();
-                        return (
-                            !searchTerm ||
-                            (option['id'] && option['id'].toLowerCase().includes(searchTerm)) ||
-                            (option['label'] && option['label'].toLowerCase().includes(searchTerm))
-                        );
-                    });
-            }
+            // ASYNC mode: MatCodeoptions is populated by GetMaterial() (called from
+            // onSearchMatChange when the user types >= 3 chars). We just hand the
+            // async-loaded list straight to the Multiselect — no more local
+            // filtering of ExecutedQueryResult.
+            return MatCodeoptions.value;
          }
             
            
@@ -6859,18 +6904,42 @@ const DynamicFlow = ref([]);
 //                     materialtype: option['materialtype']
 //                 }));
 
+            // Field-specific mapping — each dynamic field's ExecutedQueryResult
+            // uses different column names, so we map by `desiredColumn`.
+            if (desiredColumn === 'Product') {
+                return selectedField.ExecutedQueryResult.map(option => ({
+                    id: option.product || option.id,
+                    label: option.product || option.label || option.id,
+                    text: option.product || option.id
+                }));
+            }
+            if (desiredColumn === 'Model') {
+                return selectedField.ExecutedQueryResult.map(option => ({
+                    id: option.matgrp || option.id,
+                    label: option.matgrp || option.label || option.id,
+                    text: option.matgrp || option.id
+                }));
+            }
+            if (desiredColumn === 'MaterialType') {
+                return selectedField.ExecutedQueryResult.map(option => {
+                    const code = option.materialtype || option.id;
+                    const desc = option.mesDesc || option.materialtypeDesc || '';
+                    return {
+                        id: code,
+                        label: desc ? `${code} - ${desc}` : (code || option.label),
+                        text: desc ? `${code} - ${desc}` : (code || option.label)
+                    };
+                });
+            }
+            // Default fall-through (VendorCode, Dept, NCCategory, etc.) — preserve
+            // the original generic mapping but also expose `id` and `label` so the
+            // Multiselect (track-by="id" label="label") always has stable keys.
             return selectedField.ExecutedQueryResult.map(option => ({
-        //   label: columns.map(col => option[col]).join('-'),
-        materialdesc : option['materialdesc'],
-        //   Matcod : option['material'],
-        product : option['product'],
-        //   matgrp: option['matgrp'],
-        //   materialtype : option['materialtype'],
-        label :option['label'],
-        id :option['id']
-
-
-        }));
+                id: option.id || option.code || option.label,
+                label: option.label || option.name || option.id || option.code,
+                text: option.label || option.name || option.id || option.code,
+                ...option
+            }));
       }
       
       return selectedField.dataOption;
@@ -7303,6 +7372,14 @@ const isddlMatCodeEnabled = computed(() => {
   return IssueStatus.value === 'NEW';
 });
 const isddlDynamicEnabled = (dynamicField) => {
+// MaterialDesc is ALWAYS read-only — its value is auto-filled from the
+// selected Material Code (see the watch on selectedMatCode), so the user
+// must never edit it manually. This applies to every IssueStatus.
+// Handle both naming conventions (MaterialDesc / MaterialDescription)
+// for safety, since the dynamic field may be configured under either name.
+if (dynamicField === 'MaterialDesc' || dynamicField === 'MaterialDescription') {
+    return true;
+}
 return ((['SUBMITED-REJECT', 'SUBMITED-APPEAL', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value)) && ["Product","MaterialCode","MaterialDesc","StatusOfFinding","NCCategory"].includes(dynamicField)) || !['NEW', 'SUBMITED-APPEAL', 'RE-SUBMIT-APPEAL'].includes(IssueStatus.value);
 };
 
@@ -7635,9 +7712,17 @@ const clearMatSelection = () => {
 // }, 500);
 
 
-const onSearchMatChange = debounce((searchText, field) => {
-  searchTermMatcode.value = searchText;
-}, 500);    
+// Async material-code search — mirrors issueSubmission.vue's onSearchMatChange.
+// When user types >= 3 chars we hit the API; otherwise we clear the options list
+// so the dropdown shows the "Min 3 char" hint instead of stale data.
+const onSearchMatChange = debounce(async (searchText, field) => {
+  searchTermMatcode.value = (searchText || '').toString();
+  if (searchTermMatcode.value.length < 3) {
+    MatCodeoptions.value = [];
+  } else {
+    await GetMaterial();
+  }
+}, 500);
 
 const onClickSubmit = async () => {
      if(await submitValidation()){
@@ -7797,78 +7882,104 @@ watch(
     if(IssueStatus.value == "NEW"){
         if (userInteraction.value) {
             userInteraction.value = false;
-                if (newProduct !== oldProduct) {
-                    await ddlProduc_onChange();
-                }
-                if(newMatCode){
-                    if (newMatCode !== oldMatCode) {
-                        if (newMatCode?.product !== (dynamicModels.value['Product']?.value) ||'') {
-                            if(dynamicModels.value['Product']?.value !== undefined){
-                                const productField = sortedAndFilteredDynamicFormData.value.find(
-                                field => field.FieldNameForModel === 'Product'
-                                );
 
-                                // Get product options
-                                Productoptions.value = getOptions(productField, 'Product');
-                                dynamicModels.value['Product'].value = Productoptions.value.find(p => p.id === newMatCode?.product) ||'';
+            // Only run the cascade when the user changed the field directly —
+            // NOT when it was auto-filled because a material code was selected.
+            // The isMatCodeDrivingChange flag is set true while we are auto-filling
+            // Product / Model / MaterialType from a mat-code selection, and reset
+            // back to false after Vue has flushed the reactivity (one microtask).
+            if (newProduct !== oldProduct && !isMatCodeDrivingChange.value) {
+                await ddlProduc_onChange();
+            }
+
+            if (newMatCode) {
+                if (newMatCode !== oldMatCode) {
+                    // --- Auto-fill Product from mat code -------------------------
+                    if (dynamicModels.value['Product'] !== undefined) {
+                        const currentProductId = dynamicModels.value['Product']?.value?.id || dynamicModels.value['Product']?.value;
+                        if (newMatCode?.product && newMatCode.product !== currentProductId) {
+                            const productField = sortedAndFilteredDynamicFormData.value.find(
+                                f => f.FieldNameForModel === 'Product'
+                            );
+                            if (productField) {
+                                const productOpts = getOptions(productField, 'Product');
+                                const matchedProduct = productOpts.find(p => p.id === newMatCode.product);
+                                if (matchedProduct) {
+                                    isMatCodeDrivingChange.value = true;
+                                    dynamicModels.value['Product'].value = matchedProduct;
+                                    // Let Vue process the product change before we move on
+                                    // so the watch's second invocation sees the flag.
+                                    await new Promise(resolve => setTimeout(resolve, 0));
+                                    isMatCodeDrivingChange.value = false;
+                                }
                             }
-                        };
-                        // if (newMatCode?.matgrp !== (dynamicModels.value['Model'].value) ||'') {
-                        //     const ModelField = sortedAndFilteredDynamicFormData.value.find(
-                        //     field => field.FieldNameForModel === 'Model'
-                        //     );
-
-                        //     // Get product options
-                        //     Modeloptions.value = getOptions(ModelField, 'Model');
-                        //     dynamicModels.value['Model'].value = Modeloptions.value.find(p => p.id === newMatCode?.matgrp) ||'';
-                        // };
-                    
-                        // const MaterialTypeField = sortedAndFilteredDynamicFormData.value.find(
-                        //     field => field.FieldNameForModel === 'MaterialType'
-                        //     );
-
-                        // MaterialTypeoptions.value = getOptions(MaterialTypeField,'MaterialType')
-                        // dynamicModels.value['MaterialType'].value = MaterialTypeoptions.value.find(p => p.id === newMatCode?.materialtype) || '';
-                        // MatCodeDesc.value = newMatCode.desc;
-                        
-                        // dynamicModels.value['MaterialCode'].value = newMatCode.id;
-                        if (dynamicModels.value && dynamicModels.value['MaterialDesc']) {
-                            dynamicModels.value['MaterialDesc'].value = newMatCode.materialdesc; // Ensure the dynamicModels is updated
-                        } else {
-
-                        }
-                    }else{
-                    // MatCodeDesc.value = "";
-                        if (dynamicModels.value['MaterialDesc']) {
-                            dynamicModels.value['MaterialDesc'].value = ''; // Ensure the dynamicModels is updated
                         }
                     }
 
-                if (newModel !== oldModel) {
-                    await ddlModel_onChange();
-                }
+                    // --- Auto-fill Model from mat code --------------------------
+                    if (dynamicModels.value['Model'] !== undefined) {
+                        const modelField = sortedAndFilteredDynamicFormData.value.find(
+                            f => f.FieldNameForModel === 'Model'
+                        );
+                        if (modelField) {
+                            const modelOpts = getOptions(modelField, 'Model');
+                            const matchedModel = modelOpts.find(p => p.id === newMatCode.matgrp);
+                            if (matchedModel) {
+                                isMatCodeDrivingChange.value = true;
+                                dynamicModels.value['Model'].value = matchedModel;
+                                await new Promise(resolve => setTimeout(resolve, 0));
+                                isMatCodeDrivingChange.value = false;
+                            }
+                        }
+                    }
 
-                if (newMatType !== oldMatType) {
-                    await ddlMatType_onChange();
+                    // --- Auto-fill MaterialType from mat code -------------------
+                    if (dynamicModels.value['MaterialType'] !== undefined) {
+                        const matTypeField = sortedAndFilteredDynamicFormData.value.find(
+                            f => f.FieldNameForModel === 'MaterialType'
+                        );
+                        if (matTypeField) {
+                            const matTypeOpts = getOptions(matTypeField, 'MaterialType');
+                            const matchedMatType = matTypeOpts.find(p => p.id === newMatCode.materialtype || newMatCode.materialType);
+                            if (matchedMatType) {
+                                isMatCodeDrivingChange.value = true;
+                                dynamicModels.value['MaterialType'].value = matchedMatType;
+                                await new Promise(resolve => setTimeout(resolve, 0));
+                                isMatCodeDrivingChange.value = false;
+                            }
+                        }
+                    }
+
+                    // --- Auto-fill MaterialDesc from mat code -------------------
+                    if (dynamicModels.value['MaterialDesc'] !== undefined) {
+                        dynamicModels.value['MaterialDesc'].value = newMatCode.materialdesc || newMatCode.desc || '';
+                    }
                 }
-            }else{
-                  if (dynamicModels.value['MaterialDesc']) {
-                    dynamicModels.value['MaterialDesc'].value = ''; // Ensure the dynamicModels is updated
+            } else {
+                // MatCode cleared — clear MaterialDesc too
+                if (dynamicModels.value['MaterialDesc'] !== undefined) {
+                    dynamicModels.value['MaterialDesc'].value = '';
                 }
+            }
+
+            if (newModel !== oldModel && !isMatCodeDrivingChange.value) {
+                await ddlModel_onChange();
+            }
+
+            if (newMatType !== oldMatType && !isMatCodeDrivingChange.value) {
+                await ddlMatType_onChange();
             }
 
             if (newSuppOrDept !== oldSuppOrDept) {
                 if (newSuppOrDept !== 'VEND') {
-                    // dynamicModels.value['VendorCode'].value = ''; // Clear selectedVendor if selectedSuppOrDept is not 'VEND'
                     selectedVendor.value = '';
                     await GetissueUsr();
-                }else{
+                } else {
                     selectedissueuser.value = '';
                 }
                 selectedissueuser.value = '';
-                selectedPICIssuerAuthotizeMail.value ='';
+                selectedPICIssuerAuthotizeMail.value = '';
             }
-            
         }
     }
     // else if(['SUBMITED', 'SUBMITED-REJECT', 'SUBMITED-APPEAL','RE-SUBMIT-APPEAL'].includes(IssueStatus.value) && isUserStatusAuth.value && ["EDIT","ACKNOWLEDGE"].includes(userAction.value)){
