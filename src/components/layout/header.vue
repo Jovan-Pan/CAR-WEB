@@ -236,7 +236,21 @@ const changePlant = (item) => {
         }
     
     store.commit('auth/setUserSession', userDataLatest);
-    window.location.reload();
+
+    // Reset form data so the page doesn't try to reload a form belonging to the previous plant
+    store.dispatch('updateIssueData', { FormNumber: null, userAction: null });
+
+    // If currently viewing a specific form (issueSubmission / DynamicNewForm), navigate to home
+    // so the stale form number (from route.query or Vuex state) doesn't cause "data not found".
+    const currentRoute = router.currentRoute.value;
+    const formPages = ['issueSubmission', 'DynamicNewForm'];
+    if (formPages.includes(currentRoute.name) || currentRoute.query?.formnumber) {
+        router.push({ name: 'home' }).then(() => {
+            window.location.reload();
+        });
+    } else {
+        window.location.reload();
+    }
 };
 
 const changeLanguage = (item) => {
