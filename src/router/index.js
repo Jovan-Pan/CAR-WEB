@@ -295,7 +295,10 @@ router.beforeEach(async (to, from, next) => {
 
                 if (result?.action === 'switch') {
                     console.info(`Plant automatically adjusted to ${result.plant} for this form.`);
-                    window.location.href = to.fullPath;  // ← Reload page, Header baca cookie baru
+                    // window.location.href = to.fullPath;  // ← Reload page, Header baca cookie baru
+                    const resolvedUrl = router.resolve(to.fullPath).href;
+                    window.location.href = window.location.origin + resolvedUrl;
+
                     return;
                 } else if (result?.action === 'no_access') {
                     console.warn(`You do not have access to Plant ${result.plant}. Redirecting to Homepage.`);
