@@ -1230,7 +1230,10 @@ const columns = computed(() =>[
     { field: 'pdaReviewComment', header: t('issueFeedbckRpt.pDAReviewComment'), sortable: true },
     { field: 'reviewBy', header: t('issueFeedbckRpt.reviewBy'), sortable: true },
     { field: 'reviewByName', header: t('issueFeedbckRpt.reviewByName'), sortable: true },
-    { field: 'reviewMethod', header: t('issueFeedbckRpt.reviewMethod'), sortable: true }
+    { field: 'reviewMethod', header: t('issueFeedbckRpt.reviewMethod'), sortable: true },
+    { field: 'mngReviewBy', header: t('issueFeedbckRpt.mngreviewby'), sortable: true },
+    { field: 'mngReviewByName', header: t('issueFeedbckRpt.mngreviewbyname'), sortable: true },
+    { field: 'mngReviewDate', header: t('issueFeedbckRpt.mngreviewdate'), sortable: true }
 ]);
 
 const selectedColumns = computed(() => {
