@@ -398,7 +398,10 @@
         "Normal": "正常",
         "actionType": "附件类型",
         "fileName": "文件名",
-        "fileExt": "文件扩展名"
+        "fileExt": "文件扩展名",
+        "mngreviewby" : "审核管理层人",
+        "mngreviewbyname" : "审核管理层人姓名",
+        "mngreviewdate" : "审核管理层提交日期"
     },
 
     "Masterdata": {
