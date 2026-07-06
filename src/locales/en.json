@@ -414,7 +414,11 @@
 
         "actionType": "Attachment Of",
         "fileName": "File Name",
-        "fileExt": "File Ext"
+        "fileExt": "File Ext",
+
+        "mngreviewby" : "Review Management By",
+        "mngreviewbyname" :"Review Management By Name",
+        "mngreviewdate" :"Review Management Submit Date"
     },
 
     "Masterdata": {
